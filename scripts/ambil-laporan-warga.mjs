@@ -1,5 +1,5 @@
 // Ambil laporan warga yang sudah disaring dari The Drying Memories dan tulis data/laporan-warga.geojson.
-// Dijalankan workflow "Laporan warga" (tiap 15 menit, dan saat tim menekan "Tampilkan").
+// Dijalankan workflow "Laporan warga" (tiap 7 jam, dan langsung saat tim menekan "Tampilkan").
 // Rancangan: docs/rancangan-unggah-laporan-warga.md
 import { bacaJson, tulisJson } from "../lib/berkas.mjs";
 import { saringLaporanWarga } from "../lib/operasi.mjs";
@@ -27,7 +27,7 @@ let ekspor;
 try {
   ekspor = await ambil();
 } catch (e) {
-  // Situs TDM belum terjangkau: pertahankan berkas lama, jangan gagalkan workflow tiap 15 menit.
+  // Situs TDM belum terjangkau: pertahankan berkas lama, jangan gagalkan workflow terjadwal.
   console.log(`::warning::Laporan warga tidak terambil dari ${URL_EKSPOR}: ${e.message}. Berkas lama dipertahankan.`);
   process.exit(0);
 }
@@ -47,6 +47,8 @@ await tulisJson(BERKAS, {
     catatan: "Dari warga untuk warga lewat The Drying Memories (thedryingmemories.id/lapor). Tampil setelah disaring tim; garis putus-putus berarti belum diverifikasi. Skema: docs/skema-laporan-warga.md",
     sumber: URL_EKSPOR,
     diperbarui: samaIsi ? lama.metadata?.diperbarui ?? null : new Date().toISOString(),
+    // Waktu tarikan terakhir yang berhasil, berubah tiap tarikan. Dipakai gerbang jadwal 7 jam.
+    diperiksa_pada: new Date().toISOString(),
     dibuang_validasi: dibuang.length,
   },
   features: sah,

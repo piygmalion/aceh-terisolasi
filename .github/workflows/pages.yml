@@ -3,12 +3,14 @@ name: Terbitkan situs
 # Menerbitkan peta operasi (index.html) dan halaman lain ke GitHub Pages.
 # Commit otomatis dari workflow lain memakai GITHUB_TOKEN dan tidak memicu "push",
 # jadi situs juga diterbitkan ulang setiap kali workflow pembaru data selesai.
+# "Prakiraan BMKG" dan "Laporan warga" dipicu tiap jam (bergerbang 7 jam), jadi keduanya
+# memanggil workflow ini sendiri hanya setelah data berubah, bukan lewat workflow_run.
 # Syarat sekali saja: Settings → Pages → Source: "GitHub Actions".
 on:
   push:
     branches: [main]
   workflow_run:
-    workflows: ["Prakiraan BMKG", "Jaringan jalan"]
+    workflows: ["Jaringan jalan"]
     types: [completed]
   workflow_dispatch:
 
