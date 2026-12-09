@@ -9,3 +9,14 @@ Repositori ini terpisah dari `aceh-tangguh` (SIK Aceh).
 - `data/daerah-terisolasi.geojson`: titik daerah terisolasi dan ruas akses yang terputus, dengan status akses, sumber, dan tanggal.
 - `peta/`: peta statis daerah terisolasi.
 - `peringatan/`: peringatan dini dan kebutuhan bantuan.
+
+## Membuka peta daerah terisolasi
+
+Peta memuat data dengan `fetch`, jadi perlu server lokal:
+
+```bash
+python -m http.server 8000
+# buka http://localhost:8000/peta/
+```
+
+Sumber, metode koordinat, dan celah data ada di `data/SUMBER-daerah-terisolasi.md`.
