@@ -9,6 +9,16 @@ Repositori ini terpisah dari `aceh-tangguh` (SIK Aceh).
 - `data/daerah-terisolasi.geojson`: titik daerah terisolasi dan ruas akses yang terputus, dengan status akses, sumber, dan tanggal.
 - `peta/`: peta statis daerah terisolasi.
 - `peringatan/`: peringatan dini dan kebutuhan bantuan.
+- `data/jaringan/`: analisis jaringan jalan OSM. Desa yang terputus menurut model, rute memutar, dan ruas yang paling penting dibuka. Baca `data/jaringan/RINGKASAN.md`; metode di `docs/metodologi-jaringan.md`.
+
+## Analisis jaringan jalan
+
+```bash
+npm run ambil:jalan      # ambil jalan OSM lewat Overpass (butuh internet; server cloud tertentu diblokir)
+npm run analisis:jalan   # hitung ulang dari data/daerah-terisolasi.geojson
+```
+
+Workflow GitHub "Jaringan jalan" menjalankan keduanya: manual, tiap Senin, dan setiap kali data daerah terisolasi atau `potong-manual.json` berubah di `main`.
 
 ## Membuka peta daerah terisolasi
 

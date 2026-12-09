@@ -1,0 +1,115 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { uraiOverpass, analisisJaringan, ringkasanMarkdown, sederhanakan, jarakM } from "../lib/jaringan.mjs";
+import { kueri } from "../scripts/ambil-jaringan-osm.mjs";
+
+// Graf sintetis kecil (bukan data nyata):
+// Takengon(n1) — n2 —[jembatan]— n3 — n4 —[Jalan Z]— n7
+//               n2 — n5 — n6 — n3   (jalan memutar)
+const N = { 1: [97.0, 4.5], 2: [97.02, 4.5], 3: [97.04, 4.5], 4: [97.06, 4.5], 5: [97.02, 4.53], 6: [97.04, 4.53], 7: [97.08, 4.5] };
+const way = (id, nodes, tags) => ({ type: "way", id, nodes, tags, geometry: nodes.map((n) => ({ lon: N[n][0], lat: N[n][1] })) });
+const overpass = {
+  elements: [
+    way(1, [1, 2], { highway: "residential" }),
+    way(2, [2, 3], { highway: "unclassified", bridge: "yes", name: "Jembatan Uji" }),
+    way(3, [3, 4], { highway: "track" }),
+    way(4, [2, 5, 6, 3], { highway: "unclassified", name: "Jalan Memutar" }),
+    way(5, [4, 7], { highway: "track", name: "Jalan Z" }),
+    way(6, [7, 1], { highway: "footway" }), // bukan jalan kendaraan: diabaikan
+    { type: "node", id: 100, lon: 97.0, lat: 4.5, tags: { place: "town", name: "Takengon" } },
+    { type: "node", id: 101, lon: 97.0801, lat: 4.5, tags: { place: "village", name: "Desa Z" } },
+    { type: "node", id: 102, lon: 97.081, lat: 4.5005, tags: { place: "village", name: "Kampung Lain" } },
+  ],
+};
+const desa = (id, nama, c, status = "terputus") => ({
+  type: "Feature", geometry: { type: "Point", coordinates: c },
+  properties: { id, jenis: "desa", nama, kabupaten: "Aceh Tengah", kecamatan: "Uji", status_akses: status },
+});
+const ruas = (id, jenis, nama, c, status = "terputus") => ({
+  type: "Feature", geometry: { type: "Point", coordinates: c },
+  properties: { id, jenis, nama, kabupaten: "Aceh Tengah", status_akses: status },
+});
+const fitur = [
+  desa("aceh-tengah/uji/x", "Desa X", [97.04, 4.5003]),
+  desa("aceh-tengah/uji/z", "Desa Z", [97.0798, 4.5002]),
+  desa("aceh-tengah/uji/dekat", "Desa Dekat", [97.01, 4.5002]),
+  ruas("ruas/aceh-tengah/jembatan-uji", "jembatan", "Jembatan Uji", [97.03, 4.5004]),
+  ruas("ruas/aceh-tengah/jalan-z", "ruas_jalan", "Jalan Z", [97.07, 4.5003]),
+  ruas("ruas/aceh-tengah/jauh", "ruas_jalan", "Jalan Jauh", [98.0, 5.0]),
+];
+
+test("uraiOverpass memecah way di persimpangan dan mengabaikan jalan setapak", () => {
+  const j = uraiOverpass(overpass);
+  assert.equal(j.ruas.length, 5);
+  assert.ok(!j.ruas.some((r) => r.way === 6));
+  const memutar = j.ruas.find((r) => r.way === 4);
+  assert.equal(memutar.a, "n2");
+  assert.equal(memutar.b, "n3");
+  assert.equal(j.ruas.find((r) => r.way === 2).jembatan, true);
+  assert.deepEqual(j.pusat.map((p) => p.slug), ["aceh-tengah"]);
+  assert.equal(j.desa_osm.length, 2);
+});
+
+test("uraiOverpass menolak respons kosong", () => {
+  assert.throws(() => uraiOverpass({ elements: [] }), /tidak berisi jalan/);
+  assert.throws(() => uraiOverpass({}), /elements/);
+});
+
+test("analisis: jembatan putus memaksa rute memutar, Jalan Z putus mengisolasi Desa Z", () => {
+  const h = analisisJaringan({ jaringan: uraiOverpass(overpass), fitur });
+  const d = Object.fromEntries(h.desa.map((x) => [x.nama, x]));
+  assert.equal(d["Desa X"].penilaian, "rute_memutar");
+  assert.ok(d["Desa X"].setelah_putus.km > d["Desa X"].normal.km);
+  assert.equal(d["Desa Z"].penilaian, "terputus_menurut_model");
+  assert.equal(d["Desa Dekat"].penilaian, "masih_terhubung_menurut_model");
+  const p = Object.fromEntries(h.potongan.map((x) => [x.nama, x]));
+  assert.equal(p["Jembatan Uji"].cara, "jembatan OSM terdekat");
+  assert.deepEqual(p["Jalan Z"].desa_pulih_bila_dibuka, ["aceh-tengah/uji/z"]);
+  assert.equal(p["Jalan Jauh"].dipotong, false);
+  assert.match(p["Jalan Jauh"].alasan, /melebihi ambang/);
+  assert.equal(h.potongan[0].nama, "Jalan Z", "diurutkan menurut dampak");
+  // Desa Z OSM = desa laporan (senama, dekat) sehingga tidak dihitung dua kali
+  assert.deepEqual(h.desa_osm_dugaan_terputus.map((x) => x.nama), ["Kampung Lain"]);
+  assert.equal(h.desa_osm_dugaan_terputus[0].status, "perlu_verifikasi");
+});
+
+test("status terbatas tidak dipotong di skenario utama", () => {
+  const f = fitur.map((x) => (x.properties.nama === "Jalan Z" ? { ...x, properties: { ...x.properties, status_akses: "terbatas" } } : x));
+  const h = analisisJaringan({ jaringan: uraiOverpass(overpass), fitur: f });
+  const z = h.desa.find((x) => x.nama === "Desa Z");
+  assert.equal(z.setelah_putus.terjangkau, true);
+  assert.equal(z.jika_terbatas_ikut_putus.terjangkau, false);
+});
+
+test("potong-manual menimpa pencocokan otomatis", () => {
+  const manual = { "ruas/aceh-tengah/jauh": { way: [3], catatan: "uji" } };
+  const h = analisisJaringan({ jaringan: uraiOverpass(overpass), fitur, manual });
+  const p = h.potongan.find((x) => x.nama === "Jalan Jauh");
+  assert.equal(p.dipotong, true);
+  assert.equal(p.cara, "manual");
+  // way 3 (n3–n4) putus juga: Desa Z tetap terputus
+  assert.equal(h.desa.find((x) => x.nama === "Desa Z").penilaian, "terputus_menurut_model");
+});
+
+test("tanpa ibu kota kabupaten di OSM, analisis menolak berjalan", () => {
+  const j = uraiOverpass({ elements: overpass.elements.filter((e) => e.id !== 100) });
+  assert.throws(() => analisisJaringan({ jaringan: j, fitur }), /Ibu kota/);
+});
+
+test("ringkasan Markdown memuat prioritas dan peringatan verifikasi", () => {
+  const md = ringkasanMarkdown(analisisJaringan({ jaringan: uraiOverpass(overpass), fitur }));
+  assert.match(md, /Prioritas pembukaan ruas/);
+  assert.match(md, /Kampung Lain/);
+  assert.match(md, /ODbL/);
+});
+
+test("sederhanakan mempertahankan ujung dan membuang titik segaris", () => {
+  const g = [[97, 4.5], [97.01, 4.5], [97.02, 4.5]];
+  assert.deepEqual(sederhanakan(g, 5), [[97, 4.5], [97.02, 4.5]]);
+  assert.ok(Math.abs(jarakM([97, 4.5], [97.01, 4.5]) - 1109) < 5);
+});
+
+test("kueri Overpass menyebut keempat kabupaten", () => {
+  const q = kueri();
+  for (const k of ["Aceh Tengah", "Bener Meriah", "Gayo Lues", "Aceh Tenggara"]) assert.ok(q.includes(k));
+});

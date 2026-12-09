@@ -1,0 +1,4 @@
+{
+  "catatan": "Penimpa pencocokan otomatis. Kunci = id fitur ruas/jembatan di daerah-terisolasi.geojson. Isi \"way\" (id way OSM) atau \"ruas\" (id ruas dari jalan-osm.json, misalnya \"w123:0\"), plus catatan dan sumber. Pakai bila pencocokan otomatis salah atau titik terlalu jauh dari jalan.",
+  "potongan": {}
+}
