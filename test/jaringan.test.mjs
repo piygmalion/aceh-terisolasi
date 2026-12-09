@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { uraiOverpass, analisisJaringan, ringkasanMarkdown, sederhanakan, jarakM } from "../lib/jaringan.mjs";
+import { uraiOverpass, analisisJaringan, ringkasanMarkdown, sederhanakan, jarakM, median } from "../lib/jaringan.mjs";
 import { kueri, ambil } from "../scripts/ambil-jaringan-osm.mjs";
 
 // Graf sintetis kecil (bukan data nyata):
@@ -173,4 +173,41 @@ test("sambungCelah menyambung ujung buntu jalan utama yang berdekatan di kompone
   assert.equal(s[0].a + s[0].b, "bc");
   assert.equal(s[0].kelas, "sambungan");
   assert.ok(s[0].m < 60);
+});
+
+test("ruas kritis, rute per desa, ringkasan per kabupaten, dan lapisan peta", () => {
+  const h = analisisJaringan({ jaringan: uraiOverpass(overpass), fitur, manual: {} });
+  const x = h.desa.find((d) => d.nama === "Desa X");
+  assert.ok(Array.isArray(x.rute_normal) && x.rute_normal.length > 0);
+  // Jembatan Uji (sedang) dipakai: rute X berubah ke jalan memutar
+  assert.ok(Array.isArray(x.rute_setelah_putus));
+  assert.ok(x.rute_setelah_putus.some((id) => id.startsWith("w4:")));
+  // Ruas Takengon–n2 (w1:0) dilalui semua desa; bila putus, desa yang masih terjangkau ikut terputus
+  const k = h.ruas_kritis.find((r) => r.ruas === "w1:0");
+  assert.ok(k, "w1:0 harus kritis");
+  assert.ok(k.desa_terputus_bila_putus.includes("aceh-tengah/uji/x"));
+  assert.equal(h.per_kabupaten["Aceh Tengah"].desa_laporan, 3);
+  const lap = h.lapisan.features;
+  assert.ok(lap.some((f) => f.properties.lapis === "pusat" && f.properties.nama === "Takengon"));
+  assert.ok(lap.some((f) => f.properties.lapis === "ruas" && f.properties.putus === "ruas/aceh-tengah/jembatan-uji" && f.properties.keyakinan === "sedang"));
+  assert.ok(lap.some((f) => f.properties.lapis === "ruas" && f.properties.kritis >= 1));
+  assert.equal(lap.filter((f) => f.properties.lapis === "tempel").length, 3);
+});
+
+test("ruas kritis diambil dari rute saat ini, termasuk jalan memutar", () => {
+  // Jembatan Uji putus: Desa X dan Desa Empat kini lewat Jalan Memutar (w4), yang tidak ada di rute normal.
+  const f2 = [...fitur, desa("aceh-tengah/uji/empat", "Desa Empat", [97.06, 4.5002])];
+  const h = analisisJaringan({ jaringan: uraiOverpass(overpass), fitur: f2, manual: {} });
+  // Di rute normal, Jalan Memutar hanya dilalui 1 desa (Desa X menempel di ujungnya), jadi dulu tidak diuji.
+  assert.equal(h.desa.filter((d) => d.rute_normal?.includes("w4:0")).length, 1);
+  const k = h.ruas_kritis.find((r) => r.ruas === "w4:0");
+  assert.ok(k, "Jalan Memutar harus masuk ruas kritis");
+  assert.equal(k.dilalui_desa, 3);
+  assert.deepEqual([...k.desa_terputus_bila_putus].sort(), ["aceh-tengah/uji/empat", "aceh-tengah/uji/x", "aceh-tengah/uji/z"]);
+});
+
+test("median merata-rata dua nilai tengah bila jumlahnya genap", () => {
+  assert.equal(median([1, 2, 3]), 2);
+  assert.equal(median([1, 2, 3, 10]), 2.5);
+  assert.equal(median([]), null);
 });

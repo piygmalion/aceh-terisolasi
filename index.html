@@ -29,6 +29,7 @@
   <ul id="angka" class="angka" aria-label="Ringkasan"></ul>
   <nav class="tab" role="tablist">
     <button role="tab" type="button" data-tab="prioritas" aria-selected="true">Prioritas</button>
+    <button role="tab" type="button" data-tab="jalan" aria-selected="false">Jalan</button>
     <button role="tab" type="button" data-tab="lapisan" aria-selected="false">Lapisan</button>
     <button role="tab" type="button" data-tab="detail" aria-selected="false" disabled>Detail</button>
   </nav>
@@ -49,6 +50,7 @@
       <p class="catatan">Urutan: tingkat peringatan, lalu status akses, kebutuhan mendesak, jumlah jiwa, bangunan publik. <a href="https://github.com/piygmalion/aceh-terisolasi/blob/main/docs/peta-operasi.md" target="_blank" rel="noopener">Cara membaca</a></p>
       <ol id="daftar" class="daftar"></ol>
     </section>
+    <section id="tab-jalan" role="tabpanel" hidden aria-live="polite"></section>
     <section id="tab-lapisan" role="tabpanel" hidden>
       <h2>Warnai tanda menurut</h2>
       <div class="pilih" role="radiogroup">

@@ -23,6 +23,16 @@ Ini model bantu. Status resmi tetap mengikuti BPBD dan laporan lapangan. Model t
 5. Jarak tempuh terpendek dari ibu kota kabupaten mana pun dihitung tiga kali: kondisi normal; **skenario utama**, setelah ruas `terputus` berkeyakinan tinggi/sedang dihapus; dan skenario luas, yang juga menghapus ruas `terbatas` dan pencocokan berkeyakinan rendah.
 6. Untuk setiap ruas putus, model menghitung desa laporan yang kembali terjangkau bila hanya ruas itu dibuka. Tabel prioritas diurutkan dari dampak terbesar.
 
+7. **Ruas kritis.** Rute setiap desa yang masih terjangkau di skenario utama dicatat sebagai daftar ruas (rute memutar bila ada, selain itu rute normal). Untuk setiap ruas yang dilalui rute ke dua desa atau lebih (dan belum dilaporkan putus), model menghapus ruas itu dan memeriksa apakah desa-desa tersebut masih bisa dicapai dari ibu kota kabupaten mana pun. Hanya desa yang rutenya melewati ruas itu yang bisa terputus, jadi pemeriksaan berhenti begitu semuanya ditemukan; karena itu semua calon diuji, tanpa batas jumlah. Ruas dengan hasil ≥ 1 desa masuk daftar `ruas_kritis`, urut dari dampak terbesar. Ini daftar pantau: tempat yang paling mungkin menjadi penyebab isolasi bila belum ada titik putus yang tercatat, atau yang perlu dijaga agar tidak putus. Bukan laporan kerusakan.
+
+Contoh hasil 9 Des 2026: ke-14 desa laporan di Kec. Syiah Utama (Bener Meriah) bergantung pada satu jalur jalan. Satu ruas putus di jalur itu cukup untuk mengisolasi semuanya. Ini sejalan dengan laporan bahwa desa-desa itu terisolasi, tetapi titik putusnya belum tercatat di data.
+
+## Keluaran
+
+- `hasil-analisis.json`: penilaian per desa (dengan `rute_normal` dan `rute_setelah_putus` sebagai daftar id ruas), dampak per ruas putus, `ruas_kritis`, `per_kabupaten`, dan desa OSM dugaan.
+- `lapisan-peta.geojson`: geometri yang disederhanakan (toleransi 25 m) untuk peta operasi. Fitur `lapis: "ruas"` membawa `dilalui_desa`, `rute_memutar`, `putus`/`keyakinan`/`dipakai`, `kritis`, atau `sambungan`. Fitur `lapis: "pusat"` adalah ibu kota kabupaten, dan `lapis: "tempel"` adalah garis dari titik desa ke jalan OSM terdekat.
+- `RINGKASAN.md`: versi Markdown untuk dibaca.
+
 ## Arti penilaian per desa
 
 | Penilaian | Arti |

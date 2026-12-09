@@ -13,7 +13,7 @@ export async function jalankan() {
     bacaJson("data/daerah-terisolasi.geojson", { features: [] }),
     bacaJson("data/jaringan/potong-manual.json", { potongan: {} }),
   ]);
-  const hasil = analisisJaringan({ jaringan, fitur: areas.features ?? [], manual: manual.potongan ?? {} });
+  const { lapisan, ...hasil } = analisisJaringan({ jaringan, fitur: areas.features ?? [], manual: manual.potongan ?? {} });
   const meta = { dibuat: new Date().toISOString(), osm_diambil: jaringan.metadata?.diambil_pada ?? null };
   await tulisJson("data/jaringan/hasil-analisis.json", {
     metadata: {
@@ -26,6 +26,11 @@ export async function jalankan() {
     ...hasil,
   });
   await writeFile(jalur("data/jaringan/RINGKASAN.md"), ringkasanMarkdown(hasil, meta));
+  // Lapisan untuk peta operasi (ringan; tanpa indentasi).
+  await writeFile(
+    jalur("data/jaringan/lapisan-peta.geojson"),
+    JSON.stringify({ ...lapisan, metadata: { ...meta, lisensi: "Geometri jalan © kontributor OpenStreetMap, ODbL" } }) + "\n",
+  );
   return hasil;
 }
 
