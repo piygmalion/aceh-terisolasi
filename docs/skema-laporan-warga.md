@@ -29,6 +29,8 @@ Berkas ini publik. Kolom `nama_pelapor`, `telepon`, `email`, dan `nik` ditolak o
 
 ## Alur yang disarankan untuk fase berikutnya
 
+Rancangan lengkap (backend, moderasi, privasi, luring, foto): [rancangan-unggah-laporan-warga.md](rancangan-unggah-laporan-warga.md).
+
 1. Warga mengunggah lewat The Drying Memories.
 2. Sistem itu menulis laporan ke `data/laporan-warga.geojson` (mis. lewat pull request otomatis atau GitHub API) dengan `status_verifikasi: belum_diverifikasi`.
 3. CI menjalankan `npm run cek-data`; laporan yang melanggar skema atau privasi tidak bisa masuk.
