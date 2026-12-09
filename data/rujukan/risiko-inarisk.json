@@ -1,0 +1,362 @@
+{
+  "metadata": {
+    "judul": "Risiko banjir, banjir bandang, dan tanah longsor per kabupaten/kota (InaRISK)",
+    "sumber": "BNPB InaRISK, agregat wilayah vs risiko, provinsi pcode 11",
+    "snapshot": "2026-08-09",
+    "catatan": "Potensi paparan menurut model InaRISK pada kelas risiko sedang dan tinggi. Bukan korban dan bukan dampak kejadian 7 Desember 2026."
+  },
+  "kabupaten_kota": [
+    {
+      "slug": "aceh-barat",
+      "nama": "Aceh Barat",
+      "banjir": {
+        "luas_risiko_ha": 97488,
+        "jiwa_terpapar": 296368
+      },
+      "banjir_bandang": {
+        "luas_risiko_ha": 14059,
+        "jiwa_terpapar": 4443
+      },
+      "tanah_longsor": {
+        "luas_risiko_ha": 188959,
+        "jiwa_terpapar": 2140
+      }
+    },
+    {
+      "slug": "aceh-barat-daya",
+      "nama": "Aceh Barat Daya",
+      "banjir": {
+        "luas_risiko_ha": 33302,
+        "jiwa_terpapar": 71551
+      },
+      "banjir_bandang": {
+        "luas_risiko_ha": 10260,
+        "jiwa_terpapar": 21970
+      },
+      "tanah_longsor": {
+        "luas_risiko_ha": 119725,
+        "jiwa_terpapar": 4568
+      }
+    },
+    {
+      "slug": "aceh-besar",
+      "nama": "Aceh Besar",
+      "banjir": {
+        "luas_risiko_ha": 4111,
+        "jiwa_terpapar": 37878
+      },
+      "banjir_bandang": {
+        "luas_risiko_ha": 17788,
+        "jiwa_terpapar": 31196
+      },
+      "tanah_longsor": {
+        "luas_risiko_ha": 272473,
+        "jiwa_terpapar": 45578
+      }
+    },
+    {
+      "slug": "aceh-jaya",
+      "nama": "Aceh Jaya",
+      "banjir": {
+        "luas_risiko_ha": 69090,
+        "jiwa_terpapar": 222569
+      },
+      "banjir_bandang": {
+        "luas_risiko_ha": 8707,
+        "jiwa_terpapar": 21168
+      },
+      "tanah_longsor": {
+        "luas_risiko_ha": 50877,
+        "jiwa_terpapar": 4033
+      }
+    },
+    {
+      "slug": "aceh-selatan",
+      "nama": "Aceh Selatan",
+      "banjir": {
+        "luas_risiko_ha": 25559,
+        "jiwa_terpapar": 41733
+      },
+      "banjir_bandang": {
+        "luas_risiko_ha": 613,
+        "jiwa_terpapar": 1525
+      },
+      "tanah_longsor": {
+        "luas_risiko_ha": 80357,
+        "jiwa_terpapar": 3188
+      }
+    },
+    {
+      "slug": "aceh-singkil",
+      "nama": "Aceh Singkil",
+      "banjir": {
+        "luas_risiko_ha": 28876,
+        "jiwa_terpapar": 239202
+      },
+      "banjir_bandang": {
+        "luas_risiko_ha": 8616,
+        "jiwa_terpapar": 28227
+      },
+      "tanah_longsor": {
+        "luas_risiko_ha": 59500,
+        "jiwa_terpapar": 7407
+      }
+    },
+    {
+      "slug": "aceh-tamiang",
+      "nama": "Aceh Tamiang",
+      "banjir": {
+        "luas_risiko_ha": 55734,
+        "jiwa_terpapar": 64320
+      },
+      "banjir_bandang": {
+        "luas_risiko_ha": 24048,
+        "jiwa_terpapar": 17999
+      },
+      "tanah_longsor": {
+        "luas_risiko_ha": 235066,
+        "jiwa_terpapar": 11058
+      }
+    },
+    {
+      "slug": "aceh-tengah",
+      "nama": "Aceh Tengah",
+      "banjir": {
+        "luas_risiko_ha": 12468,
+        "jiwa_terpapar": 79225
+      },
+      "banjir_bandang": {
+        "luas_risiko_ha": 13034,
+        "jiwa_terpapar": 49989
+      },
+      "tanah_longsor": {
+        "luas_risiko_ha": 327785,
+        "jiwa_terpapar": 21965
+      }
+    },
+    {
+      "slug": "aceh-tenggara",
+      "nama": "Aceh Tenggara",
+      "banjir": {
+        "luas_risiko_ha": 55865,
+        "jiwa_terpapar": 44755
+      },
+      "banjir_bandang": {
+        "luas_risiko_ha": 3187,
+        "jiwa_terpapar": 4550
+      },
+      "tanah_longsor": {
+        "luas_risiko_ha": 17475,
+        "jiwa_terpapar": 1675
+      }
+    },
+    {
+      "slug": "aceh-timur",
+      "nama": "Aceh Timur",
+      "banjir": {
+        "luas_risiko_ha": 92210,
+        "jiwa_terpapar": 125946
+      },
+      "banjir_bandang": {
+        "luas_risiko_ha": 15348,
+        "jiwa_terpapar": 42149
+      },
+      "tanah_longsor": {
+        "luas_risiko_ha": 226669,
+        "jiwa_terpapar": 15488
+      }
+    },
+    {
+      "slug": "aceh-utara",
+      "nama": "Aceh Utara",
+      "banjir": {
+        "luas_risiko_ha": 33129,
+        "jiwa_terpapar": 268478
+      },
+      "banjir_bandang": {
+        "luas_risiko_ha": 14309,
+        "jiwa_terpapar": 48740
+      },
+      "tanah_longsor": {
+        "luas_risiko_ha": 101528,
+        "jiwa_terpapar": 12166
+      }
+    },
+    {
+      "slug": "banda-aceh",
+      "nama": "Kota Banda Aceh",
+      "banjir": {
+        "luas_risiko_ha": 4740,
+        "jiwa_terpapar": 214903
+      },
+      "banjir_bandang": {
+        "luas_risiko_ha": 763,
+        "jiwa_terpapar": 38878
+      }
+    },
+    {
+      "slug": "bener-meriah",
+      "nama": "Bener Meriah",
+      "banjir": {
+        "luas_risiko_ha": 914,
+        "jiwa_terpapar": 952
+      },
+      "banjir_bandang": {
+        "luas_risiko_ha": 9012,
+        "jiwa_terpapar": 10361
+      },
+      "tanah_longsor": {
+        "luas_risiko_ha": 135332,
+        "jiwa_terpapar": 20569
+      }
+    },
+    {
+      "slug": "bireuen",
+      "nama": "Bireuen",
+      "banjir": {
+        "luas_risiko_ha": 89083,
+        "jiwa_terpapar": 392642
+      },
+      "banjir_bandang": {
+        "luas_risiko_ha": 11942,
+        "jiwa_terpapar": 47773
+      },
+      "tanah_longsor": {
+        "luas_risiko_ha": 35481,
+        "jiwa_terpapar": 1743
+      }
+    },
+    {
+      "slug": "gayo-lues",
+      "nama": "Gayo Lues",
+      "banjir": {
+        "luas_risiko_ha": 2735,
+        "jiwa_terpapar": 16681
+      },
+      "banjir_bandang": {
+        "luas_risiko_ha": 24336,
+        "jiwa_terpapar": 28686
+      },
+      "tanah_longsor": {
+        "luas_risiko_ha": 416655,
+        "jiwa_terpapar": 30993
+      }
+    },
+    {
+      "slug": "langsa",
+      "nama": "Kota Langsa",
+      "banjir": {
+        "luas_risiko_ha": 4342,
+        "jiwa_terpapar": 94958
+      },
+      "tanah_longsor": {
+        "luas_risiko_ha": 2186,
+        "jiwa_terpapar": 5238
+      }
+    },
+    {
+      "slug": "lhokseumawe",
+      "nama": "Kota Lhokseumawe",
+      "banjir": {
+        "luas_risiko_ha": 9224,
+        "jiwa_terpapar": 133277
+      },
+      "tanah_longsor": {
+        "luas_risiko_ha": 8,
+        "jiwa_terpapar": 234
+      }
+    },
+    {
+      "slug": "nagan-raya",
+      "nama": "Nagan Raya",
+      "banjir": {
+        "luas_risiko_ha": 97063,
+        "jiwa_terpapar": 99091
+      },
+      "banjir_bandang": {
+        "luas_risiko_ha": 14522,
+        "jiwa_terpapar": 15354
+      },
+      "tanah_longsor": {
+        "luas_risiko_ha": 140494,
+        "jiwa_terpapar": 11683
+      }
+    },
+    {
+      "slug": "pidie",
+      "nama": "Pidie",
+      "banjir": {
+        "luas_risiko_ha": 65661,
+        "jiwa_terpapar": 147790
+      },
+      "banjir_bandang": {
+        "luas_risiko_ha": 11795,
+        "jiwa_terpapar": 19961
+      },
+      "tanah_longsor": {
+        "luas_risiko_ha": 111336,
+        "jiwa_terpapar": 6187
+      }
+    },
+    {
+      "slug": "pidie-jaya",
+      "nama": "Pidie Jaya",
+      "banjir": {
+        "luas_risiko_ha": 13061,
+        "jiwa_terpapar": 95619
+      },
+      "banjir_bandang": {
+        "luas_risiko_ha": 5319,
+        "jiwa_terpapar": 22404
+      },
+      "tanah_longsor": {
+        "luas_risiko_ha": 55864,
+        "jiwa_terpapar": 1295
+      }
+    },
+    {
+      "slug": "sabang",
+      "nama": "Kota Sabang",
+      "banjir": {
+        "luas_risiko_ha": 141,
+        "jiwa_terpapar": 857
+      },
+      "tanah_longsor": {
+        "luas_risiko_ha": 4265,
+        "jiwa_terpapar": 4242
+      }
+    },
+    {
+      "slug": "simeulue",
+      "nama": "Simeulue",
+      "banjir": {
+        "luas_risiko_ha": 31110,
+        "jiwa_terpapar": 237397
+      },
+      "banjir_bandang": {
+        "luas_risiko_ha": 16839,
+        "jiwa_terpapar": 78220
+      },
+      "tanah_longsor": {
+        "luas_risiko_ha": 184341,
+        "jiwa_terpapar": 11729
+      }
+    },
+    {
+      "slug": "subulussalam",
+      "nama": "Kota Subulussalam",
+      "banjir": {
+        "luas_risiko_ha": 27948,
+        "jiwa_terpapar": 15852
+      },
+      "banjir_bandang": {
+        "luas_risiko_ha": 6359,
+        "jiwa_terpapar": 5619
+      },
+      "tanah_longsor": {
+        "luas_risiko_ha": 26168,
+        "jiwa_terpapar": 675
+      }
+    }
+  ]
+}
