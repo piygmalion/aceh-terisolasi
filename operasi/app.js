@@ -1005,6 +1005,15 @@ document.querySelectorAll('input[name="dasar"]').forEach((i) => i.addEventListen
 
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   navigator.serviceWorker.register("./sw.js").catch(() => {});
+  // Setelah situs diperbarui, service worker baru mengambil alih; muat ulang sekali agar
+  // halaman tidak terus memakai kode lama dari simpanan (mis. tautan video yang belum muncul).
+  const adaPengendali = Boolean(navigator.serviceWorker.controller);
+  let sudahMuatUlang = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!adaPengendali || sudahMuatUlang) return;
+    sudahMuatUlang = true;
+    location.reload();
+  });
 }
 
 window.addEventListener("hashchange", () => { const h = decodeURIComponent(location.hash.slice(1)); if (h && h !== S.dipilih) pilih(h, true); });
