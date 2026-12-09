@@ -233,7 +233,4 @@ Token: workflow cukup memakai `GITHUB_TOKEN`. The Drying Memories butuh satu **f
 
 - **Dari warga untuk warga.** Untuk sementara penyaringan dipegang tim pemilik sendiri lewat `/admin/laporan`, bukan lembaga. Laporan tampil di peta sebagai "belum diverifikasi" (garis putus-putus) segera setelah tim menyaringnya.
 - Status `terverifikasi` dipakai bila tim sudah memastikan kondisi itu (misalnya lewat kontak pelapor atau sumber kedua). `diverifikasi_oleh` diisi nama tim, mis. "Tim The Drying Memories", bukan nama orang. Akun verifikator per lembaga (Fase 3, butir 10) ditunda sampai ada lembaga yang ikut.
-
-## Pertanyaan terbuka
-
-1. Apakah The Drying Memories memakai paket Vercel Hobby? Bila ya, semua jadwal sering tetap di GitHub Actions seperti rancangan ini.
+- **Tetap paket Vercel Hobby dan tim Vercel yang sama**, tanpa proyek atau paket baru. Karena Hobby hanya mengizinkan cron harian, tarikan 15 menit dan `repository_dispatch` dijalankan GitHub Actions di repo ini. Satu-satunya cron baru di The Drying Memories adalah tugas retensi harian (Fase 2), yang masih dalam batas Hobby.
