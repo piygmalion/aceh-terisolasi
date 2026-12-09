@@ -1,0 +1,16 @@
+{
+  "name": "aceh-terisolasi",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "cek-data": "node scripts/cek-data.mjs",
+    "ambil:bmkg": "node scripts/ambil-prakiraan-bmkg.mjs",
+    "peringatan": "node scripts/ambil-prakiraan-bmkg.mjs",
+    "serve": "node scripts/serve.mjs"
+  }
+}

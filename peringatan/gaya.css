@@ -1,0 +1,29 @@
+:root { --awas:#c8102e; --siaga:#f97316; --waspada:#fbbf24; --normal:#10b981; --tt:#9ca3af; --tinta:#111; --kertas:#f7f7f7; }
+* { box-sizing: border-box; }
+body { margin:0; font: 15px/1.5 system-ui, sans-serif; color:var(--tinta); background:var(--kertas); }
+header, footer { padding: .75rem 1rem; }
+h1 { font-size:1.25rem; margin:0; }
+.sub { margin:.25rem 0 0; }
+.status { margin:.25rem 0 0; font-size:.875rem; color:#444; }
+.status.galat { color:var(--awas); font-weight:600; }
+main { display:grid; grid-template-columns: 1fr 26rem; height: calc(100vh - 11rem); min-height: 28rem; }
+#peta { min-height: 20rem; }
+#panel { overflow:auto; padding: .75rem 1rem; background:#fff; border-left:1px solid #ddd; }
+@media (max-width: 800px) { main { grid-template-columns: 1fr; height:auto; } #peta { height: 55vh; } #panel { border-left:0; } }
+.filter { display:flex; gap:.5rem; align-items:center; margin-bottom:.5rem; }
+.legenda { list-style:none; padding:0; margin:0 0 .75rem; display:flex; flex-wrap:wrap; gap:.25rem .75rem; font-size:.8125rem; }
+.titik { display:inline-block; width:.75rem; height:.75rem; border-radius:50%; margin-right:.3rem; vertical-align:middle; border:1px solid #0003; }
+.awas { background:var(--awas); } .siaga { background:var(--siaga); } .waspada { background:var(--waspada); } .normal { background:var(--normal); } .tidak_tersedia { background:var(--tt); }
+.kartu { border:1px solid #ddd; border-left-width:6px; border-radius:6px; padding:.6rem .75rem; margin-bottom:.75rem; background:#fff; }
+.kartu.t-awas { border-left-color:var(--awas); } .kartu.t-siaga { border-left-color:var(--siaga); } .kartu.t-waspada { border-left-color:var(--waspada); } .kartu.t-normal { border-left-color:var(--normal); } .kartu.t-tidak_tersedia { border-left-color:var(--tt); }
+.kartu h2 { font-size:1rem; margin:0 0 .25rem; }
+.kartu h3 { font-size:.875rem; margin:.5rem 0 .25rem; }
+.lencana { display:inline-block; font-size:.75rem; font-weight:700; padding:0 .4rem; border-radius:4px; background:#eee; margin-right:.25rem; text-transform:uppercase; }
+.lencana.awas { background:var(--awas); color:#fff; } .lencana.siaga { background:var(--siaga); color:#111; } .lencana.waspada { background:var(--waspada); } .lencana.normal { background:var(--normal); color:#111; }
+.kartu ul { margin:.25rem 0; padding-left:1.1rem; font-size:.875rem; }
+.kosong { color:#555; font-style:italic; font-size:.875rem; }
+.kebutuhan li { margin-bottom:.35rem; }
+.kat { font-weight:600; }
+.st-mendesak { color:var(--awas); font-weight:700; }
+.sumber { font-size:.8125rem; color:#555; }
+a { color:#8e1224; }

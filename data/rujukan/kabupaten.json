@@ -1,0 +1,216 @@
+{
+  "metadata": {
+    "judul": "Kabupaten/kota Aceh: kode wilayah dan desa perwakilan untuk prakiraan BMKG",
+    "sumber": "Kode wilayah Kemendagri 2025 (wilayah.id); desa perwakilan dipakai bila daerah terisolasi belum punya kode adm4 sendiri",
+    "catatan": "Koordinat adalah titik perwakilan kabupaten, bukan centroid resmi."
+  },
+  "kabupaten_kota": [
+    {
+      "slug": "aceh-selatan",
+      "nama": "Aceh Selatan",
+      "adm2": "11.01",
+      "adm4_perwakilan": "11.01.01.2001",
+      "adm4_label": "Bakongan / Keude Bakongan",
+      "lat": 3.1629,
+      "lng": 97.4354
+    },
+    {
+      "slug": "aceh-tenggara",
+      "nama": "Aceh Tenggara",
+      "adm2": "11.02",
+      "adm4_perwakilan": "11.02.01.2001",
+      "adm4_label": "Lawe Alas / Engkeran",
+      "lat": 3.3696,
+      "lng": 97.6955
+    },
+    {
+      "slug": "aceh-timur",
+      "nama": "Aceh Timur",
+      "adm2": "11.03",
+      "adm4_perwakilan": "11.03.01.2001",
+      "adm4_label": "Darul Aman / Alue Luddin Sa",
+      "lat": 4.6288,
+      "lng": 97.6286
+    },
+    {
+      "slug": "aceh-tengah",
+      "nama": "Aceh Tengah",
+      "adm2": "11.04",
+      "adm4_perwakilan": "11.04.01.2003",
+      "adm4_label": "Linge / Delung Sekinel",
+      "lat": 4.53,
+      "lng": 96.859
+    },
+    {
+      "slug": "aceh-barat",
+      "nama": "Aceh Barat",
+      "adm2": "11.05",
+      "adm4_perwakilan": "11.05.01.2001",
+      "adm4_label": "Johan Pahlawan / Suak Indrapuri",
+      "lat": 4.4566,
+      "lng": 96.1855
+    },
+    {
+      "slug": "aceh-besar",
+      "nama": "Aceh Besar",
+      "adm2": "11.06",
+      "adm4_perwakilan": "11.06.01.2001",
+      "adm4_label": "Lhoong / Meunasah Krueng Kala",
+      "lat": 5.3799,
+      "lng": 95.5156
+    },
+    {
+      "slug": "pidie",
+      "nama": "Pidie",
+      "adm2": "11.07",
+      "adm4_perwakilan": "11.07.03.2001",
+      "adm4_label": "Batee / Dayah Tuha",
+      "lat": 5.3786,
+      "lng": 96.0869
+    },
+    {
+      "slug": "aceh-utara",
+      "nama": "Aceh Utara",
+      "adm2": "11.08",
+      "adm4_perwakilan": "11.08.01.2001",
+      "adm4_label": "Baktiya / Keude Alue Ie Puteh",
+      "lat": 5.0148,
+      "lng": 97.182
+    },
+    {
+      "slug": "simeulue",
+      "nama": "Simeulue",
+      "adm2": "11.09",
+      "adm4_perwakilan": "11.09.01.2007",
+      "adm4_label": "Simeulue Tengah / Wel Wel",
+      "lat": 2.5833,
+      "lng": 96.0833
+    },
+    {
+      "slug": "aceh-singkil",
+      "nama": "Aceh Singkil",
+      "adm2": "11.10",
+      "adm4_perwakilan": "11.10.01.2001",
+      "adm4_label": "Pulau Banyak / Pulau Balai",
+      "lat": 2.3499,
+      "lng": 97.8471
+    },
+    {
+      "slug": "bireuen",
+      "nama": "Bireuen",
+      "adm2": "11.11",
+      "adm4_perwakilan": "11.11.01.2001",
+      "adm4_label": "Samalanga / Keude Aceh",
+      "lat": 5.203,
+      "lng": 96.701
+    },
+    {
+      "slug": "aceh-barat-daya",
+      "nama": "Aceh Barat Daya",
+      "adm2": "11.12",
+      "adm4_perwakilan": "11.12.01.2006",
+      "adm4_label": "Blangpidie / Guhang",
+      "lat": 3.8249,
+      "lng": 96.8783
+    },
+    {
+      "slug": "gayo-lues",
+      "nama": "Gayo Lues",
+      "adm2": "11.13",
+      "adm4_perwakilan": "11.13.01.2001",
+      "adm4_label": "Blangkejeren / Blangkejeren",
+      "lat": 4.0425,
+      "lng": 97.335
+    },
+    {
+      "slug": "aceh-jaya",
+      "nama": "Aceh Jaya",
+      "adm2": "11.14",
+      "adm4_perwakilan": "11.14.01.2001",
+      "adm4_label": "Teunom / Keude Teunom",
+      "lat": 4.8322,
+      "lng": 95.6787
+    },
+    {
+      "slug": "nagan-raya",
+      "nama": "Nagan Raya",
+      "adm2": "11.15",
+      "adm4_perwakilan": "11.15.01.2003",
+      "adm4_label": "Kuala / Lawa Batu",
+      "lat": 4.124,
+      "lng": 96.492
+    },
+    {
+      "slug": "aceh-tamiang",
+      "nama": "Aceh Tamiang",
+      "adm2": "11.16",
+      "adm4_perwakilan": "11.16.01.2001",
+      "adm4_label": "Manyak Payed / Simpang Lhee",
+      "lat": 4.2277,
+      "lng": 97.9769
+    },
+    {
+      "slug": "bener-meriah",
+      "nama": "Bener Meriah",
+      "adm2": "11.17",
+      "adm4_perwakilan": "11.17.01.2001",
+      "adm4_label": "Pintu Rime Gayo / Blang Rakal",
+      "lat": 4.7514,
+      "lng": 96.9525
+    },
+    {
+      "slug": "pidie-jaya",
+      "nama": "Pidie Jaya",
+      "adm2": "11.18",
+      "adm4_perwakilan": "11.18.01.2001",
+      "adm4_label": "Meureudu / Meunasah Balek",
+      "lat": 5.1544,
+      "lng": 96.2442
+    },
+    {
+      "slug": "banda-aceh",
+      "nama": "Banda Aceh",
+      "adm2": "11.71",
+      "adm4_perwakilan": "11.71.01.2006",
+      "adm4_label": null,
+      "lat": 5.5583,
+      "lng": 95.3279
+    },
+    {
+      "slug": "sabang",
+      "nama": "Sabang",
+      "adm2": "11.72",
+      "adm4_perwakilan": "11.72.01.2004",
+      "adm4_label": "Sukakarya / Krueng Raya",
+      "lat": 5.8893,
+      "lng": 95.3168
+    },
+    {
+      "slug": "lhokseumawe",
+      "nama": "Lhokseumawe",
+      "adm2": "11.73",
+      "adm4_perwakilan": "11.73.01.2002",
+      "adm4_label": "Muara Dua / Alue Awe",
+      "lat": 5.1801,
+      "lng": 97.1507
+    },
+    {
+      "slug": "langsa",
+      "nama": "Langsa",
+      "adm2": "11.74",
+      "adm4_perwakilan": "11.74.01.2007",
+      "adm4_label": "Langsa Timur / Buket Medang Ara",
+      "lat": 4.4685,
+      "lng": 97.9683
+    },
+    {
+      "slug": "subulussalam",
+      "nama": "Subulussalam",
+      "adm2": "11.75",
+      "adm4_perwakilan": "11.75.01.2001",
+      "adm4_label": "Simpang Kiri / Subulussalam",
+      "lat": 2.7121,
+      "lng": 97.9157
+    }
+  ]
+}
