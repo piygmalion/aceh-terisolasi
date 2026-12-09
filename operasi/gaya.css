@@ -240,3 +240,11 @@ body.mode-analisis .leaflet-tile-pane { filter: grayscale(1) contrast(.9) bright
 .batang-kategori { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin-top: 5px; gap: 1px; }
 .batang-kategori span { min-width: 6px; }
 .label-kawasan span.bertumpuk { visibility: hidden; }
+
+/* Penyebab terisolasi per desa */
+.penjelasan { border-left: 4px solid #94a3b8; background: #f8fafc; padding: 6px 10px; border-radius: 6px; margin: 6px 0; }
+.penjelasan-terputus_dijelaskan { border-color: #b91c1c; background: #fef2f2; }
+.penjelasan-memutar_lewat_jalan_lain { border-color: #c2410c; background: #fff7ed; }
+.penjelasan-dijelaskan_sumber, .penjelasan-sumber_tidak_cocok_model { border-color: #a16207; background: #fefce8; }
+.penjelasan-sudah_pulih { border-color: #15803d; background: #f0fdf4; }
+ul.penyebab { margin: 4px 0 8px; padding-left: 18px; }

@@ -1,5 +1,5 @@
 {
-  "catatan": "Penimpa pencocokan otomatis. Kunci = id fitur ruas/jembatan di daerah-terisolasi.geojson. Bentuk: {\"antara\": [tempatA, tempatB], \"dekat\": tempat} untuk ruas yang sumbernya menyebut dua ujung (dipotong di jalur terpendek OSM di antara keduanya, pada bagian terdekat ke titik laporan atau ke tempat \"dekat\"), atau {\"way\": [id way OSM]} / {\"ruas\": [\"w123:0\"]} bila ruasnya sudah dicek langsung di peta. Selalu sertakan catatan yang mengutip sumber.",
+  "catatan": "Penimpa pencocokan otomatis. Kunci = id fitur ruas/jembatan di daerah-terisolasi.geojson. Bentuk: {\"antara\": [tempatA, tempatB], \"dekat\": tempat} untuk ruas yang sumbernya menyebut dua ujung (dipotong di jalur terpendek OSM di antara keduanya, pada bagian terdekat ke titik laporan atau ke tempat \"dekat\"), atau {\"way\": [id way OSM]} / {\"ruas\": [\"w123:0\"]} bila ruasnya sudah dicek langsung di peta. Selalu sertakan catatan yang mengutip sumber. Kolom opsional: \"keyakinan\" (tinggi/sedang; bawaan tinggi) bila lokasi OSM hanya dugaan dari jalur bersama desa terdampak, dan \"tanpa_osm\": true bila jembatan/jalannya belum ada di OSM (tidak dipotong, penyebab dicatat dari sumber saja).",
   "potongan": {
     "ruas/aceh-tengah/jalan-mendale-bintang-gegarang": {
       "antara": [
@@ -51,6 +51,39 @@
         "Remukut"
       ],
       "catatan": "Agara News 6 Des 2026: badan jalan kabupaten menuju Desa Remukut sebagian hanyut."
+    },
+    "ruas/aceh-tengah/jembatan-bailey-dusun-ayun-bergang": {
+      "ruas": [
+        "w667278086:0"
+      ],
+      "keyakinan": "sedang",
+      "catatan": "Acehnow 9 Des: Jembatan Bailey Dusun Ayun (Desa Bergang) satu-satunya akses Bergang, Karang Ampar, Pantan Reduk. Dipilih jembatan OSM 59 m (way 667278086), jembatan terpanjang di jalur yang dipakai bersama ketiga desa dari Takengon; lokasi tepat belum dicek."
+    },
+    "ruas/aceh-tengah/jembatan-bah-tanggul": {
+      "ruas": [
+        "w559623626:0",
+        "w458232180:3"
+      ],
+      "keyakinan": "sedang",
+      "catatan": "Waspada 8 Des: tanggul di sekitar Jembatan Bah jebol, badan jalan ±100 m putus. Jembatan OSM 44 m (way 559623626) dan ruas sesudahnya adalah satu-satunya jalan ke Bah dan Serempah di OSM."
+    },
+    "ruas/aceh-tengah/jembatan-arul-pertik": {
+      "tanpa_osm": true,
+      "catatan": "Waspada/masakini 9 Des: Jembatan Arul Pertik hanyut. Arul Pertik tidak ada di OSM dan tidak ada jembatan OSM di jalan menuju Mekar Maju."
+    },
+    "ruas/bener-meriah/jembatan-rusip-syiah-utama": {
+      "ruas": [
+        "w669014206:0",
+        "w669015014:1"
+      ],
+      "catatan": "Kompas 8 Des, Tribun Gayo 6 Des: badan jalan di ujung Jembatan Rusip amblas, akses ke pusat Kec. Syiah Utama putus total. Jembatan OSM 81 m (way 669014206), 460 m dari permukiman Rusip, dan ruas jalan sebelum jembatan."
+    },
+    "ruas/bener-meriah/jembatan-penghubung-mesidah": {
+      "ruas": [
+        "w669211065:0"
+      ],
+      "keyakinan": "sedang",
+      "catatan": "Beritamerdeka 7 Des: jembatan penghubung Simpur, Perumpakan Benjadi, Hakim Putri Pintu ambruk. Jembatan OSM 26 m (way 669211065) adalah jembatan terakhir di jalur bersama ketiga desa dari Simpang Tiga Redelong."
     }
   }
 }

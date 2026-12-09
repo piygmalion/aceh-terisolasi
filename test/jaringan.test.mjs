@@ -211,3 +211,34 @@ test("median merata-rata dua nilai tengah bila jumlahnya genap", () => {
   assert.equal(median([1, 2, 3, 10]), 2.5);
   assert.equal(median([]), null);
 });
+
+test("penjelasan per desa: penyebab dari model, jalan memutar, dan sumber tanpa OSM", () => {
+  const f = [
+    ...fitur,
+    desa("aceh-tengah/uji/dekat-2", "Desa Dekat Dua", [97.011, 4.5002]),
+    { ...ruas("ruas/aceh-tengah/jembatan-tanpa-osm", "jembatan", "Jembatan Tanpa OSM", [97.011, 4.5004]),
+      properties: { ...ruas("x", "jembatan", "x", [0, 0]).properties, id: "ruas/aceh-tengah/jembatan-tanpa-osm", nama: "Jembatan Tanpa OSM", desa_terdampak: ["aceh-tengah/uji/dekat-2"] } },
+  ];
+  const manual = { ...manualZ, "ruas/aceh-tengah/jembatan-tanpa-osm": { tanpa_osm: true, catatan: "uji" } };
+  const h = analisisJaringan({ jaringan: uraiOverpass(overpass), fitur: f, manual });
+  const d = Object.fromEntries(h.desa.map((x) => [x.nama, x]));
+  assert.equal(d["Desa Z"].penjelasan.jenis, "terputus_dijelaskan");
+  assert.deepEqual(d["Desa Z"].penjelasan.penyebab.map((p) => [p.nama, p.dasar]), [["Jalan Z", "model"]]);
+  assert.equal(d["Desa X"].penjelasan.jenis, "memutar_lewat_jalan_lain");
+  assert.equal(d["Desa X"].penjelasan.penyebab[0].nama, "Jembatan Uji");
+  assert.equal(d["Desa Dekat Dua"].penjelasan.jenis, "dijelaskan_sumber");
+  assert.equal(d["Desa Dekat Dua"].penjelasan.penyebab[0].dasar, "sumber");
+  const p = h.potongan.find((x) => x.nama === "Jembatan Tanpa OSM");
+  assert.equal(p.dipotong, false);
+  assert.equal(p.tanpa_osm, true);
+  assert.equal(h.ringkasan.penjelasan.terputus_dijelaskan, 1);
+});
+
+test("potong-manual boleh menurunkan keyakinan menjadi 'sedang' (lokasi dugaan)", () => {
+  const manual = { "ruas/aceh-tengah/jalan-z": { way: [5], keyakinan: "sedang", catatan: "uji" } };
+  const h = analisisJaringan({ jaringan: uraiOverpass(overpass), fitur, manual });
+  const p = h.potongan.find((x) => x.nama === "Jalan Z");
+  assert.equal(p.keyakinan, "sedang");
+  assert.match(p.cara, /dugaan/);
+  assert.equal(p.dipakai_di_skenario_utama, true);
+});

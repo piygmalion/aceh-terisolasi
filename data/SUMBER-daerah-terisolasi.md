@@ -37,6 +37,18 @@ Titik adalah rata-rata simpul poligon batas desa (kode Kemendagri) dari fixture 
 - "Terang Ngon"/"Terangon" = Terang Engon (Silih Nara). "Kerlah" = Kerlang (Syiah Utama). "Benjadi" = Perumpaken Benjadi (Mesidah). "Surule"/"Serule" = Serule (Bintang).
 - Arul Gading ditulis di Ketol oleh IDN Times, tetapi desa itu ada di Celala (sesuai masakini).
 
+## Pembaruan 9 Des 2026 malam: jembatan kunci dan penyebab per desa
+
+- Jembatan Bailey Dusun Ayun (Bergang, Ketol): hanyut 8 Des; memutus Bergang, Karang Ampar, Pantan Reduk, Bintang Pepara (Acehnow, Waspada). Titik dari OSM (jembatan 59 m di jalan bersama), keyakinan sedang.
+- Jembatan ke Bah (Ketol): tanggul dan badan jalan jebol oleh luapan Krueng Peusangan; memutus Bah dan Serempah (Waspada 8 Des, video Humansight). Keyakinan sedang.
+- Jembatan Arul Pertik (Rusip Antara): putus; memutus Arul Pertik dan Mekar Maju (Waspada, masakini, Humansight). Jembatannya belum ada di OSM, jadi titiknya perkiraan di Mekar Maju dan penyebab hanya dari sumber.
+- Jembatan Rusip, Syiah Utama (Bener Meriah): putus 6 Des, akses Syiah Utama–Pondok Baru lumpuh (Kompas 8 Des, Tribun Gayo 6 Des, Pemkab Bener Meriah). Model menunjukkan jembatan ini memutus 12 desa Syiah Utama.
+- Jembatan penghubung Simpur–Perumpaken Benjadi–Hakim Peteri Pintu (Mesidah): ambruk 5 Des (beritamerdeka 7 Des, AJNN).
+- Pulih: Pantan Pediangan dan Rembune (Kanal Aceh 9 Des, BPBD Bener Meriah: tinggal 18 desa terisolasi); Gumpang Pekan (RRI Takengon 9 Des, BPBD Gayo Lues).
+- Kode Karang Rejo diperbaiki ke 1117052041 (Kepmendagri), titiknya dipindah ke Karangrejo di OSM.
+- Bener Meriah melaporkan 22 ruas jalan putus, tetapi daftar lengkapnya belum dirilis. Yang sudah tercatat dari berita: 10 ruas/jembatan (6 terputus, 2 terbatas, 2 sudah pulih). Belum masuk: jembatan Samarena (Bandar/Bukit, hanya keterangan foto Kompas) dan jembatan Kanis–Suku (Bener Kelipah, tergenang). Daftar lengkap perlu diminta ke Pusdalops BPBD Bener Meriah.
+- Pilar Jaya: AJNN 8 Des menyebut aksesnya sudah terbuka, tetapi angka 18 desa dari Kanal Aceh 9 Des belum merinci nama desa. Status dibiarkan terputus sampai ada konfirmasi.
+
 ## Celah yang perlu dicek ulang
 
 - Daftar BPBD bersifat sementara. ANTARA menyebut 12 desa di tujuh kecamatan, tetapi hanya lima kecamatan yang namanya disebut.
@@ -59,3 +71,11 @@ Titik adalah rata-rata simpul poligon batas desa (kode Kemendagri) dari fixture 
 - portalsatu, 5 Des 2026: https://portalsatu.com/dusun-jabo-gumpang-lempuh-tertimbun-longsor-20-rumah-rusak-dan-jalan-nasional-putus/
 - Metro TV, 7 Des 2026: https://www.metrotvnews.com/read/kELCyYMg-banjir-dan-longsor-di-gayo-lues-putus-akses-jalan-belasan-kk-mengungsi
 - Agara News, 6 Des 2026: https://agaranews.com/2026/12/06/darurat-bencana-di-desa-kuning-gayo-lues-badan-jalan-hanyut-rumah-warga-dan-masjid-terancam/
+- Kompas.com, 8 Des 2026: https://regional.kompas.com/read/2026/12/08/052638678/jalan-di-bener-meriah-putus-diterjang-banjir-bpbd-kerahkan
+- Tribun Gayo, 6 Des 2026: https://gayo.tribunnews.com/bener-meriah/55431/akses-jembatan-syiah-utama-pondok-baru-lumpuh-diterjang-banjir-kendaraan-tak-bisa-melintas
+- Pemkab Bener Meriah, 6 Des 2026: https://www.benermeriahkab.go.id/berita/kategori/berita-daerah/sejumlah-akses-jalan-dan-jembatan-di-bener-meriah-terputus
+- beritamerdeka.net, 7 Des 2026: https://beritamerdeka.net/news/jembatan-ambruk-diterjang-banjir-tiga-kampung-di-mesidah-terancam-terisolasi/index.html
+- AJNN: https://www.ajnn.net/news/20-desa-masih-terisolasi-akibat-banjir-bandang-dan-tanah-longsor-di-bener-meriah/index.html
+- Kanal Aceh, 9 Des 2026: https://www.kanalaceh.com/2026/12/09/sempat-terisolasi-akses-2-kampung-di-bener-meriah-kembali-terbuka/
+- Waspada, 8 Des 2026: https://www.waspada.id/berita/akses-menuju-bah-dan-serempah-terputus-diterjang-luapan-sungai-peusangan-puluhan-siswa-tak-bisa-ikut-ujian
+- RRI Takengon, 9 Des 2026: https://rri.co.id/takengon/regional/2956801/bpbd-gayo-lues-perbarui-data-kerusakan-rumah-pascabencana
