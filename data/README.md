@@ -7,3 +7,4 @@
 Aturan: angka tidak boleh dikarang; setiap baris wajib punya URL sumber dan tanggal. Angka antarsumber bisa berbeda dan dicatat apa adanya.
 
 Pengambilan pertama: 9 Des 2026, lewat pencarian web dan pembacaan artikel.
+Pembaruan 9 Des 2026: 20 desa terisolasi Bener Meriah dilengkapi dari daftar BPBD yang dikutip CNN Indonesia (8 Des 2026). Nama desa disamakan dengan `daerah-terisolasi.csv` (peta); ejaan sumber yang berbeda dicatat di kolom `penyebab`.
