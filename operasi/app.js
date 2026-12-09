@@ -517,11 +517,15 @@ function tunjukkanPutus(id) {
 
 function laporanHtml(p) {
   const foto = (p.foto ?? []).map(amanUrl).filter(Boolean);
+  const video = (p.video ?? []).map(amanUrl).filter(Boolean);
   return `<div class="laporan"><strong>${esc(KATEGORI_LAPORAN[p.kategori] ?? p.kategori)}</strong>
     <span class="lencana ${p.status_verifikasi === "terverifikasi" ? "ok" : "belum"}">${esc(VERIFIKASI[p.status_verifikasi] ?? "Belum diverifikasi")}</span>
     <p>${esc(p.uraian)}</p>
     <div class="kecil">Kejadian ${esc(tglJam(p.waktu_kejadian))} · dilaporkan ${esc(tglJam(p.waktu_lapor))} · ${esc(p.sumber?.nama ?? "")}</div>
-    ${foto.length ? `<div class="kecil">${foto.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">Foto ${i + 1}</a>`).join(" · ")}</div>` : ""}</div>`;
+    ${foto.length || video.length ? `<div class="kecil">${[
+      ...foto.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">Foto ${i + 1}</a>`),
+      ...video.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">Tonton video${video.length > 1 ? ` ${i + 1}` : ""} (pakai data)</a>`),
+    ].join(" · ")}</div>` : ""}</div>`;
 }
 
 function terapkanTerlihat() {

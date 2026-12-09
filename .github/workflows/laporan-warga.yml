@@ -1,0 +1,51 @@
+name: Laporan warga
+
+# Tarik laporan warga yang sudah disaring tim dari The Drying Memories
+# (thedryingmemories.id/api/laporan/publik), periksa, lalu commit data/laporan-warga.geojson.
+# Hanya bila berkas berubah, workflow ini memicu "Terbitkan situs" (agar situs tidak diterbitkan ulang tiap 15 menit). Rancangan: docs/rancangan-unggah-laporan-warga.md
+on:
+  schedule:
+    # Tiap 15 menit (menit 4, 19, 34, 49 agar tidak bertumpuk dengan jadwal lain).
+    - cron: "4,19,34,49 * * * *"
+  # Dibangunkan The Drying Memories saat tim menekan "Tampilkan" (butuh GITHUB_DISPATCH_TOKEN di Vercel).
+  repository_dispatch:
+    types: [laporan-warga]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: laporan-warga
+  cancel-in-progress: false
+
+jobs:
+  tarik:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Ambil laporan
+        run: npm run ambil:laporan
+      - name: Periksa data
+        run: npm run cek-data
+      - name: Commit bila berubah
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/laporan-warga.geojson
+          if git diff --staged --quiet; then
+            echo "Tidak ada perubahan"
+          else
+            git commit -m "chore(laporan): perbarui laporan warga [otomatis]"
+            git pull --rebase origin main
+            git push
+            # Commit dengan GITHUB_TOKEN tidak memicu "push"; workflow_dispatch tetap bisa.
+            gh workflow run pages.yml --ref main
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}

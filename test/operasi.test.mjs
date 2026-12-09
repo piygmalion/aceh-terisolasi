@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { gabungkanArea, bandingkanPrioritas, alasanPrioritas, ringkas, validasiLaporanWarga } from "../lib/operasi.mjs";
+import { gabungkanArea, bandingkanPrioritas, alasanPrioritas, ringkas, validasiLaporanWarga, saringLaporanWarga } from "../lib/operasi.mjs";
 import { bacaJson } from "../lib/berkas.mjs";
 
 const titik = (id, props = {}, c = [96.9, 4.6]) => ({
@@ -86,4 +86,30 @@ test("laporan warga: data pribadi, koordinat luar Aceh, dan kategori asing ditol
 test("berkas laporan-warga.geojson di repo sah", async () => {
   const [lap, areas] = await Promise.all([bacaJson("data/laporan-warga.geojson"), bacaJson("data/daerah-terisolasi.geojson")]);
   assert.deepEqual(validasiLaporanWarga(lap, { idArea: new Set(areas.features.map((f) => f.properties.id)) }), []);
+});
+
+test("laporan warga: uraian panjang, NIK, email, koordinat terlalu presisi, dan video bukan https ditolak", () => {
+  const g = validasiLaporanWarga(fc([
+    lapor({ id: "a", uraian: "x".repeat(1001) }),
+    lapor({ id: "b", uraian: "NIK saya 1104012345678901" }),
+    lapor({ id: "c", uraian: "kirim ke warga@contoh.id" }),
+    { ...lapor({ id: "d" }), geometry: { type: "Point", coordinates: [96.91234, 4.6] } },
+    lapor({ id: "e", video: ["http://contoh.id/v"] }),
+  ]));
+  for (const pola of ["lebih dari 1000", "16 digit", "email", "3 desimal", "video harus"]) {
+    assert.ok(g.some((x) => x.includes(pola)), `galat "${pola}" tidak muncul: ${g.join("; ")}`);
+  }
+  assert.deepEqual(validasiLaporanWarga(fc([lapor({ video: ["https://thedryingmemories.id/api/kiriman/x/video"] })])), []);
+});
+
+test("saringLaporanWarga: yang sah disimpan, yang melanggar dan id ganda dibuang", () => {
+  const { sah, dibuang } = saringLaporanWarga(fc([
+    lapor({ id: "a" }),
+    lapor({ id: "b", uraian: "telp 081234567890" }),
+    lapor({ id: "a" }),
+    lapor({ id: "c", area_id: "aceh-tengah/ketol/bergang" }),
+  ]), { idArea: new Set(["aceh-tengah/ketol/bergang"]) });
+  assert.deepEqual(sah.map((f) => f.properties.id), ["a", "c"]);
+  assert.deepEqual(dibuang.map((d) => d.id), ["b", "a"]);
+  assert.equal(saringLaporanWarga({}).sah.length, 0);
 });
