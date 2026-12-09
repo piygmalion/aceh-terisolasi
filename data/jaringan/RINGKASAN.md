@@ -1,6 +1,6 @@
 # Analisis jaringan jalan: daerah terisolasi
 
-Dibuat 2026-12-09T11:20:45.169Z dari data jalan OpenStreetMap (diambil 2026-12-09T10:50:38.582Z) dan `data/daerah-terisolasi.geojson`.
+Dibuat 2026-12-09T12:10:08.041Z dari data jalan OpenStreetMap (diambil 2026-12-09T10:50:38.582Z) dan `data/daerah-terisolasi.geojson`.
 Ini model bantu, bukan laporan lapangan. Status resmi tetap mengikuti BPBD. Metode ada di `docs/metodologi-jaringan.md`.
 
 ## Ringkasan
@@ -9,9 +9,9 @@ Ini model bantu, bukan laporan lapangan. Status resmi tetap mengikuti BPBD. Meto
 - Masih terhubung menurut model (penyebab putus belum terpetakan): 26
 - Lebih dari 3 km dari jalan OSM terdekat: 7
 - Tidak terhubung bahkan di kondisi normal (celah data OSM): 2
-- Ruas/jembatan putus yang berhasil dicocokkan ke jalan OSM: 5
+- Ruas/jembatan putus yang berhasil dicocokkan ke jalan OSM: 6
 - Ruas/jembatan yang belum bisa dicocokkan: 2
-- Pencocokan berkeyakinan rendah (tidak dipakai di skenario utama): 1
+- Pencocokan berkeyakinan rendah (tidak dipakai di skenario utama): 3
 - Desa OSM lain yang ikut terputus menurut model (perlu verifikasi): 0
 - Celah data OSM di jalan utama yang disambung otomatis (≤ 200 m): Jalan Lintas Tengah Sumatera (146 m)
 
@@ -31,6 +31,9 @@ Ini model bantu, bukan laporan lapangan. Status resmi tetap mengikuti BPBD. Meto
 | Jalan Pantan Sinaku–Pantan Keriko | terputus | belum: Tempat tidak ada di OSM: Pantan Keriko | rendah | 0 |
 | Jalan nasional Blangkejeren–Kutacane (Dusun Jabo, Gumpang Lempuh) | terputus | w566522244:5 (antara Blangkejeren–Kutacane dekat Gumpanglempuh, 226 m) | tinggi | 0 |
 | Jalan Kuning–Remukut | terbatas | w679722118:0 (antara Kuning–Remukut, 1058 m) | tinggi | 0 |
+| Jalan Nagan Raya–Aceh Tengah (Leter S, arah Celala) | terputus | w43703564:3 (jalan terdekat, 3 m) | rendah | 0 |
+| Jembatan menuju Terang Engon (Jl. Angkup, Mulie Jadi) | terputus | w228569320:0 (jembatan OSM terdekat, 2 m) | sedang | 0 |
+| Jalan di tepi Krueng Pameu (Merandeh Paya) | terbatas | w667521923:0 (jalan terdekat, 0 m) | rendah | 0 |
 
 ## Ruas kritis yang perlu dipantau
 
@@ -70,7 +73,7 @@ Ruas yang belum dilaporkan putus, tetapi bila putus akan memutus desa laporan ya
 | Bintang Pepara | Ketol | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 38.9 | 38.9 |
 | Serempah | Ketol | terputus | Tidak terhubung bahkan di kondisi normal (celah data OSM) | - | - |
 | Bah | Ketol | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 26.3 | 26.3 |
-| Terang Engon | Silih Nara | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 25.4 | 26.1 |
+| Terang Engon | Silih Nara | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 25.4 | 35 |
 | Arul Gading | Celala | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 29.1 | 29.1 |
 | Pilar Jaya | Bukit | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 5.4 | 5.4 |
 | Tembolon | Syiah Utama | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 28.9 | 28.9 |

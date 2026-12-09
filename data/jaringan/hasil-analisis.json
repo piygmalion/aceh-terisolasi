@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "dibuat": "2026-12-09T11:20:45.169Z",
+    "dibuat": "2026-12-09T12:10:08.041Z",
     "osm_diambil": "2026-12-09T10:50:38.582Z",
     "sumber_jalan": "OpenStreetMap lewat Overpass API",
     "lisensi_jalan": "© kontributor OpenStreetMap, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
@@ -14,9 +14,9 @@
       "jauh_dari_jalan": 7,
       "tidak_terhubung_di_osm": 2
     },
-    "potongan_dipakai": 5,
+    "potongan_dipakai": 6,
     "potongan_tidak_cocok": 2,
-    "potongan_keyakinan_rendah": 1,
+    "potongan_keyakinan_rendah": 3,
     "desa_osm_dugaan_terputus": 0,
     "ruas_kritis": 32,
     "celah_osm_disambung": [
@@ -47,8 +47,8 @@
         "median": 38.4,
         "maks": 63.7
       },
-      "ruas_putus_dilaporkan": 4,
-      "ruas_putus_dipakai": 2
+      "ruas_putus_dilaporkan": 7,
+      "ruas_putus_dipakai": 3
     },
     "Bener Meriah": {
       "desa_laporan": 20,
@@ -2326,12 +2326,12 @@
       },
       "setelah_putus": {
         "terjangkau": true,
-        "km": 26.1,
+        "km": 35,
         "via_pusat": "aceh-tengah"
       },
       "jika_terbatas_ikut_putus": {
         "terjangkau": true,
-        "km": 26.1,
+        "km": 35,
         "via_pusat": "aceh-tengah"
       },
       "penilaian": "masih_terhubung_menurut_model",
@@ -2636,20 +2636,38 @@
         "w235110853:5",
         "w235110853:6",
         "w667558793:0",
-        "w1497603389:2",
-        "w1497603389:1",
-        "w228569794:0",
-        "w228569794:1",
-        "w667558784:0",
-        "w667558776:1",
-        "w667558776:0",
-        "w673711195:1",
-        "w673711195:0",
-        "w228568051:1",
-        "w228569320:0",
-        "w228569319:0",
-        "w228569319:1",
-        "w228569319:2",
+        "w1497603389:3",
+        "w667558794:0",
+        "w228569794:5",
+        "w228569794:6",
+        "w228569794:7",
+        "w228569794:8",
+        "w228569794:9",
+        "w228569792:0",
+        "w228569795:0",
+        "w228569795:1",
+        "w228569795:2",
+        "w228569793:0",
+        "w228569791:0",
+        "w228569791:1",
+        "w228569791:2",
+        "w228569791:3",
+        "w228569791:4",
+        "w228569791:5",
+        "w228569791:6",
+        "w228569791:7",
+        "w228569791:8",
+        "w228569791:9",
+        "w228569791:10",
+        "w228569791:11",
+        "w559597179:0",
+        "w559597177:0",
+        "w234754406:4",
+        "w234754406:3",
+        "w667556842:0",
+        "w234754406:1",
+        "w667556834:0",
+        "w1460812710:1",
         "w1460812710:0"
       ]
     },
@@ -5739,6 +5757,51 @@
       ],
       "jarak_cocok_m": 1058,
       "catatan": "Agara News 6 Des 2026: badan jalan kabupaten menuju Desa Remukut sebagian hanyut.",
+      "dipakai_di_skenario_utama": false,
+      "desa_pulih_bila_dibuka": []
+    },
+    {
+      "id": "ruas/aceh-tengah/jalan-nagan-raya-celala-leter-s",
+      "nama": "Jalan Nagan Raya–Aceh Tengah (Leter S, arah Celala)",
+      "jenis": "ruas_jalan",
+      "status_laporan": "terputus",
+      "dipotong": true,
+      "cara": "jalan terdekat",
+      "keyakinan": "rendah",
+      "ruas_osm": [
+        "w43703564:3"
+      ],
+      "jarak_cocok_m": 3,
+      "dipakai_di_skenario_utama": false,
+      "desa_pulih_bila_dibuka": []
+    },
+    {
+      "id": "ruas/aceh-tengah/jembatan-terang-engon",
+      "nama": "Jembatan menuju Terang Engon (Jl. Angkup, Mulie Jadi)",
+      "jenis": "jembatan",
+      "status_laporan": "terputus",
+      "dipotong": true,
+      "cara": "jembatan OSM terdekat",
+      "keyakinan": "sedang",
+      "ruas_osm": [
+        "w228569320:0"
+      ],
+      "jarak_cocok_m": 2,
+      "dipakai_di_skenario_utama": true,
+      "desa_pulih_bila_dibuka": []
+    },
+    {
+      "id": "ruas/aceh-tengah/jalan-krueng-pameu-rusip-antara",
+      "nama": "Jalan di tepi Krueng Pameu (Merandeh Paya)",
+      "jenis": "ruas_jalan",
+      "status_laporan": "terbatas",
+      "dipotong": true,
+      "cara": "jalan terdekat",
+      "keyakinan": "rendah",
+      "ruas_osm": [
+        "w667521923:0"
+      ],
+      "jarak_cocok_m": 0,
       "dipakai_di_skenario_utama": false,
       "desa_pulih_bila_dibuka": []
     }
