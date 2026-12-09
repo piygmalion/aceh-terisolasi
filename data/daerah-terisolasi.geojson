@@ -2,9 +2,9 @@
  "type": "FeatureCollection",
  "metadata": {
   "judul": "Daerah terisolasi dan akses terputus, Aceh Tengah–Tenggara, hujan deras 4–8 Desember 2026",
-  "diperbarui": "2026-12-09T19:30:00+07:00",
+  "diperbarui": "2026-12-09T20:30:00+07:00",
   "catatan_koordinat": "Titik = pusat perkiraan poligon desa (kode Kemendagri), bukan lokasi pasti. Ruas jalan dan jembatan ditempatkan di desa yang disebut sumber (presisi_lokasi = perkiraan). Titik dengan presisi_lokasi = titik_sumber diambil dari stempel GPS foto/video lapangan.",
-  "jumlah": 50
+  "jumlah": 57
  },
  "features": [
   {
@@ -1257,11 +1257,11 @@
     "kecamatan": "Timang Gajah",
     "desa_rujukan": "Pantan Pediangan",
     "kode_wilayah": "1117072023",
-    "status_akses": "terputus",
-    "keterangan": "Terisolasi akibat banjir bandang dan longsor sejak 5 Des; data BPBD Bener Meriah per 7 Des 22.00 WIB (20 desa, 22 ruas jalan, 9 titik jembatan). Ruas Rembune–Pantan Pediangan tertimbun material banjir.",
+    "status_akses": "pulih",
+    "keterangan": "Akses kembali terbuka 9 Des menurut Kalak BPBD Bener Meriah (Bener Meriah kini 18 desa terisolasi). Sebelumnya: Terisolasi akibat banjir bandang dan longsor sejak 5 Des; data BPBD Bener Meriah per 7 Des 22.00 WIB (20 desa, 22 ruas jalan, 9 titik jembatan). Ruas Rembune–Pantan Pediangan tertimbun material banjir.",
     "presisi_lokasi": "desa",
     "tanggal_kejadian": "2026-12-05",
-    "diperbarui": "2026-12-09T10:30:00+07:00",
+    "diperbarui": "2026-12-09T20:30:00+07:00",
     "sumber": [
      {
       "nama": "CNN Indonesia (Kalak BPBD Bener Meriah, Ilham Abdi; data 7 Des 22.00 WIB)",
@@ -1272,6 +1272,11 @@
       "nama": "JournalArta (Pusdalops BPBD Bener Meriah)",
       "url": "https://journalarta.com/news/2026/12/07/bener-meriah-tanggap-darurat-banjir-longsor/",
       "tanggal_terbit": "2026-12-07"
+     },
+     {
+      "nama": "Kanal Aceh (Kalak BPBD Bener Meriah, Ilham Abdi)",
+      "url": "https://www.kanalaceh.com/2026/12/09/sempat-terisolasi-akses-2-kampung-di-bener-meriah-kembali-terbuka/",
+      "tanggal_terbit": "2026-12-09"
      }
     ]
    }
@@ -1293,11 +1298,11 @@
     "kecamatan": "Timang Gajah",
     "desa_rujukan": "Rembune",
     "kode_wilayah": "1117072018",
-    "status_akses": "terputus",
-    "keterangan": "Terisolasi akibat banjir bandang dan longsor sejak 5 Des; data BPBD Bener Meriah per 7 Des 22.00 WIB (20 desa, 22 ruas jalan, 9 titik jembatan).",
+    "status_akses": "pulih",
+    "keterangan": "Akses kembali terbuka 9 Des menurut Kalak BPBD Bener Meriah (Bener Meriah kini 18 desa terisolasi). Sebelumnya: Terisolasi akibat banjir bandang dan longsor sejak 5 Des; data BPBD Bener Meriah per 7 Des 22.00 WIB (20 desa, 22 ruas jalan, 9 titik jembatan).",
     "presisi_lokasi": "desa",
     "tanggal_kejadian": "2026-12-05",
-    "diperbarui": "2026-12-09T10:30:00+07:00",
+    "diperbarui": "2026-12-09T20:30:00+07:00",
     "sumber": [
      {
       "nama": "CNN Indonesia (Kalak BPBD Bener Meriah, Ilham Abdi; data 7 Des 22.00 WIB)",
@@ -1308,6 +1313,11 @@
       "nama": "JournalArta (Pusdalops BPBD Bener Meriah)",
       "url": "https://journalarta.com/news/2026/12/07/bener-meriah-tanggap-darurat-banjir-longsor/",
       "tanggal_terbit": "2026-12-07"
+     },
+     {
+      "nama": "Kanal Aceh (Kalak BPBD Bener Meriah, Ilham Abdi)",
+      "url": "https://www.kanalaceh.com/2026/12/09/sempat-terisolasi-akses-2-kampung-di-bener-meriah-kembali-terbuka/",
+      "tanggal_terbit": "2026-12-09"
      }
     ]
    }
@@ -1503,8 +1513,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     96.88175,
-     4.71512
+     96.83629,
+     4.71729
     ]
    },
    "properties": {
@@ -1514,12 +1524,12 @@
     "kabupaten": "Bener Meriah",
     "kecamatan": "Bukit",
     "desa_rujukan": "Karang Rejo",
-    "kode_wilayah": "1117052017",
+    "kode_wilayah": "1117052041",
     "status_akses": "terputus",
-    "keterangan": "Jalan tertimbun material longsor.",
+    "keterangan": "Jalan tertimbun material longsor. Koreksi 9 Des: kode sebelumnya 1117052017 (Reje Guru); Karang Rejo = 1117052041 (Kepmendagri). Titik dipindah ke permukiman Karangrejo di OpenStreetMap.",
     "presisi_lokasi": "perkiraan",
     "tanggal_kejadian": "2026-12-05",
-    "diperbarui": "2026-12-09T10:30:00+07:00",
+    "diperbarui": "2026-12-09T20:30:00+07:00",
     "sumber": [
      {
       "nama": "JournalArta (Pusdalops BPBD Bener Meriah)",
@@ -1644,16 +1654,21 @@
     "kecamatan": "Putri Betung",
     "desa_rujukan": "Gumpang Pekan",
     "kode_wilayah": "1113072001",
-    "status_akses": "belum_diketahui",
-    "keterangan": "Dilanda longsor; BPBD menyebut akses transportasi di wilayah ini terputus total, tanpa merinci desa yang terisolasi.",
+    "status_akses": "pulih",
+    "keterangan": "BPBD Gayo Lues (via RRI, 9 Des): akses Gumpang Pekan sudah pulih. Sebelumnya: Dilanda longsor; BPBD menyebut akses transportasi di wilayah ini terputus total, tanpa merinci desa yang terisolasi.",
     "presisi_lokasi": "desa",
     "tanggal_kejadian": "2026-12-06",
-    "diperbarui": "2026-12-09T10:30:00+07:00",
+    "diperbarui": "2026-12-09T20:30:00+07:00",
     "sumber": [
      {
       "nama": "Metro TV (Kalak BPBD Gayo Lues, Muhaimini)",
       "url": "https://www.metrotvnews.com/read/kELCyYMg-banjir-dan-longsor-di-gayo-lues-putus-akses-jalan-belasan-kk-mengungsi",
       "tanggal_terbit": "2026-12-07"
+     },
+     {
+      "nama": "RRI Takengon (BPBD Gayo Lues)",
+      "url": "https://rri.co.id/takengon/regional/2956801/bpbd-gayo-lues-perbarui-data-kerusakan-rumah-pascabencana",
+      "tanggal_terbit": "2026-12-09"
      }
     ]
    }
@@ -1785,6 +1800,295 @@
      }
     ],
     "diperbarui": "2026-12-09T19:30:00+07:00"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     96.707,
+     4.8171
+    ]
+   },
+   "properties": {
+    "diperbarui": "2026-12-09T20:30:00+07:00",
+    "id": "ruas/aceh-tengah/jembatan-bailey-dusun-ayun-bergang",
+    "jenis": "jembatan",
+    "nama": "Jembatan Bailey Dusun Ayun (Bergang)",
+    "kabupaten": "Aceh Tengah",
+    "kecamatan": "Ketol",
+    "desa_rujukan": "Bergang",
+    "kode_wilayah": "1104102018",
+    "status_akses": "terputus",
+    "keterangan": "Jembatan Bailey di Dusun Ayun, Desa Bergang hanyut Selasa malam 8 Des; satu-satunya akses Bergang, Karang Ampar, dan Pantan Reduk (Reje Karang Ampar). BPBD menyebut Bergang, Bintang Pepara, dan Karang Ampar lumpuh total. Titik = jembatan OSM 59 m di jalur bersama ketiga desa (dugaan lokasi, perlu dicek lapangan).",
+    "presisi_lokasi": "perkiraan",
+    "tanggal_kejadian": "2026-12-08",
+    "desa_terdampak": [
+     "aceh-tengah/ketol/bergang",
+     "aceh-tengah/ketol/karang-ampar",
+     "aceh-tengah/ketol/pantan-reduk",
+     "aceh-tengah/ketol/bintang-pepara"
+    ],
+    "sumber": [
+     {
+      "nama": "Acehnow (Reje Karang Ampar, Syahrizal; Camat Ketol)",
+      "url": "https://www.acehnow.com/banjir-bandang-putuskan-jembatan-bailey-dusun-ayun-tiga-desa-di-ketol-terisolasi-dan-terancam-kekurangan-sembako/",
+      "tanggal_terbit": "2026-12-09"
+     },
+     {
+      "nama": "Waspada (Kalak BPBD Aceh Tengah, Andalika; data 8 Des 23.45 WIB)",
+      "url": "https://www.waspada.id/berita/jembatan-bailey-bergang-hanyut-tiga-kampung-di-aceh-tengah-terisolasi",
+      "tanggal_terbit": "2026-12-09"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     96.704,
+     4.6859
+    ]
+   },
+   "properties": {
+    "diperbarui": "2026-12-09T20:30:00+07:00",
+    "id": "ruas/aceh-tengah/jembatan-bah-tanggul",
+    "jenis": "jembatan",
+    "nama": "Jembatan Bah (tanggul dan badan jalan jebol)",
+    "kabupaten": "Aceh Tengah",
+    "kecamatan": "Ketol",
+    "desa_rujukan": "Bah",
+    "kode_wilayah": "1104102001",
+    "status_akses": "terputus",
+    "keterangan": "Tanggul di sekitar Jembatan Bah jebol oleh luapan Krueng Peusangan; badan jalan ±100 m putus total. Bah dan Serempah hanya bisa dicapai lewat Pantan Penyu (jalan tanah, roda dua dan off-road). Titik = jembatan OSM 44 m di satu-satunya jalan ke Bah.",
+    "presisi_lokasi": "perkiraan",
+    "tanggal_kejadian": "2026-12-08",
+    "desa_terdampak": [
+     "aceh-tengah/ketol/bah",
+     "aceh-tengah/ketol/serempah"
+    ],
+    "sumber": [
+     {
+      "nama": "Waspada (Camat Ketol, Zumara Winni Kutarga)",
+      "url": "https://www.waspada.id/berita/akses-menuju-bah-dan-serempah-terputus-diterjang-luapan-sungai-peusangan-puluhan-siswa-tak-bisa-ikut-ujian",
+      "tanggal_terbit": "2026-12-08"
+     },
+     {
+      "nama": "Video lapangan grup Humansight (lihat data/SUMBER-humansight-2026-12-09.md)",
+      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/SUMBER-humansight-2026-12-09.md",
+      "tanggal_terbit": "2026-12-09"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     96.63106,
+     4.64727
+    ]
+   },
+   "properties": {
+    "diperbarui": "2026-12-09T20:30:00+07:00",
+    "id": "ruas/aceh-tengah/jembatan-arul-pertik",
+    "jenis": "jembatan",
+    "nama": "Jembatan Arul Pertik",
+    "kabupaten": "Aceh Tengah",
+    "kecamatan": "Rusip Antara",
+    "desa_rujukan": "Mekar Maju",
+    "kode_wilayah": "1104212010",
+    "status_akses": "terputus",
+    "keterangan": "Jembatan Arul Pertik hanyut Selasa malam 8 Des; Arul Pertik dan Mekar Maju terisolasi (BPBD Aceh Tengah). Jembatan dan jalan desa ini belum ada di OpenStreetMap; titik ditaruh di Mekar Maju.",
+    "presisi_lokasi": "desa",
+    "tanggal_kejadian": "2026-12-08",
+    "desa_terdampak": [
+     "aceh-tengah/rusip-antara/arul-pertik",
+     "aceh-tengah/rusip-antara/mekar-maju"
+    ],
+    "sumber": [
+     {
+      "nama": "Waspada (Kalak BPBD Aceh Tengah, Andalika; data 8 Des 23.45 WIB)",
+      "url": "https://www.waspada.id/berita/jembatan-bailey-bergang-hanyut-tiga-kampung-di-aceh-tengah-terisolasi",
+      "tanggal_terbit": "2026-12-09"
+     },
+     {
+      "nama": "masakini.co (data BPBD Aceh Tengah per 8 Des 23.45 WIB)",
+      "url": "https://masakini.co/2026/12/09/usai-diguyur-hujan-lebat-semalaman-ini-10-titik-bencana-susulan-di-aceh-tengah/",
+      "tanggal_terbit": "2026-12-09"
+     },
+     {
+      "nama": "Video lapangan grup Humansight (lihat data/SUMBER-humansight-2026-12-09.md)",
+      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/SUMBER-humansight-2026-12-09.md",
+      "tanggal_terbit": "2026-12-09"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     97.1276,
+     4.7191
+    ]
+   },
+   "properties": {
+    "diperbarui": "2026-12-09T20:30:00+07:00",
+    "id": "ruas/bener-meriah/jembatan-rusip-syiah-utama",
+    "jenis": "jembatan",
+    "nama": "Jembatan Rusip (Syiah Utama)",
+    "kabupaten": "Bener Meriah",
+    "kecamatan": "Syiah Utama",
+    "desa_rujukan": "Rusip",
+    "kode_wilayah": "1117032012",
+    "status_akses": "terputus",
+    "keterangan": "Badan jalan di ujung Jembatan Rusip amblas tergerus sungai Minggu 6 Des 05.00 WIB; akses kendaraan ke pusat Kecamatan Syiah Utama (lintas Samarkilang–Pondok Baru) putus total. Per 7 Des 17.00 WIB alat berat mulai menimbun. Titik = jembatan OSM 81 m dekat Rusip.",
+    "presisi_lokasi": "perkiraan",
+    "tanggal_kejadian": "2026-12-06",
+    "desa_terdampak": [],
+    "sumber": [
+     {
+      "nama": "Kompas.com (Kalak BPBD Bener Meriah, Ilham Abdi; Danramil Syiah Utama)",
+      "url": "https://regional.kompas.com/read/2026/12/08/052638678/jalan-di-bener-meriah-putus-diterjang-banjir-bpbd-kerahkan-alat-berat",
+      "tanggal_terbit": "2026-12-08"
+     },
+     {
+      "nama": "Tribun Gayo (Danramil Syiah Utama)",
+      "url": "https://gayo.tribunnews.com/bener-meriah/55431/akses-jembatan-syiah-utama-pondok-baru-lumpuh-diterjang-banjir-kendaraan-tak-bisa-melintas",
+      "tanggal_terbit": "2026-12-06"
+     },
+     {
+      "nama": "Pemkab Bener Meriah (Pusdalops BPBD, 6 Des 13.00 WIB)",
+      "url": "https://www.benermeriahkab.go.id/berita/kategori/berita-daerah/sejumlah-akses-jalan-dan-jembatan-di-bener-meriah-terputus",
+      "tanggal_terbit": "2026-12-06"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     97.0873,
+     4.7585
+    ]
+   },
+   "properties": {
+    "diperbarui": "2026-12-09T20:30:00+07:00",
+    "id": "ruas/bener-meriah/jembatan-penghubung-mesidah",
+    "jenis": "jembatan",
+    "nama": "Jembatan penghubung Simpur–Perumpaken Benjadi–Hakim Peteri Pintu",
+    "kabupaten": "Bener Meriah",
+    "kecamatan": "Mesidah",
+    "desa_rujukan": "Perumpaken Benjadi",
+    "kode_wilayah": "1117092013",
+    "status_akses": "terputus",
+    "keterangan": "Jembatan penghubung tiga kampung ambruk 5 Des; tidak bisa dilalui roda dua maupun roda empat, warga menyeberangi sungai. Titik = jembatan OSM 26 m di jalur bersama ketiga desa (dugaan lokasi).",
+    "presisi_lokasi": "perkiraan",
+    "tanggal_kejadian": "2026-12-05",
+    "desa_terdampak": [
+     "bener-meriah/mesidah/simpur",
+     "bener-meriah/mesidah/perumpaken-benjadi",
+     "bener-meriah/mesidah/hakim-peteri-pintu"
+    ],
+    "sumber": [
+     {
+      "nama": "Beritamerdeka.net (warga Mesidah)",
+      "url": "https://beritamerdeka.net/news/jembatan-ambruk-diterjang-banjir-tiga-kampung-di-mesidah-terancam-terisolasi/index.html",
+      "tanggal_terbit": "2026-12-07"
+     },
+     {
+      "nama": "AJNN (Kalak BPBD Bener Meriah, Ilham Abdi)",
+      "url": "https://www.ajnn.net/news/20-desa-masih-terisolasi-akibat-banjir-bandang-dan-tanah-longsor-di-bener-meriah/index.html",
+      "tanggal_terbit": "2026-12-08"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     96.80059,
+     4.7626
+    ]
+   },
+   "properties": {
+    "diperbarui": "2026-12-09T20:30:00+07:00",
+    "id": "ruas/bener-meriah/jalan-rembune-pantan-pediangan",
+    "jenis": "ruas_jalan",
+    "nama": "Jalan Rembune–Pantan Pediangan",
+    "kabupaten": "Bener Meriah",
+    "kecamatan": "Timang Gajah",
+    "desa_rujukan": "Rembune",
+    "kode_wilayah": "1117072018",
+    "status_akses": "pulih",
+    "keterangan": "Terputus total 6 Des; BPBD menyatakan akses Pantan Pediangan dan Rembune sudah tertangani 9 Des.",
+    "presisi_lokasi": "perkiraan",
+    "tanggal_kejadian": "2026-12-06",
+    "desa_terdampak": [
+     "bener-meriah/timang-gajah/rembune",
+     "bener-meriah/timang-gajah/pantan-pediangan"
+    ],
+    "sumber": [
+     {
+      "nama": "Pemkab Bener Meriah (Pusdalops BPBD, 6 Des 13.00 WIB)",
+      "url": "https://www.benermeriahkab.go.id/berita/kategori/berita-daerah/sejumlah-akses-jalan-dan-jembatan-di-bener-meriah-terputus",
+      "tanggal_terbit": "2026-12-06"
+     },
+     {
+      "nama": "Kanal Aceh (Kalak BPBD Bener Meriah, Ilham Abdi)",
+      "url": "https://www.kanalaceh.com/2026/12/09/sempat-terisolasi-akses-2-kampung-di-bener-meriah-kembali-terbuka/",
+      "tanggal_terbit": "2026-12-09"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     96.79954,
+     4.77167
+    ]
+   },
+   "properties": {
+    "diperbarui": "2026-12-09T20:30:00+07:00",
+    "id": "ruas/bener-meriah/jalan-pantan-pediangan-batu-lepes",
+    "jenis": "ruas_jalan",
+    "nama": "Jalan Pantan Pediangan–Batu Lepes",
+    "kabupaten": "Bener Meriah",
+    "kecamatan": "Timang Gajah",
+    "desa_rujukan": "Pantan Pediangan",
+    "kode_wilayah": "1117072023",
+    "status_akses": "pulih",
+    "keterangan": "Tertutup material banjir 6 Des; akses Pantan Pediangan dinyatakan pulih 9 Des.",
+    "presisi_lokasi": "perkiraan",
+    "tanggal_kejadian": "2026-12-06",
+    "desa_terdampak": [
+     "bener-meriah/timang-gajah/pantan-pediangan"
+    ],
+    "sumber": [
+     {
+      "nama": "Pemkab Bener Meriah (Pusdalops BPBD, 6 Des 13.00 WIB)",
+      "url": "https://www.benermeriahkab.go.id/berita/kategori/berita-daerah/sejumlah-akses-jalan-dan-jembatan-di-bener-meriah-terputus",
+      "tanggal_terbit": "2026-12-06"
+     },
+     {
+      "nama": "Kanal Aceh (Kalak BPBD Bener Meriah, Ilham Abdi)",
+      "url": "https://www.kanalaceh.com/2026/12/09/sempat-terisolasi-akses-2-kampung-di-bener-meriah-kembali-terbuka/",
+      "tanggal_terbit": "2026-12-09"
+     }
+    ]
    }
   }
  ]

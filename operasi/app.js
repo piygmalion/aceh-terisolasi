@@ -360,7 +360,9 @@ function gambarKawasan() {
   for (const r of desa) {
     const c = KATEGORI_ANALISIS[kategoriBaris(r)];
     const g = batas.get(r.id);
-    const tip = `<strong>${esc(r.nama)}</strong><br>${esc(c.label)}${r.penduduk?.jiwa != null ? `<br>± ${angka.format(r.penduduk.jiwa)} warga terdaftar` : ""}`;
+    const pj = r.jaringan?.penjelasan;
+    const sebab = pj?.penyebab?.length ? `<br>Penyebab: ${esc(pj.penyebab.map((x) => x.nama).join(", "))}` : pj && pj.jenis === "belum_terjelaskan" ? "<br>Penyebab belum terpetakan" : "";
+    const tip = `<strong>${esc(r.nama)}</strong><br>${esc(c.label)}${sebab}${r.penduduk?.jiwa != null ? `<br>± ${angka.format(r.penduduk.jiwa)} warga terdaftar` : ""}`;
     if (g) {
       const lay = L.geoJSON(g, { pane: "kawasan", style: { renderer: rendererKawasan, color: c.warna, weight: 1.4, fillColor: c.warna, fillOpacity: 0.38 } })
         .bindTooltip(tip, { sticky: true })
@@ -444,6 +446,7 @@ function renderJalan() {
   <ul class="kecil">
     <li>${r.potongan_dipakai} dari ${h.potongan.length} ruas/jembatan putus berhasil dicocokkan dan dipakai model.</li>
     <li>${(r.penilaian?.terputus_menurut_model ?? 0)} desa terputus menurut model; ${(r.penilaian?.masih_terhubung_menurut_model ?? 0)} masih terhubung, artinya penyebab putusnya belum terpetakan.</li>
+    ${r.penjelasan ? `<li>Penyebab per desa: ${r.penjelasan.terputus_dijelaskan ?? 0} desa terputus dengan penyebab di peta, ${r.penjelasan.memutar_lewat_jalan_lain ?? 0} harus memutar jauh, ${(r.penjelasan.dijelaskan_sumber ?? 0) + (r.penjelasan.sumber_tidak_cocok_model ?? 0)} penyebabnya baru dari sumber, ${r.penjelasan.belum_terjelaskan ?? 0} belum terpetakan. Klik desa untuk melihat penyebabnya.</li>` : ""}
     ${r.celah_osm_disambung?.length ? `<li>Celah data OSM disambung: ${r.celah_osm_disambung.map((c) => `${esc(c.nama ?? c.id)} (${esc(c.m)} m)`).join("; ")}.</li>` : ""}
   </ul>
 
@@ -744,6 +747,26 @@ function renderSumberData() {
   }).join("");
 }
 
+const DASAR_PENYEBAB = { model: "terbukti di peta jalan", sumber: "menurut berita/BPBD", "model dan sumber": "terbukti di peta jalan dan disebut sumber" };
+
+/** Bagian "Mengapa terisolasi" (desa) atau "Desa yang terdampak" (ruas/jembatan). */
+function penyebabHtml(r) {
+  if (r.jenis === "desa") {
+    const p = r.jaringan?.penjelasan;
+    if (!p) return "";
+    return `<h3>Mengapa terisolasi</h3>
+    <p class="penjelasan penjelasan-${esc(p.jenis)}">${esc(p.teks)}</p>
+    ${p.penyebab.length ? `<ul class="penyebab">${p.penyebab.map((x) => `<li><button type="button" class="tautan" data-ke="${esc(x.id)}">${esc(x.nama)}</button> <span class="kecil">(${esc(DASAR_PENYEBAB[x.dasar] ?? x.dasar)}${x.status_laporan && x.status_laporan !== "terputus" ? `, kini ${esc(x.status_laporan)}` : ""})</span></li>`).join("")}</ul>` : ""}`;
+  }
+  const kena = S.baris.filter((d) => d.jenis === "desa" && d.jaringan?.penjelasan?.penyebab.some((x) => x.id === r.id));
+  if (!kena.length) return "";
+  return `<h3>Desa yang terdampak</h3>
+  <ul class="penyebab">${kena.map((d) => {
+    const x = d.jaringan.penjelasan.penyebab.find((y) => y.id === r.id);
+    return `<li><button type="button" class="tautan" data-ke="${esc(d.id)}">${esc(d.nama)}</button> <span class="kecil">(${esc(DASAR_PENYEBAB[x.dasar] ?? x.dasar)})</span></li>`;
+  }).join("")}</ul>`;
+}
+
 function detailArea(r) {
   const w = r.peringatan;
   const kb = r.kebutuhan;
@@ -774,6 +797,8 @@ function detailArea(r) {
   ${kb.length
     ? `<ul class="kebutuhan">${kb.map((k) => `<li><span class="kat">${esc(KATEGORI[k.kategori] ?? k.kategori)}</span> · <span class="st-${esc(k.status)}">${esc(STATUS_KEBUTUHAN[k.status] ?? k.status)}</span><br>${esc(k.uraian)}${k.jumlah ? `<br>Menurut sumber: <strong>${angka.format(k.jumlah.nilai)} ${esc(k.jumlah.satuan)}</strong>` : ""}${sumberHtml(k.sumber)}</li>`).join("")}</ul>`
     : `<p class="kosong">Belum ada kebutuhan yang dilaporkan sumber untuk daerah ini. Lihat juga kebutuhan tingkat kabupaten.</p>`}
+
+  ${penyebabHtml(r)}
 
   <h3>Akses jalan (model)</h3>
   ${j

@@ -43,6 +43,23 @@ Contoh hasil 9 Des 2026: ke-14 desa laporan di Kec. Syiah Utama (Bener Meriah) b
 | `tidak_terhubung_di_osm` | Bahkan di kondisi normal tidak tersambung. Celah data OSM. |
 | `jauh_dari_jalan` | Titik desa lebih dari 3 km dari jalan OSM. |
 
+## Penyebab per desa
+
+Setiap desa laporan mendapat `penjelasan` di `hasil-analisis.json`: jenis, kalimat singkat, dan daftar `penyebab` (ruas/jembatan putus) dengan `dasar`:
+
+- `model`: terbukti di graf jalan OSM. Untuk desa yang terputus, penyebabnya adalah potongan yang, bila dibuka sendiri, membuat desa terjangkau lagi; bila tidak ada, potongan di rute normalnya.
+- `sumber`: fitur ruas/jembatan menyebut desa ini di `desa_terdampak` (dari berita atau BPBD), tetapi model belum bisa mengujinya.
+- `model dan sumber`: keduanya cocok. Ini yang paling kuat.
+
+| Jenis | Arti |
+| --- | --- |
+| `terputus_dijelaskan` | Model memutus desa ini dan menunjuk ruas/jembatan penyebabnya. |
+| `memutar_lewat_jalan_lain` | Jalan utama putus, jalan lain ada tetapi jauh: ≥ 1,5× jarak normal, atau ≥ 5 km lebih jauh, atau ruas barunya sebagian besar jalan tanah. Selisih kecil (mis. +0,5 km) tidak dihitung sebagai penyebab. |
+| `dijelaskan_sumber` | Penyebab hanya dari sumber, karena jembatan belum ada di OSM (`tanpa_osm`) atau jalan desanya belum terpetakan. |
+| `sumber_tidak_cocok_model` | Sumber menyebut penyebab, tetapi model masih menemukan jalan lain. Cek apakah jalan lain itu benar bisa dilalui atau ada titik putus lain. |
+| `belum_terjelaskan` | Ruas/jembatan penyebabnya belum ada di data. Ini daftar yang perlu dicari. |
+| `sudah_pulih` | Status desa sudah `pulih` menurut sumber. |
+
 ## Batasan
 
 - Titik ruas/jembatan di `daerah-terisolasi.geojson` sebagian besar diletakkan di pusat desa yang disebut sumber (`presisi_lokasi: perkiraan`). Karena itu pencocokan berkeyakinan rendah tidak dipakai di skenario utama. Periksa kolom "Dicocokkan ke" dan "Keyakinan" di `RINGKASAN.md`, lalu perbaiki lewat `data/jaringan/potong-manual.json`.
@@ -70,5 +87,7 @@ Isi `data/jaringan/potong-manual.json`:
   }
 }
 ```
+
+Kolom tambahan yang boleh diisi: `"keyakinan": "sedang"` bila lokasi jembatan masih dugaan (tetap dipakai di skenario utama, ditandai "lokasi dugaan"), dan `"tanpa_osm": true` bila jembatan/jalannya belum ada di OSM sama sekali (tidak dipotong; penyebab dicatat dari sumber lewat `desa_terdampak`).
 
 Nama tempat dicocokkan tanpa spasi dan huruf besar ("Paya Pelu" = "Payapelu" di OSM). Bila ada beberapa tempat senama, dipilih yang terdekat ke titik laporan. `way` adalah id way OSM (terlihat di openstreetmap.org saat jalan diklik). Bisa juga `ruas` berisi id dari `jalan-osm.json`. Setelah di-merge ke `main`, workflow "Jaringan jalan" menghitung ulang otomatis.

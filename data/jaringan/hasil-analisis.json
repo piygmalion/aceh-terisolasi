@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "dibuat": "2026-12-09T12:10:08.041Z",
+    "dibuat": "2026-12-09T12:50:15.273Z",
     "osm_diambil": "2026-12-09T10:50:38.582Z",
     "sumber_jalan": "OpenStreetMap lewat Overpass API",
     "lisensi_jalan": "© kontributor OpenStreetMap, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
@@ -10,15 +10,25 @@
   "ringkasan": {
     "desa_laporan": 35,
     "penilaian": {
-      "masih_terhubung_menurut_model": 26,
+      "masih_terhubung_menurut_model": 17,
+      "rute_memutar": 1,
       "jauh_dari_jalan": 7,
-      "tidak_terhubung_di_osm": 2
+      "tidak_terhubung_di_osm": 2,
+      "terputus_menurut_model": 8
     },
-    "potongan_dipakai": 6,
-    "potongan_tidak_cocok": 2,
-    "potongan_keyakinan_rendah": 3,
-    "desa_osm_dugaan_terputus": 0,
-    "ruas_kritis": 32,
+    "penjelasan": {
+      "belum_terjelaskan": 8,
+      "dijelaskan_sumber": 4,
+      "memutar_lewat_jalan_lain": 3,
+      "sumber_tidak_cocok_model": 3,
+      "terputus_dijelaskan": 14,
+      "sudah_pulih": 3
+    },
+    "potongan_dipakai": 10,
+    "potongan_tidak_cocok": 3,
+    "potongan_keyakinan_rendah": 5,
+    "desa_osm_dugaan_terputus": 4,
+    "ruas_kritis": 17,
     "celah_osm_disambung": [
       {
         "id": "sambung:n652729996-n6360245811",
@@ -38,7 +48,8 @@
     "Aceh Tengah": {
       "desa_laporan": 14,
       "penilaian": {
-        "masih_terhubung_menurut_model": 11,
+        "masih_terhubung_menurut_model": 10,
+        "rute_memutar": 1,
         "jauh_dari_jalan": 1,
         "tidak_terhubung_di_osm": 2
       },
@@ -47,22 +58,23 @@
         "median": 38.4,
         "maks": 63.7
       },
-      "ruas_putus_dilaporkan": 7,
-      "ruas_putus_dipakai": 3
+      "ruas_putus_dilaporkan": 10,
+      "ruas_putus_dipakai": 5
     },
     "Bener Meriah": {
       "desa_laporan": 20,
       "penilaian": {
-        "masih_terhubung_menurut_model": 14,
-        "jauh_dari_jalan": 6
+        "masih_terhubung_menurut_model": 6,
+        "jauh_dari_jalan": 6,
+        "terputus_menurut_model": 8
       },
       "km_normal": {
         "min": 5.4,
         "median": 56.3,
         "maks": 64.7
       },
-      "ruas_putus_dilaporkan": 6,
-      "ruas_putus_dipakai": 2
+      "ruas_putus_dilaporkan": 10,
+      "ruas_putus_dipakai": 4
     },
     "Gayo Lues": {
       "desa_laporan": 1,
@@ -254,7 +266,12 @@
         "w668989192:11",
         "w668989192:12",
         "w668989192:13"
-      ]
+      ],
+      "penjelasan": {
+        "jenis": "belum_terjelaskan",
+        "teks": "Dilaporkan terisolasi, tetapi ruas atau jembatan penyebabnya belum ada di data.",
+        "penyebab": []
+      }
     },
     {
       "id": "aceh-tengah/bintang/atu-payung",
@@ -437,7 +454,12 @@
         "w668995942:0",
         "w676361911:0",
         "w676361911:1"
-      ]
+      ],
+      "penjelasan": {
+        "jenis": "belum_terjelaskan",
+        "teks": "Dilaporkan terisolasi, tetapi ruas atau jembatan penyebabnya belum ada di data.",
+        "penyebab": []
+      }
     },
     {
       "id": "aceh-tengah/bintang/serule",
@@ -624,7 +646,12 @@
         "w676361911:1",
         "w668991943:0",
         "w668991948:0"
-      ]
+      ],
+      "penjelasan": {
+        "jenis": "belum_terjelaskan",
+        "teks": "Dilaporkan terisolasi, tetapi ruas atau jembatan penyebabnya belum ada di data.",
+        "penyebab": []
+      }
     },
     {
       "id": "aceh-tengah/linge/gewat",
@@ -789,7 +816,12 @@
         "w667762647:2",
         "w667762647:3"
       ],
-      "rute_setelah_putus": "sama"
+      "rute_setelah_putus": "sama",
+      "penjelasan": {
+        "jenis": "belum_terjelaskan",
+        "teks": "Dilaporkan terisolasi, tetapi ruas atau jembatan penyebabnya belum ada di data.",
+        "penyebab": []
+      }
     },
     {
       "id": "aceh-tengah/rusip-antara/mekar-maju",
@@ -1167,7 +1199,21 @@
         "w1460812971:0",
         "w234743673:0",
         "w667554460:0"
-      ]
+      ],
+      "penjelasan": {
+        "jenis": "dijelaskan_sumber",
+        "teks": "Menurut sumber, terisolasi karena Jembatan Arul Pertik. Jalan desa ini belum lengkap di OpenStreetMap, jadi model belum bisa mengujinya.",
+        "penyebab": [
+          {
+            "id": "ruas/aceh-tengah/jembatan-arul-pertik",
+            "nama": "Jembatan Arul Pertik",
+            "status_laporan": "terputus",
+            "model": false,
+            "sumber": true,
+            "dasar": "sumber"
+          }
+        ]
+      }
     },
     {
       "id": "aceh-tengah/rusip-antara/arul-pertik",
@@ -1579,7 +1625,21 @@
         "w228576558:0",
         "w228576598:0",
         "w859104734:0"
-      ]
+      ],
+      "penjelasan": {
+        "jenis": "dijelaskan_sumber",
+        "teks": "Menurut sumber, terisolasi karena Jembatan Arul Pertik. Jalan desa ini belum lengkap di OpenStreetMap, jadi model belum bisa mengujinya.",
+        "penyebab": [
+          {
+            "id": "ruas/aceh-tengah/jembatan-arul-pertik",
+            "nama": "Jembatan Arul Pertik",
+            "status_laporan": "terputus",
+            "model": false,
+            "sumber": true,
+            "dasar": "sumber"
+          }
+        ]
+      }
     },
     {
       "id": "aceh-tengah/ketol/bergang",
@@ -1596,15 +1656,15 @@
       },
       "setelah_putus": {
         "terjangkau": true,
-        "km": 35.7,
-        "via_pusat": "bener-meriah"
+        "km": 54.9,
+        "via_pusat": "aceh-tengah"
       },
       "jika_terbatas_ikut_putus": {
         "terjangkau": true,
-        "km": 38.8,
-        "via_pusat": "bener-meriah"
+        "km": 55.1,
+        "via_pusat": "aceh-tengah"
       },
-      "penilaian": "masih_terhubung_menurut_model",
+      "penilaian": "rute_memutar",
       "rute_normal": [
         "w51806210:7",
         "w1418057018:0",
@@ -1785,7 +1845,167 @@
         "w228950825:2",
         "w228950825:1"
       ],
-      "rute_setelah_putus": "sama"
+      "rute_setelah_putus": [
+        "w678899523:0",
+        "w228619697:2",
+        "w228619697:1",
+        "w228619697:0",
+        "w1553866559:2",
+        "w771782032:0",
+        "w1553866555:4",
+        "w1553866555:5",
+        "w1553866555:6",
+        "w1553866555:7",
+        "w1553866556:0",
+        "w1553866556:1",
+        "w1553866556:2",
+        "w1553866556:3",
+        "w1553866556:4",
+        "w771526628:1",
+        "w678536324:0",
+        "w678536324:1",
+        "w678536324:2",
+        "w678536324:3",
+        "w678536324:4",
+        "w678536324:5",
+        "w234398057:0",
+        "w234398057:1",
+        "w234398057:2",
+        "w234398057:3",
+        "w234398057:4",
+        "w234398057:5",
+        "w234398057:6",
+        "w234398057:7",
+        "w234398057:8",
+        "w234398057:9",
+        "w234398057:10",
+        "w234398057:11",
+        "w234398057:12",
+        "w678571727:0",
+        "w718886499:11",
+        "w673936033:0",
+        "w1460814372:0",
+        "w1460814371:0",
+        "w1460814371:1",
+        "w1460814371:2",
+        "w1460814371:3",
+        "w1460814371:4",
+        "w1460814371:5",
+        "w233744609:0",
+        "w233744609:1",
+        "w1462253214:0",
+        "w1462253214:1",
+        "w1462253214:2",
+        "w1462253214:3",
+        "w1462253214:4",
+        "w1462253214:5",
+        "w1462253214:6",
+        "w667565217:0",
+        "w235276104:1",
+        "w235276104:0",
+        "w816141370:3",
+        "w816141370:2",
+        "w816141370:1",
+        "w816141370:0",
+        "w228515053:4",
+        "w228515053:3",
+        "w228515053:2",
+        "w228515053:1",
+        "w228515053:0",
+        "w228515052:2",
+        "w228515052:1",
+        "w228515052:0",
+        "w228510119:30",
+        "w228510119:29",
+        "w229033610:0",
+        "w230266553:0",
+        "w229033609:0",
+        "w229033607:3",
+        "w228510119:24",
+        "w228510119:23",
+        "w228510119:22",
+        "w228510119:21",
+        "w228510119:20",
+        "w228510119:19",
+        "w228510119:18",
+        "w228510119:17",
+        "w228510119:16",
+        "w228510119:15",
+        "w228510119:14",
+        "w228508442:4",
+        "w228508442:3",
+        "w228508442:2",
+        "w228508442:1",
+        "w228508442:0",
+        "w667551823:6",
+        "w667551823:5",
+        "w667551823:4",
+        "w667551823:3",
+        "w667551823:2",
+        "w667551823:1",
+        "w667551823:0",
+        "w667551824:4",
+        "w667551824:5",
+        "w667551814:0",
+        "w667551814:1",
+        "w228560126:0",
+        "w228560126:1",
+        "w228560126:2",
+        "w228560126:3",
+        "w228560126:4",
+        "w228560126:5",
+        "w228560126:6",
+        "w228560126:7",
+        "w228560126:8",
+        "w228560126:9",
+        "w228560126:10",
+        "w929818878:0",
+        "w929818878:1",
+        "w228560119:0",
+        "w228560137:0",
+        "w228560137:1",
+        "w229024275:0",
+        "w228560128:0",
+        "w228560128:1",
+        "w228560128:2",
+        "w228560128:3",
+        "w560936207:0",
+        "w228560121:0",
+        "w228560112:0",
+        "w228560112:1",
+        "w228560116:1",
+        "w228560116:2",
+        "w228560118:0",
+        "w228560115:0",
+        "w228560115:1",
+        "w228567320:0",
+        "w229066502:0",
+        "w229329409:0",
+        "w229334099:1",
+        "w229334099:2",
+        "w229334099:3",
+        "w229334099:4",
+        "w230989425:0",
+        "w230989423:0",
+        "w230989423:1",
+        "w228950825:3",
+        "w228950825:2",
+        "w228950825:1"
+      ],
+      "penjelasan": {
+        "jenis": "memutar_lewat_jalan_lain",
+        "teks": "Jalan utama terputus oleh Jembatan Bailey Dusun Ayun (Bergang). Jalan lain ada, 19,2 km lebih jauh, 1% berupa jalan tanah (track). Pastikan jalan lain itu tidak ikut rusak.",
+        "penyebab": [
+          {
+            "id": "ruas/aceh-tengah/jembatan-bailey-dusun-ayun-bergang",
+            "nama": "Jembatan Bailey Dusun Ayun (Bergang)",
+            "status_laporan": "terputus",
+            "model": true,
+            "sumber": true,
+            "dasar": "model dan sumber"
+          }
+        ]
+      }
     },
     {
       "id": "aceh-tengah/ketol/karang-ampar",
@@ -1802,13 +2022,13 @@
       },
       "setelah_putus": {
         "terjangkau": true,
-        "km": 48.8,
-        "via_pusat": "bener-meriah"
+        "km": 68,
+        "via_pusat": "aceh-tengah"
       },
       "jika_terbatas_ikut_putus": {
         "terjangkau": true,
-        "km": 51.8,
-        "via_pusat": "bener-meriah"
+        "km": 68.1,
+        "via_pusat": "aceh-tengah"
       },
       "penilaian": "jauh_dari_jalan",
       "rute_normal": [
@@ -1999,7 +2219,175 @@
         "w667265420:0",
         "w667262516:0"
       ],
-      "rute_setelah_putus": "sama"
+      "rute_setelah_putus": [
+        "w678899523:0",
+        "w228619697:2",
+        "w228619697:1",
+        "w228619697:0",
+        "w1553866559:2",
+        "w771782032:0",
+        "w1553866555:4",
+        "w1553866555:5",
+        "w1553866555:6",
+        "w1553866555:7",
+        "w1553866556:0",
+        "w1553866556:1",
+        "w1553866556:2",
+        "w1553866556:3",
+        "w1553866556:4",
+        "w771526628:1",
+        "w678536324:0",
+        "w678536324:1",
+        "w678536324:2",
+        "w678536324:3",
+        "w678536324:4",
+        "w678536324:5",
+        "w234398057:0",
+        "w234398057:1",
+        "w234398057:2",
+        "w234398057:3",
+        "w234398057:4",
+        "w234398057:5",
+        "w234398057:6",
+        "w234398057:7",
+        "w234398057:8",
+        "w234398057:9",
+        "w234398057:10",
+        "w234398057:11",
+        "w234398057:12",
+        "w678571727:0",
+        "w718886499:11",
+        "w673936033:0",
+        "w1460814372:0",
+        "w1460814371:0",
+        "w1460814371:1",
+        "w1460814371:2",
+        "w1460814371:3",
+        "w1460814371:4",
+        "w1460814371:5",
+        "w233744609:0",
+        "w233744609:1",
+        "w1462253214:0",
+        "w1462253214:1",
+        "w1462253214:2",
+        "w1462253214:3",
+        "w1462253214:4",
+        "w1462253214:5",
+        "w1462253214:6",
+        "w667565217:0",
+        "w235276104:1",
+        "w235276104:0",
+        "w816141370:3",
+        "w816141370:2",
+        "w816141370:1",
+        "w816141370:0",
+        "w228515053:4",
+        "w228515053:3",
+        "w228515053:2",
+        "w228515053:1",
+        "w228515053:0",
+        "w228515052:2",
+        "w228515052:1",
+        "w228515052:0",
+        "w228510119:30",
+        "w228510119:29",
+        "w229033610:0",
+        "w230266553:0",
+        "w229033609:0",
+        "w229033607:3",
+        "w228510119:24",
+        "w228510119:23",
+        "w228510119:22",
+        "w228510119:21",
+        "w228510119:20",
+        "w228510119:19",
+        "w228510119:18",
+        "w228510119:17",
+        "w228510119:16",
+        "w228510119:15",
+        "w228510119:14",
+        "w228508442:4",
+        "w228508442:3",
+        "w228508442:2",
+        "w228508442:1",
+        "w228508442:0",
+        "w667551823:6",
+        "w667551823:5",
+        "w667551823:4",
+        "w667551823:3",
+        "w667551823:2",
+        "w667551823:1",
+        "w667551823:0",
+        "w667551824:4",
+        "w667551824:5",
+        "w667551814:0",
+        "w667551814:1",
+        "w228560126:0",
+        "w228560126:1",
+        "w228560126:2",
+        "w228560126:3",
+        "w228560126:4",
+        "w228560126:5",
+        "w228560126:6",
+        "w228560126:7",
+        "w228560126:8",
+        "w228560126:9",
+        "w228560126:10",
+        "w929818878:0",
+        "w929818878:1",
+        "w228560119:0",
+        "w228560137:0",
+        "w228560137:1",
+        "w229024275:0",
+        "w228560128:0",
+        "w228560128:1",
+        "w228560128:2",
+        "w228560128:3",
+        "w560936207:0",
+        "w228560121:0",
+        "w228560112:0",
+        "w228560112:1",
+        "w228560116:1",
+        "w228560116:2",
+        "w228560118:0",
+        "w228560115:0",
+        "w228560115:1",
+        "w228567320:0",
+        "w229066502:0",
+        "w229329409:0",
+        "w229334099:1",
+        "w229334099:2",
+        "w229334099:3",
+        "w229334099:4",
+        "w230989425:0",
+        "w230989423:0",
+        "w230989423:1",
+        "w228950825:3",
+        "w228950825:2",
+        "w228950825:1",
+        "w228950825:0",
+        "w228951545:0",
+        "w228952098:1",
+        "w228952098:0",
+        "w228956419:3",
+        "w228956419:2",
+        "w667265420:0",
+        "w667262516:0"
+      ],
+      "penjelasan": {
+        "jenis": "memutar_lewat_jalan_lain",
+        "teks": "Jalan utama terputus oleh Jembatan Bailey Dusun Ayun (Bergang). Jalan lain ada, 19,2 km lebih jauh, 9% berupa jalan tanah (track). Pastikan jalan lain itu tidak ikut rusak.",
+        "penyebab": [
+          {
+            "id": "ruas/aceh-tengah/jembatan-bailey-dusun-ayun-bergang",
+            "nama": "Jembatan Bailey Dusun Ayun (Bergang)",
+            "status_laporan": "terputus",
+            "model": true,
+            "sumber": true,
+            "dasar": "model dan sumber"
+          }
+        ]
+      }
     },
     {
       "id": "aceh-tengah/ketol/pantan-reduk",
@@ -2020,7 +2408,21 @@
       },
       "penilaian": "tidak_terhubung_di_osm",
       "rute_normal": null,
-      "rute_setelah_putus": null
+      "rute_setelah_putus": null,
+      "penjelasan": {
+        "jenis": "dijelaskan_sumber",
+        "teks": "Menurut sumber, terisolasi karena Jembatan Bailey Dusun Ayun (Bergang). Jalan desa ini belum lengkap di OpenStreetMap, jadi model belum bisa mengujinya.",
+        "penyebab": [
+          {
+            "id": "ruas/aceh-tengah/jembatan-bailey-dusun-ayun-bergang",
+            "nama": "Jembatan Bailey Dusun Ayun (Bergang)",
+            "status_laporan": "terputus",
+            "model": false,
+            "sumber": true,
+            "dasar": "sumber"
+          }
+        ]
+      }
     },
     {
       "id": "aceh-tengah/ketol/bintang-pepara",
@@ -2180,7 +2582,21 @@
         "w228560115:0",
         "w228560115:1"
       ],
-      "rute_setelah_putus": "sama"
+      "rute_setelah_putus": "sama",
+      "penjelasan": {
+        "jenis": "sumber_tidak_cocok_model",
+        "teks": "Menurut sumber, terisolasi karena Jembatan Bailey Dusun Ayun (Bergang). Model masih menemukan jalan lain: cek apakah jalan itu benar ada dan bisa dilalui, atau ada titik putus lain.",
+        "penyebab": [
+          {
+            "id": "ruas/aceh-tengah/jembatan-bailey-dusun-ayun-bergang",
+            "nama": "Jembatan Bailey Dusun Ayun (Bergang)",
+            "status_laporan": "terputus",
+            "model": false,
+            "sumber": true,
+            "dasar": "sumber"
+          }
+        ]
+      }
     },
     {
       "id": "aceh-tengah/ketol/serempah",
@@ -2201,7 +2617,21 @@
       },
       "penilaian": "tidak_terhubung_di_osm",
       "rute_normal": null,
-      "rute_setelah_putus": null
+      "rute_setelah_putus": null,
+      "penjelasan": {
+        "jenis": "dijelaskan_sumber",
+        "teks": "Menurut sumber, terisolasi karena Jembatan Bah (tanggul dan badan jalan jebol). Jalan desa ini belum lengkap di OpenStreetMap, jadi model belum bisa mengujinya.",
+        "penyebab": [
+          {
+            "id": "ruas/aceh-tengah/jembatan-bah-tanggul",
+            "nama": "Jembatan Bah (tanggul dan badan jalan jebol)",
+            "status_laporan": "terputus",
+            "model": false,
+            "sumber": true,
+            "dasar": "sumber"
+          }
+        ]
+      }
     },
     {
       "id": "aceh-tengah/ketol/bah",
@@ -2218,12 +2648,12 @@
       },
       "setelah_putus": {
         "terjangkau": true,
-        "km": 26.3,
+        "km": 27.8,
         "via_pusat": "aceh-tengah"
       },
       "jika_terbatas_ikut_putus": {
         "terjangkau": true,
-        "km": 26.3,
+        "km": 27.8,
         "via_pusat": "aceh-tengah"
       },
       "penilaian": "masih_terhubung_menurut_model",
@@ -2309,7 +2739,121 @@
         "w458232180:0",
         "w228982814:2"
       ],
-      "rute_setelah_putus": "sama"
+      "rute_setelah_putus": [
+        "w678899523:0",
+        "w228619697:2",
+        "w228619697:1",
+        "w228619697:0",
+        "w1553866559:3",
+        "w1553866559:4",
+        "w1553866559:5",
+        "w228546400:17",
+        "w228546400:16",
+        "w228546400:15",
+        "w228546400:14",
+        "w228546400:13",
+        "w228546400:12",
+        "w228546400:11",
+        "w228546400:10",
+        "w228546400:9",
+        "w228546400:8",
+        "w228546400:7",
+        "w228546400:6",
+        "w228546400:5",
+        "w228546400:4",
+        "w228546400:3",
+        "w228546400:2",
+        "w228546400:1",
+        "w228546400:0",
+        "w228976068:2",
+        "w233252010:9",
+        "w233252010:8",
+        "w233252010:7",
+        "w233252010:6",
+        "w233252010:5",
+        "w233252010:4",
+        "w233252010:3",
+        "w233252010:2",
+        "w233252010:1",
+        "w233744603:0",
+        "w233744603:1",
+        "w233744603:2",
+        "w233744603:3",
+        "w233744603:4",
+        "w233744603:5",
+        "w233744603:6",
+        "w233251895:3",
+        "w233251895:4",
+        "w233251895:5",
+        "w233251895:6",
+        "w667565243:0",
+        "w228518922:3",
+        "w228518922:2",
+        "w228518922:1",
+        "w228518922:0",
+        "w228518925:0",
+        "w228518923:0",
+        "w228518926:0",
+        "w228518927:0",
+        "w228518924:0",
+        "w228518928:3",
+        "w228518928:2",
+        "w228518928:1",
+        "w228518928:0",
+        "w228520697:0",
+        "w228520697:1",
+        "w228520697:2",
+        "w228520697:3",
+        "w228520697:4",
+        "w228520697:5",
+        "w228520697:6",
+        "w228520697:7",
+        "w228520697:8",
+        "w228520697:9",
+        "w228520697:10",
+        "w228520697:11",
+        "w228520697:12",
+        "w228520697:13",
+        "w228520697:14",
+        "w228520697:15",
+        "w228520697:16",
+        "w667560495:2",
+        "w667558791:1",
+        "w667558791:0",
+        "w228976150:7",
+        "w228976150:6",
+        "w228976150:5",
+        "w1553390180:0",
+        "w667558809:1",
+        "w667558809:0",
+        "w228568055:2",
+        "w228568055:1",
+        "w228568055:0",
+        "w228568053:0",
+        "w228568052:0",
+        "w1460812708:4",
+        "w1460812708:3",
+        "w1460812708:2",
+        "w1460812708:1",
+        "w1460812708:0",
+        "w228564236:0",
+        "w667758911:0",
+        "w228982814:2"
+      ],
+      "penjelasan": {
+        "jenis": "sumber_tidak_cocok_model",
+        "teks": "Menurut sumber, terisolasi karena Jembatan Bah (tanggul dan badan jalan jebol). Model masih menemukan jalan lain: cek apakah jalan itu benar ada dan bisa dilalui, atau ada titik putus lain.",
+        "penyebab": [
+          {
+            "id": "ruas/aceh-tengah/jembatan-bah-tanggul",
+            "nama": "Jembatan Bah (tanggul dan badan jalan jebol)",
+            "status_laporan": "terputus",
+            "model": false,
+            "sumber": true,
+            "dasar": "sumber"
+          }
+        ]
+      }
     },
     {
       "id": "aceh-tengah/silih-nara/terang-engon",
@@ -2669,7 +3213,29 @@
         "w667556834:0",
         "w1460812710:1",
         "w1460812710:0"
-      ]
+      ],
+      "penjelasan": {
+        "jenis": "memutar_lewat_jalan_lain",
+        "teks": "Jalan utama terputus oleh Jalan Remesen–Paya Pelu dan Jembatan menuju Terang Engon (Jl. Angkup, Mulie Jadi). Jalan lain ada, 9,6 km lebih jauh. Pastikan jalan lain itu tidak ikut rusak.",
+        "penyebab": [
+          {
+            "id": "ruas/aceh-tengah/jalan-remesen-paya-pelu",
+            "nama": "Jalan Remesen–Paya Pelu",
+            "status_laporan": "terputus",
+            "model": true,
+            "sumber": false,
+            "dasar": "model"
+          },
+          {
+            "id": "ruas/aceh-tengah/jembatan-terang-engon",
+            "nama": "Jembatan menuju Terang Engon (Jl. Angkup, Mulie Jadi)",
+            "status_laporan": "terputus",
+            "model": true,
+            "sumber": false,
+            "dasar": "model"
+          }
+        ]
+      }
     },
     {
       "id": "aceh-tengah/celala/arul-gading",
@@ -2874,7 +3440,12 @@
         "w43703564:0",
         "w43703564:1"
       ],
-      "rute_setelah_putus": "sama"
+      "rute_setelah_putus": "sama",
+      "penjelasan": {
+        "jenis": "belum_terjelaskan",
+        "teks": "Dilaporkan terisolasi, tetapi ruas atau jembatan penyebabnya belum ada di data.",
+        "penyebab": []
+      }
     },
     {
       "id": "bener-meriah/bukit/pilar-jaya",
@@ -2944,7 +3515,12 @@
         "w1460816901:27",
         "w669207086:0"
       ],
-      "rute_setelah_putus": "sama"
+      "rute_setelah_putus": "sama",
+      "penjelasan": {
+        "jenis": "belum_terjelaskan",
+        "teks": "Dilaporkan terisolasi, tetapi ruas atau jembatan penyebabnya belum ada di data.",
+        "penyebab": []
+      }
     },
     {
       "id": "bener-meriah/syiah-utama/tembolon",
@@ -3031,7 +3607,12 @@
         "w1306101717:0",
         "w669015014:0"
       ],
-      "rute_setelah_putus": "sama"
+      "rute_setelah_putus": "sama",
+      "penjelasan": {
+        "jenis": "belum_terjelaskan",
+        "teks": "Dilaporkan terisolasi, tetapi ruas atau jembatan penyebabnya belum ada di data.",
+        "penyebab": []
+      }
     },
     {
       "id": "bener-meriah/syiah-utama/goneng",
@@ -3047,14 +3628,10 @@
         "via_pusat": "bener-meriah"
       },
       "setelah_putus": {
-        "terjangkau": true,
-        "km": 60.2,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
       "jika_terbatas_ikut_putus": {
-        "terjangkau": true,
-        "km": 60.2,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
       "penilaian": "jauh_dari_jalan",
       "rute_normal": [
@@ -3142,7 +3719,21 @@
         "w669011863:0",
         "w669011864:0"
       ],
-      "rute_setelah_putus": "sama"
+      "rute_setelah_putus": null,
+      "penjelasan": {
+        "jenis": "terputus_dijelaskan",
+        "teks": "Terputus karena Jembatan Rusip (Syiah Utama). Tidak ada jalan lain di data OSM. (Titik desa lebih dari 3 km dari jalan OSM; dinilai dari jalan terdekatnya.)",
+        "penyebab": [
+          {
+            "id": "ruas/bener-meriah/jembatan-rusip-syiah-utama",
+            "nama": "Jembatan Rusip (Syiah Utama)",
+            "status_laporan": "terputus",
+            "model": true,
+            "sumber": false,
+            "dasar": "model"
+          }
+        ]
+      }
     },
     {
       "id": "bener-meriah/syiah-utama/pasir-putih",
@@ -3158,14 +3749,10 @@
         "via_pusat": "bener-meriah"
       },
       "setelah_putus": {
-        "terjangkau": true,
-        "km": 64.7,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
       "jika_terbatas_ikut_putus": {
-        "terjangkau": true,
-        "km": 64.7,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
       "penilaian": "jauh_dari_jalan",
       "rute_normal": [
@@ -3253,7 +3840,21 @@
         "w669011863:0",
         "w669011864:0"
       ],
-      "rute_setelah_putus": "sama"
+      "rute_setelah_putus": null,
+      "penjelasan": {
+        "jenis": "terputus_dijelaskan",
+        "teks": "Terputus karena Jembatan Rusip (Syiah Utama). Tidak ada jalan lain di data OSM. (Titik desa lebih dari 3 km dari jalan OSM; dinilai dari jalan terdekatnya.)",
+        "penyebab": [
+          {
+            "id": "ruas/bener-meriah/jembatan-rusip-syiah-utama",
+            "nama": "Jembatan Rusip (Syiah Utama)",
+            "status_laporan": "terputus",
+            "model": true,
+            "sumber": false,
+            "dasar": "model"
+          }
+        ]
+      }
     },
     {
       "id": "bener-meriah/syiah-utama/gerpa",
@@ -3269,16 +3870,12 @@
         "via_pusat": "bener-meriah"
       },
       "setelah_putus": {
-        "terjangkau": true,
-        "km": 58.1,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
       "jika_terbatas_ikut_putus": {
-        "terjangkau": true,
-        "km": 58.1,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
-      "penilaian": "masih_terhubung_menurut_model",
+      "penilaian": "terputus_menurut_model",
       "rute_normal": [
         "w51806210:7",
         "w51806210:8",
@@ -3364,7 +3961,22 @@
         "w669011863:0",
         "w669011864:0"
       ],
-      "rute_setelah_putus": "sama"
+      "rute_setelah_putus": null,
+      "penjelasan": {
+        "jenis": "terputus_dijelaskan",
+        "teks": "Terputus karena Jembatan Rusip (Syiah Utama). Tidak ada jalan lain di data OSM.",
+        "penyebab": [
+          {
+            "id": "ruas/bener-meriah/jembatan-rusip-syiah-utama",
+            "nama": "Jembatan Rusip (Syiah Utama)",
+            "status_laporan": "terputus",
+            "model": true,
+            "sumber": false,
+            "cukup_dibuka_sendiri": true,
+            "dasar": "model"
+          }
+        ]
+      }
     },
     {
       "id": "bener-meriah/syiah-utama/geruti-jaya",
@@ -3380,14 +3992,10 @@
         "via_pusat": "bener-meriah"
       },
       "setelah_putus": {
-        "terjangkau": true,
-        "km": 62.4,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
       "jika_terbatas_ikut_putus": {
-        "terjangkau": true,
-        "km": 62.4,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
       "penilaian": "jauh_dari_jalan",
       "rute_normal": [
@@ -3475,7 +4083,21 @@
         "w669011863:0",
         "w669011864:0"
       ],
-      "rute_setelah_putus": "sama"
+      "rute_setelah_putus": null,
+      "penjelasan": {
+        "jenis": "terputus_dijelaskan",
+        "teks": "Terputus karena Jembatan Rusip (Syiah Utama). Tidak ada jalan lain di data OSM. (Titik desa lebih dari 3 km dari jalan OSM; dinilai dari jalan terdekatnya.)",
+        "penyebab": [
+          {
+            "id": "ruas/bener-meriah/jembatan-rusip-syiah-utama",
+            "nama": "Jembatan Rusip (Syiah Utama)",
+            "status_laporan": "terputus",
+            "model": true,
+            "sumber": false,
+            "dasar": "model"
+          }
+        ]
+      }
     },
     {
       "id": "bener-meriah/syiah-utama/uning",
@@ -3491,16 +4113,12 @@
         "via_pusat": "bener-meriah"
       },
       "setelah_putus": {
-        "terjangkau": true,
-        "km": 56.4,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
       "jika_terbatas_ikut_putus": {
-        "terjangkau": true,
-        "km": 56.4,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
-      "penilaian": "masih_terhubung_menurut_model",
+      "penilaian": "terputus_menurut_model",
       "rute_normal": [
         "w51806210:7",
         "w51806210:8",
@@ -3586,7 +4204,22 @@
         "w669011863:0",
         "w669011864:0"
       ],
-      "rute_setelah_putus": "sama"
+      "rute_setelah_putus": null,
+      "penjelasan": {
+        "jenis": "terputus_dijelaskan",
+        "teks": "Terputus karena Jembatan Rusip (Syiah Utama). Tidak ada jalan lain di data OSM.",
+        "penyebab": [
+          {
+            "id": "ruas/bener-meriah/jembatan-rusip-syiah-utama",
+            "nama": "Jembatan Rusip (Syiah Utama)",
+            "status_laporan": "terputus",
+            "model": true,
+            "sumber": false,
+            "cukup_dibuka_sendiri": true,
+            "dasar": "model"
+          }
+        ]
+      }
     },
     {
       "id": "bener-meriah/syiah-utama/kutelah-lane",
@@ -3602,16 +4235,12 @@
         "via_pusat": "bener-meriah"
       },
       "setelah_putus": {
-        "terjangkau": true,
-        "km": 59.6,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
       "jika_terbatas_ikut_putus": {
-        "terjangkau": true,
-        "km": 59.6,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
-      "penilaian": "masih_terhubung_menurut_model",
+      "penilaian": "terputus_menurut_model",
       "rute_normal": [
         "w51806210:7",
         "w51806210:8",
@@ -3685,7 +4314,22 @@
         "w678018571:0",
         "w667571443:0"
       ],
-      "rute_setelah_putus": "sama"
+      "rute_setelah_putus": null,
+      "penjelasan": {
+        "jenis": "terputus_dijelaskan",
+        "teks": "Terputus karena Jembatan Rusip (Syiah Utama). Tidak ada jalan lain di data OSM.",
+        "penyebab": [
+          {
+            "id": "ruas/bener-meriah/jembatan-rusip-syiah-utama",
+            "nama": "Jembatan Rusip (Syiah Utama)",
+            "status_laporan": "terputus",
+            "model": true,
+            "sumber": false,
+            "cukup_dibuka_sendiri": true,
+            "dasar": "model"
+          }
+        ]
+      }
     },
     {
       "id": "bener-meriah/syiah-utama/tempen-baru",
@@ -3701,14 +4345,10 @@
         "via_pusat": "bener-meriah"
       },
       "setelah_putus": {
-        "terjangkau": true,
-        "km": 62.6,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
       "jika_terbatas_ikut_putus": {
-        "terjangkau": true,
-        "km": 62.6,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
       "penilaian": "jauh_dari_jalan",
       "rute_normal": [
@@ -3796,7 +4436,21 @@
         "w669011863:0",
         "w669011864:0"
       ],
-      "rute_setelah_putus": "sama"
+      "rute_setelah_putus": null,
+      "penjelasan": {
+        "jenis": "terputus_dijelaskan",
+        "teks": "Terputus karena Jembatan Rusip (Syiah Utama). Tidak ada jalan lain di data OSM. (Titik desa lebih dari 3 km dari jalan OSM; dinilai dari jalan terdekatnya.)",
+        "penyebab": [
+          {
+            "id": "ruas/bener-meriah/jembatan-rusip-syiah-utama",
+            "nama": "Jembatan Rusip (Syiah Utama)",
+            "status_laporan": "terputus",
+            "model": true,
+            "sumber": false,
+            "dasar": "model"
+          }
+        ]
+      }
     },
     {
       "id": "bener-meriah/syiah-utama/payung",
@@ -3812,16 +4466,12 @@
         "via_pusat": "bener-meriah"
       },
       "setelah_putus": {
-        "terjangkau": true,
-        "km": 56.1,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
       "jika_terbatas_ikut_putus": {
-        "terjangkau": true,
-        "km": 56.1,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
-      "penilaian": "masih_terhubung_menurut_model",
+      "penilaian": "terputus_menurut_model",
       "rute_normal": [
         "w51806210:7",
         "w51806210:8",
@@ -3892,7 +4542,22 @@
         "w669012655:0",
         "w667571442:0"
       ],
-      "rute_setelah_putus": "sama"
+      "rute_setelah_putus": null,
+      "penjelasan": {
+        "jenis": "terputus_dijelaskan",
+        "teks": "Terputus karena Jembatan Rusip (Syiah Utama). Tidak ada jalan lain di data OSM.",
+        "penyebab": [
+          {
+            "id": "ruas/bener-meriah/jembatan-rusip-syiah-utama",
+            "nama": "Jembatan Rusip (Syiah Utama)",
+            "status_laporan": "terputus",
+            "model": true,
+            "sumber": false,
+            "cukup_dibuka_sendiri": true,
+            "dasar": "model"
+          }
+        ]
+      }
     },
     {
       "id": "bener-meriah/syiah-utama/rata-mulie",
@@ -3908,14 +4573,10 @@
         "via_pusat": "bener-meriah"
       },
       "setelah_putus": {
-        "terjangkau": true,
-        "km": 60,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
       "jika_terbatas_ikut_putus": {
-        "terjangkau": true,
-        "km": 60,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
       "penilaian": "jauh_dari_jalan",
       "rute_normal": [
@@ -3991,7 +4652,21 @@
         "w678018571:0",
         "w678018571:1"
       ],
-      "rute_setelah_putus": "sama"
+      "rute_setelah_putus": null,
+      "penjelasan": {
+        "jenis": "terputus_dijelaskan",
+        "teks": "Terputus karena Jembatan Rusip (Syiah Utama). Tidak ada jalan lain di data OSM. (Titik desa lebih dari 3 km dari jalan OSM; dinilai dari jalan terdekatnya.)",
+        "penyebab": [
+          {
+            "id": "ruas/bener-meriah/jembatan-rusip-syiah-utama",
+            "nama": "Jembatan Rusip (Syiah Utama)",
+            "status_laporan": "terputus",
+            "model": true,
+            "sumber": false,
+            "dasar": "model"
+          }
+        ]
+      }
     },
     {
       "id": "bener-meriah/syiah-utama/wihni-durin",
@@ -4007,16 +4682,12 @@
         "via_pusat": "bener-meriah"
       },
       "setelah_putus": {
-        "terjangkau": true,
-        "km": 44.4,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
       "jika_terbatas_ikut_putus": {
-        "terjangkau": true,
-        "km": 44.4,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
-      "penilaian": "masih_terhubung_menurut_model",
+      "penilaian": "terputus_menurut_model",
       "rute_normal": [
         "w51806210:7",
         "w51806210:8",
@@ -4086,7 +4757,22 @@
         "w677751391:0",
         "w669014207:0"
       ],
-      "rute_setelah_putus": "sama"
+      "rute_setelah_putus": null,
+      "penjelasan": {
+        "jenis": "terputus_dijelaskan",
+        "teks": "Terputus karena Jembatan Rusip (Syiah Utama). Tidak ada jalan lain di data OSM.",
+        "penyebab": [
+          {
+            "id": "ruas/bener-meriah/jembatan-rusip-syiah-utama",
+            "nama": "Jembatan Rusip (Syiah Utama)",
+            "status_laporan": "terputus",
+            "model": true,
+            "sumber": false,
+            "cukup_dibuka_sendiri": true,
+            "dasar": "model"
+          }
+        ]
+      }
     },
     {
       "id": "bener-meriah/syiah-utama/blang-panu",
@@ -4102,14 +4788,10 @@
         "via_pusat": "bener-meriah"
       },
       "setelah_putus": {
-        "terjangkau": true,
-        "km": 56.8,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
       "jika_terbatas_ikut_putus": {
-        "terjangkau": true,
-        "km": 56.8,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
       "penilaian": "jauh_dari_jalan",
       "rute_normal": [
@@ -4179,7 +4861,21 @@
         "w669011870:2",
         "w669011870:3"
       ],
-      "rute_setelah_putus": "sama"
+      "rute_setelah_putus": null,
+      "penjelasan": {
+        "jenis": "terputus_dijelaskan",
+        "teks": "Terputus karena Jembatan Rusip (Syiah Utama). Tidak ada jalan lain di data OSM. (Titik desa lebih dari 3 km dari jalan OSM; dinilai dari jalan terdekatnya.)",
+        "penyebab": [
+          {
+            "id": "ruas/bener-meriah/jembatan-rusip-syiah-utama",
+            "nama": "Jembatan Rusip (Syiah Utama)",
+            "status_laporan": "terputus",
+            "model": true,
+            "sumber": false,
+            "dasar": "model"
+          }
+        ]
+      }
     },
     {
       "id": "bener-meriah/syiah-utama/kerlang",
@@ -4195,16 +4891,12 @@
         "via_pusat": "bener-meriah"
       },
       "setelah_putus": {
-        "terjangkau": true,
-        "km": 56.7,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
       "jika_terbatas_ikut_putus": {
-        "terjangkau": true,
-        "km": 56.7,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
-      "penilaian": "masih_terhubung_menurut_model",
+      "penilaian": "terputus_menurut_model",
       "rute_normal": [
         "w51806210:7",
         "w51806210:8",
@@ -4290,7 +4982,22 @@
         "w669011863:0",
         "w669011864:0"
       ],
-      "rute_setelah_putus": "sama"
+      "rute_setelah_putus": null,
+      "penjelasan": {
+        "jenis": "terputus_dijelaskan",
+        "teks": "Terputus karena Jembatan Rusip (Syiah Utama). Tidak ada jalan lain di data OSM.",
+        "penyebab": [
+          {
+            "id": "ruas/bener-meriah/jembatan-rusip-syiah-utama",
+            "nama": "Jembatan Rusip (Syiah Utama)",
+            "status_laporan": "terputus",
+            "model": true,
+            "sumber": false,
+            "cukup_dibuka_sendiri": true,
+            "dasar": "model"
+          }
+        ]
+      }
     },
     {
       "id": "bener-meriah/syiah-utama/rusip",
@@ -4378,14 +5085,19 @@
         "w669015014:0",
         "w669015014:1"
       ],
-      "rute_setelah_putus": "sama"
+      "rute_setelah_putus": "sama",
+      "penjelasan": {
+        "jenis": "belum_terjelaskan",
+        "teks": "Dilaporkan terisolasi, tetapi ruas atau jembatan penyebabnya belum ada di data.",
+        "penyebab": []
+      }
     },
     {
       "id": "bener-meriah/timang-gajah/pantan-pediangan",
       "nama": "Pantan Pediangan",
       "kabupaten": "Bener Meriah",
       "kecamatan": "Timang Gajah",
-      "status_laporan": "terputus",
+      "status_laporan": "pulih",
       "titik_dari": "permukiman OSM 13352348779",
       "jarak_ke_jalan_m": 24,
       "normal": {
@@ -4530,14 +5242,36 @@
         "w1462251341:0",
         "w1150350784:0"
       ],
-      "rute_setelah_putus": "sama"
+      "rute_setelah_putus": "sama",
+      "penjelasan": {
+        "jenis": "sudah_pulih",
+        "teks": "Akses dilaporkan sudah pulih.",
+        "penyebab": [
+          {
+            "id": "ruas/bener-meriah/jalan-rembune-pantan-pediangan",
+            "nama": "Jalan Rembune–Pantan Pediangan",
+            "status_laporan": "pulih",
+            "model": false,
+            "sumber": true,
+            "dasar": "sumber"
+          },
+          {
+            "id": "ruas/bener-meriah/jalan-pantan-pediangan-batu-lepes",
+            "nama": "Jalan Pantan Pediangan–Batu Lepes",
+            "status_laporan": "pulih",
+            "model": false,
+            "sumber": true,
+            "dasar": "sumber"
+          }
+        ]
+      }
     },
     {
       "id": "bener-meriah/timang-gajah/rembune",
       "nama": "Rembune",
       "kabupaten": "Bener Meriah",
       "kecamatan": "Timang Gajah",
-      "status_laporan": "terputus",
+      "status_laporan": "pulih",
       "titik_dari": "permukiman OSM 13352348784",
       "jarak_ke_jalan_m": 5,
       "normal": {
@@ -4672,7 +5406,21 @@
         "w235399396:8",
         "w235399396:9"
       ],
-      "rute_setelah_putus": "sama"
+      "rute_setelah_putus": "sama",
+      "penjelasan": {
+        "jenis": "sudah_pulih",
+        "teks": "Akses dilaporkan sudah pulih.",
+        "penyebab": [
+          {
+            "id": "ruas/bener-meriah/jalan-rembune-pantan-pediangan",
+            "nama": "Jalan Rembune–Pantan Pediangan",
+            "status_laporan": "pulih",
+            "model": false,
+            "sumber": true,
+            "dasar": "sumber"
+          }
+        ]
+      }
     },
     {
       "id": "bener-meriah/mesidah/perumpaken-benjadi",
@@ -4840,7 +5588,21 @@
         "w669015646:13",
         "w669211058:0"
       ],
-      "rute_setelah_putus": "sama"
+      "rute_setelah_putus": "sama",
+      "penjelasan": {
+        "jenis": "sumber_tidak_cocok_model",
+        "teks": "Menurut sumber, terisolasi karena Jembatan penghubung Simpur–Perumpaken Benjadi–Hakim Peteri Pintu. Model masih menemukan jalan lain: cek apakah jalan itu benar ada dan bisa dilalui, atau ada titik putus lain.",
+        "penyebab": [
+          {
+            "id": "ruas/bener-meriah/jembatan-penghubung-mesidah",
+            "nama": "Jembatan penghubung Simpur–Perumpaken Benjadi–Hakim Peteri Pintu",
+            "status_laporan": "terputus",
+            "model": false,
+            "sumber": true,
+            "dasar": "sumber"
+          }
+        ]
+      }
     },
     {
       "id": "bener-meriah/mesidah/simpur",
@@ -4856,16 +5618,12 @@
         "via_pusat": "bener-meriah"
       },
       "setelah_putus": {
-        "terjangkau": true,
-        "km": 40.1,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
       "jika_terbatas_ikut_putus": {
-        "terjangkau": true,
-        "km": 40.1,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
-      "penilaian": "masih_terhubung_menurut_model",
+      "penilaian": "terputus_menurut_model",
       "rute_normal": [
         "w51806210:7",
         "w51806210:8",
@@ -5014,7 +5772,22 @@
         "w669220708:1",
         "w1413247250:0"
       ],
-      "rute_setelah_putus": "sama"
+      "rute_setelah_putus": null,
+      "penjelasan": {
+        "jenis": "terputus_dijelaskan",
+        "teks": "Terputus karena Jembatan penghubung Simpur–Perumpaken Benjadi–Hakim Peteri Pintu. Tidak ada jalan lain di data OSM.",
+        "penyebab": [
+          {
+            "id": "ruas/bener-meriah/jembatan-penghubung-mesidah",
+            "nama": "Jembatan penghubung Simpur–Perumpaken Benjadi–Hakim Peteri Pintu",
+            "status_laporan": "terputus",
+            "model": true,
+            "sumber": true,
+            "cukup_dibuka_sendiri": true,
+            "dasar": "model dan sumber"
+          }
+        ]
+      }
     },
     {
       "id": "bener-meriah/mesidah/hakim-peteri-pintu",
@@ -5030,16 +5803,12 @@
         "via_pusat": "bener-meriah"
       },
       "setelah_putus": {
-        "terjangkau": true,
-        "km": 42.1,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
       "jika_terbatas_ikut_putus": {
-        "terjangkau": true,
-        "km": 42.1,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
-      "penilaian": "masih_terhubung_menurut_model",
+      "penilaian": "terputus_menurut_model",
       "rute_normal": [
         "w51806210:7",
         "w51806210:8",
@@ -5188,14 +5957,29 @@
         "w1460820031:0",
         "w1460820032:0"
       ],
-      "rute_setelah_putus": "sama"
+      "rute_setelah_putus": null,
+      "penjelasan": {
+        "jenis": "terputus_dijelaskan",
+        "teks": "Terputus karena Jembatan penghubung Simpur–Perumpaken Benjadi–Hakim Peteri Pintu. Tidak ada jalan lain di data OSM.",
+        "penyebab": [
+          {
+            "id": "ruas/bener-meriah/jembatan-penghubung-mesidah",
+            "nama": "Jembatan penghubung Simpur–Perumpaken Benjadi–Hakim Peteri Pintu",
+            "status_laporan": "terputus",
+            "model": true,
+            "sumber": true,
+            "cukup_dibuka_sendiri": true,
+            "dasar": "model dan sumber"
+          }
+        ]
+      }
     },
     {
       "id": "gayo-lues/putri-betung/gumpang-pekan",
       "nama": "Gumpang Pekan",
       "kabupaten": "Gayo Lues",
       "kecamatan": "Putri Betung",
-      "status_laporan": "belum_diketahui",
+      "status_laporan": "pulih",
       "titik_dari": "permukiman OSM 13352611472",
       "jarak_ke_jalan_m": 64,
       "normal": {
@@ -5576,10 +6360,70 @@
         "w566522239:0",
         "w679276949:0",
         "w566522244:10"
-      ]
+      ],
+      "penjelasan": {
+        "jenis": "sudah_pulih",
+        "teks": "Akses dilaporkan sudah pulih.",
+        "penyebab": [
+          {
+            "id": "ruas/gayo-lues/jalan-nasional-blangkejeren-kutacane-dusun-jabo-gumpang-lempuh",
+            "nama": "Jalan nasional Blangkejeren–Kutacane (Dusun Jabo, Gumpang Lempuh)",
+            "status_laporan": "terputus",
+            "model": true,
+            "sumber": false,
+            "dasar": "model"
+          }
+        ]
+      }
     }
   ],
   "potongan": [
+    {
+      "id": "ruas/bener-meriah/jembatan-rusip-syiah-utama",
+      "nama": "Jembatan Rusip (Syiah Utama)",
+      "jenis": "jembatan",
+      "status_laporan": "terputus",
+      "dipotong": true,
+      "cara": "manual",
+      "keyakinan": "tinggi",
+      "ruas_osm": [
+        "w669015014:1",
+        "w669014206:0"
+      ],
+      "catatan": "Kompas 8 Des, Tribun Gayo 6 Des: badan jalan di ujung Jembatan Rusip amblas, akses ke pusat Kec. Syiah Utama putus total. Jembatan OSM 81 m (way 669014206), 460 m dari permukiman Rusip, dan ruas jalan sebelum jembatan.",
+      "dipakai_di_skenario_utama": true,
+      "desa_pulih_bila_dibuka": [
+        "bener-meriah/syiah-utama/gerpa",
+        "bener-meriah/syiah-utama/uning",
+        "bener-meriah/syiah-utama/kutelah-lane",
+        "bener-meriah/syiah-utama/payung",
+        "bener-meriah/syiah-utama/wihni-durin",
+        "bener-meriah/syiah-utama/kerlang"
+      ]
+    },
+    {
+      "id": "ruas/bener-meriah/jembatan-penghubung-mesidah",
+      "nama": "Jembatan penghubung Simpur–Perumpaken Benjadi–Hakim Peteri Pintu",
+      "jenis": "jembatan",
+      "status_laporan": "terputus",
+      "dipotong": true,
+      "cara": "manual (lokasi dugaan)",
+      "keyakinan": "sedang",
+      "ruas_osm": [
+        "w669211065:0"
+      ],
+      "catatan": "Beritamerdeka 7 Des: jembatan penghubung Simpur, Perumpakan Benjadi, Hakim Putri Pintu ambruk. Jembatan OSM 26 m (way 669211065) adalah jembatan terakhir di jalur bersama ketiga desa dari Simpang Tiga Redelong.",
+      "desa_terdampak": [
+        "bener-meriah/mesidah/simpur",
+        "bener-meriah/mesidah/perumpaken-benjadi",
+        "bener-meriah/mesidah/hakim-peteri-pintu"
+      ],
+      "dipakai_di_skenario_utama": true,
+      "desa_pulih_bila_dibuka": [
+        "bener-meriah/mesidah/simpur",
+        "bener-meriah/mesidah/hakim-peteri-pintu"
+      ]
+    },
     {
       "id": "ruas/aceh-tengah/jalan-mendale-bintang-gegarang",
       "nama": "Jalan Mendale–Bintang (Gegarang)",
@@ -5695,9 +6539,9 @@
       "cara": "jalan terdekat",
       "keyakinan": "rendah",
       "ruas_osm": [
-        "w679266316:0"
+        "w667726253:0"
       ],
-      "jarak_cocok_m": 107,
+      "jarak_cocok_m": 6,
       "dipakai_di_skenario_utama": false,
       "desa_pulih_bila_dibuka": []
     },
@@ -5804,398 +6648,139 @@
       "jarak_cocok_m": 0,
       "dipakai_di_skenario_utama": false,
       "desa_pulih_bila_dibuka": []
+    },
+    {
+      "id": "ruas/aceh-tengah/jembatan-bailey-dusun-ayun-bergang",
+      "nama": "Jembatan Bailey Dusun Ayun (Bergang)",
+      "jenis": "jembatan",
+      "status_laporan": "terputus",
+      "dipotong": true,
+      "cara": "manual (lokasi dugaan)",
+      "keyakinan": "sedang",
+      "ruas_osm": [
+        "w667278086:0"
+      ],
+      "catatan": "Acehnow 9 Des: Jembatan Bailey Dusun Ayun (Desa Bergang) satu-satunya akses Bergang, Karang Ampar, Pantan Reduk. Dipilih jembatan OSM 59 m (way 667278086), jembatan terpanjang di jalur yang dipakai bersama ketiga desa dari Takengon; lokasi tepat belum dicek.",
+      "desa_terdampak": [
+        "aceh-tengah/ketol/bergang",
+        "aceh-tengah/ketol/karang-ampar",
+        "aceh-tengah/ketol/pantan-reduk",
+        "aceh-tengah/ketol/bintang-pepara"
+      ],
+      "dipakai_di_skenario_utama": true,
+      "desa_pulih_bila_dibuka": []
+    },
+    {
+      "id": "ruas/aceh-tengah/jembatan-bah-tanggul",
+      "nama": "Jembatan Bah (tanggul dan badan jalan jebol)",
+      "jenis": "jembatan",
+      "status_laporan": "terputus",
+      "dipotong": true,
+      "cara": "manual (lokasi dugaan)",
+      "keyakinan": "sedang",
+      "ruas_osm": [
+        "w458232180:3",
+        "w559623626:0"
+      ],
+      "catatan": "Waspada 8 Des: tanggul di sekitar Jembatan Bah jebol, badan jalan ±100 m putus. Jembatan OSM 44 m (way 559623626) dan ruas sesudahnya adalah satu-satunya jalan ke Bah dan Serempah di OSM.",
+      "desa_terdampak": [
+        "aceh-tengah/ketol/bah",
+        "aceh-tengah/ketol/serempah"
+      ],
+      "dipakai_di_skenario_utama": true,
+      "desa_pulih_bila_dibuka": []
+    },
+    {
+      "id": "ruas/aceh-tengah/jembatan-arul-pertik",
+      "nama": "Jembatan Arul Pertik",
+      "jenis": "jembatan",
+      "status_laporan": "terputus",
+      "dipotong": false,
+      "cara": "manual",
+      "keyakinan": "rendah",
+      "alasan": "Jembatan/jalan ini belum ada di OpenStreetMap; penyebab dicatat dari sumber",
+      "catatan": "Waspada/masakini 9 Des: Jembatan Arul Pertik hanyut. Arul Pertik tidak ada di OSM dan tidak ada jembatan OSM di jalan menuju Mekar Maju.",
+      "tanpa_osm": true,
+      "desa_terdampak": [
+        "aceh-tengah/rusip-antara/arul-pertik",
+        "aceh-tengah/rusip-antara/mekar-maju"
+      ],
+      "dipakai_di_skenario_utama": false,
+      "desa_pulih_bila_dibuka": []
+    },
+    {
+      "id": "ruas/bener-meriah/jalan-rembune-pantan-pediangan",
+      "nama": "Jalan Rembune–Pantan Pediangan",
+      "jenis": "ruas_jalan",
+      "status_laporan": "pulih",
+      "dipotong": true,
+      "cara": "jalan terdekat",
+      "keyakinan": "rendah",
+      "ruas_osm": [
+        "w268826417:6"
+      ],
+      "jarak_cocok_m": 26,
+      "desa_terdampak": [
+        "bener-meriah/timang-gajah/rembune",
+        "bener-meriah/timang-gajah/pantan-pediangan"
+      ],
+      "dipakai_di_skenario_utama": false,
+      "desa_pulih_bila_dibuka": []
+    },
+    {
+      "id": "ruas/bener-meriah/jalan-pantan-pediangan-batu-lepes",
+      "nama": "Jalan Pantan Pediangan–Batu Lepes",
+      "jenis": "ruas_jalan",
+      "status_laporan": "pulih",
+      "dipotong": true,
+      "cara": "jalan terdekat",
+      "keyakinan": "rendah",
+      "ruas_osm": [
+        "w268826417:6"
+      ],
+      "jarak_cocok_m": 461,
+      "desa_terdampak": [
+        "bener-meriah/timang-gajah/pantan-pediangan"
+      ],
+      "dipakai_di_skenario_utama": false,
+      "desa_pulih_bila_dibuka": []
     }
   ],
   "ruas_kritis": [
     {
-      "ruas": "w1306101717:0",
+      "ruas": "w228560116:2",
       "nama_jalan_osm": null,
       "kelas": "tertiary",
-      "jembatan": false,
-      "dilalui_desa": 14,
-      "desa_terputus_bila_putus": [
-        "bener-meriah/syiah-utama/tembolon",
-        "bener-meriah/syiah-utama/goneng",
-        "bener-meriah/syiah-utama/pasir-putih",
-        "bener-meriah/syiah-utama/gerpa",
-        "bener-meriah/syiah-utama/geruti-jaya",
-        "bener-meriah/syiah-utama/uning",
-        "bener-meriah/syiah-utama/kutelah-lane",
-        "bener-meriah/syiah-utama/tempen-baru",
-        "bener-meriah/syiah-utama/payung",
-        "bener-meriah/syiah-utama/rata-mulie",
-        "bener-meriah/syiah-utama/wihni-durin",
-        "bener-meriah/syiah-utama/blang-panu",
-        "bener-meriah/syiah-utama/kerlang",
-        "bener-meriah/syiah-utama/rusip"
-      ]
-    },
-    {
-      "ruas": "w669015014:0",
-      "nama_jalan_osm": null,
-      "kelas": "tertiary",
-      "jembatan": false,
-      "dilalui_desa": 14,
-      "desa_terputus_bila_putus": [
-        "bener-meriah/syiah-utama/goneng",
-        "bener-meriah/syiah-utama/pasir-putih",
-        "bener-meriah/syiah-utama/gerpa",
-        "bener-meriah/syiah-utama/geruti-jaya",
-        "bener-meriah/syiah-utama/uning",
-        "bener-meriah/syiah-utama/kutelah-lane",
-        "bener-meriah/syiah-utama/tempen-baru",
-        "bener-meriah/syiah-utama/payung",
-        "bener-meriah/syiah-utama/rata-mulie",
-        "bener-meriah/syiah-utama/wihni-durin",
-        "bener-meriah/syiah-utama/blang-panu",
-        "bener-meriah/syiah-utama/kerlang",
-        "bener-meriah/syiah-utama/rusip"
-      ]
-    },
-    {
-      "ruas": "w669015014:1",
-      "nama_jalan_osm": null,
-      "kelas": "tertiary",
-      "jembatan": false,
-      "dilalui_desa": 13,
-      "desa_terputus_bila_putus": [
-        "bener-meriah/syiah-utama/goneng",
-        "bener-meriah/syiah-utama/pasir-putih",
-        "bener-meriah/syiah-utama/gerpa",
-        "bener-meriah/syiah-utama/geruti-jaya",
-        "bener-meriah/syiah-utama/uning",
-        "bener-meriah/syiah-utama/kutelah-lane",
-        "bener-meriah/syiah-utama/tempen-baru",
-        "bener-meriah/syiah-utama/payung",
-        "bener-meriah/syiah-utama/rata-mulie",
-        "bener-meriah/syiah-utama/wihni-durin",
-        "bener-meriah/syiah-utama/blang-panu",
-        "bener-meriah/syiah-utama/kerlang"
-      ]
-    },
-    {
-      "ruas": "w669014206:0",
-      "nama_jalan_osm": null,
-      "kelas": "tertiary",
-      "jembatan": true,
-      "dilalui_desa": 12,
-      "desa_terputus_bila_putus": [
-        "bener-meriah/syiah-utama/goneng",
-        "bener-meriah/syiah-utama/pasir-putih",
-        "bener-meriah/syiah-utama/gerpa",
-        "bener-meriah/syiah-utama/geruti-jaya",
-        "bener-meriah/syiah-utama/uning",
-        "bener-meriah/syiah-utama/kutelah-lane",
-        "bener-meriah/syiah-utama/tempen-baru",
-        "bener-meriah/syiah-utama/payung",
-        "bener-meriah/syiah-utama/rata-mulie",
-        "bener-meriah/syiah-utama/wihni-durin",
-        "bener-meriah/syiah-utama/blang-panu",
-        "bener-meriah/syiah-utama/kerlang"
-      ]
-    },
-    {
-      "ruas": "w669011870:0",
-      "nama_jalan_osm": null,
-      "kelas": "tertiary",
-      "jembatan": false,
-      "dilalui_desa": 12,
-      "desa_terputus_bila_putus": [
-        "bener-meriah/syiah-utama/goneng",
-        "bener-meriah/syiah-utama/pasir-putih",
-        "bener-meriah/syiah-utama/gerpa",
-        "bener-meriah/syiah-utama/geruti-jaya",
-        "bener-meriah/syiah-utama/uning",
-        "bener-meriah/syiah-utama/kutelah-lane",
-        "bener-meriah/syiah-utama/tempen-baru",
-        "bener-meriah/syiah-utama/payung",
-        "bener-meriah/syiah-utama/rata-mulie",
-        "bener-meriah/syiah-utama/wihni-durin",
-        "bener-meriah/syiah-utama/blang-panu",
-        "bener-meriah/syiah-utama/kerlang"
-      ]
-    },
-    {
-      "ruas": "w669011870:1",
-      "nama_jalan_osm": null,
-      "kelas": "tertiary",
-      "jembatan": false,
-      "dilalui_desa": 12,
-      "desa_terputus_bila_putus": [
-        "bener-meriah/syiah-utama/goneng",
-        "bener-meriah/syiah-utama/pasir-putih",
-        "bener-meriah/syiah-utama/gerpa",
-        "bener-meriah/syiah-utama/geruti-jaya",
-        "bener-meriah/syiah-utama/uning",
-        "bener-meriah/syiah-utama/kutelah-lane",
-        "bener-meriah/syiah-utama/tempen-baru",
-        "bener-meriah/syiah-utama/payung",
-        "bener-meriah/syiah-utama/rata-mulie",
-        "bener-meriah/syiah-utama/wihni-durin",
-        "bener-meriah/syiah-utama/blang-panu",
-        "bener-meriah/syiah-utama/kerlang"
-      ]
-    },
-    {
-      "ruas": "w669011870:2",
-      "nama_jalan_osm": null,
-      "kelas": "tertiary",
-      "jembatan": false,
-      "dilalui_desa": 12,
-      "desa_terputus_bila_putus": [
-        "bener-meriah/syiah-utama/goneng",
-        "bener-meriah/syiah-utama/pasir-putih",
-        "bener-meriah/syiah-utama/gerpa",
-        "bener-meriah/syiah-utama/geruti-jaya",
-        "bener-meriah/syiah-utama/uning",
-        "bener-meriah/syiah-utama/kutelah-lane",
-        "bener-meriah/syiah-utama/tempen-baru",
-        "bener-meriah/syiah-utama/payung",
-        "bener-meriah/syiah-utama/rata-mulie",
-        "bener-meriah/syiah-utama/wihni-durin",
-        "bener-meriah/syiah-utama/blang-panu",
-        "bener-meriah/syiah-utama/kerlang"
-      ]
-    },
-    {
-      "ruas": "w669011870:3",
-      "nama_jalan_osm": null,
-      "kelas": "tertiary",
-      "jembatan": false,
-      "dilalui_desa": 11,
-      "desa_terputus_bila_putus": [
-        "bener-meriah/syiah-utama/goneng",
-        "bener-meriah/syiah-utama/pasir-putih",
-        "bener-meriah/syiah-utama/gerpa",
-        "bener-meriah/syiah-utama/geruti-jaya",
-        "bener-meriah/syiah-utama/uning",
-        "bener-meriah/syiah-utama/kutelah-lane",
-        "bener-meriah/syiah-utama/tempen-baru",
-        "bener-meriah/syiah-utama/payung",
-        "bener-meriah/syiah-utama/rata-mulie",
-        "bener-meriah/syiah-utama/blang-panu",
-        "bener-meriah/syiah-utama/kerlang"
-      ]
-    },
-    {
-      "ruas": "w1147923973:0",
-      "nama_jalan_osm": null,
-      "kelas": "tertiary",
-      "jembatan": false,
-      "dilalui_desa": 7,
-      "desa_terputus_bila_putus": [
-        "bener-meriah/syiah-utama/goneng",
-        "bener-meriah/syiah-utama/pasir-putih",
-        "bener-meriah/syiah-utama/gerpa",
-        "bener-meriah/syiah-utama/geruti-jaya",
-        "bener-meriah/syiah-utama/uning",
-        "bener-meriah/syiah-utama/tempen-baru",
-        "bener-meriah/syiah-utama/kerlang"
-      ]
-    },
-    {
-      "ruas": "w1147923973:1",
-      "nama_jalan_osm": null,
-      "kelas": "tertiary",
-      "jembatan": false,
-      "dilalui_desa": 7,
-      "desa_terputus_bila_putus": [
-        "bener-meriah/syiah-utama/goneng",
-        "bener-meriah/syiah-utama/pasir-putih",
-        "bener-meriah/syiah-utama/gerpa",
-        "bener-meriah/syiah-utama/geruti-jaya",
-        "bener-meriah/syiah-utama/uning",
-        "bener-meriah/syiah-utama/tempen-baru",
-        "bener-meriah/syiah-utama/kerlang"
-      ]
-    },
-    {
-      "ruas": "w1147923973:3",
-      "nama_jalan_osm": null,
-      "kelas": "tertiary",
-      "jembatan": false,
-      "dilalui_desa": 7,
-      "desa_terputus_bila_putus": [
-        "bener-meriah/syiah-utama/goneng",
-        "bener-meriah/syiah-utama/pasir-putih",
-        "bener-meriah/syiah-utama/gerpa",
-        "bener-meriah/syiah-utama/geruti-jaya",
-        "bener-meriah/syiah-utama/uning",
-        "bener-meriah/syiah-utama/tempen-baru",
-        "bener-meriah/syiah-utama/kerlang"
-      ]
-    },
-    {
-      "ruas": "w1460812743:0",
-      "nama_jalan_osm": null,
-      "kelas": "unclassified",
-      "jembatan": false,
-      "dilalui_desa": 7,
-      "desa_terputus_bila_putus": [
-        "bener-meriah/syiah-utama/goneng",
-        "bener-meriah/syiah-utama/pasir-putih",
-        "bener-meriah/syiah-utama/gerpa",
-        "bener-meriah/syiah-utama/geruti-jaya",
-        "bener-meriah/syiah-utama/uning",
-        "bener-meriah/syiah-utama/tempen-baru",
-        "bener-meriah/syiah-utama/kerlang"
-      ]
-    },
-    {
-      "ruas": "w1460812743:1",
-      "nama_jalan_osm": null,
-      "kelas": "unclassified",
-      "jembatan": false,
-      "dilalui_desa": 7,
-      "desa_terputus_bila_putus": [
-        "bener-meriah/syiah-utama/goneng",
-        "bener-meriah/syiah-utama/pasir-putih",
-        "bener-meriah/syiah-utama/gerpa",
-        "bener-meriah/syiah-utama/geruti-jaya",
-        "bener-meriah/syiah-utama/uning",
-        "bener-meriah/syiah-utama/tempen-baru",
-        "bener-meriah/syiah-utama/kerlang"
-      ]
-    },
-    {
-      "ruas": "w1460812743:3",
-      "nama_jalan_osm": null,
-      "kelas": "unclassified",
-      "jembatan": false,
-      "dilalui_desa": 7,
-      "desa_terputus_bila_putus": [
-        "bener-meriah/syiah-utama/goneng",
-        "bener-meriah/syiah-utama/pasir-putih",
-        "bener-meriah/syiah-utama/gerpa",
-        "bener-meriah/syiah-utama/geruti-jaya",
-        "bener-meriah/syiah-utama/uning",
-        "bener-meriah/syiah-utama/tempen-baru",
-        "bener-meriah/syiah-utama/kerlang"
-      ]
-    },
-    {
-      "ruas": "w1460812743:4",
-      "nama_jalan_osm": null,
-      "kelas": "unclassified",
-      "jembatan": false,
-      "dilalui_desa": 7,
-      "desa_terputus_bila_putus": [
-        "bener-meriah/syiah-utama/goneng",
-        "bener-meriah/syiah-utama/pasir-putih",
-        "bener-meriah/syiah-utama/gerpa",
-        "bener-meriah/syiah-utama/geruti-jaya",
-        "bener-meriah/syiah-utama/uning",
-        "bener-meriah/syiah-utama/tempen-baru",
-        "bener-meriah/syiah-utama/kerlang"
-      ]
-    },
-    {
-      "ruas": "w1460812743:5",
-      "nama_jalan_osm": null,
-      "kelas": "unclassified",
-      "jembatan": false,
-      "dilalui_desa": 7,
-      "desa_terputus_bila_putus": [
-        "bener-meriah/syiah-utama/goneng",
-        "bener-meriah/syiah-utama/pasir-putih",
-        "bener-meriah/syiah-utama/gerpa",
-        "bener-meriah/syiah-utama/geruti-jaya",
-        "bener-meriah/syiah-utama/uning",
-        "bener-meriah/syiah-utama/tempen-baru",
-        "bener-meriah/syiah-utama/kerlang"
-      ]
-    },
-    {
-      "ruas": "w669011867:0",
-      "nama_jalan_osm": null,
-      "kelas": "track",
-      "jembatan": false,
-      "dilalui_desa": 7,
-      "desa_terputus_bila_putus": [
-        "bener-meriah/syiah-utama/goneng",
-        "bener-meriah/syiah-utama/pasir-putih",
-        "bener-meriah/syiah-utama/gerpa",
-        "bener-meriah/syiah-utama/geruti-jaya",
-        "bener-meriah/syiah-utama/uning",
-        "bener-meriah/syiah-utama/tempen-baru",
-        "bener-meriah/syiah-utama/kerlang"
-      ]
-    },
-    {
-      "ruas": "w669011863:0",
-      "nama_jalan_osm": null,
-      "kelas": "track",
-      "jembatan": true,
-      "dilalui_desa": 7,
-      "desa_terputus_bila_putus": [
-        "bener-meriah/syiah-utama/goneng",
-        "bener-meriah/syiah-utama/pasir-putih",
-        "bener-meriah/syiah-utama/gerpa",
-        "bener-meriah/syiah-utama/geruti-jaya",
-        "bener-meriah/syiah-utama/uning",
-        "bener-meriah/syiah-utama/tempen-baru",
-        "bener-meriah/syiah-utama/kerlang"
-      ]
-    },
-    {
-      "ruas": "w669011864:0",
-      "nama_jalan_osm": null,
-      "kelas": "track",
-      "jembatan": false,
-      "dilalui_desa": 7,
-      "desa_terputus_bila_putus": [
-        "bener-meriah/syiah-utama/pasir-putih",
-        "bener-meriah/syiah-utama/gerpa",
-        "bener-meriah/syiah-utama/geruti-jaya",
-        "bener-meriah/syiah-utama/kerlang"
-      ]
-    },
-    {
-      "ruas": "w669012652:0",
-      "nama_jalan_osm": null,
-      "kelas": "track",
       "jembatan": false,
       "dilalui_desa": 3,
       "desa_terputus_bila_putus": [
-        "bener-meriah/syiah-utama/kutelah-lane",
-        "bener-meriah/syiah-utama/payung",
-        "bener-meriah/syiah-utama/rata-mulie"
+        "aceh-tengah/ketol/bergang",
+        "aceh-tengah/ketol/karang-ampar",
+        "aceh-tengah/ketol/bintang-pepara"
       ]
     },
     {
-      "ruas": "w669012655:0",
+      "ruas": "w228560118:0",
       "nama_jalan_osm": null,
-      "kelas": "track",
+      "kelas": "residential",
       "jembatan": true,
       "dilalui_desa": 3,
       "desa_terputus_bila_putus": [
-        "bener-meriah/syiah-utama/kutelah-lane",
-        "bener-meriah/syiah-utama/payung",
-        "bener-meriah/syiah-utama/rata-mulie"
+        "aceh-tengah/ketol/bergang",
+        "aceh-tengah/ketol/karang-ampar",
+        "aceh-tengah/ketol/bintang-pepara"
       ]
     },
     {
-      "ruas": "w667571442:0",
-      "nama_jalan_osm": null,
-      "kelas": "track",
-      "jembatan": false,
-      "dilalui_desa": 3,
-      "desa_terputus_bila_putus": [
-        "bener-meriah/syiah-utama/kutelah-lane",
-        "bener-meriah/syiah-utama/payung",
-        "bener-meriah/syiah-utama/rata-mulie"
-      ]
-    },
-    {
-      "ruas": "w669211058:0",
+      "ruas": "w228560115:0",
       "nama_jalan_osm": null,
       "kelas": "tertiary",
       "jembatan": false,
       "dilalui_desa": 3,
       "desa_terputus_bila_putus": [
-        "bener-meriah/mesidah/perumpaken-benjadi",
-        "bener-meriah/mesidah/simpur",
-        "bener-meriah/mesidah/hakim-peteri-pintu"
+        "aceh-tengah/ketol/bergang",
+        "aceh-tengah/ketol/karang-ampar",
+        "aceh-tengah/ketol/bintang-pepara"
       ]
     },
     {
@@ -6207,6 +6792,94 @@
       "desa_terputus_bila_putus": [
         "aceh-tengah/bintang/atu-payung",
         "aceh-tengah/bintang/serule"
+      ]
+    },
+    {
+      "ruas": "w228567320:0",
+      "nama_jalan_osm": null,
+      "kelas": "residential",
+      "jembatan": false,
+      "dilalui_desa": 2,
+      "desa_terputus_bila_putus": [
+        "aceh-tengah/ketol/bergang",
+        "aceh-tengah/ketol/karang-ampar"
+      ]
+    },
+    {
+      "ruas": "w229066502:0",
+      "nama_jalan_osm": null,
+      "kelas": "unclassified",
+      "jembatan": false,
+      "dilalui_desa": 2,
+      "desa_terputus_bila_putus": [
+        "aceh-tengah/ketol/bergang",
+        "aceh-tengah/ketol/karang-ampar"
+      ]
+    },
+    {
+      "ruas": "w229329409:0",
+      "nama_jalan_osm": null,
+      "kelas": "unclassified",
+      "jembatan": false,
+      "dilalui_desa": 2,
+      "desa_terputus_bila_putus": [
+        "aceh-tengah/ketol/bergang",
+        "aceh-tengah/ketol/karang-ampar"
+      ]
+    },
+    {
+      "ruas": "w229334099:4",
+      "nama_jalan_osm": null,
+      "kelas": "tertiary",
+      "jembatan": false,
+      "dilalui_desa": 2,
+      "desa_terputus_bila_putus": [
+        "aceh-tengah/ketol/bergang",
+        "aceh-tengah/ketol/karang-ampar"
+      ]
+    },
+    {
+      "ruas": "w230989425:0",
+      "nama_jalan_osm": null,
+      "kelas": "tertiary",
+      "jembatan": true,
+      "dilalui_desa": 2,
+      "desa_terputus_bila_putus": [
+        "aceh-tengah/ketol/bergang",
+        "aceh-tengah/ketol/karang-ampar"
+      ]
+    },
+    {
+      "ruas": "w230989423:0",
+      "nama_jalan_osm": null,
+      "kelas": "tertiary",
+      "jembatan": false,
+      "dilalui_desa": 2,
+      "desa_terputus_bila_putus": [
+        "aceh-tengah/ketol/bergang",
+        "aceh-tengah/ketol/karang-ampar"
+      ]
+    },
+    {
+      "ruas": "w230989423:1",
+      "nama_jalan_osm": null,
+      "kelas": "tertiary",
+      "jembatan": false,
+      "dilalui_desa": 2,
+      "desa_terputus_bila_putus": [
+        "aceh-tengah/ketol/bergang",
+        "aceh-tengah/ketol/karang-ampar"
+      ]
+    },
+    {
+      "ruas": "w228950825:3",
+      "nama_jalan_osm": null,
+      "kelas": "tertiary",
+      "jembatan": false,
+      "dilalui_desa": 2,
+      "desa_terputus_bila_putus": [
+        "aceh-tengah/ketol/bergang",
+        "aceh-tengah/ketol/karang-ampar"
       ]
     },
     {
@@ -6232,58 +6905,14 @@
       ]
     },
     {
-      "ruas": "w678018572:0",
-      "nama_jalan_osm": null,
-      "kelas": "track",
-      "jembatan": true,
-      "dilalui_desa": 2,
-      "desa_terputus_bila_putus": [
-        "bener-meriah/syiah-utama/kutelah-lane",
-        "bener-meriah/syiah-utama/rata-mulie"
-      ]
-    },
-    {
-      "ruas": "w678018571:0",
-      "nama_jalan_osm": null,
-      "kelas": "track",
-      "jembatan": false,
-      "dilalui_desa": 2,
-      "desa_terputus_bila_putus": [
-        "bener-meriah/syiah-utama/kutelah-lane",
-        "bener-meriah/syiah-utama/rata-mulie"
-      ]
-    },
-    {
-      "ruas": "w669211065:0",
-      "nama_jalan_osm": null,
-      "kelas": "tertiary",
-      "jembatan": true,
-      "dilalui_desa": 2,
-      "desa_terputus_bila_putus": [
-        "bener-meriah/mesidah/simpur",
-        "bener-meriah/mesidah/hakim-peteri-pintu"
-      ]
-    },
-    {
-      "ruas": "w1460820033:0",
+      "ruas": "w1306101717:0",
       "nama_jalan_osm": null,
       "kelas": "tertiary",
       "jembatan": false,
       "dilalui_desa": 2,
       "desa_terputus_bila_putus": [
-        "bener-meriah/mesidah/simpur",
-        "bener-meriah/mesidah/hakim-peteri-pintu"
-      ]
-    },
-    {
-      "ruas": "w1460820033:1",
-      "nama_jalan_osm": null,
-      "kelas": "tertiary",
-      "jembatan": false,
-      "dilalui_desa": 2,
-      "desa_terputus_bila_putus": [
-        "bener-meriah/mesidah/simpur",
-        "bener-meriah/mesidah/hakim-peteri-pintu"
+        "bener-meriah/syiah-utama/tembolon",
+        "bener-meriah/syiah-utama/rusip"
       ]
     },
     {
@@ -6295,7 +6924,46 @@
       "desa_terputus_bila_putus": [
         "aceh-tengah/bintang/serule"
       ]
+    },
+    {
+      "ruas": "w669015014:0",
+      "nama_jalan_osm": null,
+      "kelas": "tertiary",
+      "jembatan": false,
+      "dilalui_desa": 2,
+      "desa_terputus_bila_putus": [
+        "bener-meriah/syiah-utama/rusip"
+      ]
     }
   ],
-  "desa_osm_dugaan_terputus": []
+  "desa_osm_dugaan_terputus": [
+    {
+      "osm_id": 13352281055,
+      "nama": "Perumpakanbenjadi",
+      "lng": 97.08657,
+      "lat": 4.76043,
+      "status": "perlu_verifikasi"
+    },
+    {
+      "osm_id": 13352281057,
+      "nama": "Hakimpeteripintu",
+      "lng": 97.07677,
+      "lat": 4.78509,
+      "status": "perlu_verifikasi"
+    },
+    {
+      "osm_id": 13352281056,
+      "nama": "Simpur",
+      "lng": 97.08805,
+      "lat": 4.77471,
+      "status": "perlu_verifikasi"
+    },
+    {
+      "osm_id": 13352281058,
+      "nama": "Blangpanu",
+      "lng": 97.21132,
+      "lat": 4.66952,
+      "status": "perlu_verifikasi"
+    }
+  ]
 }
