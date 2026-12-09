@@ -19,6 +19,7 @@ const overpass = {
     { type: "node", id: 100, lon: 97.0, lat: 4.5, tags: { place: "town", name: "Takengon" } },
     { type: "node", id: 101, lon: 97.0801, lat: 4.5, tags: { place: "village", name: "Desa Z" } },
     { type: "node", id: 102, lon: 97.081, lat: 4.5005, tags: { place: "village", name: "Kampung Lain" } },
+    { type: "node", id: 103, lon: 97.0601, lat: 4.5001, tags: { place: "hamlet", name: "Dusun Empat" } },
   ],
 };
 const desa = (id, nama, c, status = "terputus") => ({
@@ -48,6 +49,7 @@ test("uraiOverpass memecah way di persimpangan dan mengabaikan jalan setapak", (
   assert.equal(j.ruas.find((r) => r.way === 2).jembatan, true);
   assert.deepEqual(j.pusat.map((p) => p.slug), ["aceh-tengah"]);
   assert.equal(j.desa_osm.length, 2);
+  assert.equal(j.tempat.length, 4);
 });
 
 test("uraiOverpass menolak respons kosong", () => {
@@ -55,8 +57,11 @@ test("uraiOverpass menolak respons kosong", () => {
   assert.throws(() => uraiOverpass({}), /elements/);
 });
 
+// Jalan Z dicocokkan lewat dua tempat yang disebut sumber, bukan sekadar jalan terdekat.
+const manualZ = { "ruas/aceh-tengah/jalan-z": { antara: ["Dusun Empat", "Desa Z"], catatan: "uji" } };
+
 test("analisis: jembatan putus memaksa rute memutar, Jalan Z putus mengisolasi Desa Z", () => {
-  const h = analisisJaringan({ jaringan: uraiOverpass(overpass), fitur });
+  const h = analisisJaringan({ jaringan: uraiOverpass(overpass), fitur, manual: manualZ });
   const d = Object.fromEntries(h.desa.map((x) => [x.nama, x]));
   assert.equal(d["Desa X"].penilaian, "rute_memutar");
   assert.ok(d["Desa X"].setelah_putus.km > d["Desa X"].normal.km);
@@ -64,6 +69,10 @@ test("analisis: jembatan putus memaksa rute memutar, Jalan Z putus mengisolasi D
   assert.equal(d["Desa Dekat"].penilaian, "masih_terhubung_menurut_model");
   const p = Object.fromEntries(h.potongan.map((x) => [x.nama, x]));
   assert.equal(p["Jembatan Uji"].cara, "jembatan OSM terdekat");
+  assert.equal(p["Jembatan Uji"].keyakinan, "sedang");
+  assert.equal(p["Jalan Z"].keyakinan, "tinggi");
+  assert.equal(p["Jalan Z"].cara, "antara Dusun Empat–Desa Z");
+  assert.equal(p["Jalan Z"].nama_jalan_osm, "Jalan Z");
   assert.deepEqual(p["Jalan Z"].desa_pulih_bila_dibuka, ["aceh-tengah/uji/z"]);
   assert.equal(p["Jalan Jauh"].dipotong, false);
   assert.match(p["Jalan Jauh"].alasan, /melebihi ambang/);
@@ -75,14 +84,32 @@ test("analisis: jembatan putus memaksa rute memutar, Jalan Z putus mengisolasi D
 
 test("status terbatas tidak dipotong di skenario utama", () => {
   const f = fitur.map((x) => (x.properties.nama === "Jalan Z" ? { ...x, properties: { ...x.properties, status_akses: "terbatas" } } : x));
-  const h = analisisJaringan({ jaringan: uraiOverpass(overpass), fitur: f });
+  const h = analisisJaringan({ jaringan: uraiOverpass(overpass), fitur: f, manual: manualZ });
   const z = h.desa.find((x) => x.nama === "Desa Z");
   assert.equal(z.setelah_putus.terjangkau, true);
   assert.equal(z.jika_terbatas_ikut_putus.terjangkau, false);
 });
 
+test("pencocokan 'jalan terdekat' berkeyakinan rendah tidak dipakai di skenario utama", () => {
+  const h = analisisJaringan({ jaringan: uraiOverpass(overpass), fitur });
+  const p = h.potongan.find((x) => x.nama === "Jalan Z");
+  assert.equal(p.keyakinan, "rendah");
+  assert.equal(p.dipakai_di_skenario_utama, false);
+  const z = h.desa.find((x) => x.nama === "Desa Z");
+  assert.notEqual(z.penilaian, "terputus_menurut_model");
+  assert.equal(z.jika_terbatas_ikut_putus.terjangkau, false);
+});
+
+test("antara: tempat yang tidak ada di OSM tidak ditebak", () => {
+  const manual = { "ruas/aceh-tengah/jalan-z": { antara: ["Dusun Empat", "Tidak Ada"] } };
+  const h = analisisJaringan({ jaringan: uraiOverpass(overpass), fitur, manual });
+  const p = h.potongan.find((x) => x.nama === "Jalan Z");
+  assert.equal(p.dipotong, false);
+  assert.match(p.alasan, /Tidak Ada/);
+});
+
 test("potong-manual menimpa pencocokan otomatis", () => {
-  const manual = { "ruas/aceh-tengah/jauh": { way: [3], catatan: "uji" } };
+  const manual = { ...manualZ, "ruas/aceh-tengah/jauh": { way: [3], catatan: "uji" } };
   const h = analisisJaringan({ jaringan: uraiOverpass(overpass), fitur, manual });
   const p = h.potongan.find((x) => x.nama === "Jalan Jauh");
   assert.equal(p.dipotong, true);
@@ -97,7 +124,7 @@ test("tanpa ibu kota kabupaten di OSM, analisis menolak berjalan", () => {
 });
 
 test("ringkasan Markdown memuat prioritas dan peringatan verifikasi", () => {
-  const md = ringkasanMarkdown(analisisJaringan({ jaringan: uraiOverpass(overpass), fitur }));
+  const md = ringkasanMarkdown(analisisJaringan({ jaringan: uraiOverpass(overpass), fitur, manual: manualZ }));
   assert.match(md, /Prioritas pembukaan ruas/);
   assert.match(md, /Kampung Lain/);
   assert.match(md, /ODbL/);
@@ -129,4 +156,21 @@ test("ambil mencoba ulang saat Overpass penuh lalu pindah ke server cadangan", a
 test("ambil melempar galat bila semua server gagal", async () => {
   const fetchPalsu = async () => new Response("penuh", { status: 429 });
   await assert.rejects(ambil(fetchPalsu, { urls: ["https://a.test/x"], percobaan: 2, jedaAwalMs: 1 }), /Semua server Overpass gagal/);
+});
+
+test("sambungCelah menyambung ujung buntu jalan utama yang berdekatan di komponen berbeda", async () => {
+  const { sambungCelah } = await import("../lib/jaringan.mjs");
+  const j = {
+    simpul: { a: [97, 4], b: [97.01, 4], c: [97.0105, 4], d: [97.02, 4], e: [97.05, 4], f: [97.06, 4] },
+    ruas: [
+      { id: "1", a: "a", b: "b", m: 1100, kelas: "trunk", nama: "Lintas", g: [[97, 4], [97.01, 4]] },
+      { id: "2", a: "c", b: "d", m: 1050, kelas: "trunk", nama: "Lintas", g: [[97.0105, 4], [97.02, 4]] },
+      { id: "3", a: "e", b: "f", m: 1100, kelas: "track", g: [[97.05, 4], [97.06, 4]] },
+    ],
+  };
+  const s = sambungCelah(j, 200);
+  assert.equal(s.length, 1);
+  assert.equal(s[0].a + s[0].b, "bc");
+  assert.equal(s[0].kelas, "sambungan");
+  assert.ok(s[0].m < 60);
 });

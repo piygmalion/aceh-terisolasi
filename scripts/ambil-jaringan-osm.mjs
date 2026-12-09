@@ -27,7 +27,7 @@ export function kueri() {
 area["boundary"="administrative"]["admin_level"="5"]["name"~"^(Kabupaten )?(${kab})$"]->.kab;
 way(area.kab)["highway"~"^(${kelas})(_link)?$"];
 out body geom qt;
-node(area.kab)["place"~"^(city|town|village)$"]["name"];
+node(area.kab)["place"~"^(city|town|village|hamlet)$"]["name"];
 out body qt;`;
 }
 
@@ -79,6 +79,7 @@ async function utama() {
       jumlah_simpul: Object.keys(j.simpul).length,
       jumlah_ruas: j.ruas.length,
       jumlah_desa_osm: j.desa_osm.length,
+      jumlah_tempat_osm: j.tempat.length,
       pusat_tidak_ditemukan: hilang,
     },
     ...j,
