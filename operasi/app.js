@@ -859,7 +859,7 @@ function renderAngka() {
     [r.mendesak, "butuh bantuan segera", "#1a2230"],
     [r.jiwa == null ? "—" : angka.format(r.jiwa), r.jiwa == null ? "warga: belum ada data" : `warga di ${r.jiwa_dari_area} desa`, "#1d4e9e"],
   ];
-  $("angka").innerHTML = kotak.map(([n, l, w]) => `<li><strong style="color:${w}">${esc(n)}</strong><span>${esc(l)}</span></li>`).join("");
+  $("angka").innerHTML = kotak.map(([n, l, w]) => `<li style="--w:${w}"><strong>${esc(n)}</strong><span>${esc(l)}</span></li>`).join("");
 }
 
 function renderKabupaten() {
