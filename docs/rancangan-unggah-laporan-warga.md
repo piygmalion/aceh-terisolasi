@@ -7,7 +7,7 @@
 
 ## Ringkasan
 
-Warga mengirim laporan kondisi lewat halaman ringan **`/lapor` di situs The Drying Memories** (Next.js di Vercel). Laporan disimpan di **Supabase milik The Drying Memories** yang sudah ada, disaring petugas di **panel `/admin` yang sudah ada**, lalu laporan yang lolos diambil oleh **workflow GitHub Actions di repo ini** setiap 15 menit (atau langsung saat petugas menekan "Tampilkan"), diperiksa dengan `validasiLaporanWarga()`, ditulis ke `data/laporan-warga.geojson`, dan peta operasi diterbitkan ulang.
+Warga mengirim laporan kondisi lewat halaman ringan **`/lapor` di situs The Drying Memories** (Next.js di Vercel). Laporan disimpan di **Supabase milik The Drying Memories** yang sudah ada, disaring petugas di **panel `/admin` yang sudah ada**, lalu laporan yang lolos diambil oleh **workflow GitHub Actions di repo ini** setiap 7 jam (atau langsung saat petugas menekan "Tampilkan"), diperiksa dengan `validasiLaporanWarga()`, ditulis ke `data/laporan-warga.geojson`, dan peta operasi diterbitkan ulang.
 
 Repo ini tetap situs statis. Peta operasi tidak pernah membaca database secara langsung, sehingga tetap bisa dibuka luring dan tidak ada data pribadi yang bisa bocor dari sini.
 
@@ -34,7 +34,7 @@ Repo ini tetap situs statis. Peta operasi tidak pernah membaca database secara l
 
 Yang sudah ada dan harus dipertahankan:
 
-- **Repo ini** adalah situs statis di GitHub Pages. Data di `data/`, digabung lewat id daerah `kabupaten/kecamatan/desa`. Workflow "Prakiraan BMKG" (3 jam) dan "Jaringan jalan" meng-commit data lalu memicu "Terbitkan situs", yang menjalankan `npm test && npm run cek-data` sebelum terbit. Peta operasi harus ringan untuk ponsel murah dan sinyal lemah (`sw.js`, Leaflet tanpa CDN).
+- **Repo ini** adalah situs statis di GitHub Pages. Data di `data/`, digabung lewat id daerah `kabupaten/kecamatan/desa`. Workflow "Prakiraan BMKG" (7 jam) dan "Jaringan jalan" meng-commit data lalu memicu "Terbitkan situs", yang menjalankan `npm test && npm run cek-data` sebelum terbit. Peta operasi harus ringan untuk ponsel murah dan sinyal lemah (`sw.js`, Leaflet tanpa CDN).
 - **Skema laporan warga** sudah ada (`docs/skema-laporan-warga.md`): `data/laporan-warga.geojson` (masih kosong), `validasiLaporanWarga()` di `lib/operasi.mjs` yang menolak kolom `nama_pelapor`, `telepon`, `email`, `nik` dan nomor telepon di uraian, serta lapisan ungu di peta (garis putus-putus bila `belum_diverifikasi`, disembunyikan bila `ditolak`). Laporan warga tidak mengubah status akses atau urutan prioritas.
 - **The Drying Memories** (`thedryingmemories`) sudah memakai Next.js 16 di Vercel (region `sin1`) dengan Supabase. Polanya cocok untuk laporan warga:
   - `/api/kiriman`: simpan kiriman berstatus `menunggu`, lalu beri *signed upload URL* agar browser mengunggah langsung ke bucket privat.
@@ -184,7 +184,7 @@ Laporan **tidak pernah tampil otomatis**. Bila kemudian ditolak, laporan hilang 
 | `operasi/app.js` | sembunyikan laporan lebih tua dari 7 hari secara bawaan (bisa dinyalakan), tampilkan foto sebagai tautan (tidak dimuat otomatis, hemat data) |
 | `test/operasi.test.mjs` | uji aturan validasi baru |
 
-Token: workflow cukup memakai `GITHUB_TOKEN`. The Drying Memories butuh satu **fine-grained token** dengan akses `Contents: read and write` hanya ke `piygmalion/aceh-terisolasi`, disimpan sebagai `GITHUB_DISPATCH_TOKEN` di Vercel, dipakai hanya untuk `repository_dispatch`. Bila token belum ada, sistem tetap jalan lewat jadwal 15 menit.
+Token: workflow cukup memakai `GITHUB_TOKEN`. The Drying Memories butuh satu **fine-grained token** dengan akses `Contents: read and write` hanya ke `piygmalion/aceh-terisolasi`, disimpan sebagai `GITHUB_DISPATCH_TOKEN` di Vercel, dipakai hanya untuk `repository_dispatch`. Bila token belum ada, sistem tetap jalan lewat jadwal 7 jam.
 
 ### 7. Penyalahgunaan dan spam
 
@@ -233,12 +233,12 @@ Token: workflow cukup memakai `GITHUB_TOKEN`. The Drying Memories butuh satu **f
 
 - **Dari warga untuk warga.** Untuk sementara penyaringan dipegang tim pemilik sendiri lewat `/admin/laporan`, bukan lembaga. Laporan tampil di peta sebagai "belum diverifikasi" (garis putus-putus) segera setelah tim menyaringnya.
 - Status `terverifikasi` dipakai bila tim sudah memastikan kondisi itu (misalnya lewat kontak pelapor atau sumber kedua). `diverifikasi_oleh` diisi nama tim, mis. "Tim The Drying Memories", bukan nama orang. Akun verifikator per lembaga (Fase 3, butir 10) ditunda sampai ada lembaga yang ikut.
-- **Tetap paket Vercel Hobby dan tim Vercel yang sama**, tanpa proyek atau paket baru. Karena Hobby hanya mengizinkan cron harian, tarikan 15 menit dan `repository_dispatch` dijalankan GitHub Actions di repo ini. Satu-satunya cron baru di The Drying Memories adalah tugas retensi harian (Fase 2), yang masih dalam batas Hobby.
+- **Tetap paket Vercel Hobby dan tim Vercel yang sama**, tanpa proyek atau paket baru. Karena Hobby hanya mengizinkan cron harian, tarikan 7 jam dan `repository_dispatch` dijalankan GitHub Actions di repo ini. Satu-satunya cron baru di The Drying Memories adalah tugas retensi harian (Fase 2), yang masih dalam batas Hobby.
 
 ## Catatan pembangunan Fase 1 (9 Desember 2026)
 
 - **The Drying Memories:** migrasi `supabase/migrations/0004_laporan_warga.sql`, `lib/laporan.ts`, `POST /api/laporan`, `GET /api/laporan/publik`, halaman statis `public/lapor/` (± 6 KB gzip, antrean IndexedDB, service worker), panel `/admin/laporan`.
 - **Video warga ikut tampil.** Video di `/admin/kiriman` yang sudah disetujui bisa diberi kategori, daerah atau koordinat, lalu dicentang "Tampilkan di peta operasi". Ekspor memberi kolom `video` berisi tautan tetap `/api/kiriman/<id>/video` yang mengalihkan ke signed URL 1 jam, karena bucket video tetap privat.
-- **Terbit hanya bila berubah.** "Laporan warga" tidak dimasukkan ke pemicu `workflow_run` "Terbitkan situs"; workflow ini memanggil `gh workflow run pages.yml` hanya setelah berkas berubah, agar situs tidak diterbitkan ulang tiap 15 menit.
+- **Terbit hanya bila berubah.** "Laporan warga" tidak dimasukkan ke pemicu `workflow_run` "Terbitkan situs"; workflow ini memanggil `gh workflow run pages.yml` hanya setelah berkas berubah, agar situs tidak diterbitkan ulang tiap jam.
 - **Bila situs TDM tidak terjangkau,** skrip menulis peringatan dan mempertahankan berkas lama, tanpa menggagalkan workflow.
 - Foto (Fase 2) belum dibangun; kolom `foto` di skema tetap disiapkan.
