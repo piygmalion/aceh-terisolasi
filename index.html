@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#0b5f68">
 <meta name="description" content="Peta operasi daerah terisolasi di Aceh Tengah, Bener Meriah, Gayo Lues, dan Aceh Tenggara setelah hujan deras 7 Desember 2026.">
 <title>Peta operasi · Daerah terisolasi Aceh Tengah–Tenggara</title>
 <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
@@ -15,6 +15,7 @@
 
 <div id="sisi">
 <header id="kepala">
+  <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4z"/><path d="M9 4v13M15 6.5v13"/></svg></span>
   <div class="judul">
     <h1>Peta operasi daerah terisolasi</h1>
     <p>Aceh Tengah · Bener Meriah · Gayo Lues · Aceh Tenggara — hujan deras 7 Desember 2026</p>
@@ -28,10 +29,10 @@
   </button>
   <ul id="angka" class="angka" aria-label="Ringkasan"></ul>
   <nav class="tab" role="tablist">
-    <button role="tab" type="button" data-tab="prioritas" aria-selected="true">Prioritas</button>
-    <button role="tab" type="button" data-tab="jalan" aria-selected="false">Jalan</button>
-    <button role="tab" type="button" data-tab="lapisan" aria-selected="false">Lapisan</button>
-    <button role="tab" type="button" data-tab="detail" aria-selected="false" disabled>Detail</button>
+    <button role="tab" type="button" data-tab="prioritas" aria-selected="true"><svg class="ikon-tab" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg>Prioritas</button>
+    <button role="tab" type="button" data-tab="jalan" aria-selected="false"><svg class="ikon-tab" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 5 21M16 3l3 18M12 5v2M12 11v2M12 17v2"/></svg>Jalan</button>
+    <button role="tab" type="button" data-tab="lapisan" aria-selected="false"><svg class="ikon-tab" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg>Lapisan</button>
+    <button role="tab" type="button" data-tab="detail" aria-selected="false" disabled><svg class="ikon-tab" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Detail</button>
   </nav>
   <div id="panel-isi">
     <section id="tab-prioritas" role="tabpanel">
@@ -79,13 +80,13 @@
 </div>
 
 <div id="mode" role="group" aria-label="Tampilan peta">
-  <button type="button" data-mode="lapangan" aria-pressed="true"><strong>Lapangan</strong><span>desa, sekolah, masjid</span></button>
-  <button type="button" data-mode="analisis" aria-pressed="false"><strong>Analisis</strong><span>rute jalan dan kawasan</span></button>
+  <button type="button" data-mode="lapangan" aria-pressed="true"><svg class="ikon-mode" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><strong>Lapangan</strong><span>desa, sekolah, masjid</span></button>
+  <button type="button" data-mode="analisis" aria-pressed="false"><svg class="ikon-mode" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 17c5 0 3-10 8-10"/></svg><strong>Analisis</strong><span>rute jalan dan kawasan</span></button>
 </div>
 
 <section id="arti" aria-labelledby="arti-tombol">
   <button id="arti-tombol" type="button" aria-expanded="true" aria-controls="arti-isi">
-    <span class="arti-judul">Arti tanda di peta</span><span class="arti-buka" aria-hidden="true"></span>
+    <span class="arti-ikon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><span class="arti-judul">Arti tanda di peta</span><span class="arti-buka" aria-hidden="true"></span>
   </button>
   <div id="arti-isi"></div>
 </section>
