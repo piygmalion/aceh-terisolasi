@@ -31,20 +31,33 @@ jobs:
         with:
           node-version: "22"
       - name: Ambil jaringan jalan OSM
+        id: ambil
         # Saat dipicu push, pakai data OSM yang sudah ada bila tersedia.
         if: github.event_name != 'push' || hashFiles('data/jaringan/jalan-osm.json') == ''
         run: npm run ambil:jalan
       - name: Analisis keterputusan
         run: npm run analisis:jalan
       - name: Commit bila berubah
+        # Hasil analisis adalah berkas turunan: bila main sudah maju (mis. run lain baru
+        # saja commit), hitung ulang di atas main terbaru alih-alih me-rebase berkas turunan.
+        env:
+          OSM_BARU: ${{ steps.ambil.outcome == 'success' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/jaringan/
-          if git diff --staged --quiet; then
-            echo "Tidak ada perubahan"
-          else
+          if [ "$OSM_BARU" = "true" ]; then cp data/jaringan/jalan-osm.json "$RUNNER_TEMP/jalan-osm.json"; fi
+          for coba in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            if [ "$OSM_BARU" = "true" ]; then cp "$RUNNER_TEMP/jalan-osm.json" data/jaringan/jalan-osm.json; fi
+            npm run analisis:jalan
+            git add data/jaringan/
+            if git diff --staged --quiet; then
+              echo "Tidak ada perubahan"
+              exit 0
+            fi
             git commit -m "chore(jaringan): perbarui analisis jaringan jalan [otomatis]"
-            git pull --rebase origin main
-            git push
-          fi
+            if git push origin HEAD:main; then exit 0; fi
+            echo "main berubah saat push; ulangi ($coba)"
+          done
+          exit 1
