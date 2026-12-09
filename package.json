@@ -12,6 +12,7 @@
     "ambil:bmkg": "node scripts/ambil-prakiraan-bmkg.mjs",
     "peringatan": "node scripts/ambil-prakiraan-bmkg.mjs",
     "serve": "node scripts/serve.mjs",
+    "bangun:bangunan": "node scripts/bangun-bangunan-penduduk.mjs",
     "ambil:jalan": "node scripts/ambil-jaringan-osm.mjs",
     "analisis:jalan": "node scripts/analisis-jaringan.mjs"
   }
