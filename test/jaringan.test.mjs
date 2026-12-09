@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { uraiOverpass, analisisJaringan, ringkasanMarkdown, sederhanakan, jarakM } from "../lib/jaringan.mjs";
-import { kueri } from "../scripts/ambil-jaringan-osm.mjs";
+import { kueri, ambil } from "../scripts/ambil-jaringan-osm.mjs";
 
 // Graf sintetis kecil (bukan data nyata):
 // Takengon(n1) — n2 —[jembatan]— n3 — n4 —[Jalan Z]— n7
@@ -112,4 +112,21 @@ test("sederhanakan mempertahankan ujung dan membuang titik segaris", () => {
 test("kueri Overpass menyebut keempat kabupaten", () => {
   const q = kueri();
   for (const k of ["Aceh Tengah", "Bener Meriah", "Gayo Lues", "Aceh Tenggara"]) assert.ok(q.includes(k));
+});
+
+test("ambil mencoba ulang saat Overpass penuh lalu pindah ke server cadangan", async () => {
+  const panggilan = [];
+  const fetchPalsu = async (url) => {
+    panggilan.push(new URL(url).host);
+    if (url.includes("utama")) return new Response("# 502 Gateway Timeout", { status: 502 });
+    return new Response(JSON.stringify(overpass), { status: 200 });
+  };
+  const j = await ambil(fetchPalsu, { urls: ["https://utama.test/api", "https://cadangan.test/api"], percobaan: 2, jedaAwalMs: 1 });
+  assert.deepEqual(panggilan, ["utama.test", "utama.test", "cadangan.test"]);
+  assert.equal(j.ruas.length, 5);
+});
+
+test("ambil melempar galat bila semua server gagal", async () => {
+  const fetchPalsu = async () => new Response("penuh", { status: 429 });
+  await assert.rejects(ambil(fetchPalsu, { urls: ["https://a.test/x"], percobaan: 2, jedaAwalMs: 1 }), /Semua server Overpass gagal/);
 });

@@ -8,7 +8,16 @@ import { dirname } from "node:path";
 import { KELAS_JALAN, PUSAT_KABUPATEN, uraiOverpass } from "../lib/jaringan.mjs";
 import { jalur } from "../lib/berkas.mjs";
 
-export const URL_OVERPASS = process.env.OVERPASS_URL ?? "https://overpass-api.de/api/interpreter";
+// Server utama sering penuh (HTTP 429/502/504); coba ulang dengan jeda bertambah, lalu cermin lain.
+export const URL_OVERPASS = process.env.OVERPASS_URL
+  ? [process.env.OVERPASS_URL]
+  : [
+      "https://overpass-api.de/api/interpreter",
+      "https://overpass.kumi.systems/api/interpreter",
+      "https://overpass.private.coffee/api/interpreter",
+    ];
+const SEMENTARA = new Set([429, 502, 503, 504]);
+const jeda = (ms) => new Promise((r) => setTimeout(r, ms));
 export const NAMA_KABUPATEN = ["Aceh Tengah", "Bener Meriah", "Gayo Lues", "Aceh Tenggara"];
 
 export function kueri() {
@@ -22,16 +31,39 @@ node(area.kab)["place"~"^(city|town|village)$"]["name"];
 out body qt;`;
 }
 
-export async function ambil(fetchFn = fetch) {
-  const res = await fetchFn(URL_OVERPASS, {
+async function ambilDari(url, fetchFn) {
+  const res = await fetchFn(url, {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded", "user-agent": "aceh-terisolasi/0.1" },
     body: new URLSearchParams({ data: kueri() }),
     signal: AbortSignal.timeout(400_000),
   });
   const teks = await res.text();
-  if (!res.ok) throw new Error(`Overpass HTTP ${res.status}: ${teks.slice(0, 200)}`);
+  if (!res.ok) {
+    const e = new Error(`HTTP ${res.status}: ${teks.slice(0, 120).replace(/\s+/g, " ")}`);
+    e.sementara = SEMENTARA.has(res.status);
+    throw e;
+  }
+  if (/^\s*</.test(teks)) throw Object.assign(new Error("Respons HTML, bukan JSON"), { sementara: true });
   return uraiOverpass(JSON.parse(teks));
+}
+
+export async function ambil(fetchFn = fetch, { urls = URL_OVERPASS, percobaan = 4, jedaAwalMs = 30_000 } = {}) {
+  const galat = [];
+  for (const url of urls) {
+    for (let i = 0; i < percobaan; i++) {
+      try {
+        return await ambilDari(url, fetchFn);
+      } catch (e) {
+        galat.push(`${new URL(url).host} #${i + 1}: ${e.message}`);
+        console.warn(`gagal ${new URL(url).host} percobaan ${i + 1}: ${e.message}`);
+        const sementara = e.sementara || e.name === "TimeoutError" || e.name === "TypeError";
+        if (!sementara) break; // galat permanen (mis. format): pindah server
+        if (i < percobaan - 1) await jeda(jedaAwalMs * 2 ** i);
+      }
+    }
+  }
+  throw new Error(`Semua server Overpass gagal:\n${galat.join("\n")}`);
 }
 
 async function utama() {
