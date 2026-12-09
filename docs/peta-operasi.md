@@ -21,6 +21,18 @@ Halaman ini **bukan situs resmi pemerintah**. Tingkat peringatan adalah turunan 
 
 Alamat halaman menyimpan daerah yang dipilih (`/#aceh-tengah/ketol/bergang`), jadi tautan bisa dibagikan ke petugas lain.
 
+## Dua tampilan: Lapangan dan Analisis
+
+Tombol di atas peta memilih tampilan. Pilihan disimpan di perangkat dan bisa dibagikan lewat alamat `?mode=analisis`.
+
+- **Lapangan**: tanda tiap tempat. Pin rumah = desa, rambu belah ketupat = jalan/jembatan rusak, kotak biru = sekolah, masjid, puskesmas (muncul dari zoom 11).
+- **Analisis**: peta dasar dipudarkan; tanda desa dan fasilitas disembunyikan. Yang tampil:
+  - garis biru = rute dari ibu kota kabupaten ke desa (tebal = banyak desa bergantung), garis ungu = ruas kritis, garis merah = ruas/jembatan putus yang dicocokkan;
+  - batas desa diwarnai menurut kategori analisis (`lib/kawasan.mjs`): bergantung pada satu jalur, jauh dari jalan (> 3 km), jalan belum tersambung di OSM, rute memutar, terputus menurut model, atau dilaporkan terputus tetapi titik putusnya belum terpetakan;
+  - kawasan terisolasi per kecamatan = selubung garis putus-putus di sekitar desa-desanya, dengan label jumlah desa dan warga terdaftar (≥ bila sebagian desa belum punya angka).
+
+Tab **Jalan** otomatis pindah ke tampilan Analisis dan memuat daftar kawasan. Batas desa dari `data/rujukan/batas-desa-terisolasi.geojson` (batas indikatif); desa tanpa batas tetap tampil sebagai titik.
+
 ## Urutan prioritas
 
 Bukan skor. Daerah dibandingkan berurutan, dan setiap baris menulis alasannya:

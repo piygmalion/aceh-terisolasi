@@ -4,6 +4,7 @@
 import { bangunPeringatan } from "../lib/peringatan.mjs";
 import { KATEGORI, STATUS as STATUS_KEBUTUHAN } from "../lib/kebutuhan.mjs";
 import { AKSES, TINGKAT, svgDaerah, svgFasilitas, svgLaporan } from "./tanda.mjs";
+import { KATEGORI_ANALISIS, kategoriDesa, kelompokKawasan } from "../lib/kawasan.mjs";
 import { gabungkanArea, bandingkanPrioritas, URUT_TINGKAT, alasanPrioritas, ringkas, KATEGORI_LAPORAN, VERIFIKASI } from "../lib/operasi.mjs";
 
 // ---------- konstanta tampilan ----------
@@ -30,6 +31,7 @@ const BERKAS = {
   bangunan: { url: "./data/bangunan-publik.geojson" },
   penduduk: { url: "./data/penduduk-terisolasi.json" },
   laporan: { url: "./data/laporan-warga.geojson" },
+  batasDesa: { url: "./data/rujukan/batas-desa-terisolasi.geojson" },
 };
 
 // ---------- utilitas ----------
@@ -74,7 +76,9 @@ const S = {
   statusBerkas: {},
   warna: "akses",
   dasar: null,
-  terlihat: { sorot: true, desa: true, ruas: true, kabupaten: true, bangunan: true, laporan: true, dugaan: false, koridor: true, kritis: true, putusModel: true, pusat: true },
+  mode: "lapangan",
+  kawasan: [],
+  terlihat: { sorot: true, desa: true, ruas: true, kabupaten: true, bangunan: true, laporan: true, dugaan: false, koridor: false, kritis: false, putusModel: false, pusat: false, batas: false, kawasan: false },
   dipilih: null,
 };
 
@@ -85,6 +89,9 @@ L.control.scale({ imperial: false, position: "bottomright" }).addTo(peta);
 const renderer = L.canvas({ padding: 0.3 });
 // Fasilitas umum di bawah tanda desa/jalan agar tidak menutupi nama tempat.
 peta.createPane("fasilitas").style.zIndex = 590;
+// Kawasan dan batas desa di bawah garis jalan (overlayPane = 400), dengan kanvas sendiri.
+peta.createPane("kawasan").style.zIndex = 350;
+const rendererKawasan = L.canvas({ padding: 0.3, pane: "kawasan" });
 const DASAR = {
   osm: () => L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }),
   satelit: () => L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, attribution: "Citra © Esri, Maxar, Earthstar Geographics" }),
@@ -112,6 +119,8 @@ function dasarAwal() {
 }
 
 const grup = {
+  kawasan: L.layerGroup(),
+  batas: L.layerGroup(),
   koridor: L.layerGroup(),
   kritis: L.layerGroup(),
   putusModel: L.layerGroup(),
@@ -169,6 +178,7 @@ function tandaiDipilih() {
     m.getElement()?.classList.toggle("dipilih", dipilih);
     m.setZIndexOffset(dipilih ? 2000 : 0);
   }
+  for (const [id, lay] of garisBatas) lay.setStyle({ weight: id === S.dipilih ? 4 : 1.4, color: id === S.dipilih ? "#0f172a" : KATEGORI_ANALISIS[kategoriBaris(S.baris.find((r) => r.id === id) ?? {})].warna });
 }
 
 function gambarKabupaten() {
@@ -299,6 +309,109 @@ function sorotRute(id) {
   return normal.length ? L.latLngBounds(normal.flat()) : null;
 }
 
+// ---------- mode analisis: kawasan terisolasi ----------
+const garisBatas = new Map(); // id desa -> layer batas
+const labelKawasan = []; // urut dari kawasan terbesar
+/** Label kawasan yang bertumpuk disembunyikan; kawasan dengan desa terbanyak didahulukan. */
+function aturLabelKawasan() {
+  if (S.mode !== "analisis") return;
+  const terpakai = [];
+  for (const m of labelKawasan) {
+    const el = m.getElement()?.querySelector("span");
+    if (!el) continue;
+    el.classList.remove("bertumpuk");
+    const k = el.getBoundingClientRect();
+    if (!k.width) continue;
+    if (terpakai.some((t) => k.left < t.right + 4 && k.right > t.left - 4 && k.top < t.bottom + 2 && k.bottom > t.top - 2)) el.classList.add("bertumpuk");
+    else terpakai.push(k);
+  }
+}
+function kategoriBaris(r) {
+  return r.kategori_analisis ?? "tanpa_model";
+}
+function gambarKawasan() {
+  grup.batas.clearLayers();
+  grup.kawasan.clearLayers();
+  garisBatas.clear();
+  labelKawasan.length = 0;
+  const desaKritis = new Set((S.data.jaringan?.ruas_kritis ?? []).flatMap((k) => k.desa_terputus_bila_putus));
+  const batas = new Map((S.data.batasDesa?.features ?? []).map((f) => [f.properties?.id, f.geometry]));
+  const desa = S.baris.filter((r) => r.jenis === "desa");
+  for (const r of desa) r.kategori_analisis = kategoriDesa(r.id, S.data.jaringan?.desa?.find((d) => d.id === r.id), desaKritis);
+  S.kawasan = kelompokKawasan(
+    desa.map((r) => ({ id: r.id, nama: r.nama, kecamatan: r.kecamatan, kabupaten: r.kabupaten, koordinat: r.koordinat, kategori: r.kategori_analisis, jiwa: r.penduduk?.jiwa })),
+    batas,
+  );
+  // 1. selubung kawasan per kecamatan
+  for (const k of S.kawasan) {
+    const w = KATEGORI_ANALISIS[k.terparah].warna;
+    if (k.selubung.length >= 3) {
+      L.polygon(k.selubung.map(([x, y]) => [y, x]), { renderer: rendererKawasan, pane: "kawasan", color: "#0f172a", weight: 1.6, dashArray: "6 5", fillColor: w, fillOpacity: 0.07, interactive: false })
+        .addTo(grup.kawasan);
+    }
+    const jiwa = k.jiwa == null ? "" : `, ${k.jiwa_lengkap ? "" : "≥ "}${angka.format(k.jiwa)} warga`;
+    const lbl = L.marker([k.pusat[1], k.pusat[0]], {
+      icon: L.divIcon({ className: "label-kawasan", html: `<span style="--w:${w}"><strong>${esc(k.kecamatan)}</strong> ${k.desa.length} desa${esc(jiwa)}</span>`, iconSize: null }),
+      keyboard: false, zIndexOffset: 2500 + k.desa.length,
+    }).on("click", () => tunjukkanKawasan(k.kunci)).addTo(grup.kawasan);
+    labelKawasan.push(lbl);
+  }
+  // 2. batas tiap desa, diwarnai menurut kategori analisis
+  for (const r of desa) {
+    const c = KATEGORI_ANALISIS[kategoriBaris(r)];
+    const g = batas.get(r.id);
+    const tip = `<strong>${esc(r.nama)}</strong><br>${esc(c.label)}${r.penduduk?.jiwa != null ? `<br>± ${angka.format(r.penduduk.jiwa)} warga terdaftar` : ""}`;
+    if (g) {
+      const lay = L.geoJSON(g, { pane: "kawasan", style: { renderer: rendererKawasan, color: c.warna, weight: 1.4, fillColor: c.warna, fillOpacity: 0.38 } })
+        .bindTooltip(tip, { sticky: true })
+        .on("click", () => pilih(r.id, false));
+      lay.addTo(grup.batas);
+      garisBatas.set(r.id, lay);
+    }
+    const [lng, lat] = r.koordinat;
+    L.circleMarker([lat, lng], { renderer, radius: 4.5, color: "#fff", weight: 1.5, fillColor: c.warna, fillOpacity: 1, bubblingMouseEvents: false })
+      .bindTooltip(tip, { direction: "top" })
+      .on("click", () => pilih(r.id, false))
+      .addTo(grup.batas);
+  }
+}
+
+function tunjukkanKawasan(kunci) {
+  const k = S.kawasan.find((x) => x.kunci === kunci);
+  if (!k) return;
+  const b = L.latLngBounds(k.selubung.length ? k.selubung.map(([x, y]) => [y, x]) : [[k.pusat[1], k.pusat[0]]]);
+  if (window.innerWidth < 800) setPanel(false);
+  peta.fitBounds(b, { maxZoom: 13, paddingTopLeft: window.innerWidth >= 800 ? [440, 60] : [20, 120], paddingBottomRight: window.innerWidth >= 800 ? [300, 40] : [20, 200] });
+}
+
+/** Lapangan: tanda tiap tempat dan fasilitas. Analisis: rute jalan, ruas kritis, dan kawasan terisolasi. */
+const MODE_LAPIS = {
+  lapangan: { desa: true, ruas: true, bangunan: true, laporan: true, kabupaten: true, koridor: false, kritis: false, putusModel: false, pusat: false, batas: false, kawasan: false },
+  analisis: { desa: false, ruas: true, bangunan: false, laporan: false, kabupaten: false, koridor: true, kritis: true, putusModel: true, pusat: true, batas: true, kawasan: true },
+};
+function setMode(mode, { simpan = true } = {}) {
+  if (!MODE_LAPIS[mode]) mode = "lapangan";
+  S.mode = mode;
+  Object.assign(S.terlihat, MODE_LAPIS[mode]);
+  terapkanTerlihat();
+  document.body.classList.toggle("mode-analisis", mode === "analisis");
+  document.querySelectorAll("#mode [data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+  if (simpan) try { localStorage.setItem("operasi.mode", mode); } catch {}
+  try {
+    const u = new URL(location.href);
+    if (mode === "analisis") u.searchParams.set("mode", "analisis"); else u.searchParams.delete("mode");
+    history.replaceState(null, "", u);
+  } catch {}
+  renderLegenda();
+  renderLapisan();
+  requestAnimationFrame(aturLabelKawasan);
+}
+function modeAwal() {
+  const q = new URLSearchParams(location.search).get("mode");
+  if (q) return q;
+  try { return localStorage.getItem("operasi.mode") ?? "lapangan"; } catch { return "lapangan"; }
+}
+
 const LABEL_PENILAIAN_PENDEK = {
   terputus_menurut_model: "Putus",
   rute_memutar: "Memutar",
@@ -334,6 +447,14 @@ function renderJalan() {
     ${r.celah_osm_disambung?.length ? `<li>Celah data OSM disambung: ${r.celah_osm_disambung.map((c) => `${esc(c.nama ?? c.id)} (${esc(c.m)} m)`).join("; ")}.</li>` : ""}
   </ul>
 
+  ${S.kawasan.length ? `<h3>Kawasan terisolasi per kecamatan</h3>
+  <p class="kecil">Warna kotak = kategori desa di dalam kawasan. Klik untuk mendekat di peta.</p>
+  <ul class="daftar-jalan daftar-kawasan">${S.kawasan.map((k) => `<li><button type="button" data-kawasan="${esc(k.kunci)}">
+    <strong>${esc(k.kecamatan)}</strong> <span class="kecil">${esc(k.kabupaten)}</span>
+    <span class="kecil" style="display:block">${k.desa.length} desa${k.jiwa != null ? `, ${k.jiwa_lengkap ? "±" : "≥"} ${angka.format(k.jiwa)} warga terdaftar` : ""}</span>
+    <span class="batang-kategori" aria-label="${esc(Object.entries(k.kategori).map(([c, n]) => `${n} ${KATEGORI_ANALISIS[c].label.toLowerCase()}`).join(", "))}">${Object.entries(k.kategori).sort((x, y) => Object.keys(KATEGORI_ANALISIS).indexOf(x[0]) - Object.keys(KATEGORI_ANALISIS).indexOf(y[0])).map(([c, n]) => `<span style="flex:${n};background:${KATEGORI_ANALISIS[c].warna}" title="${n} ${esc(KATEGORI_ANALISIS[c].label.toLowerCase())}"></span>`).join("")}</span>
+  </button></li>`).join("")}</ul>` : ""}
+
   <h3>Per kabupaten (desa laporan menurut model)</h3>
   <table class="tabel-jalan"><thead><tr><th>Kabupaten</th><th>Desa</th>${kolom.map((k) => `<th>${esc(LABEL_PENILAIAN_PENDEK[k])}</th>`).join("")}<th>Median km</th><th>Putus dipakai</th></tr></thead><tbody>
   ${Object.entries(h.per_kabupaten ?? {}).map(([kab, x]) => `<tr><td>${esc(kab)}</td><td>${x.desa_laporan}</td>${kolom.map((k) => `<td>${x.penilaian?.[k] ?? 0}</td>`).join("")}<td>${x.km_normal ? esc(x.km_normal.median) : "—"}</td><td>${x.ruas_putus_dipakai ?? 0}/${x.ruas_putus_dilaporkan ?? 0}</td></tr>`).join("")}
@@ -361,6 +482,7 @@ function renderJalan() {
   <p class="catatan">Geometri jalan © kontributor OpenStreetMap (ODbL). Desa tanpa jalan OSM dekat atau jalan yang belum dipetakan tidak terhitung.</p>`;
   el.querySelectorAll("[data-kritis]").forEach((b) => b.addEventListener("click", () => tunjukkanKritis(b.dataset.kritis)));
   el.querySelectorAll("[data-putus]").forEach((b) => b.addEventListener("click", () => tunjukkanPutus(b.dataset.putus)));
+  el.querySelectorAll("[data-kawasan]").forEach((b) => b.addEventListener("click", () => { if (S.mode !== "analisis") setMode("analisis"); tunjukkanKawasan(b.dataset.kawasan); }));
 }
 
 function tampilkanGaris(pl) {
@@ -375,7 +497,7 @@ function tunjukkanKritis(ruasId) {
   const k = daftar.find((x) => x.ruas === ruasId);
   const pl = garisKritis.get(ruasId);
   if (!k || !pl) return;
-  if (!S.terlihat.kritis) { S.terlihat.kritis = true; terapkanTerlihat(); renderLapisan(); }
+  if (S.mode !== "analisis") setMode("analisis");
   const kunci = [...k.desa_terputus_bila_putus].sort().join("|");
   const sejalur = daftar.filter((x) => [...x.desa_terputus_bila_putus].sort().join("|") === kunci).map((x) => garisKritis.get(x.ruas)).filter(Boolean);
   const b = L.latLngBounds([]);
@@ -388,7 +510,7 @@ function tunjukkanKritis(ruasId) {
 function tunjukkanPutus(id) {
   const pl = garisPutus.get(id);
   if (pl) {
-    if (!S.terlihat.putusModel) { S.terlihat.putusModel = true; terapkanTerlihat(); renderLapisan(); }
+    if (S.mode !== "analisis") setMode("analisis");
     tampilkanGaris(pl);
   } else if (penanda.has(id)) pilih(id, true);
 }
@@ -446,6 +568,7 @@ function aturNama() {
 }
 peta.on("zoomend", kelasZoom);
 peta.on("zoomend", aturNama);
+peta.on("zoomend moveend", () => aturLabelKawasan());
 kelasZoom();
 
 // ---------- panel ----------
@@ -527,6 +650,8 @@ function renderDaftar() {
 
 /** Legenda selalu tampil di atas peta: bentuk = jenis tempat, warna = keadaan. */
 function renderLegenda() {
+  document.querySelector("#arti .arti-judul").textContent = S.mode === "analisis" ? "Cara membaca analisis" : "Arti tanda di peta";
+  if (S.mode === "analisis") return renderLegendaAnalisis();
   const cuaca = S.warna === "peringatan";
   const daftar = cuaca ? TINGKAT : AKSES;
   const contoh = (jenis, kunci) => {
@@ -551,6 +676,27 @@ function renderLegenda() {
   $("arti-isi").querySelector("[data-ke-lapisan]").addEventListener("click", () => { bukaTab("lapisan"); setPanel(true); });
 }
 
+function renderLegendaAnalisis() {
+  const ada = new Set(S.baris.filter((r) => r.jenis === "desa").map(kategoriBaris));
+  const garis = (warna, tebal, putus = false) => `<span class="garis-legenda" style="border-top-color:${warna};border-top-width:${tebal}px;border-top-style:${putus ? "dashed" : "solid"}"></span>`;
+  const desaKritis = new Set((S.data.jaringan?.ruas_kritis ?? []).flatMap((k) => k.desa_terputus_bila_putus));
+  $("arti-isi").innerHTML = `
+    <h2>Jalan</h2>
+    <ul class="arti-warna arti-garis">
+      <li>${garis(WARNA_KORIDOR, 6)}<span><strong>Rute dari ibu kota ke desa</strong> <span class="kecil">makin tebal, makin banyak desa bergantung padanya</span></span></li>
+      ${S.data.jaringan?.ruas_kritis?.length ? `<li>${garis(WARNA_KRITIS, 8)}<span><strong>Ruas kritis</strong> <span class="kecil">bila putus, ${desaKritis.size} desa ikut terputus</span></span></li>` : ""}
+      <li>${garis(KEYAKINAN.tinggi.warna, 8)}<span><strong>Jalan atau jembatan putus</strong> <span class="kecil">menurut laporan</span></span></li>
+      <li><span class="label-pusat contoh"><span>★</span></span><span><strong>Ibu kota kabupaten</strong> <span class="kecil">titik awal rute</span></span></li>
+    </ul>
+    <h2>Kawasan terisolasi</h2>
+    <ul class="arti-warna">
+      <li><span class="kotak-kawasan" aria-hidden="true"></span><span><strong>Kawasan per kecamatan</strong> <span class="kecil">garis putus-putus; klik namanya untuk mendekat</span></span></li>
+      ${Object.entries(KATEGORI_ANALISIS).filter(([k]) => ada.has(k)).map(([, c]) => `<li><span class="kotak-desa" style="--w:${c.warna}" aria-hidden="true"></span><span><strong>${esc(c.label)}</strong>${c.arti ? ` <span class="kecil">${esc(c.arti)}</span>` : ""}</span></li>`).join("")}
+    </ul>
+    <p class="kecil">Model bantu dari jalan OpenStreetMap, bukan laporan lapangan. Sekolah, masjid, dan tanda desa ada di tampilan <button type="button" class="tautan" data-ke-lapangan>Lapangan</button>.</p>`;
+  $("arti-isi").querySelector("[data-ke-lapangan]").addEventListener("click", () => setMode("lapangan"));
+}
+
 function renderLapisan() {
   const sb = S.statusBerkas;
   const ket = (nama, n) => (sb[nama] === "belum_ada" ? "belum tersedia" : sb[nama] === "gagal" ? "gagal dimuat" : `${angka.format(n)}`);
@@ -564,6 +710,8 @@ function renderLapisan() {
     ["koridor", "Model jalan: rute ke desa", ket("lapisJaringan", (S.data.lapisJaringan?.features ?? []).filter((f) => f.properties?.dilalui_desa).length)],
     ["kritis", "Model jalan: ruas kritis", ket("jaringan", S.data.jaringan?.ruas_kritis?.length ?? 0)],
     ["putusModel", "Model jalan: ruas putus dicocokkan", ket("lapisJaringan", garisPutus.size)],
+    ["kawasan", "Analisis: kawasan terisolasi per kecamatan", ket("areas", S.kawasan.length)],
+    ["batas", "Analisis: batas desa menurut kategori", ket("batasDesa", S.data.batasDesa?.features?.length ?? 0)],
     ["pusat", "Ibu kota kabupaten", ket("lapisJaringan", (S.data.lapisJaringan?.features ?? []).filter((f) => f.properties?.lapis === "pusat").length)],
   ];
   $("lapisan").innerHTML = item.map(([k, l, n]) =>
@@ -748,9 +896,11 @@ async function mulai() {
 
   gambarJaringan();
   gambarArea();
+  gambarKawasan();
   gambarKabupaten();
   gambarTambahan();
   renderSemua();
+  setMode(modeAwal(), { simpan: false });
 
   const titik = S.baris.map((r) => [r.koordinat[1], r.koordinat[0]]);
   if (titik.length) {
@@ -775,7 +925,12 @@ $("arti-tombol").addEventListener("click", () => setArti($("arti").classList.con
   // Layar lebar: terbuka. Ponsel: tertutup agar tidak menutupi titik; tombolnya tetap terlihat.
   setArti(simpan ? simpan === "buka" : window.innerWidth >= 800);
 })();
-document.querySelectorAll(".tab [role=tab]").forEach((b) => b.addEventListener("click", () => { bukaTab(b.dataset.tab); setPanel(true); }));
+document.querySelectorAll(".tab [role=tab]").forEach((b) => b.addEventListener("click", () => {
+  bukaTab(b.dataset.tab);
+  setPanel(true);
+  if (b.dataset.tab === "jalan" && S.mode !== "analisis") setMode("analisis");
+}));
+document.querySelectorAll("#mode [data-mode]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
 $("pegangan").addEventListener("click", () => setPanel($("panel").classList.contains("ciut")));
 peta.on("click", () => { if (window.innerWidth < 800) setPanel(false); });
 ["f-kab", "f-akses"].forEach((id) => $(id).addEventListener("change", () => { renderKabupaten(); renderDaftar(); }));
