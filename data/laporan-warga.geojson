@@ -4,8 +4,8 @@
     "judul": "Laporan kondisi dari warga",
     "catatan": "Dari warga untuk warga lewat The Drying Memories (thedryingmemories.id/lapor). Tampil setelah disaring tim; garis putus-putus berarti belum diverifikasi. Skema: docs/skema-laporan-warga.md",
     "sumber": "https://thedryingmemories.id/api/laporan/publik",
-    "diperbarui": "2026-12-09T12:28:18.567Z",
-    "diperiksa_pada": "2026-12-09T13:47:55.057Z",
+    "diperbarui": "2026-12-09T18:32:45.162Z",
+    "diperiksa_pada": "2026-12-09T18:32:45.162Z",
     "dibuang_validasi": 0
   },
   "features": [
@@ -32,6 +32,9 @@
         "area_id": "ruas/aceh-tengah/jalan-nagan-raya-celala-leter-s",
         "video": [
           "https://thedryingmemories.id/api/kiriman/6297d6f8-5bd0-454f-9f56-7fd6871cbe51/video"
+        ],
+        "video_durasi": [
+          42
         ]
       }
     },
@@ -58,6 +61,9 @@
         "area_id": "aceh-tengah/ketol/bah",
         "video": [
           "https://thedryingmemories.id/api/kiriman/7197ab08-a3f7-4b42-b187-f38923092f9c/video"
+        ],
+        "video_durasi": [
+          155
         ]
       }
     },
@@ -84,6 +90,9 @@
         "area_id": "aceh-tengah/ketol/bah",
         "video": [
           "https://thedryingmemories.id/api/kiriman/cf5891a8-8648-4432-a547-24e61851f0c9/video"
+        ],
+        "video_durasi": [
+          47
         ]
       }
     },
@@ -110,6 +119,9 @@
         "area_id": "aceh-tengah/ketol/bah",
         "video": [
           "https://thedryingmemories.id/api/kiriman/db4b21c6-3734-4cb4-a81e-70d75ca50585/video"
+        ],
+        "video_durasi": [
+          54
         ]
       }
     },
@@ -136,6 +148,9 @@
         "area_id": "aceh-tengah/ketol/bah",
         "video": [
           "https://thedryingmemories.id/api/kiriman/e4870e96-c304-4b15-82c2-c97693db3f9b/video"
+        ],
+        "video_durasi": [
+          109
         ]
       }
     },
@@ -162,6 +177,9 @@
         "area_id": "aceh-tengah/rusip-antara/arul-pertik",
         "video": [
           "https://thedryingmemories.id/api/kiriman/1129a5c3-5e38-4b70-a23b-f7b61c8f0de6/video"
+        ],
+        "video_durasi": [
+          38
         ]
       }
     },
@@ -188,6 +206,9 @@
         "area_id": "aceh-tengah/rusip-antara/arul-pertik",
         "video": [
           "https://thedryingmemories.id/api/kiriman/924af12c-169e-4eca-83a2-fbe39e2e0449/video"
+        ],
+        "video_durasi": [
+          38
         ]
       }
     },
@@ -214,6 +235,9 @@
         "area_id": "aceh-tengah/rusip-antara/arul-pertik",
         "video": [
           "https://thedryingmemories.id/api/kiriman/bd6a0959-183a-4b1c-94fb-16e7580a4895/video"
+        ],
+        "video_durasi": [
+          9
         ]
       }
     },
@@ -240,6 +264,9 @@
         "area_id": "aceh-tengah/rusip-antara/arul-pertik",
         "video": [
           "https://thedryingmemories.id/api/kiriman/d09298ca-09b3-43d0-b041-50d7c3796ce7/video"
+        ],
+        "video_durasi": [
+          15
         ]
       }
     },
@@ -266,6 +293,9 @@
         "area_id": "ruas/aceh-tengah/jembatan-terang-engon",
         "video": [
           "https://thedryingmemories.id/api/kiriman/dc15436e-dcd7-43f3-b0ac-35b542d4fd6d/video"
+        ],
+        "video_durasi": [
+          45
         ]
       }
     },
@@ -292,6 +322,9 @@
         "area_id": "ruas/aceh-tengah/jembatan-terang-engon",
         "video": [
           "https://thedryingmemories.id/api/kiriman/f63d4727-4127-4fc4-add6-cd7d4a3f0f55/video"
+        ],
+        "video_durasi": [
+          25
         ]
       }
     }
