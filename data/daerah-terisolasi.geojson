@@ -2,9 +2,9 @@
  "type": "FeatureCollection",
  "metadata": {
   "judul": "Daerah terisolasi dan akses terputus, Aceh Tengah–Tenggara, hujan deras 4–8 Desember 2026",
-  "diperbarui": "2026-12-10T01:00:00+07:00",
+  "diperbarui": "2026-12-10T01:15:00+07:00",
   "catatan_koordinat": "Titik = pusat perkiraan poligon desa (kode Kemendagri), bukan lokasi pasti. Ruas jalan dan jembatan ditempatkan di desa yang disebut sumber (presisi_lokasi = perkiraan). Titik dengan presisi_lokasi = titik_sumber diambil dari stempel GPS foto/video lapangan.",
-  "jumlah": 63
+  "jumlah": 64
  },
  "features": [
   {
@@ -2408,6 +2408,37 @@
      }
     ],
     "diperbarui": "2026-12-10T01:00:00+07:00"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     96.88117,
+     4.46264
+    ]
+   },
+   "properties": {
+    "id": "ruas/aceh-tengah/jalan-takengon-isaq-kute-robel",
+    "jenis": "ruas_jalan",
+    "nama": "Jalan nasional Takengon–Ise Ise (KM 21, Kute Robel)",
+    "kabupaten": "Aceh Tengah",
+    "kecamatan": "Linge",
+    "desa_rujukan": "Kute Robel",
+    "kode_wilayah": null,
+    "status_akses": "terbatas",
+    "keterangan": "Longsor di KM 21 Desa Kute Robel pada ruas nasional Takengon–Ise Ise (batas Gayo Lues), bagian dari lintas Takengon–Blangkejeren; penanganan kewenangan pusat (BPBD 9 Des 16.30). BPBD tidak menyebut apakah jalan tertutup, jadi status terbatas. Titik ditaruh di jalan lintas pada titik desa Kuterobel di OpenStreetMap, bukan lokasi KM 21 yang pasti. Lebih ke selatan, ruas yang sama terputus di Jamur Mesin.",
+    "presisi_lokasi": "perkiraan",
+    "tanggal_kejadian": "2026-12-08",
+    "diperbarui": "2026-12-10T01:15:00+07:00",
+    "sumber": [
+     {
+      "nama": "BPBD Aceh Tengah, Data Kerusakan Infrastruktur, update 9 Des 2026 16.30 WIB",
+      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
+      "tanggal_terbit": "2026-12-09"
+     }
+    ]
    }
   }
  ]

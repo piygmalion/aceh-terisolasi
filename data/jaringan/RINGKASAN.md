@@ -1,6 +1,6 @@
 # Analisis jaringan jalan: daerah terisolasi
 
-Dibuat 2026-12-09T13:03:49.633Z dari data jalan OpenStreetMap (diambil 2026-12-09T10:50:38.582Z) dan `data/daerah-terisolasi.geojson`.
+Dibuat 2026-12-09T17:55:18.115Z dari data jalan OpenStreetMap (diambil 2026-12-09T10:50:38.582Z) dan `data/daerah-terisolasi.geojson`.
 Ini model bantu, bukan laporan lapangan. Status resmi tetap mengikuti BPBD. Metode ada di `docs/metodologi-jaringan.md`.
 
 ## Ringkasan
@@ -11,7 +11,7 @@ Ini model bantu, bukan laporan lapangan. Status resmi tetap mengikuti BPBD. Meto
 - Lebih dari 3 km dari jalan OSM terdekat: 7
 - Tidak terhubung bahkan di kondisi normal (celah data OSM): 2
 - Terputus menurut model: 8
-- Ruas/jembatan putus yang berhasil dicocokkan ke jalan OSM: 12
+- Ruas/jembatan putus yang berhasil dicocokkan ke jalan OSM: 11
 - Ruas/jembatan yang belum bisa dicocokkan: 3
 - Pencocokan berkeyakinan rendah (tidak dipakai di skenario utama): 6
 - Desa OSM lain yang ikut terputus menurut model (perlu verifikasi): 4
@@ -23,8 +23,8 @@ Ini model bantu, bukan laporan lapangan. Status resmi tetap mengikuti BPBD. Meto
 | --- | --- | --- | --- | --- |
 | Jembatan Rusip (Syiah Utama) | terputus | w669015014:1, w669014206:0 (manual) | tinggi | 6 |
 | Jembatan penghubung Simpur–Perumpaken Benjadi–Hakim Peteri Pintu | terputus | w669211065:0 (manual (lokasi dugaan)) | sedang | 2 |
-| Jalan Mendale–Bintang (Gegarang) | terputus | w43700649:7 (antara Mendale–Gegarang dekat Gegarang, 15 m) | tinggi | 0 |
-| Jalan Remesen–Paya Pelu | terputus | w228976150:21 (antara Remesen–Payapelu, 635 m) | tinggi | 0 |
+| Jalan Mendale–Bintang (Gegarang) | terbatas | w43700649:7 (antara Mendale–Gegarang dekat Gegarang, 15 m) | tinggi | 0 |
+| Jalan Remesen–Paya Pelu | pulih | w228976150:21 (antara Remesen–Payapelu, 635 m) | tinggi | 0 |
 | Jalan Burlah–Kekuyang | terbatas | w228560112:0 (antara Burlah–Kekuyang, 1595 m) | tinggi | 0 |
 | Jembatan darurat Pilar Jaya (Rusip Antara) | terbatas | belum: Jalan OSM terdekat 2288 m, melebihi ambang 1500 m; isi potong-manual.json | rendah | 0 |
 | Jalan nasional Bireuen–Takengon (Lampahan Timur) | terbatas | w228604223:46 (jalan nasional terdekat, 711 m) | sedang | 0 |
@@ -47,6 +47,9 @@ Ini model bantu, bukan laporan lapangan. Status resmi tetap mengikuti BPBD. Meto
 | Jalan Mesidah–Syiah Utama (amblas di Sosial) | terputus | w1460820037:0 (manual (lokasi dugaan)) | sedang | 0 |
 | Longsor jalan Syiah Utama–Pondok Baru di Tembolon | terbatas | w1306101717:0 (manual (lokasi dugaan)) | sedang | 0 |
 | Genangan banjir badan jalan Burni Telong | terbatas | Jalan Takengon-Bireuen (jalan terdekat, 12 m) | rendah | 0 |
+| Jalan kawasan Pucuk Deku (Bies) | terbatas | w233744605:3 (manual) | tinggi | 0 |
+| Lintas Takengon–Blangkejeren (Jamur Mesin, Linge) | terputus | w679624900:0 (manual) | tinggi | 0 |
+| Jalan nasional Takengon–Ise Ise (KM 21, Kute Robel) | terbatas | w678311647:8 (manual (lokasi dugaan)) | sedang | 0 |
 
 ## Dugaan titik putus per klaster
 
@@ -109,7 +112,7 @@ Mengapa tiap desa terisolasi. "Model" berarti terbukti di graf jalan OSM; "sumbe
 | Bintang Pepara | Ketol | Sumber menyebut penyebab, tetapi model masih menemukan jalan lain | Jembatan Bailey Dusun Ayun (Bergang) (sumber) |
 | Serempah | Ketol | Penyebab disebut sumber, tetapi jalannya belum ada di OSM | Jembatan Bah (tanggul dan badan jalan jebol) (sumber) |
 | Bah | Ketol | Sumber menyebut penyebab, tetapi model masih menemukan jalan lain | Jembatan Bah (tanggul dan badan jalan jebol) (sumber) |
-| Terang Engon | Silih Nara | Jalan utama putus; masih ada jalan lain yang jauh lebih panjang | Jalan Remesen–Paya Pelu (model); Jembatan menuju Terang Engon (Jl. Angkup, Mulie Jadi) (model) |
+| Terang Engon | Silih Nara | Jalan utama putus; masih ada jalan lain yang jauh lebih panjang | Jembatan menuju Terang Engon (Jl. Angkup, Mulie Jadi) (model) |
 | Arul Gading | Celala | Penyebab belum terpetakan | - |
 | Pilar Jaya | Bukit | Sumber menyebut penyebab, tetapi model masih menemukan jalan lain | Jembatan Pilar Jaya–Delung Tue (sumber) |
 | Tembolon | Syiah Utama | Sumber menyebut penyebab, tetapi model masih menemukan jalan lain | Longsor jalan Syiah Utama–Pondok Baru di Tembolon (sumber) |
@@ -137,19 +140,19 @@ Mengapa tiap desa terisolasi. "Model" berarti terbukti di graf jalan OSM; "sumbe
 
 | Desa | Kecamatan | Laporan | Model | Jarak normal (km) | Setelah putus (km) |
 | --- | --- | --- | --- | --- | --- |
-| Jamur Konyel | Bintang | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 37.9 | 38.4 |
-| Atu Payung | Bintang | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 44.8 | 45.3 |
-| Serule | Bintang | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 63.7 | 64.2 |
+| Jamur Konyel | Bintang | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 37.9 | 37.9 |
+| Atu Payung | Bintang | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 44.8 | 44.8 |
+| Serule | Bintang | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 63.7 | 63.7 |
 | Gewat | Linge | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 62.7 | 62.7 |
-| Mekar Maju | Rusip Antara | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 32.5 | 33.1 |
-| Arul Pertik | Rusip Antara | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 51.8 | 52.4 |
+| Mekar Maju | Rusip Antara | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 32.5 | 32.5 |
+| Arul Pertik | Rusip Antara | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 51.8 | 51.8 |
 | Bergang | Ketol | terputus | Masih terjangkau lewat rute memutar | 35.7 | 54.9 |
 | Karang Ampar | Ketol | terputus | Lebih dari 3 km dari jalan OSM terdekat | 48.8 | 68 |
 | Pantan Reduk | Ketol | terputus | Tidak terhubung bahkan di kondisi normal (celah data OSM) | - | - |
 | Bintang Pepara | Ketol | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 38.9 | 38.9 |
 | Serempah | Ketol | terputus | Tidak terhubung bahkan di kondisi normal (celah data OSM) | - | - |
 | Bah | Ketol | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 26.3 | 27.8 |
-| Terang Engon | Silih Nara | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 25.4 | 35 |
+| Terang Engon | Silih Nara | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 25.4 | 34.4 |
 | Arul Gading | Celala | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 29.1 | 29.1 |
 | Pilar Jaya | Bukit | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 5.4 | 5.4 |
 | Tembolon | Syiah Utama | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 28.9 | 30.5 |
