@@ -9,6 +9,7 @@ Halaman ini **bukan situs resmi pemerintah**. Tingkat peringatan adalah turunan 
 - **Peta.** Lingkaran penuh = desa terisolasi. Lingkaran berongga = ruas jalan atau jembatan putus. Warna bisa diganti di tab *Lapisan*: menurut status akses (bawaan) atau tingkat peringatan dini. Label kabupaten menunjukkan tingkat peringatan kabupaten dan hilang saat peta diperbesar.
 - **Angka ringkas.** Jumlah titik terputus dan terbatas, daerah berperingatan awas/siaga, daerah dengan kebutuhan mendesak, dan jumlah jiwa. Jiwa hanya dijumlah dari daerah yang punya data penduduk; bila belum ada, tertulis "belum ada data", bukan nol.
 - **Tab Prioritas.** Kartu kabupaten (tingkat peringatan, jumlah daerah, kebutuhan tingkat kabupaten), lalu daftar semua daerah urut prioritas.
+- **Tab Jalan.** Analisis jaringan jalan: temuan utama, tabel per kabupaten, ruas kritis yang perlu dipantau, dan ruas/jembatan putus beserta tingkat keyakinan pencocokannya. Mengklik baris memperbesar peta ke ruas itu. Di peta: garis biru = rute dari ibu kota ke desa laporan (makin tebal makin banyak desa yang lewat), ungu = ruas kritis, merah/oranye/abu = ruas putus menurut keyakinan tinggi/sedang/rendah, ★ = ibu kota kabupaten. Memilih desa menyorot rutenya (kuning) dan rute memutar bila ada (oranye putus-putus).
 - **Tab Lapisan.** Nyalakan atau matikan lapisan, pilih peta dasar, dan lihat sumber serta tanggal setiap data.
 - **Tab Detail.** Semua yang diketahui tentang satu daerah: status akses, alasan peringatan, warga, bangunan publik, kebutuhan, hasil model jalan, laporan warga, dan sumber.
 
@@ -41,7 +42,8 @@ Kode: `bandingkanPrioritas` di `lib/operasi.mjs`, diuji di `test/operasi.test.mj
 | `data/kebutuhan-bantuan.json` | ya | kebutuhan per daerah atau kabupaten | manual, wajib bersumber |
 | `data/rujukan/kabupaten.json`, `data/rujukan/risiko-inarisk.json` | ya | rujukan kabupaten dan risiko InaRISK | tetap |
 | `data/peringatan/prakiraan-bmkg.json` | tidak | prakiraan BMKG | workflow "Prakiraan BMKG" setiap 3 jam |
-| `data/jaringan/hasil-analisis.json` | tidak | model jalan: desa terputus, ruas yang perlu dibuka | workflow "Jaringan jalan" |
+| `data/jaringan/hasil-analisis.json` | tidak | model jalan: desa terputus, ruas yang perlu dibuka, ruas kritis, ringkasan per kabupaten, id ruas rute tiap desa | workflow "Jaringan jalan" |
+| `data/jaringan/lapisan-peta.geojson` | tidak | geometri ringan (±40 KB gzip) untuk ruas yang dipakai rute, ruas putus, ruas kritis, ibu kota, dan garis tempel desa→jalan | workflow "Jaringan jalan" |
 | `data/bangunan-publik.geojson` | tidak | titik bangunan publik di daerah terisolasi | lihat bentuk di bawah |
 | `data/penduduk-terisolasi.json` | tidak | jumlah warga per daerah | lihat bentuk di bawah |
 | `data/laporan-warga.geojson` | tidak | laporan kondisi dari warga | fase berikutnya, lihat [skema-laporan-warga.md](skema-laporan-warga.md) |

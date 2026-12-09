@@ -174,3 +174,22 @@ test("sambungCelah menyambung ujung buntu jalan utama yang berdekatan di kompone
   assert.equal(s[0].kelas, "sambungan");
   assert.ok(s[0].m < 60);
 });
+
+test("ruas kritis, rute per desa, ringkasan per kabupaten, dan lapisan peta", () => {
+  const h = analisisJaringan({ jaringan: uraiOverpass(overpass), fitur, manual: {} });
+  const x = h.desa.find((d) => d.nama === "Desa X");
+  assert.ok(Array.isArray(x.rute_normal) && x.rute_normal.length > 0);
+  // Jembatan Uji (sedang) dipakai: rute X berubah ke jalan memutar
+  assert.ok(Array.isArray(x.rute_setelah_putus));
+  assert.ok(x.rute_setelah_putus.some((id) => id.startsWith("w4:")));
+  // Ruas Takengon–n2 (w1:0) dilalui semua desa; bila putus, desa yang masih terjangkau ikut terputus
+  const k = h.ruas_kritis.find((r) => r.ruas === "w1:0");
+  assert.ok(k, "w1:0 harus kritis");
+  assert.ok(k.desa_terputus_bila_putus.includes("aceh-tengah/uji/x"));
+  assert.equal(h.per_kabupaten["Aceh Tengah"].desa_laporan, 3);
+  const lap = h.lapisan.features;
+  assert.ok(lap.some((f) => f.properties.lapis === "pusat" && f.properties.nama === "Takengon"));
+  assert.ok(lap.some((f) => f.properties.lapis === "ruas" && f.properties.putus === "ruas/aceh-tengah/jembatan-uji" && f.properties.keyakinan === "sedang"));
+  assert.ok(lap.some((f) => f.properties.lapis === "ruas" && f.properties.kritis >= 1));
+  assert.equal(lap.filter((f) => f.properties.lapis === "tempel").length, 3);
+});

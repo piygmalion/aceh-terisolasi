@@ -1,6 +1,6 @@
 # Analisis jaringan jalan: daerah terisolasi
 
-Dibuat 2026-12-09T10:50:48.296Z dari data jalan OpenStreetMap (diambil 2026-12-09T10:50:38.582Z) dan `data/daerah-terisolasi.geojson`.
+Dibuat 2026-12-09T10:57:45.391Z dari data jalan OpenStreetMap (diambil 2026-12-09T10:50:38.582Z) dan `data/daerah-terisolasi.geojson`.
 Ini model bantu, bukan laporan lapangan. Status resmi tetap mengikuti BPBD. Metode ada di `docs/metodologi-jaringan.md`.
 
 ## Ringkasan
@@ -31,6 +31,28 @@ Ini model bantu, bukan laporan lapangan. Status resmi tetap mengikuti BPBD. Meto
 | Jalan Pantan Sinaku–Pantan Keriko | terputus | belum: Tempat tidak ada di OSM: Pantan Keriko | rendah | 0 |
 | Jalan nasional Blangkejeren–Kutacane (Dusun Jabo, Gumpang Lempuh) | terputus | w566522244:5 (antara Blangkejeren–Kutacane dekat Gumpanglempuh, 226 m) | tinggi | 0 |
 | Jalan Kuning–Remukut | terbatas | w679722118:0 (antara Kuning–Remukut, 1058 m) | tinggi | 0 |
+
+## Ruas kritis yang perlu dipantau
+
+Ruas yang belum dilaporkan putus, tetapi bila putus akan memutus desa laporan yang menurut model masih terjangkau. Ini daftar pantau, bukan laporan kerusakan.
+
+| Ruas OSM | Nama jalan | Desa terputus bila ruas ini putus | Dilalui rute ke desa |
+| --- | --- | --- | --- |
+| w1306101717:0 | - | 14: Tembolon, Goneng, Pasir Putih, Gerpa, Geruti Jaya, Uning, Kutelah Lane, Tempen Baru, Payung, Rata Mulie, Wihni Durin, Blang Panu, Kerlang, Rusip | 14 |
+| w669015014:0 | - | 13: Goneng, Pasir Putih, Gerpa, Geruti Jaya, Uning, Kutelah Lane, Tempen Baru, Payung, Rata Mulie, Wihni Durin, Blang Panu, Kerlang, Rusip | 14 |
+| w669015014:1 | - | 12: Goneng, Pasir Putih, Gerpa, Geruti Jaya, Uning, Kutelah Lane, Tempen Baru, Payung, Rata Mulie, Wihni Durin, Blang Panu, Kerlang | 13 |
+| w669014206:0 (jembatan) | - | 12: Goneng, Pasir Putih, Gerpa, Geruti Jaya, Uning, Kutelah Lane, Tempen Baru, Payung, Rata Mulie, Wihni Durin, Blang Panu, Kerlang | 12 |
+| w669011870:0 | - | 12: Goneng, Pasir Putih, Gerpa, Geruti Jaya, Uning, Kutelah Lane, Tempen Baru, Payung, Rata Mulie, Wihni Durin, Blang Panu, Kerlang | 12 |
+| w669011870:1 | - | 12: Goneng, Pasir Putih, Gerpa, Geruti Jaya, Uning, Kutelah Lane, Tempen Baru, Payung, Rata Mulie, Wihni Durin, Blang Panu, Kerlang | 12 |
+| w669011870:2 | - | 12: Goneng, Pasir Putih, Gerpa, Geruti Jaya, Uning, Kutelah Lane, Tempen Baru, Payung, Rata Mulie, Wihni Durin, Blang Panu, Kerlang | 12 |
+| w669011870:3 | - | 11: Goneng, Pasir Putih, Gerpa, Geruti Jaya, Uning, Kutelah Lane, Tempen Baru, Payung, Rata Mulie, Blang Panu, Kerlang | 11 |
+| w1147923973:0 | - | 7: Goneng, Pasir Putih, Gerpa, Geruti Jaya, Uning, Tempen Baru, Kerlang | 7 |
+| w1147923973:1 | - | 7: Goneng, Pasir Putih, Gerpa, Geruti Jaya, Uning, Tempen Baru, Kerlang | 7 |
+| w1147923973:3 | - | 7: Goneng, Pasir Putih, Gerpa, Geruti Jaya, Uning, Tempen Baru, Kerlang | 7 |
+| w1460812743:0 | - | 7: Goneng, Pasir Putih, Gerpa, Geruti Jaya, Uning, Tempen Baru, Kerlang | 7 |
+| w1460812743:1 | - | 7: Goneng, Pasir Putih, Gerpa, Geruti Jaya, Uning, Tempen Baru, Kerlang | 7 |
+| w1460812743:3 | - | 7: Goneng, Pasir Putih, Gerpa, Geruti Jaya, Uning, Tempen Baru, Kerlang | 7 |
+| w1460812743:4 | - | 7: Goneng, Pasir Putih, Gerpa, Geruti Jaya, Uning, Tempen Baru, Kerlang | 7 |
 
 ## Per desa
 
