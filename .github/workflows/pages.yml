@@ -1,0 +1,50 @@
+name: Terbitkan situs
+
+# Menerbitkan peta operasi (index.html) dan halaman lain ke GitHub Pages.
+# Commit otomatis dari workflow lain memakai GITHUB_TOKEN dan tidak memicu "push",
+# jadi situs juga diterbitkan ulang setiap kali workflow pembaru data selesai.
+# Syarat sekali saja: Settings → Pages → Source: "GitHub Actions".
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Prakiraan BMKG", "Jaringan jalan"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  terbit:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Uji dan periksa data
+        run: npm test && npm run cek-data
+      - name: Susun berkas situs
+        run: |
+          mkdir _site
+          cp -r index.html sw.js manifest.webmanifest operasi lib vendor data peta peringatan docs _site/
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
