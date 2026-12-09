@@ -168,8 +168,8 @@ Bucket: `laporan-foto` (privat, maks 2 MB, `image/jpeg`, `image/webp`) dan `lapo
 
 Dua gerbang yang berbeda:
 
-1. **Penyaringan (`status`: `menunggu → tampil | ditolak`)** oleh petugas The Drying Memories. Daftar periksa: bukan spam; uraian tidak memuat nama orang, nomor, alamat rumah; foto tidak memperlihatkan wajah anak atau korban yang dapat dikenali; lokasi masuk akal. Petugas boleh menyunting `uraian_publik`, menggeser titik ke pusat dusun/desa, dan memilih `area_id`. Saat "Tampilkan", server menyalin foto yang dipilih ke bucket publik, memberi `id_publik`, lalu mengirim `repository_dispatch`.
-2. **Verifikasi (`status_verifikasi`)** oleh lembaga (BPBD, posko, relawan terdaftar) atau petugas yang mengonfirmasi lewat telepon. Laporan yang tampil tetapi belum diverifikasi digambar garis putus-putus di peta, sesuai lapisan yang sudah ada.
+1. **Penyaringan (`status`: `menunggu → tampil | ditolak`)** oleh tim pemilik (dari warga untuk warga). Daftar periksa: bukan spam; uraian tidak memuat nama orang, nomor, alamat rumah; foto tidak memperlihatkan wajah anak atau korban yang dapat dikenali; lokasi masuk akal. Petugas boleh menyunting `uraian_publik`, menggeser titik ke pusat dusun/desa, dan memilih `area_id`. Saat "Tampilkan", server menyalin foto yang dipilih ke bucket publik, memberi `id_publik`, lalu mengirim `repository_dispatch`.
+2. **Verifikasi (`status_verifikasi`)** oleh tim yang sama setelah memastikan kondisi lewat kontak pelapor atau sumber kedua; kelak bisa juga oleh lembaga (BPBD, posko). Laporan yang tampil tetapi belum diverifikasi digambar garis putus-putus di peta, sesuai lapisan yang sudah ada.
 
 Laporan **tidak pernah tampil otomatis**. Bila kemudian ditolak, laporan hilang dari peta pada tarikan berikutnya.
 
@@ -229,8 +229,11 @@ Token: workflow cukup memakai `GITHUB_TOKEN`. The Drying Memories butuh satu **f
 11. [ ] Saran `area_id` otomatis dari titik terdekat.
 12. [ ] Jalur WhatsApp/SMS untuk warga tanpa data internet (butuh persetujuan pemilik untuk layanan pesan keluar).
 
-## Pertanyaan terbuka untuk pemilik
+## Keputusan pemilik (9 Desember 2026)
 
-1. Apakah laporan boleh tampil sebagai "belum diverifikasi" setelah disaring, atau hanya setelah diverifikasi lembaga? Rancangan ini memilih yang pertama, karena verifikasi lembaga bisa makan hari di daerah terputus.
-2. Siapa yang memegang meja penyaringan selama tanggap darurat?
-3. Apakah The Drying Memories memakai paket Vercel Hobby? Bila ya, semua jadwal sering tetap di GitHub Actions seperti rancangan ini.
+- **Dari warga untuk warga.** Untuk sementara penyaringan dipegang tim pemilik sendiri lewat `/admin/laporan`, bukan lembaga. Laporan tampil di peta sebagai "belum diverifikasi" (garis putus-putus) segera setelah tim menyaringnya.
+- Status `terverifikasi` dipakai bila tim sudah memastikan kondisi itu (misalnya lewat kontak pelapor atau sumber kedua). `diverifikasi_oleh` diisi nama tim, mis. "Tim The Drying Memories", bukan nama orang. Akun verifikator per lembaga (Fase 3, butir 10) ditunda sampai ada lembaga yang ikut.
+
+## Pertanyaan terbuka
+
+1. Apakah The Drying Memories memakai paket Vercel Hobby? Bila ya, semua jadwal sering tetap di GitHub Actions seperti rancangan ini.
