@@ -107,6 +107,25 @@
       ],
       "keyakinan": "sedang",
       "catatan": "Longsor di wilayah Kampung Tembolon (Tribun Gayo 6 Des). Ruas penghubung yang masuk ke Tembolon dari arah Pondok Baru; ruas ini juga dugaan titik putus Tembolon dan Rusip menurut analisis klaster."
+    },
+    "ruas/aceh-tengah/jalan-takengon-blangkejeren-jamur-mesin": {
+      "ruas": [
+        "w679624900:0"
+      ],
+      "catatan": "Laporan lapangan 9 Des (foto berstempel 4,298104 N 97,154145 E): lintas Takengon–Blangkejeren di Jamur Mesin longsor dan tergenang luapan sungai, tidak bisa dilalui roda 2 dan 4. Ruas OSM Jalan Lintas Tengah Sumatera terdekat (97 m dari titik foto)."
+    },
+    "ruas/aceh-tengah/jalan-takengon-isaq-kute-robel": {
+      "ruas": [
+        "w678311647:8"
+      ],
+      "keyakinan": "sedang",
+      "catatan": "BPBD Aceh Tengah 9 Des 16.30: longsor di KM 21 Desa Kute Robel, ruas nasional Takengon–Ise Ise. Ruas OSM Jalan Lintas Tengah Sumatera yang melewati titik desa Kuterobel; titik KM 21 yang tepat belum dicek."
+    },
+    "ruas/aceh-tengah/jalan-pucuk-deku-bies": {
+      "ruas": [
+        "w233744605:3"
+      ],
+      "catatan": "Laporan lapangan 9 Des 20.11 (GPS Map Camera 4,606299 N 96,779602 E): longsor di jalan kawasan Pucuk Deku, Bies. Ruas OSM terdekat (8 m dari titik video)."
     }
   }
 }

@@ -2,9 +2,9 @@
  "type": "FeatureCollection",
  "metadata": {
   "judul": "Daerah terisolasi dan akses terputus, Aceh Tengah–Tenggara, hujan deras 4–8 Desember 2026",
-  "diperbarui": "2026-12-09T21:30:00+07:00",
+  "diperbarui": "2026-12-10T01:15:00+07:00",
   "catatan_koordinat": "Titik = pusat perkiraan poligon desa (kode Kemendagri), bukan lokasi pasti. Ruas jalan dan jembatan ditempatkan di desa yang disebut sumber (presisi_lokasi = perkiraan). Titik dengan presisi_lokasi = titik_sumber diambil dari stempel GPS foto/video lapangan.",
-  "jumlah": 61
+  "jumlah": 64
  },
  "features": [
   {
@@ -25,10 +25,10 @@
     "desa_rujukan": "Jamur Konyel",
     "kode_wilayah": "1104082021",
     "status_akses": "terputus",
-    "keterangan": "Akses jalan atau jembatan putus akibat banjir bandang dan longsor; terisolasi per data sementara BPBD Aceh Tengah. Tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026.",
+    "keterangan": "Akses jalan atau jembatan putus akibat banjir bandang dan longsor; terisolasi per data sementara BPBD Aceh Tengah. Tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026. BPBD 9 Des 16.30: 123 KK / 406 jiwa terisolir, akses roda 2 dan 4 belum terbuka. Jalan Bintang–Sp. Kraft longsor (Genuren, Dedamar, Jamur Konyel, Simpil) dan 2 jembatan putus; perbaikan jembatan dan pembersihan material sedang dikerjakan.",
     "presisi_lokasi": "desa",
     "tanggal_kejadian": "2026-12-08",
-    "diperbarui": "2026-12-09T19:30:00+07:00",
+    "diperbarui": "2026-12-10T01:00:00+07:00",
     "sumber": [
      {
       "nama": "ANTARA (Kalak BPBD Aceh Tengah, Andalika)",
@@ -49,6 +49,11 @@
       "nama": "Keputusan Bupati Aceh Tengah No. 360/766/BPBD/2026 (lampiran 14 desa)",
       "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/sk-bupati-aceh-tengah-360-766-bpbd-2026.pdf",
       "tanggal_terbit": "2026-12-08"
+     },
+     {
+      "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
+      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
+      "tanggal_terbit": "2026-12-09"
      }
     ]
    }
@@ -71,10 +76,10 @@
     "desa_rujukan": "Atu Payung",
     "kode_wilayah": "1104082001",
     "status_akses": "terputus",
-    "keterangan": "Akses jalan atau jembatan putus akibat banjir bandang dan longsor; terisolasi per data sementara BPBD Aceh Tengah. Tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026.",
+    "keterangan": "Akses jalan atau jembatan putus akibat banjir bandang dan longsor; terisolasi per data sementara BPBD Aceh Tengah. Tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026. BPBD 9 Des 16.30: 88 KK / 285 jiwa terisolir, akses roda 2 dan 4 belum terbuka. Jalan Bintang–Sp. Kraft longsor dan 2 jembatan putus; perbaikan sedang dikerjakan.",
     "presisi_lokasi": "desa",
     "tanggal_kejadian": "2026-12-08",
-    "diperbarui": "2026-12-09T19:30:00+07:00",
+    "diperbarui": "2026-12-10T01:00:00+07:00",
     "sumber": [
      {
       "nama": "ANTARA (Kalak BPBD Aceh Tengah, Andalika)",
@@ -95,6 +100,11 @@
       "nama": "Keputusan Bupati Aceh Tengah No. 360/766/BPBD/2026 (lampiran 14 desa)",
       "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/sk-bupati-aceh-tengah-360-766-bpbd-2026.pdf",
       "tanggal_terbit": "2026-12-08"
+     },
+     {
+      "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
+      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
+      "tanggal_terbit": "2026-12-09"
      }
     ]
    }
@@ -117,10 +127,10 @@
     "desa_rujukan": "Serule",
     "kode_wilayah": "1104082017",
     "status_akses": "terputus",
-    "keterangan": "Akses jalan atau jembatan putus akibat banjir bandang dan longsor; terisolasi per data sementara BPBD Aceh Tengah. Tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026.",
+    "keterangan": "Akses jalan atau jembatan putus akibat banjir bandang dan longsor; terisolasi per data sementara BPBD Aceh Tengah. Tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026. BPBD 9 Des 16.30: 175 KK / 552 jiwa terisolir, akses roda 2 dan 4 belum terbuka. Jalan Bintang–Sp. Kraft longsor dan 2 jembatan putus; perbaikan sedang dikerjakan.",
     "presisi_lokasi": "desa",
     "tanggal_kejadian": "2026-12-08",
-    "diperbarui": "2026-12-09T19:30:00+07:00",
+    "diperbarui": "2026-12-10T01:00:00+07:00",
     "sumber": [
      {
       "nama": "ANTARA (Kalak BPBD Aceh Tengah, Andalika)",
@@ -141,6 +151,11 @@
       "nama": "Keputusan Bupati Aceh Tengah No. 360/766/BPBD/2026 (lampiran 14 desa)",
       "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/sk-bupati-aceh-tengah-360-766-bpbd-2026.pdf",
       "tanggal_terbit": "2026-12-08"
+     },
+     {
+      "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
+      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
+      "tanggal_terbit": "2026-12-09"
      }
     ]
    }
@@ -163,10 +178,10 @@
     "desa_rujukan": "Gewat",
     "kode_wilayah": "1104012006",
     "status_akses": "terputus",
-    "keterangan": "Jembatan di Desa Gewat hanyut; terisolasi. Tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026.",
+    "keterangan": "Jembatan di Desa Gewat hanyut; terisolasi. Tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026. BPBD 9 Des 16.30: 69 KK / 225 jiwa terisolir, akses roda 2 dan 4 belum terbuka. Jembatan Gewat di ruas Mungkur–Gewat putus; alat berat sedang dimobilisasi untuk jembatan darurat.",
     "presisi_lokasi": "desa",
     "tanggal_kejadian": "2026-12-08",
-    "diperbarui": "2026-12-09T19:30:00+07:00",
+    "diperbarui": "2026-12-10T01:00:00+07:00",
     "sumber": [
      {
       "nama": "ANTARA (Kalak BPBD Aceh Tengah, Andalika)",
@@ -187,6 +202,11 @@
       "nama": "Keputusan Bupati Aceh Tengah No. 360/766/BPBD/2026 (lampiran 14 desa)",
       "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/sk-bupati-aceh-tengah-360-766-bpbd-2026.pdf",
       "tanggal_terbit": "2026-12-08"
+     },
+     {
+      "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
+      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
+      "tanggal_terbit": "2026-12-09"
      }
     ]
    }
@@ -209,10 +229,10 @@
     "desa_rujukan": "Mekar Maju",
     "kode_wilayah": "1104212010",
     "status_akses": "terputus",
-    "keterangan": "Jembatan hanyut; kedua desa terisolasi. Belum tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026 (terisolasi setelah SK terbit 8 Des). Jembatan menuju Arul Pertik dan Mekar Maju (dibangun relawan) hanyut lagi malam 8–9 Des menurut laporan lapangan.",
+    "keterangan": "Jembatan hanyut; kedua desa terisolasi. Belum tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026 (terisolasi setelah SK terbit 8 Des). Jembatan menuju Arul Pertik dan Mekar Maju (dibangun relawan) hanyut lagi malam 8–9 Des menurut laporan lapangan. BPBD 9 Des 16.30: 95 KK / 313 jiwa terisolir, akses roda 2 dan 4 belum terbuka. Terisolir karena jembatan Arul Pertik hanyut; belum ditangani.",
     "presisi_lokasi": "desa",
     "tanggal_kejadian": "2026-12-08",
-    "diperbarui": "2026-12-09T19:30:00+07:00",
+    "diperbarui": "2026-12-10T01:00:00+07:00",
     "sumber": [
      {
       "nama": "ANTARA (Kalak BPBD Aceh Tengah, Andalika)",
@@ -230,8 +250,13 @@
       "tanggal_terbit": "2026-12-09"
      },
      {
-      "nama": "WhatsApp grup Humansight (Mahlizar Re-upload), video lapangan 9 Des",
+      "nama": "WhatsApp grup Humansight (Mahlizar Safdi), video lapangan 9 Des",
       "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/SUMBER-humansight-2026-12-09.md",
+      "tanggal_terbit": "2026-12-09"
+     },
+     {
+      "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
+      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
       "tanggal_terbit": "2026-12-09"
      }
     ]
@@ -255,10 +280,10 @@
     "desa_rujukan": "Arul Pertik",
     "kode_wilayah": "1104212004",
     "status_akses": "terputus",
-    "keterangan": "Jembatan hanyut; kedua desa terisolasi. Belum tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026 (terisolasi setelah SK terbit 8 Des). Jembatan menuju Arul Pertik dan Mekar Maju (dibangun relawan) hanyut lagi malam 8–9 Des menurut laporan lapangan.",
+    "keterangan": "Jembatan hanyut; kedua desa terisolasi. Belum tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026 (terisolasi setelah SK terbit 8 Des). Jembatan menuju Arul Pertik dan Mekar Maju (dibangun relawan) hanyut lagi malam 8–9 Des menurut laporan lapangan. BPBD 9 Des 16.30: 199 KK / 650 jiwa terisolir, akses roda 2 dan 4 belum terbuka. Sungai meluap ke rumah dan jalan, jembatan Arul Pertik hanyut; belum ditangani.",
     "presisi_lokasi": "desa",
     "tanggal_kejadian": "2026-12-08",
-    "diperbarui": "2026-12-09T19:30:00+07:00",
+    "diperbarui": "2026-12-10T01:00:00+07:00",
     "sumber": [
      {
       "nama": "ANTARA (Kalak BPBD Aceh Tengah, Andalika)",
@@ -276,8 +301,13 @@
       "tanggal_terbit": "2026-12-09"
      },
      {
-      "nama": "WhatsApp grup Humansight (Mahlizar Re-upload), video lapangan 9 Des",
+      "nama": "WhatsApp grup Humansight (Mahlizar Safdi), video lapangan 9 Des",
       "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/SUMBER-humansight-2026-12-09.md",
+      "tanggal_terbit": "2026-12-09"
+     },
+     {
+      "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
+      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
       "tanggal_terbit": "2026-12-09"
      }
     ]
@@ -301,10 +331,10 @@
     "desa_rujukan": "Bergang",
     "kode_wilayah": "1104102018",
     "status_akses": "terputus",
-    "keterangan": "Jembatan bailey di Dusun Ayun hanyut lagi Selasa malam 8 Des; akses jalan lumpuh total. Belum tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026 (terisolasi setelah SK terbit 8 Des).",
+    "keterangan": "Jembatan bailey di Dusun Ayun hanyut lagi Selasa malam 8 Des; akses jalan lumpuh total. Belum tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026 (terisolasi setelah SK terbit 8 Des). BPBD 9 Des 16.30: 165 KK / 522 jiwa terisolir, akses roda 2 dan 4 belum terbuka. Jembatan Bailey Dusun Ayun hanyut; belum ditangani.",
     "presisi_lokasi": "desa",
     "tanggal_kejadian": "2026-12-08",
-    "diperbarui": "2026-12-09T19:30:00+07:00",
+    "diperbarui": "2026-12-10T01:00:00+07:00",
     "sumber": [
      {
       "nama": "ANTARA (Kalak BPBD Aceh Tengah, Andalika)",
@@ -319,6 +349,11 @@
      {
       "nama": "Waspada.id (Kalak BPBD Aceh Tengah via AJNN)",
       "url": "https://www.waspada.id/berita/jembatan-bailey-bergang-hanyut-tiga-kampung-di-aceh-tengah-terisolasi",
+      "tanggal_terbit": "2026-12-09"
+     },
+     {
+      "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
+      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
       "tanggal_terbit": "2026-12-09"
      }
     ]
@@ -342,10 +377,10 @@
     "desa_rujukan": "Karang Ampar",
     "kode_wilayah": "1104102010",
     "status_akses": "terputus",
-    "keterangan": "Warga tidak bisa keluar desa setelah jembatan bailey Bergang hanyut; stok sembako menipis. Belum tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026 (terisolasi setelah SK terbit 8 Des).",
+    "keterangan": "Warga tidak bisa keluar desa setelah jembatan bailey Bergang hanyut; stok sembako menipis. Belum tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026 (terisolasi setelah SK terbit 8 Des). BPBD 9 Des 16.30: 181 KK / 550 jiwa terisolir, akses roda 2 dan 4 belum terbuka. Jembatan Bailey hanyut; belum ditangani.",
     "presisi_lokasi": "desa",
     "tanggal_kejadian": "2026-12-08",
-    "diperbarui": "2026-12-09T19:30:00+07:00",
+    "diperbarui": "2026-12-10T01:00:00+07:00",
     "sumber": [
      {
       "nama": "ANTARA (Kalak BPBD Aceh Tengah, Andalika)",
@@ -360,6 +395,11 @@
      {
       "nama": "Waspada.id (Kalak BPBD Aceh Tengah via AJNN)",
       "url": "https://www.waspada.id/berita/jembatan-bailey-bergang-hanyut-tiga-kampung-di-aceh-tengah-terisolasi",
+      "tanggal_terbit": "2026-12-09"
+     },
+     {
+      "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
+      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
       "tanggal_terbit": "2026-12-09"
      }
     ]
@@ -383,10 +423,10 @@
     "desa_rujukan": "Pantan Reduk",
     "kode_wilayah": "1104102014",
     "status_akses": "terputus",
-    "keterangan": "Disebut 'Pateduk' di ANTARA dan IDN Times; Acehnow menyebut Pantan Reduk terisolasi setelah jembatan bailey Bergang hanyut. Belum tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026 (terisolasi setelah SK terbit 8 Des).",
+    "keterangan": "Disebut 'Pateduk' di ANTARA dan IDN Times; Acehnow menyebut Pantan Reduk terisolasi setelah jembatan bailey Bergang hanyut. Belum tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026 (terisolasi setelah SK terbit 8 Des). BPBD 9 Des 16.30: 160 KK / 423 jiwa terisolir, akses roda 2 dan 4 belum terbuka. Jembatan Bailey hanyut; belum ditangani.",
     "presisi_lokasi": "desa",
     "tanggal_kejadian": "2026-12-08",
-    "diperbarui": "2026-12-09T19:30:00+07:00",
+    "diperbarui": "2026-12-10T01:00:00+07:00",
     "sumber": [
      {
       "nama": "ANTARA (Kalak BPBD Aceh Tengah, Andalika)",
@@ -401,6 +441,11 @@
      {
       "nama": "Acehnow (Reje Karang Ampar dan Camat Ketol)",
       "url": "https://www.acehnow.com/banjir-bandang-putuskan-jembatan-bailey-dusun-ayun-tiga-desa-di-ketol-terisolasi-dan-terancam-kekurangan-sembako/",
+      "tanggal_terbit": "2026-12-09"
+     },
+     {
+      "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
+      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
       "tanggal_terbit": "2026-12-09"
      }
     ]
@@ -424,10 +469,10 @@
     "desa_rujukan": "Bintang Pepara",
     "kode_wilayah": "1104102003",
     "status_akses": "terputus",
-    "keterangan": "Akses lumpuh total setelah jembatan bailey Bergang hanyut (Waspada). Belum tercantum di daftar 12 desa BPBD. Belum tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026 (terisolasi setelah SK terbit 8 Des).",
+    "keterangan": "Akses lumpuh total setelah jembatan bailey Bergang hanyut (Waspada). Belum tercantum di daftar 12 desa BPBD. Belum tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026 (terisolasi setelah SK terbit 8 Des). Tidak tercantum di daftar 12 kampung terisolir BPBD per 9 Des 16.30; status di peta mengikuti sumber lain dan perlu dicek ulang.",
     "presisi_lokasi": "desa",
     "tanggal_kejadian": "2026-12-08",
-    "diperbarui": "2026-12-09T19:30:00+07:00",
+    "diperbarui": "2026-12-10T01:00:00+07:00",
     "sumber": [
      {
       "nama": "Waspada.id (Kalak BPBD Aceh Tengah via AJNN)",
@@ -455,10 +500,10 @@
     "desa_rujukan": "Serempah",
     "kode_wilayah": "1104102017",
     "status_akses": "terputus",
-    "keterangan": "Akses putus karena tanggul sungai Kp. Bah jebol lagi (9 Des) dan jalan rusak. Belum tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026 (terisolasi setelah SK terbit 8 Des).",
+    "keterangan": "Akses putus karena tanggul sungai Kp. Bah jebol lagi (9 Des) dan jalan rusak. Belum tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026 (terisolasi setelah SK terbit 8 Des). Tidak tercantum di daftar 12 kampung terisolir BPBD per 9 Des 16.30; status di peta mengikuti sumber lain dan perlu dicek ulang.",
     "presisi_lokasi": "desa",
     "tanggal_kejadian": "2026-12-08",
-    "diperbarui": "2026-12-09T19:30:00+07:00",
+    "diperbarui": "2026-12-10T01:00:00+07:00",
     "sumber": [
      {
       "nama": "ANTARA (Kalak BPBD Aceh Tengah, Andalika)",
@@ -471,7 +516,7 @@
       "tanggal_terbit": "2026-12-09"
      },
      {
-      "nama": "WhatsApp grup Humansight (Mahlizar Re-upload), video lapangan 9 Des",
+      "nama": "WhatsApp grup Humansight (Mahlizar Safdi), video lapangan 9 Des",
       "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/SUMBER-humansight-2026-12-09.md",
       "tanggal_terbit": "2026-12-09"
      }
@@ -496,10 +541,10 @@
     "desa_rujukan": "Bah",
     "kode_wilayah": "1104102001",
     "status_akses": "terputus",
-    "keterangan": "Jembatan ke Desa Bah hanyut; tanggul sungai Kp. Bah (dibangun relawan pascabencana 2025) jebol lagi 9 Des dini hari sehingga akses ke Bah dan Serempah putus. Tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026.",
+    "keterangan": "Jembatan ke Desa Bah hanyut; tanggul sungai Kp. Bah (dibangun relawan pascabencana 2025) jebol lagi 9 Des dini hari sehingga akses ke Bah dan Serempah putus. Tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026. BPBD 9 Des 16.30: 213 KK / 699 jiwa terisolir, akses roda 2 dan 4 belum terbuka. Badan jalan terputus karena luapan sungai; alat berat sedang dimobilisasi. Pelapor lapangan (9 Des 21.39) menyebut angka yang sama: Bah 213 KK/699 jiwa, Pantan Reduk 160/423, Karang Ampar 181/550, Bergang 165/522.",
     "presisi_lokasi": "desa",
     "tanggal_kejadian": "2026-12-08",
-    "diperbarui": "2026-12-09T19:30:00+07:00",
+    "diperbarui": "2026-12-10T01:00:00+07:00",
     "sumber": [
      {
       "nama": "ANTARA (Kalak BPBD Aceh Tengah, Andalika)",
@@ -522,7 +567,17 @@
       "tanggal_terbit": "2026-12-08"
      },
      {
-      "nama": "WhatsApp grup Humansight (Mahlizar Re-upload), video lapangan 9 Des",
+      "nama": "WhatsApp grup Humansight (Mahlizar Safdi), video lapangan 9 Des",
+      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/SUMBER-humansight-2026-12-09.md",
+      "tanggal_terbit": "2026-12-09"
+     },
+     {
+      "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
+      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
+      "tanggal_terbit": "2026-12-09"
+     },
+     {
+      "nama": "Laporan lapangan Mahlizar Safdi via WhatsApp, daftar desa terisolir Ketol 9 Des 21.39",
       "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/SUMBER-humansight-2026-12-09.md",
       "tanggal_terbit": "2026-12-09"
      }
@@ -547,10 +602,10 @@
     "desa_rujukan": "Terang Engon",
     "kode_wilayah": "1104022032",
     "status_akses": "terputus",
-    "keterangan": "Ditulis 'Terang Ngon'/'Terangon' di sumber; terisolasi per data sementara BPBD. Tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026. Foto/video berstempel GPS 8 Des 07.33 dan 08.35 WIB (Jl. Angkup, Mulie Jadi) memperlihatkan jembatan menuju Terang Engon hanyut; pelapor menyebut jembatan 4 sampai 5 hanyut lagi.",
+    "keterangan": "Ditulis 'Terang Ngon'/'Terangon' di sumber; terisolasi per data sementara BPBD. Tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026. Foto/video berstempel GPS 8 Des 07.33 dan 08.35 WIB (Jl. Angkup, Mulie Jadi) memperlihatkan jembatan menuju Terang Engon hanyut; pelapor menyebut jembatan 4 sampai 5 hanyut lagi. BPBD 9 Des 16.30: 63 KK / 209 jiwa terisolir, akses roda 2 dan 4 belum terbuka. Jembatan Terang Engon di Mulie Jadi putus; jembatan darurat dibuat dengan sling (kabel sling sudah diserahkan ke reje kampung).",
     "presisi_lokasi": "desa",
     "tanggal_kejadian": "2026-12-08",
-    "diperbarui": "2026-12-09T19:30:00+07:00",
+    "diperbarui": "2026-12-10T01:00:00+07:00",
     "sumber": [
      {
       "nama": "ANTARA (Kalak BPBD Aceh Tengah, Andalika)",
@@ -573,8 +628,13 @@
       "tanggal_terbit": "2026-12-08"
      },
      {
-      "nama": "WhatsApp grup Humansight (Mahlizar Re-upload), foto dan video berstempel GPS 8 Des",
+      "nama": "WhatsApp grup Humansight (Mahlizar Safdi), foto dan video berstempel GPS 8 Des",
       "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/SUMBER-humansight-2026-12-09.md",
+      "tanggal_terbit": "2026-12-09"
+     },
+     {
+      "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
+      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
       "tanggal_terbit": "2026-12-09"
      }
     ]
@@ -598,10 +658,10 @@
     "desa_rujukan": "Arul Gading",
     "kode_wilayah": "1104132001",
     "status_akses": "terputus",
-    "keterangan": "Dusun III terisolasi; jembatan dilaporkan miring/ambruk. Tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026. Jalan akses Nagan Raya–Aceh Tengah di kilometer 'Leter S' arah Celala tertutup longsor (lihat ruas tersendiri).",
+    "keterangan": "Dusun III terisolasi; jembatan dilaporkan miring/ambruk. Tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026. Jalan akses Nagan Raya–Aceh Tengah di kilometer 'Leter S' arah Celala tertutup longsor (lihat ruas tersendiri). BPBD 9 Des 16.30: 50 KK / 200 jiwa terisolir, akses roda 2 dan 4 belum terbuka. Jalan Genting Gerbang–Celala rusak di Blang Kekumur dan Arul Gading; jembatan dusun 2 dan 3 hanyut; belum ditangani.",
     "presisi_lokasi": "desa",
     "tanggal_kejadian": "2026-12-08",
-    "diperbarui": "2026-12-09T19:30:00+07:00",
+    "diperbarui": "2026-12-10T01:00:00+07:00",
     "sumber": [
      {
       "nama": "masakini.co (data BPBD Aceh Tengah)",
@@ -619,8 +679,13 @@
       "tanggal_terbit": "2026-12-08"
      },
      {
-      "nama": "WhatsApp grup Humansight (Mahlizar Re-upload), video lapangan 9 Des",
+      "nama": "WhatsApp grup Humansight (Mahlizar Safdi), video lapangan 9 Des",
       "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/SUMBER-humansight-2026-12-09.md",
+      "tanggal_terbit": "2026-12-09"
+     },
+     {
+      "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
+      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
       "tanggal_terbit": "2026-12-09"
      }
     ]
@@ -643,11 +708,11 @@
     "kecamatan": "Bintang",
     "desa_rujukan": "Gegarang",
     "kode_wilayah": "1104082020",
-    "status_akses": "terputus",
-    "keterangan": "Jalan Mendale–Bintang (Anar-Anar dan Desa Gegarang) tertutup longsor.",
+    "status_akses": "terbatas",
+    "keterangan": "Jalan Mendale–Bintang (Anar-Anar dan Desa Gegarang) tertutup longsor. BPBD 9 Des 16.30: pembersihan material Mendale–Bintang selesai dan akses Gegarang terbuka. Namun pelapor lapangan mengirim video longsor baru di Kampung Gegarang pukul 22.09 WIB (tanpa stempel tanggal), jadi status diturunkan ke terbatas sampai ada konfirmasi.",
     "presisi_lokasi": "perkiraan",
     "tanggal_kejadian": "2026-12-08",
-    "diperbarui": "2026-12-09T10:30:00+07:00",
+    "diperbarui": "2026-12-10T01:00:00+07:00",
     "sumber": [
      {
       "nama": "masakini.co (data BPBD Aceh Tengah per 8 Des 23.45 WIB)",
@@ -657,6 +722,16 @@
      {
       "nama": "IDN Times (Kalak BPBD Aceh Tengah, Andalika)",
       "url": "https://sumut.idntimes.com/news/sumatra-utara/jembatan-putus-dan-longsor-12-desa-di-aceh-tengah-terisolasi-00-qynp2-kzxkfx",
+      "tanggal_terbit": "2026-12-09"
+     },
+     {
+      "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
+      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
+      "tanggal_terbit": "2026-12-09"
+     },
+     {
+      "nama": "Laporan lapangan Mahlizar Safdi via WhatsApp, video longsor Gegarang 9 Des 22.09",
+      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/SUMBER-humansight-2026-12-09.md",
       "tanggal_terbit": "2026-12-09"
      }
     ]
@@ -679,15 +754,20 @@
     "kecamatan": "Silih Nara",
     "desa_rujukan": "Remesen",
     "kode_wilayah": "1104022008",
-    "status_akses": "terputus",
-    "keterangan": "Jalan penghubung Remesen–Paya Pelu tertutup longsor.",
+    "status_akses": "pulih",
+    "keterangan": "Jalan penghubung Remesen–Paya Pelu tertutup longsor. BPBD 9 Des 16.30: material longsor sudah dibersihkan dan akses Remesen terbuka untuk roda 2 dan 4.",
     "presisi_lokasi": "perkiraan",
     "tanggal_kejadian": "2026-12-08",
-    "diperbarui": "2026-12-09T10:30:00+07:00",
+    "diperbarui": "2026-12-10T01:00:00+07:00",
     "sumber": [
      {
       "nama": "masakini.co (data BPBD Aceh Tengah per 8 Des 23.45 WIB)",
       "url": "https://masakini.co/2026/12/09/usai-diguyur-hujan-lebat-semalaman-ini-10-titik-bencana-susulan-di-aceh-tengah/",
+      "tanggal_terbit": "2026-12-09"
+     },
+     {
+      "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
+      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
       "tanggal_terbit": "2026-12-09"
      }
     ]
@@ -742,14 +822,19 @@
     "desa_rujukan": "Pilar Jaya",
     "kode_wilayah": "1104212005",
     "status_akses": "terbatas",
-    "keterangan": "Jembatan darurat rusak oleh luapan sungai; akses warga terganggu.",
+    "keterangan": "Jembatan darurat rusak oleh luapan sungai; akses warga terganggu. BPBD 9 Des 16.30 (Desa Pilar, 220 KK/753 jiwa): sungai meluap dan jembatan darurat rusak, akses masih terbuka, belum ditangani.",
     "presisi_lokasi": "desa",
     "tanggal_kejadian": "2026-12-08",
-    "diperbarui": "2026-12-09T10:30:00+07:00",
+    "diperbarui": "2026-12-10T01:00:00+07:00",
     "sumber": [
      {
       "nama": "masakini.co (data BPBD Aceh Tengah per 8 Des 23.45 WIB)",
       "url": "https://masakini.co/2026/12/09/usai-diguyur-hujan-lebat-semalaman-ini-10-titik-bencana-susulan-di-aceh-tengah/",
+      "tanggal_terbit": "2026-12-09"
+     },
+     {
+      "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
+      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
       "tanggal_terbit": "2026-12-09"
      }
     ]
@@ -1727,7 +1812,7 @@
     "tanggal_kejadian": "2026-12-09",
     "sumber": [
      {
-      "nama": "WhatsApp grup Humansight (Mahlizar Re-upload), video berstempel GPS",
+      "nama": "WhatsApp grup Humansight (Mahlizar Safdi), video berstempel GPS",
       "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/SUMBER-humansight-2026-12-09.md",
       "tanggal_terbit": "2026-12-09"
      }
@@ -1758,7 +1843,7 @@
     "tanggal_kejadian": "2026-12-08",
     "sumber": [
      {
-      "nama": "WhatsApp grup Humansight (Mahlizar Re-upload), foto dan video berstempel GPS 8 Des",
+      "nama": "WhatsApp grup Humansight (Mahlizar Safdi), foto dan video berstempel GPS 8 Des",
       "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/SUMBER-humansight-2026-12-09.md",
       "tanggal_terbit": "2026-12-09"
      },
@@ -1794,7 +1879,7 @@
     "tanggal_kejadian": "2026-12-08",
     "sumber": [
      {
-      "nama": "WhatsApp grup Humansight (Mahlizar Re-upload), video berstempel GPS 8 Des 21.45",
+      "nama": "WhatsApp grup Humansight (Mahlizar Safdi), video berstempel GPS 8 Des 21.45",
       "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/SUMBER-humansight-2026-12-09.md",
       "tanggal_terbit": "2026-12-09"
      }
@@ -1889,12 +1974,12 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     96.63106,
-     4.64727
+     96.6463,
+     4.6322
     ]
    },
    "properties": {
-    "diperbarui": "2026-12-09T20:30:00+07:00",
+    "diperbarui": "2026-12-10T01:00:00+07:00",
     "id": "ruas/aceh-tengah/jembatan-arul-pertik",
     "jenis": "jembatan",
     "nama": "Jembatan Arul Pertik",
@@ -1903,8 +1988,8 @@
     "desa_rujukan": "Mekar Maju",
     "kode_wilayah": "1104212010",
     "status_akses": "terputus",
-    "keterangan": "Jembatan Arul Pertik hanyut Selasa malam 8 Des; Arul Pertik dan Mekar Maju terisolasi (BPBD Aceh Tengah). Jembatan dan jalan desa ini belum ada di OpenStreetMap; titik ditaruh di Mekar Maju.",
-    "presisi_lokasi": "desa",
+    "keterangan": "Jembatan Arul Pertik hanyut Selasa malam 8 Des; Arul Pertik dan Mekar Maju terisolasi (BPBD Aceh Tengah). Pada 9 Des warga bergotong royong membuat akses sementara dari bambu di atas jembatan yang roboh, sehingga pejalan kaki bisa menyeberang; kendaraan belum bisa lewat. Titik dari metadata GPS video iPhone 9 Des 2026 16.02 WIB (4,6322°N 96,6463°E).",
+    "presisi_lokasi": "titik_sumber",
     "tanggal_kejadian": "2026-12-08",
     "desa_terdampak": [
      "aceh-tengah/rusip-antara/arul-pertik",
@@ -1924,6 +2009,16 @@
      {
       "nama": "Video lapangan grup Humansight (lihat data/SUMBER-humansight-2026-12-09.md)",
       "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/SUMBER-humansight-2026-12-09.md",
+      "tanggal_terbit": "2026-12-09"
+     },
+     {
+      "nama": "Laporan lapangan Mahlizar Safdi via WhatsApp, video berstempel GPS 9 Des 16.02 dan foto gotong royong",
+      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/SUMBER-humansight-2026-12-09.md",
+      "tanggal_terbit": "2026-12-09"
+     },
+     {
+      "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
+      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
       "tanggal_terbit": "2026-12-09"
      }
     ]
@@ -2244,6 +2339,104 @@
       "nama": "Metro TV / ANTARA (Kalak BPBD Bener Meriah)",
       "url": "https://www.metrotvnews.com/read/kpLCvoOe-akses-jalan-dan-jembatan-7-kecamatan-di-bener-meriah-putus-diterjang-banjir",
       "tanggal_terbit": "2026-12-06"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     96.779602,
+     4.606299
+    ]
+   },
+   "properties": {
+    "id": "ruas/aceh-tengah/jalan-pucuk-deku-bies",
+    "jenis": "ruas_jalan",
+    "nama": "Jalan kawasan Pucuk Deku (Bies)",
+    "kabupaten": "Aceh Tengah",
+    "kecamatan": "Bies",
+    "desa_rujukan": "Pucuk Deku",
+    "kode_wilayah": null,
+    "status_akses": "terbatas",
+    "keterangan": "Longsor di jalan kawasan Pucuk Deku, Kec. Bies, dilaporkan baru terjadi malam 9 Des. Video berstempel GPS Map Camera Rabu 9 Des 2026 20.11 WIB (4,6063°N 96,7796°E). Status lalu lintas belum diketahui; belum ada di data BPBD 16.30 dan pemberitaan.",
+    "presisi_lokasi": "titik_sumber",
+    "tanggal_kejadian": "2026-12-09",
+    "sumber": [
+     {
+      "nama": "Laporan lapangan Mahlizar Safdi via WhatsApp, video berstempel GPS 9 Des 20.11",
+      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/SUMBER-humansight-2026-12-09.md",
+      "tanggal_terbit": "2026-12-09"
+     }
+    ],
+    "diperbarui": "2026-12-10T01:00:00+07:00"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     97.154145,
+     4.298104
+    ]
+   },
+   "properties": {
+    "id": "ruas/aceh-tengah/jalan-takengon-blangkejeren-jamur-mesin",
+    "jenis": "ruas_jalan",
+    "nama": "Lintas Takengon–Blangkejeren (Jamur Mesin, Linge)",
+    "kabupaten": "Aceh Tengah",
+    "kecamatan": "Linge",
+    "desa_rujukan": null,
+    "kode_wilayah": null,
+    "status_akses": "terputus",
+    "keterangan": "Lintas Takengon–Blangkejeren di Jamur Mesin tertutup longsor dan air sungai meluap ke badan jalan yang sedang diperbaiki; per pagi 9 Des tidak bisa dilalui roda 2 dan 4 (teks laporan yang diteruskan pelapor). Titik dari stempel Timemark foto (4,2981°N 97,1541°E, 620 mdpl); jam pada stempel kosong. BPBD 9 Des 16.30 mencatat longsor di ruas yang sama (Takengon–Ise Ise) di KM 21 Kute Robel, kewenangan pusat.",
+    "presisi_lokasi": "titik_sumber",
+    "tanggal_kejadian": "2026-12-09",
+    "sumber": [
+     {
+      "nama": "Laporan lapangan Mahlizar Safdi via WhatsApp, foto berstempel koordinat, diteruskan 9 Des 22.21",
+      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/SUMBER-humansight-2026-12-09.md",
+      "tanggal_terbit": "2026-12-09"
+     },
+     {
+      "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
+      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
+      "tanggal_terbit": "2026-12-09"
+     }
+    ],
+    "diperbarui": "2026-12-10T01:00:00+07:00"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     96.88117,
+     4.46264
+    ]
+   },
+   "properties": {
+    "id": "ruas/aceh-tengah/jalan-takengon-isaq-kute-robel",
+    "jenis": "ruas_jalan",
+    "nama": "Jalan nasional Takengon–Ise Ise (KM 21, Kute Robel)",
+    "kabupaten": "Aceh Tengah",
+    "kecamatan": "Linge",
+    "desa_rujukan": "Kute Robel",
+    "kode_wilayah": null,
+    "status_akses": "terbatas",
+    "keterangan": "Longsor di KM 21 Desa Kute Robel pada ruas nasional Takengon–Ise Ise (batas Gayo Lues), bagian dari lintas Takengon–Blangkejeren; penanganan kewenangan pusat (BPBD 9 Des 16.30). BPBD tidak menyebut apakah jalan tertutup, jadi status terbatas. Titik ditaruh di jalan lintas pada titik desa Kuterobel di OpenStreetMap, bukan lokasi KM 21 yang pasti. Lebih ke selatan, ruas yang sama terputus di Jamur Mesin.",
+    "presisi_lokasi": "perkiraan",
+    "tanggal_kejadian": "2026-12-08",
+    "diperbarui": "2026-12-10T01:15:00+07:00",
+    "sumber": [
+     {
+      "nama": "BPBD Aceh Tengah, Data Kerusakan Infrastruktur, update 9 Des 2026 16.30 WIB",
+      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
+      "tanggal_terbit": "2026-12-09"
      }
     ]
    }
