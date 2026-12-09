@@ -64,8 +64,14 @@ def simpan_jpg(tci,path):
     im=Image.fromarray(np.moveaxis(tci[:3],0,-1).astype('uint8'))
     im.save(path,"JPEG",quality=62,optimize=True,progressive=True)
 def pilih(lst,sebelum):
-    c=[s for s in lst if (s['tanggal']<"20261207")==sebelum and s['cerah']>=0.3]
-    return max(c,key=lambda s:(s['cerah'],s['tanggal'])) if c else None
+    if not sebelum:
+        c=[s for s in lst if s['tanggal']>="20261207" and s['cerah']>=0.3]
+        return max(c,key=lambda s:(s['cerah'],s['tanggal'])) if c else None
+    # sebelum: utamakan 10 Nov–6 Des bila ada yang >= 80% cerah; bila tidak, yang paling cerah sejak 1 Okt
+    for awal,min_c in (("20261110",0.8),("20261001",0.3)):
+        c=[s for s in lst if awal<=s['tanggal']<"20261207" and s['cerah']>=min_c]
+        if c: return max(c,key=lambda s:(s['cerah'],s['tanggal']))
+    return None
 
 hasil_titik=[]
 os.makedirs(f"{OUT}/chip",exist_ok=True)
@@ -180,7 +186,7 @@ keluaran={'metadata':{
   'sumber':'Sentinel-2 L2A (ESA/Copernicus), salinan COG publik di AWS Open Data (bucket sentinel-cogs, Element 84)',
   'kredit':'Contains modified Copernicus Sentinel data 2026',
   'lisensi':'Data Sentinel Copernicus: bebas dan terbuka (Legal Notice on the use of Copernicus Sentinel Data and Service Information)',
-  'jendela':'10 Nov – 9 Des 2026; sebelum = adegan paling cerah sebelum 7 Des, sesudah = adegan paling cerah 7–9 Des',
+  'jendela':'sebelum = adegan paling cerah 10 Nov–6 Des bila ada yang >= 80% cerah; bila tidak, yang paling cerah sejak 1 Okt; sesudah = adegan paling cerah 7–9 Des 2026',
   'kotak_m':2*R,'resolusi_m':10,'crs_analisis':'EPSG:32647 (UTM 47N)',
   'metode':{'cerah':'SCL kelas 4–7 di kedua adegan DAN lolos uji sendiri (awan = B02 > 0,10, B04 < 1,15 x B02, B08 > 0,15; bukan gelap NIR < 0,12 di darat), dikurangi 80 m di sekitar awan/bayangan; pantulan = DN x 1e-4 (offset BOA sudah diterapkan earthsearch)',
             'tanah_terbuka_baru':'NDVI sebelum > 0,45, NDVI sesudah < 0,30, turun > 0,25, MNDWI sesudah < 0; gugus >= 5 piksel',

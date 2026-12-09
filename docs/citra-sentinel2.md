@@ -12,13 +12,13 @@ Kredit wajib: **Contains modified Copernicus Sentinel data 2026.** Data Sentinel
 - **Tab Lapisan**: *Citra Sentinel-2 sesudah hujan* dan *Tanda perubahan dari citra (dugaan)*. Bawaan mati. Yang selalu digambar hanya bingkai kotak; gambar citra baru diunduh dari zoom 12 dan hanya untuk kotak yang terlihat di layar.
 - Warna tanda: merah = tanah terbuka baru, biru = air/permukaan basah baru. Pekat = 200 m atau lebih dari awan/bayangan; pucat = dekat awan, lebih mungkin salah. Putih tipis = tidak bisa dinilai.
 
-Setiap potongan 2,5 × 2,5 km, 10 m/piksel, JPEG ±10 KB; tanda perubahan PNG ±2 KB. Seluruh `data/citra/` ±600 KB, tetapi ponsel hanya mengunduh yang dibuka.
+Setiap potongan 2,5 × 2,5 km, 10 m/piksel, JPEG ±10 KB; tanda perubahan PNG ±2 KB. Seluruh `data/citra/` ±770 KB, tetapi ponsel hanya mengunduh yang dibuka.
 
 ## Sumber dan cara pilih citra
 
 - Sentinel-2 L2A dari salinan COG publik di AWS Open Data (`s3://sentinel-cogs`, Element 84), isi yang sama dengan Copernicus Data Space. Dipakai karena katalog Copernicus Data Space tidak terjangkau dari lingkungan pemrosesan; Copernicus Browser tetap dipakai untuk pemeriksaan manual.
-- Petak MGRS 47NKF (24 titik) dan 47NLE (2 titik di Gayo Lues).
-- Jendela 10 Nov – 9 Des 2026. **Sebelum** = adegan dengan piksel cerah terbanyak di kotak ±1,5 km sebelum 7 Des; **sesudah** = yang terbaik 7–9 Des. Daftar semua adegan per titik dan persentase cerahnya (menurut SCL) ada di `data/citra/saringan-adegan.json`.
+- Petak MGRS 47NKF (25 titik), 47NKE (1) dan 47NLE (2 titik di Gayo Lues); skrip juga memeriksa 47NLF.
+- **Sebelum** = adegan dengan piksel cerah terbanyak di kotak ±1,5 km antara 10 Nov dan 6 Des yang cerahnya ≥ 80%; bila tidak ada, mundur ke adegan terbaik sejak 1 Okt (cerah ≥ 30%). Tanggal citra pembanding selalu tertulis di peta, jadi perubahan musiman sejak Oktober harus diingat saat membaca; **sesudah** = yang terbaik 7–9 Des. Daftar semua adegan per titik dan persentase cerahnya (menurut SCL) ada di `data/citra/saringan-adegan.json`.
 
 ## Metode
 
@@ -40,7 +40,7 @@ python3 -I scripts/citra/analisis_sentinel2.py . data/citra /tmp/saring.json
 cp /tmp/saring.json data/citra/saringan-adegan.json
 ```
 
-Bila titik rawan baru ditambahkan, jalankan ulang. Jendela tanggal ada di kedua skrip (`20261110`, `20261207`).
+Bila titik rawan baru ditambahkan, jalankan ulang. Jendela tanggal ada di kedua skrip (`20261001`, `20261110`, `20261207`).
 
 ## Bentuk `data/citra/sentinel2-titik-rawan.json`
 
@@ -55,12 +55,12 @@ Bila titik rawan baru ditambahkan, jalankan ulang. Jendela tanggal ada di kedua 
 
 ## Batas yang perlu diingat
 
-- Pada 26 titik: 8 tanpa citra cerah sama sekali, 12 hanya *terbatas*, 6 *baik*. Aceh Tengah dan Bener Meriah hampir selalu berawan; adegan terbaik sesudah hujan hanya 9 Des.
+- Pada 29 titik (10 Des): 9 tanpa citra cerah sama sekali, 10 hanya *terbatas*, 10 *baik*. Ruas Takengon–Blangkejeren di Jamur Mesin dan Takengon–Isaq di Kute Robel *baik*; Pucuk Deku–Bies tertutup awan. Aceh Tengah dan Bener Meriah hampir selalu berawan; adegan terbaik sesudah hujan hanya 9 Des.
 - Sentinel-1 (radar) dibahas di bagian berikut.
 
 ## Radar Sentinel-1 (tembus awan)
 
-Katalog Copernicus (9 Des 2026 malam) untuk 8 titik yang tertutup awan: **7 titik di Aceh Tengah/Bener Meriah belum punya lintasan radar sesudah 7 Des** (terakhir 5 Des 23.19 UTC). Lintasan berikutnya: 11 Des ±18.50 WIB (menurun) dan 17 Des ±06.19 WIB (menaik). Hanya **Gumpang Lempuh** (jalan amblas 5 Des) punya lintasan sesudah kejadian: Sentinel-1C menaik 25 Nov dan 7 Des ±06.11 WIB.
+Katalog Copernicus (9 Des 2026 malam) untuk 8 titik yang tertutup awan, ditambah Jamur Mesin, Kute Robel dan Pucuk Deku–Bies (dicek 10 Des): **10 titik di Aceh Tengah/Bener Meriah (termasuk ketiganya) belum punya lintasan radar sesudah 7 Des** (terakhir 5 Des 23.19 UTC). Lintasan berikutnya: 11 Des ±18.50 WIB (menurun) dan 17 Des ±06.19 WIB (menaik). Hanya **Gumpang Lempuh** (jalan amblas 5 Des) punya lintasan sesudah kejadian: Sentinel-1C menaik 25 Nov dan 7 Des ±06.11 WIB.
 
 Untuk titik itu, VV dan VH gamma0 terortorektifikasi diekspor dari Copernicus Browser (Analytical, TIFF 32-bit float, akun pemilik proyek) dan diolah dengan `scripts/citra/analisis_sentinel1.py`: dirata-rata ke 10 m dan filter 5×5; piksel layover (VV > 3 dB) dan bayangan radar (VH < −26 dB) tidak dinilai; perubahan kuat = VV dan VH sama-sama berubah lebih dari 3 dB, gugus ≥ 10 piksel. Hasil disimpan sebagai `radar` pada titik itu di `sentinel2-titik-rawan.json` dan tampil di tab Detail.
 
@@ -69,15 +69,3 @@ Hasil Gumpang Lempuh: 85% area 500 m bisa dinilai, **tidak ada perubahan hambura
 ```bash
 python3 -I scripts/citra/analisis_sentinel1.py . <id titik> 2026-11-24 <folder sebelum> 2026-12-06 <folder sesudah> "<lintasan>" "<waktu sebelum>" "<waktu sesudah>" "<catatan>"
 ```
-EOF
-cat > scripts/citra/requirements.txt <<'E'
-# Analisis citra Sentinel-2 (docs/citra-sentinel2.md). Tidak dipakai oleh situs.
-numpy>=2
-rasterio>=1.4
-pyproj>=3.7
-shapely>=2.1
-geopandas>=1.2
-networkx>=3.4
-scipy>=1.14
-pillow>=11
-mgrs>=1.5

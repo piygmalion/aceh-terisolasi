@@ -1,9 +1,549 @@
 {
- "ruas/aceh-tengah/jalan-mendale-bintang-gegarang": [
+ "ruas/gayo-lues/jalan-kuning-remukut": [
+  {
+   "adegan": "S2A_47NKE_20261012_0_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKE_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.523,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKE_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKE_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKE_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKE_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKE_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKE_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKE_20261121_0_L2A",
+   "tanggal": "20261121",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKE_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.831,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKE_20261114_0_L2A",
+   "tanggal": "20261114",
+   "cerah": 0.024,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKE_20261124_0_L2A",
+   "tanggal": "20261124",
+   "cerah": 0.363,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKE_20261109_0_L2A",
+   "tanggal": "20261109",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKE_20261129_0_L2A",
+   "tanggal": "20261129",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKE_20261204_0_L2A",
+   "tanggal": "20261204",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKE_20261209_0_L2A",
+   "tanggal": "20261209",
+   "cerah": 0.426,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NLE_20261012_1_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NLE_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.507,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NLE_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NLE_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NLE_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NLE_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NLE_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NLE_20261101_1_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NLE_20261121_1_L2A",
+   "tanggal": "20261121",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NLE_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.895,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NLE_20261114_0_L2A",
+   "tanggal": "20261114",
+   "cerah": 0.023,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NLE_20261124_0_L2A",
+   "tanggal": "20261124",
+   "cerah": 0.465,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NLE_20261109_0_L2A",
+   "tanggal": "20261109",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NLE_20261129_0_L2A",
+   "tanggal": "20261129",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NLE_20261204_0_L2A",
+   "tanggal": "20261204",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NLE_20261209_1_L2A",
+   "tanggal": "20261209",
+   "cerah": 0.642,
+   "nodata": 0.0
+  }
+ ],
+ "ruas/aceh-tengah/jalan-takengon-blangkejeren-jamur-mesin": [
+  {
+   "adegan": "S2A_47NKE_20261012_0_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKE_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKE_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKE_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKE_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKE_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKE_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.998,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKE_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKE_20261121_0_L2A",
+   "tanggal": "20261121",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKE_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.042,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKE_20261114_0_L2A",
+   "tanggal": "20261114",
+   "cerah": 0.11,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKE_20261124_0_L2A",
+   "tanggal": "20261124",
+   "cerah": 0.583,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKE_20261109_0_L2A",
+   "tanggal": "20261109",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKE_20261129_0_L2A",
+   "tanggal": "20261129",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKE_20261204_0_L2A",
+   "tanggal": "20261204",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKE_20261209_0_L2A",
+   "tanggal": "20261209",
+   "cerah": 0.927,
+   "nodata": 0.0
+  }
+ ],
+ "ruas/aceh-tengah/jalan-takengon-isaq-kute-robel": [
+  {
+   "adegan": "S2A_47NKE_20261012_0_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKE_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.94,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKE_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.002,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKE_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKE_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKE_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.943,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKE_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.11,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKE_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKE_20261121_0_L2A",
+   "tanggal": "20261121",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKE_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.549,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKE_20261114_0_L2A",
+   "tanggal": "20261114",
+   "cerah": 0.001,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKE_20261124_0_L2A",
+   "tanggal": "20261124",
+   "cerah": 0.808,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKE_20261109_0_L2A",
+   "tanggal": "20261109",
+   "cerah": 0.046,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKE_20261129_0_L2A",
+   "tanggal": "20261129",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKE_20261204_0_L2A",
+   "tanggal": "20261204",
+   "cerah": 0.688,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKE_20261209_0_L2A",
+   "tanggal": "20261209",
+   "cerah": 0.974,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKF_20261012_0_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.94,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.002,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.948,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.088,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKF_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
   {
    "adegan": "S2A_47NKF_20261121_0_L2A",
    "tanggal": "20261121",
    "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.784,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261114_0_L2A",
+   "tanggal": "20261114",
+   "cerah": 0.001,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261124_0_L2A",
+   "tanggal": "20261124",
+   "cerah": 0.825,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261109_0_L2A",
+   "tanggal": "20261109",
+   "cerah": 0.046,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261129_0_L2A",
+   "tanggal": "20261129",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261204_0_L2A",
+   "tanggal": "20261204",
+   "cerah": 0.688,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261209_1_L2A",
+   "tanggal": "20261209",
+   "cerah": 0.983,
+   "nodata": 0.0
+  }
+ ],
+ "ruas/aceh-tengah/jalan-mendale-bintang-gegarang": [
+  {
+   "adegan": "S2A_47NKF_20261012_0_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.488,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.13,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.587,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.416,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKF_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.038,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKF_20261121_0_L2A",
+   "tanggal": "20261121",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.15,
    "nodata": 0.0
   },
   {
@@ -16,6 +556,12 @@
    "adegan": "S2B_47NKF_20261124_0_L2A",
    "tanggal": "20261124",
    "cerah": 0.014,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261109_0_L2A",
+   "tanggal": "20261109",
+   "cerah": 0.0,
    "nodata": 0.0
   },
   {
@@ -39,9 +585,63 @@
  ],
  "ruas/aceh-tengah/jalan-remesen-paya-pelu": [
   {
+   "adegan": "S2A_47NKF_20261012_0_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.216,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.945,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.921,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKF_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
    "adegan": "S2A_47NKF_20261121_0_L2A",
    "tanggal": "20261121",
    "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.316,
    "nodata": 0.0
   },
   {
@@ -54,6 +654,12 @@
    "adegan": "S2B_47NKF_20261124_0_L2A",
    "tanggal": "20261124",
    "cerah": 0.357,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261109_0_L2A",
+   "tanggal": "20261109",
+   "cerah": 0.008,
    "nodata": 0.0
   },
   {
@@ -77,9 +683,63 @@
  ],
  "ruas/aceh-tengah/jalan-burlah-kekuyang": [
   {
+   "adegan": "S2A_47NKF_20261012_0_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.723,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.842,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.838,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKF_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.968,
+   "nodata": 0.0
+  },
+  {
    "adegan": "S2A_47NKF_20261121_0_L2A",
    "tanggal": "20261121",
    "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.925,
    "nodata": 0.0
   },
   {
@@ -92,6 +752,12 @@
    "adegan": "S2B_47NKF_20261124_0_L2A",
    "tanggal": "20261124",
    "cerah": 0.926,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261109_0_L2A",
+   "tanggal": "20261109",
+   "cerah": 0.193,
    "nodata": 0.0
   },
   {
@@ -115,9 +781,63 @@
  ],
  "ruas/aceh-tengah/jembatan-darurat-pilar-jaya-rusip-antara": [
   {
+   "adegan": "S2A_47NKF_20261012_0_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.001,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.027,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.069,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.012,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.034,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.039,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKF_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.987,
+   "nodata": 0.0
+  },
+  {
    "adegan": "S2A_47NKF_20261121_0_L2A",
    "tanggal": "20261121",
    "cerah": 0.001,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.12,
    "nodata": 0.0
   },
   {
@@ -130,6 +850,12 @@
    "adegan": "S2B_47NKF_20261124_0_L2A",
    "tanggal": "20261124",
    "cerah": 0.031,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261109_0_L2A",
+   "tanggal": "20261109",
+   "cerah": 0.488,
    "nodata": 0.0
   },
   {
@@ -153,9 +879,63 @@
  ],
  "ruas/bener-meriah/jalan-nasional-bireuen-takengon-lampahan-timur": [
   {
+   "adegan": "S2A_47NKF_20261012_0_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.171,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.304,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.635,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKF_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.111,
+   "nodata": 0.0
+  },
+  {
    "adegan": "S2A_47NKF_20261121_0_L2A",
    "tanggal": "20261121",
    "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.474,
    "nodata": 0.0
   },
   {
@@ -168,6 +948,12 @@
    "adegan": "S2B_47NKF_20261124_0_L2A",
    "tanggal": "20261124",
    "cerah": 0.004,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261109_0_L2A",
+   "tanggal": "20261109",
+   "cerah": 0.0,
    "nodata": 0.0
   },
   {
@@ -197,9 +983,63 @@
  ],
  "ruas/bener-meriah/jembatan-kampung-baru-76": [
   {
+   "adegan": "S2A_47NKF_20261012_0_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.083,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.026,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.998,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKF_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.256,
+   "nodata": 0.0
+  },
+  {
    "adegan": "S2A_47NKF_20261121_0_L2A",
    "tanggal": "20261121",
    "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.49,
    "nodata": 0.0
   },
   {
@@ -212,6 +1052,12 @@
    "adegan": "S2B_47NKF_20261124_0_L2A",
    "tanggal": "20261124",
    "cerah": 0.007,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261109_0_L2A",
+   "tanggal": "20261109",
+   "cerah": 0.0,
    "nodata": 0.0
   },
   {
@@ -241,9 +1087,63 @@
  ],
  "ruas/bener-meriah/jembatan-suka-jadi": [
   {
+   "adegan": "S2A_47NKF_20261012_0_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.626,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.512,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKF_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.014,
+   "nodata": 0.0
+  },
+  {
    "adegan": "S2A_47NKF_20261121_0_L2A",
    "tanggal": "20261121",
    "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.442,
    "nodata": 0.0
   },
   {
@@ -256,6 +1156,12 @@
    "adegan": "S2B_47NKF_20261124_0_L2A",
    "tanggal": "20261124",
    "cerah": 0.219,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261109_0_L2A",
+   "tanggal": "20261109",
+   "cerah": 0.0,
    "nodata": 0.0
   },
   {
@@ -279,9 +1185,63 @@
  ],
  "ruas/bener-meriah/jalan-karang-rejo": [
   {
+   "adegan": "S2A_47NKF_20261012_0_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.01,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.605,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.426,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.701,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKF_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.226,
+   "nodata": 0.0
+  },
+  {
    "adegan": "S2A_47NKF_20261121_0_L2A",
    "tanggal": "20261121",
    "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.491,
    "nodata": 0.0
   },
   {
@@ -294,6 +1254,12 @@
    "adegan": "S2B_47NKF_20261124_0_L2A",
    "tanggal": "20261124",
    "cerah": 0.048,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261109_0_L2A",
+   "tanggal": "20261109",
+   "cerah": 0.0,
    "nodata": 0.0
   },
   {
@@ -323,9 +1289,63 @@
  ],
  "ruas/bener-meriah/jembatan-umah-besi": [
   {
+   "adegan": "S2A_47NKF_20261012_0_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.151,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.762,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.397,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKF_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.691,
+   "nodata": 0.0
+  },
+  {
    "adegan": "S2A_47NKF_20261121_0_L2A",
    "tanggal": "20261121",
    "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.662,
    "nodata": 0.0
   },
   {
@@ -338,6 +1358,12 @@
    "adegan": "S2B_47NKF_20261124_0_L2A",
    "tanggal": "20261124",
    "cerah": 0.076,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261109_0_L2A",
+   "tanggal": "20261109",
+   "cerah": 0.0,
    "nodata": 0.0
   },
   {
@@ -367,9 +1393,63 @@
  ],
  "ruas/bener-meriah/jalan-pantan-sinaku-pantan-keriko": [
   {
+   "adegan": "S2A_47NKF_20261012_0_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.007,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKF_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
    "adegan": "S2A_47NKF_20261121_0_L2A",
    "tanggal": "20261121",
    "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.029,
    "nodata": 0.0
   },
   {
@@ -382,6 +1462,12 @@
    "adegan": "S2B_47NKF_20261124_0_L2A",
    "tanggal": "20261124",
    "cerah": 0.009,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261109_0_L2A",
+   "tanggal": "20261109",
+   "cerah": 0.0,
    "nodata": 0.0
   },
   {
@@ -405,9 +1491,63 @@
  ],
  "ruas/aceh-tengah/jalan-nagan-raya-celala-leter-s": [
   {
+   "adegan": "S2A_47NKF_20261012_0_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.351,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.025,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.747,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.5,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKF_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
    "adegan": "S2A_47NKF_20261121_0_L2A",
    "tanggal": "20261121",
    "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.669,
    "nodata": 0.0
   },
   {
@@ -420,6 +1560,12 @@
    "adegan": "S2B_47NKF_20261124_0_L2A",
    "tanggal": "20261124",
    "cerah": 0.981,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261109_0_L2A",
+   "tanggal": "20261109",
+   "cerah": 0.886,
    "nodata": 0.0
   },
   {
@@ -443,9 +1589,63 @@
  ],
  "ruas/aceh-tengah/jembatan-terang-engon": [
   {
+   "adegan": "S2A_47NKF_20261012_0_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.793,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.001,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.975,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.941,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKF_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.512,
+   "nodata": 0.0
+  },
+  {
    "adegan": "S2A_47NKF_20261121_0_L2A",
    "tanggal": "20261121",
    "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.516,
    "nodata": 0.0
   },
   {
@@ -458,6 +1658,12 @@
    "adegan": "S2B_47NKF_20261124_0_L2A",
    "tanggal": "20261124",
    "cerah": 1.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261109_0_L2A",
+   "tanggal": "20261109",
+   "cerah": 0.947,
    "nodata": 0.0
   },
   {
@@ -481,9 +1687,63 @@
  ],
  "ruas/aceh-tengah/jalan-krueng-pameu-rusip-antara": [
   {
+   "adegan": "S2A_47NKF_20261012_0_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.742,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.658,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.004,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.516,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKF_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.986,
+   "nodata": 0.0
+  },
+  {
    "adegan": "S2A_47NKF_20261121_0_L2A",
    "tanggal": "20261121",
    "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.859,
    "nodata": 0.0
   },
   {
@@ -496,6 +1756,12 @@
    "adegan": "S2B_47NKF_20261124_0_L2A",
    "tanggal": "20261124",
    "cerah": 0.986,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261109_0_L2A",
+   "tanggal": "20261109",
+   "cerah": 0.0,
    "nodata": 0.0
   },
   {
@@ -519,9 +1785,63 @@
  ],
  "ruas/aceh-tengah/jembatan-bailey-dusun-ayun-bergang": [
   {
+   "adegan": "S2A_47NKF_20261012_0_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.821,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.032,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKF_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.781,
+   "nodata": 0.0
+  },
+  {
    "adegan": "S2A_47NKF_20261121_0_L2A",
    "tanggal": "20261121",
    "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.902,
    "nodata": 0.0
   },
   {
@@ -534,6 +1854,12 @@
    "adegan": "S2B_47NKF_20261124_0_L2A",
    "tanggal": "20261124",
    "cerah": 0.474,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261109_0_L2A",
+   "tanggal": "20261109",
+   "cerah": 0.0,
    "nodata": 0.0
   },
   {
@@ -563,9 +1889,63 @@
  ],
  "ruas/aceh-tengah/jembatan-bah-tanggul": [
   {
+   "adegan": "S2A_47NKF_20261012_0_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.963,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.983,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.571,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKF_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.081,
+   "nodata": 0.0
+  },
+  {
    "adegan": "S2A_47NKF_20261121_0_L2A",
    "tanggal": "20261121",
    "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.573,
    "nodata": 0.0
   },
   {
@@ -578,6 +1958,12 @@
    "adegan": "S2B_47NKF_20261124_0_L2A",
    "tanggal": "20261124",
    "cerah": 0.525,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261109_0_L2A",
+   "tanggal": "20261109",
+   "cerah": 0.182,
    "nodata": 0.0
   },
   {
@@ -601,21 +1987,81 @@
  ],
  "ruas/aceh-tengah/jembatan-arul-pertik": [
   {
+   "adegan": "S2A_47NKF_20261012_0_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.909,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.993,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.743,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKF_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.496,
+   "nodata": 0.0
+  },
+  {
    "adegan": "S2A_47NKF_20261121_0_L2A",
    "tanggal": "20261121",
    "cerah": 0.0,
    "nodata": 0.0
   },
   {
+   "adegan": "S2B_47NKF_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.668,
+   "nodata": 0.0
+  },
+  {
    "adegan": "S2B_47NKF_20261114_0_L2A",
    "tanggal": "20261114",
-   "cerah": 1.0,
+   "cerah": 0.79,
    "nodata": 0.0
   },
   {
    "adegan": "S2B_47NKF_20261124_0_L2A",
    "tanggal": "20261124",
-   "cerah": 0.435,
+   "cerah": 0.724,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261109_0_L2A",
+   "tanggal": "20261109",
+   "cerah": 1.0,
    "nodata": 0.0
   },
   {
@@ -627,21 +2073,75 @@
   {
    "adegan": "S2B_47NKF_20261204_0_L2A",
    "tanggal": "20261204",
-   "cerah": 0.175,
+   "cerah": 0.0,
    "nodata": 0.0
   },
   {
    "adegan": "S2C_47NKF_20261209_1_L2A",
    "tanggal": "20261209",
-   "cerah": 0.487,
+   "cerah": 0.884,
    "nodata": 0.0
   }
  ],
  "ruas/bener-meriah/jembatan-rusip-syiah-utama": [
   {
+   "adegan": "S2A_47NKF_20261012_0_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.365,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.157,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.659,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKF_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
    "adegan": "S2A_47NKF_20261121_0_L2A",
    "tanggal": "20261121",
    "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.663,
    "nodata": 0.0
   },
   {
@@ -654,6 +2154,12 @@
    "adegan": "S2B_47NKF_20261124_0_L2A",
    "tanggal": "20261124",
    "cerah": 0.452,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261109_0_L2A",
+   "tanggal": "20261109",
+   "cerah": 0.0,
    "nodata": 0.0
   },
   {
@@ -683,9 +2189,63 @@
  ],
  "ruas/bener-meriah/jembatan-penghubung-mesidah": [
   {
+   "adegan": "S2A_47NKF_20261012_0_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.69,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKF_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
    "adegan": "S2A_47NKF_20261121_0_L2A",
    "tanggal": "20261121",
    "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.966,
    "nodata": 0.0
   },
   {
@@ -698,6 +2258,12 @@
    "adegan": "S2B_47NKF_20261124_0_L2A",
    "tanggal": "20261124",
    "cerah": 0.781,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261109_0_L2A",
+   "tanggal": "20261109",
+   "cerah": 0.0,
    "nodata": 0.0
   },
   {
@@ -727,9 +2293,63 @@
  ],
  "ruas/bener-meriah/jalan-rembune-pantan-pediangan": [
   {
+   "adegan": "S2A_47NKF_20261012_0_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.006,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.006,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.817,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.008,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKF_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.002,
+   "nodata": 0.0
+  },
+  {
    "adegan": "S2A_47NKF_20261121_0_L2A",
    "tanggal": "20261121",
    "cerah": 0.006,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.089,
    "nodata": 0.0
   },
   {
@@ -741,6 +2361,12 @@
   {
    "adegan": "S2B_47NKF_20261124_0_L2A",
    "tanggal": "20261124",
+   "cerah": 0.005,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261109_0_L2A",
+   "tanggal": "20261109",
    "cerah": 0.005,
    "nodata": 0.0
   },
@@ -771,9 +2397,63 @@
  ],
  "ruas/bener-meriah/jalan-pantan-pediangan-batu-lepes": [
   {
+   "adegan": "S2A_47NKF_20261012_0_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.005,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.674,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.006,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKF_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.006,
+   "nodata": 0.0
+  },
+  {
    "adegan": "S2A_47NKF_20261121_0_L2A",
    "tanggal": "20261121",
    "cerah": 0.004,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.067,
    "nodata": 0.0
   },
   {
@@ -785,6 +2465,12 @@
   {
    "adegan": "S2B_47NKF_20261124_0_L2A",
    "tanggal": "20261124",
+   "cerah": 0.001,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261109_0_L2A",
+   "tanggal": "20261109",
    "cerah": 0.001,
    "nodata": 0.0
   },
@@ -815,9 +2501,63 @@
  ],
  "ruas/bener-meriah/jembatan-pilar-jaya-delung-tue": [
   {
+   "adegan": "S2A_47NKF_20261012_0_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.011,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.693,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.482,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKF_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
    "adegan": "S2A_47NKF_20261121_0_L2A",
    "tanggal": "20261121",
    "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.277,
    "nodata": 0.0
   },
   {
@@ -830,6 +2570,12 @@
    "adegan": "S2B_47NKF_20261124_0_L2A",
    "tanggal": "20261124",
    "cerah": 0.639,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261109_0_L2A",
+   "tanggal": "20261109",
+   "cerah": 0.0,
    "nodata": 0.0
   },
   {
@@ -859,9 +2605,63 @@
  ],
  "ruas/bener-meriah/jalan-mesidah-syiah-utama-sosial": [
   {
+   "adegan": "S2A_47NKF_20261012_0_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.01,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.168,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.486,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.714,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKF_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
    "adegan": "S2A_47NKF_20261121_0_L2A",
    "tanggal": "20261121",
    "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.159,
    "nodata": 0.0
   },
   {
@@ -874,6 +2674,12 @@
    "adegan": "S2B_47NKF_20261124_0_L2A",
    "tanggal": "20261124",
    "cerah": 0.605,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261109_0_L2A",
+   "tanggal": "20261109",
+   "cerah": 0.0,
    "nodata": 0.0
   },
   {
@@ -903,9 +2709,63 @@
  ],
  "ruas/bener-meriah/longsor-jalan-tembolon": [
   {
+   "adegan": "S2A_47NKF_20261012_0_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.137,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.103,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.791,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKF_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
    "adegan": "S2A_47NKF_20261121_0_L2A",
    "tanggal": "20261121",
    "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.516,
    "nodata": 0.0
   },
   {
@@ -918,6 +2778,12 @@
    "adegan": "S2B_47NKF_20261124_0_L2A",
    "tanggal": "20261124",
    "cerah": 0.789,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261109_0_L2A",
+   "tanggal": "20261109",
+   "cerah": 0.0,
    "nodata": 0.0
   },
   {
@@ -947,9 +2813,63 @@
  ],
  "ruas/bener-meriah/genangan-jalan-burni-telong": [
   {
+   "adegan": "S2A_47NKF_20261012_0_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.03,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.39,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.885,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.839,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKF_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.038,
+   "nodata": 0.0
+  },
+  {
    "adegan": "S2A_47NKF_20261121_0_L2A",
    "tanggal": "20261121",
    "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.372,
    "nodata": 0.0
   },
   {
@@ -962,6 +2882,12 @@
    "adegan": "S2B_47NKF_20261124_0_L2A",
    "tanggal": "20261124",
    "cerah": 0.176,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261109_0_L2A",
+   "tanggal": "20261109",
+   "cerah": 0.0,
    "nodata": 0.0
   },
   {
@@ -983,7 +2909,201 @@
    "nodata": 0.0
   }
  ],
+ "ruas/aceh-tengah/jalan-pucuk-deku-bies": [
+  {
+   "adegan": "S2A_47NKF_20261012_0_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.218,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.322,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.143,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.777,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.641,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKF_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.179,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NKF_20261121_0_L2A",
+   "tanggal": "20261121",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.084,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261114_0_L2A",
+   "tanggal": "20261114",
+   "cerah": 0.245,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261124_0_L2A",
+   "tanggal": "20261124",
+   "cerah": 0.16,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261109_0_L2A",
+   "tanggal": "20261109",
+   "cerah": 0.138,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261129_0_L2A",
+   "tanggal": "20261129",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NKF_20261204_0_L2A",
+   "tanggal": "20261204",
+   "cerah": 0.136,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NKF_20261209_1_L2A",
+   "tanggal": "20261209",
+   "cerah": 0.094,
+   "nodata": 0.0
+  }
+ ],
  "ruas/gayo-lues/jalan-nasional-blangkejeren-kutacane-dusun-jabo-gumpang-lempuh": [
+  {
+   "adegan": "S2A_47NLE_20261012_1_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NLE_20261019_0_L2A",
+   "tanggal": "20261019",
+   "cerah": 0.015,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NLE_20261002_0_L2A",
+   "tanggal": "20261002",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NLE_20261005_0_L2A",
+   "tanggal": "20261005",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NLE_20261012_2_L2A",
+   "tanggal": "20261012",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NLE_20261015_0_L2A",
+   "tanggal": "20261015",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NLE_20261022_0_L2A",
+   "tanggal": "20261022",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NLE_20261025_0_L2A",
+   "tanggal": "20261025",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NLE_20261007_0_L2A",
+   "tanggal": "20261007",
+   "cerah": 0.059,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NLE_20261010_0_L2A",
+   "tanggal": "20261010",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NLE_20261017_0_L2A",
+   "tanggal": "20261017",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NLE_20261020_0_L2A",
+   "tanggal": "20261020",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NLE_20261027_0_L2A",
+   "tanggal": "20261027",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NLE_20261030_0_L2A",
+   "tanggal": "20261030",
+   "cerah": 0.021,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NLE_20261101_1_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2A_47NLE_20261108_0_L2A",
+   "tanggal": "20261108",
+   "cerah": 0.056,
+   "nodata": 0.0
+  },
   {
    "adegan": "S2A_47NLE_20261121_1_L2A",
    "tanggal": "20261121",
@@ -994,6 +3114,18 @@
    "adegan": "S2A_47NLE_20261128_0_L2A",
    "tanggal": "20261128",
    "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NLE_20261101_0_L2A",
+   "tanggal": "20261101",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2B_47NLE_20261104_0_L2A",
+   "tanggal": "20261104",
+   "cerah": 0.118,
    "nodata": 0.0
   },
   {
@@ -1024,6 +3156,18 @@
    "adegan": "S2B_47NLE_20261124_0_L2A",
    "tanggal": "20261124",
    "cerah": 0.03,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NLE_20261106_0_L2A",
+   "tanggal": "20261106",
+   "cerah": 0.0,
+   "nodata": 0.0
+  },
+  {
+   "adegan": "S2C_47NLE_20261109_0_L2A",
+   "tanggal": "20261109",
+   "cerah": 0.0,
    "nodata": 0.0
   },
   {
@@ -1066,44 +3210,6 @@
    "adegan": "S2C_47NLE_20261209_1_L2A",
    "tanggal": "20261209",
    "cerah": 0.159,
-   "nodata": 0.0
-  }
- ],
- "ruas/gayo-lues/jalan-kuning-remukut": [
-  {
-   "adegan": "S2A_47NLE_20261121_1_L2A",
-   "tanggal": "20261121",
-   "cerah": 0.0,
-   "nodata": 0.0
-  },
-  {
-   "adegan": "S2B_47NLE_20261114_0_L2A",
-   "tanggal": "20261114",
-   "cerah": 0.023,
-   "nodata": 0.0
-  },
-  {
-   "adegan": "S2B_47NLE_20261124_0_L2A",
-   "tanggal": "20261124",
-   "cerah": 0.465,
-   "nodata": 0.0
-  },
-  {
-   "adegan": "S2C_47NLE_20261129_0_L2A",
-   "tanggal": "20261129",
-   "cerah": 0.0,
-   "nodata": 0.0
-  },
-  {
-   "adegan": "S2B_47NLE_20261204_0_L2A",
-   "tanggal": "20261204",
-   "cerah": 0.0,
-   "nodata": 0.0
-  },
-  {
-   "adegan": "S2C_47NLE_20261209_1_L2A",
-   "tanggal": "20261209",
-   "cerah": 0.642,
    "nodata": 0.0
   }
  ]

@@ -10,11 +10,11 @@ g=json.load(open(sys.argv[1]))
 pts=[(f['properties']['id'],*f['geometry']['coordinates']) for f in g['features'] if f['properties']['id'].startswith('ruas/')]
 tr=Transformer.from_crs(4326,32647,always_xy=True)
 scenes=[]
-for t in ["KF","LE"]:
-    for mo in ["11","12"]:
+for t in ["KE","KF","LE","LF"]:  # petak MGRS yang mencakup Aceh Tengah, Bener Meriah, Gayo Lues
+    for mo in ["10","11","12"]:
         for p in lst(f"sentinel-s2-l2a-cogs/47/N/{t}/2026/{mo}/"):
             d=re.search(r"_(\d{8})_",p).group(1)
-            if d>="20261110": scenes.append((t,d,p))
+            if d>="20261001": scenes.append((t,d,p))
 CLEAR={4,5,6,7}
 res={}
 for t,d,p in scenes:
