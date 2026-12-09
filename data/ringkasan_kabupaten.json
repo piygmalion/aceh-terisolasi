@@ -14,8 +14,9 @@
       "korban": "0 meninggal, 5 luka",
       "infrastruktur": "22 ruas jalan putus (2 tertangani), 9 jembatan rusak, jalan nasional Bireuen-Takengon putus, 23 titik air bersih/PDAM rusak, 15 sekolah rusak",
       "kebutuhan": ["pangan & non-pangan", "BBM (kendala utama)", "pembukaan akses", "perbaikan infrastruktur"],
-      "sumber": ["https://www.liputan6.com/regional/read/8350561/banjir-bandang-terjang-bener-meriah-aceh-20-desa-terisolir", "https://bnpb.go.id/berita/perkembangan-situasi-dan-penanganan-bencana-di-tanah-air-7-desember-2026"],
-      "celah_data": "Nama 18 dari 20 desa terisolasi belum didapat (Kompas & infoaceh menolak diakses otomatis)"
+      "sumber": ["https://www.liputan6.com/regional/read/8350561/banjir-bandang-terjang-bener-meriah-aceh-20-desa-terisolir", "https://www.cnnindonesia.com/nasional/20261208151430-20-1436352/20-desa-terisolasi-akibat-banjir-bandang-longsor-bener-meriah-aceh", "https://bnpb.go.id/berita/perkembangan-situasi-dan-penanganan-bencana-di-tanah-air-7-desember-2026"],
+      "daftar_desa_terisolasi": "20 nama lengkap di desa_terisolasi.csv (BPBD via CNN Indonesia, 8 Des 2026)",
+      "celah_data": "Kecamatan Pilar Jaya berbeda antarlaporan (Timang Gajah 7 Des vs Bukit 8 Des); dipakai Bukit"
     },
     {
       "nama": "Aceh Tengah",
