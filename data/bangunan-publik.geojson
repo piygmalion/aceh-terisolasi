@@ -1,0 +1,1484 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "judul": "Bangunan publik di desa terisolasi, Aceh Tengah–Tenggara, Desember 2026",
+    "diperbarui": "2026-12-09T17:45:00+07:00",
+    "jumlah": 50,
+    "catatan": "Hanya bangunan yang tercatat di sumber. Daftar ini BELUM lengkap: OpenStreetMap hampir kosong di desa-desa ini, dan inventaris data-bencana-aceh hanya mencatat fasilitas yang didata pascabencana 2025. Bangunan dicocokkan ke desa lewat batas indikatif Geoportal Aceh dan kecamatan sumber. Lihat data/SUMBER-bangunan-penduduk.md."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.116177,
+          4.496232
+        ]
+      },
+      "properties": {
+        "id": "sekolah/10111346",
+        "nama": "SDN 13 BINTANG",
+        "jenis": "sekolah",
+        "subjenis": "SD negeri",
+        "area_id": "aceh-tengah/bintang/atu-payung",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Bintang",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 10111346)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/10111346",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.088865,
+          4.515858
+        ]
+      },
+      "properties": {
+        "id": "sekolah/69881577",
+        "nama": "MTSS Mi yarul Ulum Al-Aziziyah",
+        "jenis": "sekolah",
+        "subjenis": "MTs swasta",
+        "area_id": "aceh-tengah/bintang/jamur-konyel",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Bintang",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 69881577)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/69881577",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.090162,
+          4.52905
+        ]
+      },
+      "properties": {
+        "id": "sekolah/10102238",
+        "nama": "SDN 10 BINTANG",
+        "jenis": "sekolah",
+        "subjenis": "SD negeri",
+        "area_id": "aceh-tengah/bintang/jamur-konyel",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Bintang",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 10102238)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/10102238",
+            "tanggal_terbit": "2026-12-09"
+          },
+          {
+            "nama": "Inventarisasi Dinas Pendidikan Aceh (Google Spreadsheet v2)",
+            "url": "https://docs.google.com/spreadsheets/d/1thAoB7jLBRuq9BWLFbuZ6u0mB6szRMF-SFCRtPwgVGM/edit",
+            "tanggal_terbit": "2026-08-23"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.091331,
+          4.530736
+        ]
+      },
+      "properties": {
+        "id": "sekolah/69811323",
+        "nama": "TK SWASTA TGK SYEH JAILANI",
+        "jenis": "sekolah",
+        "subjenis": "TK swasta",
+        "area_id": "aceh-tengah/bintang/jamur-konyel",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Bintang",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 69811323)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/69811323",
+            "tanggal_terbit": "2026-12-09"
+          },
+          {
+            "nama": "Inventarisasi Dinas Pendidikan Aceh (Google Spreadsheet v2)",
+            "url": "https://docs.google.com/spreadsheets/d/1thAoB7jLBRuq9BWLFbuZ6u0mB6szRMF-SFCRtPwgVGM/edit",
+            "tanggal_terbit": "2026-08-23"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.132933,
+          4.49037
+        ]
+      },
+      "properties": {
+        "id": "sekolah/10102218",
+        "nama": "SDN 4 BINTANG",
+        "jenis": "sekolah",
+        "subjenis": "SD negeri",
+        "area_id": "aceh-tengah/bintang/serule",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Bintang",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 10102218)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/10102218",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.133503,
+          4.490508
+        ]
+      },
+      "properties": {
+        "id": "sekolah/10110648",
+        "nama": "SMPN 29 TAKENGON",
+        "jenis": "sekolah",
+        "subjenis": "SMP negeri",
+        "area_id": "aceh-tengah/bintang/serule",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Bintang",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 10110648)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/10110648",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.13182,
+          4.488117
+        ]
+      },
+      "properties": {
+        "id": "sekolah/69982038",
+        "nama": "TK SWASTA BUGE PANE",
+        "jenis": "sekolah",
+        "subjenis": "TK swasta",
+        "area_id": "aceh-tengah/bintang/serule",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Bintang",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": "Sumber tidak memberi koordinat; titik diletakkan di pusat desa.",
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 69982038)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/69982038",
+            "tanggal_terbit": "2026-12-09"
+          },
+          {
+            "nama": "Inventarisasi Dinas Pendidikan Aceh (Google Spreadsheet v2)",
+            "url": "https://docs.google.com/spreadsheets/d/1thAoB7jLBRuq9BWLFbuZ6u0mB6szRMF-SFCRtPwgVGM/edit",
+            "tanggal_terbit": "2026-08-23"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.676929,
+          4.539746
+        ]
+      },
+      "properties": {
+        "id": "osm/node/14136941581",
+        "nama": "Shelter tanpa nama (OSM)",
+        "jenis": "lainnya",
+        "subjenis": "shelter",
+        "area_id": "aceh-tengah/celala/arul-gading",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Celala",
+        "presisi_lokasi": "titik_sumber",
+        "osm_id": "node/14136941581",
+        "keterangan": "Tag OSM amenity=shelter tanpa keterangan jenis (bisa pondok atau halte). Perlu dicek di lapangan.",
+        "sumber": [
+          {
+            "nama": "OpenStreetMap (node/14136941581)",
+            "url": "https://www.openstreetmap.org/node/14136941581",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.654237,
+          4.547734
+        ]
+      },
+      "properties": {
+        "id": "sekolah/69854125",
+        "nama": "MIS BLANG JORONG CELALA",
+        "jenis": "sekolah",
+        "subjenis": "MI swasta",
+        "area_id": "aceh-tengah/celala/arul-gading",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Celala",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 69854125)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/69854125",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.67373,
+          4.55399
+        ]
+      },
+      "properties": {
+        "id": "sekolah/10102163",
+        "nama": "SDN 7 CELALA",
+        "jenis": "sekolah",
+        "subjenis": "SD negeri",
+        "area_id": "aceh-tengah/celala/arul-gading",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Celala",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 10102163)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/10102163",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.667976,
+          4.556632
+        ]
+      },
+      "properties": {
+        "id": "sekolah/69934836",
+        "nama": "TK SWASTA PETERI JUNTE",
+        "jenis": "sekolah",
+        "subjenis": "TK swasta",
+        "area_id": "aceh-tengah/celala/arul-gading",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Celala",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 69934836)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/69934836",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.697543,
+          4.676088
+        ]
+      },
+      "properties": {
+        "id": "sekolah/10102399",
+        "nama": "SDN 1 KETOL",
+        "jenis": "sekolah",
+        "subjenis": "SD negeri",
+        "area_id": "aceh-tengah/ketol/bah",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Ketol",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 10102399)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/10102399",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.7018,
+          4.6862
+        ]
+      },
+      "properties": {
+        "id": "sekolah/70012264",
+        "nama": "SMPN 44 Takengon",
+        "jenis": "sekolah",
+        "subjenis": "SMP negeri",
+        "area_id": "aceh-tengah/ketol/bah",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Ketol",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 70012264)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/70012264",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.6986,
+          4.6762
+        ]
+      },
+      "properties": {
+        "id": "sekolah/70042955",
+        "nama": "TK NEGERI BAH KETOL",
+        "jenis": "sekolah",
+        "subjenis": "TK negeri",
+        "area_id": "aceh-tengah/ketol/bah",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Ketol",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 70042955)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/70042955",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.7058,
+          4.8183
+        ]
+      },
+      "properties": {
+        "id": "sekolah/10102407",
+        "nama": "SDN 5 KETOL",
+        "jenis": "sekolah",
+        "subjenis": "SD negeri",
+        "area_id": "aceh-tengah/ketol/bergang",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Ketol",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 10102407)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/10102407",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.7058,
+          4.8184
+        ]
+      },
+      "properties": {
+        "id": "sekolah/10111928",
+        "nama": "SMPN 36 TAKENGON",
+        "jenis": "sekolah",
+        "subjenis": "SMP negeri",
+        "area_id": "aceh-tengah/ketol/bergang",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Ketol",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 10111928)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/10111928",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.67339,
+          4.763548
+        ]
+      },
+      "properties": {
+        "id": "sekolah/10112416",
+        "nama": "SDN 20 KETOL",
+        "jenis": "sekolah",
+        "subjenis": "SD negeri",
+        "area_id": "aceh-tengah/ketol/bintang-pepara",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Ketol",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 10112416)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/10112416",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.6628,
+          4.8442
+        ]
+      },
+      "properties": {
+        "id": "sekolah/10107172",
+        "nama": "SDN 17 KETOL",
+        "jenis": "sekolah",
+        "subjenis": "SD negeri",
+        "area_id": "aceh-tengah/ketol/karang-ampar",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Ketol",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 10107172)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/10107172",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.6647,
+          4.8443
+        ]
+      },
+      "properties": {
+        "id": "sekolah/70008312",
+        "nama": "TK NEGERI KARANG AMPAR KETOL",
+        "jenis": "sekolah",
+        "subjenis": "TK negeri",
+        "area_id": "aceh-tengah/ketol/karang-ampar",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Ketol",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 70008312)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/70008312",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.6727,
+          4.8384
+        ]
+      },
+      "properties": {
+        "id": "sekolah/69988032",
+        "nama": "TK NEGERI PANTAN REDUK",
+        "jenis": "sekolah",
+        "subjenis": "TK negeri",
+        "area_id": "aceh-tengah/ketol/karang-ampar",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Ketol",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 69988032)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/69988032",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.66368,
+          4.844146
+        ]
+      },
+      "properties": {
+        "id": "sekolah/10112295",
+        "nama": "TK NEGERI REJEWALI",
+        "jenis": "sekolah",
+        "subjenis": "TK negeri",
+        "area_id": "aceh-tengah/ketol/karang-ampar",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Ketol",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 10112295)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/10112295",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.694887,
+          4.789027
+        ]
+      },
+      "properties": {
+        "id": "sekolah/10102237",
+        "nama": "SDN 18 KETOL",
+        "jenis": "sekolah",
+        "subjenis": "SD negeri",
+        "area_id": "aceh-tengah/ketol/pantan-reduk",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Ketol",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 10102237)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/10102237",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.681389,
+          4.69835
+        ]
+      },
+      "properties": {
+        "id": "osm/way/229025030",
+        "nama": "Tempat ibadah tanpa nama (OSM)",
+        "jenis": "masjid",
+        "subjenis": "church",
+        "area_id": "aceh-tengah/ketol/serempah",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Ketol",
+        "presisi_lokasi": "titik_sumber",
+        "osm_id": "way/229025030",
+        "keterangan": "Tag OSM building=church, religion=muslim; dianggap tempat ibadah muslim.",
+        "sumber": [
+          {
+            "nama": "OpenStreetMap (way/229025030)",
+            "url": "https://www.openstreetmap.org/way/229025030",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.676762,
+          4.690732
+        ]
+      },
+      "properties": {
+        "id": "sekolah/10102219",
+        "nama": "SDN 10 KETOL",
+        "jenis": "sekolah",
+        "subjenis": "SD negeri",
+        "area_id": "aceh-tengah/ketol/serempah",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Ketol",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 10102219)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/10102219",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.995576,
+          4.45813
+        ]
+      },
+      "properties": {
+        "id": "osm/node/14139885398",
+        "nama": "Shelter tanpa nama (OSM)",
+        "jenis": "lainnya",
+        "subjenis": "shelter",
+        "area_id": "aceh-tengah/linge/gewat",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Linge",
+        "presisi_lokasi": "titik_sumber",
+        "osm_id": "node/14139885398",
+        "keterangan": "Tag OSM amenity=shelter tanpa keterangan jenis (bisa pondok atau halte). Perlu dicek di lapangan.",
+        "sumber": [
+          {
+            "nama": "OpenStreetMap (node/14139885398)",
+            "url": "https://www.openstreetmap.org/node/14139885398",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.972537,
+          4.41397
+        ]
+      },
+      "properties": {
+        "id": "sekolah/69774761",
+        "nama": "SDN 20 LINGE",
+        "jenis": "sekolah",
+        "subjenis": "SD negeri",
+        "area_id": "aceh-tengah/linge/gewat",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Linge",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 69774761)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/69774761",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.50543,
+          4.69185
+        ]
+      },
+      "properties": {
+        "id": "sekolah/10112417",
+        "nama": "SDN 10 RUSIP ANTARA",
+        "jenis": "sekolah",
+        "subjenis": "SD negeri",
+        "area_id": "aceh-tengah/rusip-antara/arul-pertik",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Rusip Antara",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": "Sumber menyebut desa TANJUNG; titiknya berada di batas desa Arul Pertik.",
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 10112417)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/10112417",
+            "tanggal_terbit": "2026-12-09"
+          },
+          {
+            "nama": "Inventarisasi Dinas Pendidikan Aceh (Google Spreadsheet v2)",
+            "url": "https://docs.google.com/spreadsheets/d/1thAoB7jLBRuq9BWLFbuZ6u0mB6szRMF-SFCRtPwgVGM/edit",
+            "tanggal_terbit": "2026-08-23"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.62756,
+          4.644717
+        ]
+      },
+      "properties": {
+        "id": "sekolah/69728817",
+        "nama": "RA/BA/TA MUNAWARAH",
+        "jenis": "sekolah",
+        "subjenis": "RA swasta",
+        "area_id": "aceh-tengah/rusip-antara/mekar-maju",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Rusip Antara",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 69728817)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/69728817",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.633968,
+          4.640717
+        ]
+      },
+      "properties": {
+        "id": "sekolah/10102207",
+        "nama": "SDN 5 RUSIP ANTARA",
+        "jenis": "sekolah",
+        "subjenis": "SD negeri",
+        "area_id": "aceh-tengah/rusip-antara/mekar-maju",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Rusip Antara",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 10102207)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/10102207",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.679793,
+          4.646895
+        ]
+      },
+      "properties": {
+        "id": "sekolah/10111865",
+        "nama": "SDN 18 SILIH NARA",
+        "jenis": "sekolah",
+        "subjenis": "SD negeri",
+        "area_id": "aceh-tengah/silih-nara/terang-engon",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Silih Nara",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 10111865)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/10111865",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.6841,
+          4.6502
+        ]
+      },
+      "properties": {
+        "id": "sekolah/10112290",
+        "nama": "TK NEGERI ARUL KUMER SELATAN",
+        "jenis": "sekolah",
+        "subjenis": "TK negeri",
+        "area_id": "aceh-tengah/silih-nara/terang-engon",
+        "kabupaten": "Aceh Tengah",
+        "kecamatan": "Silih Nara",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 10112290)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/10112290",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.859875,
+          4.710908
+        ]
+      },
+      "properties": {
+        "id": "sekolah/69728985",
+        "nama": "RA/BA/TA AN NUR",
+        "jenis": "sekolah",
+        "subjenis": "RA swasta",
+        "area_id": "bener-meriah/bukit/pilar-jaya",
+        "kabupaten": "Bener Meriah",
+        "kecamatan": "Bukit",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 69728985)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/69728985",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.0842,
+          4.7763
+        ]
+      },
+      "properties": {
+        "id": "sekolah/69725685",
+        "nama": "TK NEGERI SARA ATE",
+        "jenis": "sekolah",
+        "subjenis": "TK negeri",
+        "area_id": "bener-meriah/mesidah/hakim-peteri-pintu",
+        "kabupaten": "Bener Meriah",
+        "kecamatan": "Mesidah",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 69725685)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/69725685",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.206875,
+          4.670594
+        ]
+      },
+      "properties": {
+        "id": "inv-pemerintahan/FPMG-000206",
+        "nama": "kantor camat syiah utama",
+        "jenis": "lainnya",
+        "subjenis": "Kecamatan",
+        "area_id": "bener-meriah/syiah-utama/blang-panu",
+        "kabupaten": "Bener Meriah",
+        "kecamatan": "Syiah Utama",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Inventarisasi fasilitas pemerintahan Aceh (Google Spreadsheet)",
+            "url": "https://docs.google.com/spreadsheets/d/1Nk6WTI6sOA0ABHEyFqbPRFjunsNHW0YtryNw7Zbk5-o/edit?gid=1121403311#gid=1121403311",
+            "tanggal_terbit": "2026-08-23"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.20799,
+          4.670046
+        ]
+      },
+      "properties": {
+        "id": "inv-ibadah/FIBD-000177",
+        "nama": "Mesjid Al Muttaqin",
+        "jenis": "masjid",
+        "subjenis": "Masjid",
+        "area_id": "bener-meriah/syiah-utama/blang-panu",
+        "kabupaten": "Bener Meriah",
+        "kecamatan": "Syiah Utama",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Inventarisasi fasilitas ibadah Aceh (Google Spreadsheet)",
+            "url": "https://docs.google.com/spreadsheets/d/1TV8NkqYD-fZ45XjS0BK9cHyij-dMuxblcLdeCNbApIY/edit?usp=sharing",
+            "tanggal_terbit": "2026-08-23"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.207575,
+          4.670434
+        ]
+      },
+      "properties": {
+        "id": "inv-kesehatan/FSK-000059",
+        "nama": "Puskesmas Samar Kilang",
+        "jenis": "puskesmas",
+        "subjenis": "Puskesmas",
+        "area_id": "bener-meriah/syiah-utama/blang-panu",
+        "kabupaten": "Bener Meriah",
+        "kecamatan": "Syiah Utama",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": "Kondisi saat pendataan pascabencana 2025: Rusak Ringan, Operasional.",
+        "sumber": [
+          {
+            "nama": "Inventarisasi fasilitas kesehatan Aceh (Google Spreadsheet)",
+            "url": "https://docs.google.com/spreadsheets/d/1aKKoxhsrSil2K9dq2ioIfzD5o44f8nFGBLJjJsFX3w8/edit",
+            "tanggal_terbit": "2026-08-23"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.207597,
+          4.670456
+        ]
+      },
+      "properties": {
+        "id": "inv-kesehatan/FSK-000245",
+        "nama": "Puskesmas Syiah Utama",
+        "jenis": "puskesmas",
+        "subjenis": "Puskesmas",
+        "area_id": "bener-meriah/syiah-utama/blang-panu",
+        "kabupaten": "Bener Meriah",
+        "kecamatan": "Syiah Utama",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": "Kondisi saat pendataan pascabencana 2025: Tidak Rusak, Operasional.",
+        "sumber": [
+          {
+            "nama": "Inventarisasi fasilitas kesehatan Aceh (Google Spreadsheet)",
+            "url": "https://docs.google.com/spreadsheets/d/1aKKoxhsrSil2K9dq2ioIfzD5o44f8nFGBLJjJsFX3w8/edit",
+            "tanggal_terbit": "2026-08-23"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.2093,
+          4.6705
+        ]
+      },
+      "properties": {
+        "id": "sekolah/10107282",
+        "nama": "SMA NEGERI 1 SYIAH UTAMA",
+        "jenis": "sekolah",
+        "subjenis": "SMA negeri",
+        "area_id": "bener-meriah/syiah-utama/blang-panu",
+        "kabupaten": "Bener Meriah",
+        "kecamatan": "Syiah Utama",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 10107282)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/10107282",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.2103,
+          4.6697
+        ]
+      },
+      "properties": {
+        "id": "sekolah/10107268",
+        "nama": "SMP NEGERI 1 SYIAH UTAMA",
+        "jenis": "sekolah",
+        "subjenis": "SMP negeri",
+        "area_id": "bener-meriah/syiah-utama/blang-panu",
+        "kabupaten": "Bener Meriah",
+        "kecamatan": "Syiah Utama",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 10107268)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/10107268",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.2984,
+          4.7204
+        ]
+      },
+      "properties": {
+        "id": "sekolah/10107246",
+        "nama": "SD NEGERI SAMAR KILANG",
+        "jenis": "sekolah",
+        "subjenis": "SD negeri",
+        "area_id": "bener-meriah/syiah-utama/geruti-jaya",
+        "kabupaten": "Bener Meriah",
+        "kecamatan": "Syiah Utama",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 10107246)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/10107246",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.288378,
+          4.724366
+        ]
+      },
+      "properties": {
+        "id": "sekolah/69726311",
+        "nama": "TK NEGERI JAYADI SAMAR KILANG",
+        "jenis": "sekolah",
+        "subjenis": "TK negeri",
+        "area_id": "bener-meriah/syiah-utama/geruti-jaya",
+        "kabupaten": "Bener Meriah",
+        "kecamatan": "Syiah Utama",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 69726311)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/69726311",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.136035,
+          4.652396
+        ]
+      },
+      "properties": {
+        "id": "inv-ibadah/FIBD-000178",
+        "nama": "Masjid Babut Taqwa",
+        "jenis": "masjid",
+        "subjenis": "Masjid",
+        "area_id": "bener-meriah/syiah-utama/rata-mulie",
+        "kabupaten": "Bener Meriah",
+        "kecamatan": "Syiah Utama",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": "Sumber menyebut desa Rusip; titiknya berada di batas desa Rata Mulie.",
+        "sumber": [
+          {
+            "nama": "Inventarisasi fasilitas ibadah Aceh (Google Spreadsheet)",
+            "url": "https://docs.google.com/spreadsheets/d/1TV8NkqYD-fZ45XjS0BK9cHyij-dMuxblcLdeCNbApIY/edit?usp=sharing",
+            "tanggal_terbit": "2026-08-23"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.212425,
+          4.66868
+        ]
+      },
+      "properties": {
+        "id": "inv-ibadah/FIBD-000176",
+        "nama": "Meunasah kerlang",
+        "jenis": "meunasah",
+        "subjenis": "Masjid",
+        "area_id": "bener-meriah/syiah-utama/rata-mulie",
+        "kabupaten": "Bener Meriah",
+        "kecamatan": "Syiah Utama",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": "Sumber menyebut desa Blang Panu; titiknya berada di batas desa Rata Mulie.",
+        "sumber": [
+          {
+            "nama": "Inventarisasi fasilitas ibadah Aceh (Google Spreadsheet)",
+            "url": "https://docs.google.com/spreadsheets/d/1TV8NkqYD-fZ45XjS0BK9cHyij-dMuxblcLdeCNbApIY/edit?usp=sharing",
+            "tanggal_terbit": "2026-08-23"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.2119,
+          4.6687
+        ]
+      },
+      "properties": {
+        "id": "sekolah/69878668",
+        "nama": "SD NEGERI TRANS WIHNI DURIN",
+        "jenis": "sekolah",
+        "subjenis": "SD negeri",
+        "area_id": "bener-meriah/syiah-utama/rata-mulie",
+        "kabupaten": "Bener Meriah",
+        "kecamatan": "Syiah Utama",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 69878668)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/69878668",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.1218,
+          4.7183
+        ]
+      },
+      "properties": {
+        "id": "sekolah/69760697",
+        "nama": "SMP NEGERI 3 RUSIP",
+        "jenis": "sekolah",
+        "subjenis": "SMP negeri",
+        "area_id": "bener-meriah/syiah-utama/rusip",
+        "kabupaten": "Bener Meriah",
+        "kecamatan": "Syiah Utama",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 69760697)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/69760697",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.1236,
+          4.7204
+        ]
+      },
+      "properties": {
+        "id": "sekolah/69894254",
+        "nama": "TKN ABA RUSIP",
+        "jenis": "sekolah",
+        "subjenis": "TK negeri",
+        "area_id": "bener-meriah/syiah-utama/rusip",
+        "kabupaten": "Bener Meriah",
+        "kecamatan": "Syiah Utama",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 69894254)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/69894254",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97,
+          4.711232
+        ]
+      },
+      "properties": {
+        "id": "inv-pemerintahan/FPMG-000207",
+        "nama": "kantor desa bathin wih pongsas",
+        "jenis": "kantor_desa",
+        "subjenis": "Kelurahan/Kantor Desa",
+        "area_id": "bener-meriah/syiah-utama/tembolon",
+        "kabupaten": "Bener Meriah",
+        "kecamatan": "Syiah Utama",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": "Sumber menyebut desa Tempen Baru; titiknya berada di batas desa Tembolon.",
+        "sumber": [
+          {
+            "nama": "Inventarisasi fasilitas pemerintahan Aceh (Google Spreadsheet)",
+            "url": "https://docs.google.com/spreadsheets/d/1Nk6WTI6sOA0ABHEyFqbPRFjunsNHW0YtryNw7Zbk5-o/edit?gid=1121403311#gid=1121403311",
+            "tanggal_terbit": "2026-08-23"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.794494,
+          4.766321
+        ]
+      },
+      "properties": {
+        "id": "inv-ibadah/FIBD-000227",
+        "nama": "Meunasah Mawaddah",
+        "jenis": "meunasah",
+        "subjenis": "Masjid",
+        "area_id": "bener-meriah/timang-gajah/pantan-pediangan",
+        "kabupaten": "Bener Meriah",
+        "kecamatan": "Timang Gajah",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Inventarisasi fasilitas ibadah Aceh (Google Spreadsheet)",
+            "url": "https://docs.google.com/spreadsheets/d/1TV8NkqYD-fZ45XjS0BK9cHyij-dMuxblcLdeCNbApIY/edit?usp=sharing",
+            "tanggal_terbit": "2026-08-23"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.545439,
+          3.82661
+        ]
+      },
+      "properties": {
+        "id": "inv-ibadah/FIBD-000139",
+        "nama": "Mesjid Jami' Gumpang Pekan",
+        "jenis": "masjid",
+        "subjenis": "Masjid",
+        "area_id": "gayo-lues/putri-betung/gumpang-pekan",
+        "kabupaten": "Gayo Lues",
+        "kecamatan": "Putri Betung",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": "Sumber menyebut desa Gumpang Lempuh; titiknya berada di batas desa Gumpang Pekan.",
+        "sumber": [
+          {
+            "nama": "Inventarisasi fasilitas ibadah Aceh (Google Spreadsheet)",
+            "url": "https://docs.google.com/spreadsheets/d/1TV8NkqYD-fZ45XjS0BK9cHyij-dMuxblcLdeCNbApIY/edit?usp=sharing",
+            "tanggal_terbit": "2026-08-23"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.552958,
+          3.816436
+        ]
+      },
+      "properties": {
+        "id": "inv-pendidikan/SPD-002764",
+        "nama": "SMA NEGERI 1 PUTRI BETUNG",
+        "jenis": "sekolah",
+        "subjenis": "SMA",
+        "area_id": "gayo-lues/putri-betung/gumpang-pekan",
+        "kabupaten": "Gayo Lues",
+        "kecamatan": "Putri Betung",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Inventarisasi Dinas Pendidikan Aceh (Google Spreadsheet v2)",
+            "url": "https://docs.google.com/spreadsheets/d/1thAoB7jLBRuq9BWLFbuZ6u0mB6szRMF-SFCRtPwgVGM/edit",
+            "tanggal_terbit": "2026-08-23"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    }
+  ]
+}

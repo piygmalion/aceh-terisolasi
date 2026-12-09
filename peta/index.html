@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peta daerah terisolasi Aceh Tengah–Tenggara, Desember 2026</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>
+  :root { --terputus:#c8102e; --terbatas:#f97316; --pulih:#10b981; --belum:#6b7280; --ink:#111; --paper:#f7f7f7; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); display:grid; grid-template-columns:360px 1fr; height:100vh; }
+  aside { background:var(--paper); overflow:auto; border-right:1px solid #ddd; display:flex; flex-direction:column; }
+  header { padding:14px 16px 8px; }
+  h1 { font-size:17px; margin:0 0 4px; }
+  .meta { color:#555; font-size:13px; }
+  .filters { padding:4px 16px 10px; display:flex; flex-wrap:wrap; gap:6px; }
+  .filters select, .filters input { font:inherit; padding:5px 8px; border:1px solid #bbb; border-radius:6px; background:#fff; }
+  .filters input { flex:1 1 100%; }
+  .stats { padding:0 16px 8px; display:flex; gap:8px; flex-wrap:wrap; }
+  .chip { display:inline-flex; align-items:center; gap:5px; font-size:13px; }
+  .dot { width:11px; height:11px; border-radius:50%; display:inline-block; border:2px solid #fff; box-shadow:0 0 0 1px #0003; }
+  .dot.sq { border-radius:2px; }
+  #list { list-style:none; margin:0; padding:0; border-top:1px solid #ddd; }
+  #list li { padding:9px 16px; border-bottom:1px solid #e6e6e6; cursor:pointer; }
+  #list li:hover, #list li:focus { background:#fff; outline:none; }
+  #list li .n { font-weight:600; }
+  #list li .s { color:#555; font-size:13px; }
+  #map { height:100vh; }
+  .maplibregl-popup-content { max-width:320px; max-height:60vh; overflow:auto; font-size:13px; }
+  .popup h2 { font-size:15px; margin:0 0 4px; }
+  .popup .badge { display:inline-block; color:#fff; padding:1px 7px; border-radius:10px; font-size:12px; margin-bottom:4px; }
+  .popup ol { padding-left:18px; margin:4px 0 0; }
+  .err { margin:16px; padding:10px; background:#fde8eb; border:1px solid var(--terputus); border-radius:6px; }
+  .popup h3 { font-size:13px; margin:8px 0 2px; }
+  .popup ul { padding-left:18px; margin:2px 0; }
+  .popup .est { color:#555; font-size:12px; }
+  .legend-b { padding:0 16px 8px; font-size:12px; color:#444; display:flex; flex-wrap:wrap; gap:8px; }
+  footer { padding:10px 16px; color:#666; font-size:12px; margin-top:auto; }
+  @media (max-width:760px) { body { grid-template-columns:1fr; grid-template-rows:45vh 55vh; } #map { height:45vh; grid-row:1; } aside { grid-row:2; } }
+</style>
+</head>
+<body>
+<aside>
+  <header>
+    <h1>Daerah terisolasi Aceh Tengah–Tenggara</h1>
+    <div class="meta" id="meta">Memuat data…</div>
+  </header>
+  <div class="filters">
+    <select id="fKab" aria-label="Kabupaten"><option value="">Semua kabupaten</option></select>
+    <select id="fStatus" aria-label="Status akses">
+      <option value="">Semua status</option>
+      <option value="terputus">Terputus</option>
+      <option value="terbatas">Terbatas</option>
+      <option value="belum_diketahui">Belum diketahui</option>
+      <option value="pulih">Pulih</option>
+    </select>
+    <select id="fJenis" aria-label="Jenis">
+      <option value="">Desa dan ruas</option>
+      <option value="desa">Desa</option>
+      <option value="ruas_jalan">Ruas jalan</option>
+      <option value="jembatan">Jembatan</option>
+    </select>
+    <input id="fCari" type="search" placeholder="Cari desa atau kecamatan" aria-label="Cari">
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="legend-b" id="legendB"></div>
+  <ul id="list"></ul>
+  <footer>
+    Lingkaran = desa, kotak = ruas jalan/jembatan. Titik adalah pusat perkiraan desa, bukan lokasi pasti.
+    Titik kecil = bangunan publik (sekolah, faskes, masjid/meunasah, kantor). Jumlah warga adalah estimasi penduduk terdaftar, bukan hitungan warga yang terjebak.
+    Setiap entri mencantumkan sumber (BPBD lewat media). Periksa sumber sebelum dipakai untuk keputusan lapangan.
+  </footer>
+</aside>
+<div id="map" role="region" aria-label="Peta"></div>
+<script>
+const STATUS = {
+  terputus: { label: "Terputus", color: "#c8102e" },
+  terbatas: { label: "Terbatas", color: "#f97316" },
+  belum_diketahui: { label: "Belum diketahui", color: "#6b7280" },
+  pulih: { label: "Pulih", color: "#10b981" },
+};
+const JENIS = { desa: "Desa", ruas_jalan: "Ruas jalan", jembatan: "Jembatan" };
+const DATA_URL = "../data/daerah-terisolasi.geojson";
+const BANGUNAN_URL = "../data/bangunan-publik.geojson";
+const PENDUDUK_URL = "../data/penduduk-terisolasi.json";
+const JENIS_B = {
+  sekolah: { label: "Sekolah", color: "#2563eb" },
+  puskesmas: { label: "Faskes", color: "#db2777" },
+  posyandu: { label: "Posyandu", color: "#db2777" },
+  masjid: { label: "Masjid", color: "#059669" },
+  meunasah: { label: "Meunasah", color: "#059669" },
+  kantor_desa: { label: "Kantor", color: "#7c3aed" },
+  lainnya: { label: "Lainnya", color: "#78716c" },
+};
+const fmtN = new Intl.NumberFormat("id-ID");
+let BANGUNAN = { type: "FeatureCollection", features: [] };
+let PENDUDUK = new Map();
+let PENDUDUK_META = null;
+async function ambilOpsional(url, cadangan) {
+  try { const r = await fetch(url, { cache: "no-cache" }); return r.ok ? await r.json() : cadangan; } catch { return cadangan; }
+}
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmtTgl = (iso) => new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" });
+
+const map = new maplibregl.Map({
+  container: "map",
+  style: {
+    version: 8,
+    sources: { osm: { type: "raster", tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], tileSize: 256, maxzoom: 19,
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' } },
+    layers: [{ id: "osm", type: "raster", source: "osm" }],
+  },
+  center: [97.05, 4.35], zoom: 7.6,
+});
+map.addControl(new maplibregl.NavigationControl(), "top-right");
+map.addControl(new maplibregl.ScaleControl(), "bottom-right");
+
+let ALL = [];
+const $ = (id) => document.getElementById(id);
+
+function popupHtml(p) {
+  const st = STATUS[p.status_akses] ?? STATUS.belum_diketahui;
+  const src = (typeof p.sumber === "string" ? JSON.parse(p.sumber) : p.sumber) || [];
+  return `<div class="popup"><h2>${esc(p.nama)}</h2>
+    <span class="badge" style="background:${st.color}">${st.label}</span>
+    <div>${esc(JENIS[p.jenis] || p.jenis)} · Kec. ${esc(p.kecamatan)}, ${esc(p.kabupaten)}</div>
+    <p>${esc(p.keterangan)}</p>
+    <div>Kejadian: ${esc(fmtTgl(p.tanggal_kejadian))}${p.presisi_lokasi === "perkiraan" ? " · lokasi perkiraan" : ""}</div>
+    ${wargaHtml(p.id)}${bangunanHtml(p.id)}
+    <div>Sumber lokasi:<ol>${src.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.nama)}</a> (${esc(fmtTgl(s.tanggal_terbit))})</li>`).join("")}</ol></div></div>`;
+}
+
+function wargaHtml(id) {
+  const w = PENDUDUK.get(id);
+  if (!w) return "";
+  const r = w.kelompok_rentan || {};
+  const rentan = [["balita", (r.bayi_0_1 ?? 0) + (r.balita_1_4 ?? 0)], ["lansia", r.lansia_60_plus], ["disabilitas", r.penyandang_disabilitas]]
+    .filter(([, n]) => n != null).map(([k, n]) => `${fmtN.format(n)} ${k}`).join(", ");
+  const rg = w.rentang_jiwa ? ` (rentang ${fmtN.format(w.rentang_jiwa.min)}–${fmtN.format(w.rentang_jiwa.max)})` : "";
+  const s = (w.sumber || []).map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.nama)}</a> (${esc(x.tanggal_terbit)})`).join("; ");
+  return `<h3>Warga (estimasi)</h3><div><strong>± ${fmtN.format(w.jiwa)} jiwa</strong>${w.kk != null ? `, ${fmtN.format(w.kk)} KK` : ""}${rg}</div>
+    ${rentan ? `<div>Kelompok rentan: ${rentan}</div>` : ""}<div class="est">${esc(w.metode)}. Sumber: ${s}</div>`;
+}
+
+function bangunanHtml(id) {
+  const daftar = BANGUNAN.features.filter((f) => f.properties.area_id === id);
+  if (!daftar.length) return BANGUNAN.features.length ? `<h3>Bangunan publik</h3><div class="est">Belum ada yang tercatat di sumber terbuka. Bukan berarti tidak ada.</div>` : "";
+  return `<h3>Bangunan publik (${daftar.length} tercatat)</h3><ul>${daftar.map((f) => {
+    const b = f.properties;
+    return `<li>${esc(JENIS_B[b.jenis]?.label ?? b.jenis)}: ${esc(b.nama)}${b.keterangan ? `<div class="est">${esc(b.keterangan)}</div>` : ""}</li>`;
+  }).join("")}</ul><div class="est">Daftar belum lengkap; sumber per bangunan di data/bangunan-publik.geojson.</div>`;
+}
+
+function filtered() {
+  const kab = $("fKab").value, st = $("fStatus").value, jn = $("fJenis").value, q = $("fCari").value.trim().toLowerCase();
+  return ALL.filter((f) => {
+    const p = f.properties;
+    return (!kab || p.kabupaten === kab) && (!st || p.status_akses === st) && (!jn || p.jenis === jn)
+      && (!q || `${p.nama} ${p.kecamatan} ${p.kabupaten}`.toLowerCase().includes(q));
+  });
+}
+
+function render() {
+  const feats = filtered();
+  const src = map.getSource("terisolasi");
+  if (src) src.setData({ type: "FeatureCollection", features: feats });
+  const counts = {};
+  feats.forEach((f) => (counts[f.properties.status_akses] = (counts[f.properties.status_akses] || 0) + 1));
+  const jiwa = feats.reduce((s, f) => s + (PENDUDUK.get(f.properties.id)?.jiwa ?? 0), 0);
+  const ids = new Set(feats.map((f) => f.properties.id));
+  const nB = BANGUNAN.features.filter((f) => ids.has(f.properties.area_id)).length;
+  $("stats").innerHTML = (Object.entries(STATUS).filter(([k]) => counts[k])
+    .map(([k, v]) => `<span class="chip"><span class="dot" style="background:${v.color}"></span>${v.label}: ${counts[k]}</span>`).join("")
+    || '<span class="chip">Tidak ada entri yang cocok.</span>')
+    + (jiwa ? `<span class="chip">± ${fmtN.format(jiwa)} warga (estimasi)</span>` : "")
+    + (BANGUNAN.features.length ? `<span class="chip">${nB} bangunan publik tercatat</span>` : "");
+  const bsrc = map.getSource("bangunan");
+  if (bsrc) bsrc.setData({ type: "FeatureCollection", features: BANGUNAN.features.filter((f) => ids.has(f.properties.area_id)) });
+  $("list").innerHTML = feats.map((f, i) => {
+    const p = f.properties, st = STATUS[p.status_akses] ?? STATUS.belum_diketahui;
+    const w = PENDUDUK.get(p.id);
+    const nb = BANGUNAN.features.filter((b) => b.properties.area_id === p.id).length;
+    const extra = [w ? `± ${fmtN.format(w.jiwa)} jiwa` : "", nb ? `${nb} bangunan publik` : ""].filter(Boolean).join(" · ");
+    return `<li tabindex="0" data-i="${i}"><span class="dot ${p.jenis === "desa" ? "" : "sq"}" style="background:${st.color}"></span>
+      <span class="n">${esc(p.nama)}</span><div class="s">${esc(JENIS[p.jenis])} · ${esc(p.kecamatan)}, ${esc(p.kabupaten)} · ${st.label}${extra ? ` · ${extra}` : ""}</div></li>`;
+  }).join("");
+  $("list").querySelectorAll("li").forEach((li) => {
+    const go = () => {
+      const f = feats[+li.dataset.i];
+      map.flyTo({ center: f.geometry.coordinates, zoom: Math.max(map.getZoom(), 11) });
+      new maplibregl.Popup().setLngLat(f.geometry.coordinates).setHTML(popupHtml(f.properties)).addTo(map);
+    };
+    li.addEventListener("click", go);
+    li.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  });
+}
+
+async function load() {
+  let fc;
+  try {
+    const res = await fetch(DATA_URL, { cache: "no-cache" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    fc = await res.json();
+    if (!Array.isArray(fc.features)) throw new Error("format GeoJSON tidak dikenal");
+  } catch (e) {
+    $("meta").textContent = "";
+    $("list").outerHTML = `<div class="err">Data gagal dimuat (${esc(e.message)}). Buka peta lewat server lokal, misalnya <code>python -m http.server</code> di akar repositori, lalu buka <code>/peta/</code>.</div>`;
+    return;
+  }
+  ALL = fc.features;
+  const [bg, pd] = await Promise.all([ambilOpsional(BANGUNAN_URL, null), ambilOpsional(PENDUDUK_URL, null)]);
+  if (bg?.features) BANGUNAN = bg;
+  if (pd?.area) { PENDUDUK = new Map(pd.area.map((a) => [a.area_id, a])); PENDUDUK_META = pd.metadata; }
+  $("legendB").innerHTML = BANGUNAN.features.length ? Object.entries({ sekolah: 1, puskesmas: 1, masjid: 1, kantor_desa: 1, lainnya: 1 })
+    .map(([k]) => `<span class="chip"><span class="dot" style="background:${JENIS_B[k].color};width:8px;height:8px"></span>${JENIS_B[k].label}</span>`).join("") : "";
+  const m = fc.metadata || {};
+  $("meta").textContent = `${ALL.length} entri · diperbarui ${m.diperbarui ? new Date(m.diperbarui).toLocaleString("id-ID", { dateStyle: "long", timeStyle: "short", timeZone: "Asia/Jakarta" }) + " WIB" : "-"}`;
+  [...new Set(ALL.map((f) => f.properties.kabupaten))].sort().forEach((k) => $("fKab").insertAdjacentHTML("beforeend", `<option>${esc(k)}</option>`));
+
+  const color = ["match", ["get", "status_akses"], ...Object.entries(STATUS).flatMap(([k, v]) => [k, v.color]), "#6b7280"];
+  map.addSource("terisolasi", { type: "geojson", data: { type: "FeatureCollection", features: ALL } });
+  map.addLayer({ id: "desa", type: "circle", source: "terisolasi", filter: ["==", ["get", "jenis"], "desa"],
+    paint: { "circle-color": color, "circle-radius": ["interpolate", ["linear"], ["zoom"], 7, 5, 12, 10], "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
+  map.addLayer({ id: "ruas", type: "circle", source: "terisolasi", filter: ["!=", ["get", "jenis"], "desa"],
+    paint: { "circle-color": "#fff", "circle-radius": ["interpolate", ["linear"], ["zoom"], 7, 5, 12, 10], "circle-stroke-color": color, "circle-stroke-width": 3 } });
+  map.addSource("bangunan", { type: "geojson", data: BANGUNAN });
+  const warnaB = ["match", ["get", "jenis"], ...Object.entries(JENIS_B).flatMap(([k, v]) => [k, v.color]), "#78716c"];
+  map.addLayer({ id: "bangunan", type: "circle", source: "bangunan", minzoom: 9,
+    paint: { "circle-color": warnaB, "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 3, 14, 6], "circle-stroke-color": "#fff", "circle-stroke-width": 1 } });
+  map.on("click", "bangunan", (e) => {
+    const b = e.features[0].properties;
+    const src = (typeof b.sumber === "string" ? JSON.parse(b.sumber) : b.sumber) || [];
+    new maplibregl.Popup().setLngLat(e.features[0].geometry.coordinates).setHTML(`<div class="popup"><h2>${esc(b.nama)}</h2>
+      <div>${esc(JENIS_B[b.jenis]?.label ?? b.jenis)}${b.subjenis && b.subjenis !== "null" ? ` · ${esc(b.subjenis)}` : ""}</div>
+      ${b.keterangan && b.keterangan !== "null" ? `<p>${esc(b.keterangan)}</p>` : ""}
+      <div>Sumber:<ol>${src.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.nama)}</a> (${esc(s.tanggal_terbit)})</li>`).join("")}</ol></div></div>`).addTo(map);
+  });
+  for (const id of ["desa", "ruas", "bangunan"]) {
+    if (id !== "bangunan") map.on("click", id, (e) => new maplibregl.Popup().setLngLat(e.features[0].geometry.coordinates).setHTML(popupHtml(e.features[0].properties)).addTo(map));
+    map.on("mouseenter", id, () => (map.getCanvas().style.cursor = "pointer"));
+    map.on("mouseleave", id, () => (map.getCanvas().style.cursor = ""));
+  }
+  const b = new maplibregl.LngLatBounds();
+  ALL.forEach((f) => b.extend(f.geometry.coordinates));
+  if (!b.isEmpty()) map.fitBounds(b, { padding: 40, maxZoom: 10 });
+  render();
+}
+
+["fKab", "fStatus", "fJenis"].forEach((id) => $(id).addEventListener("change", render));
+$("fCari").addEventListener("input", render);
+map.on("load", load);
+</script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+{
+  "metadata": {
+    "judul": "Kebutuhan bantuan per daerah terisolasi, Aceh bagian tengah dan tenggara",
+    "catatan": "Hanya berisi kebutuhan yang disebut sumber. Angka diisi hanya bila sumber menyebutnya. Target 'area' memakai id dari data/daerah-terisolasi.geojson; target 'kabupaten' dipakai bila sumber tidak menyebut desa.",
+    "diperbarui": "2026-12-09T10:30:00+07:00"
+  },
+  "kebutuhan": [
+    {
+      "id": "bener-meriah-akses-2026-12-08",
+      "target": {
+        "tingkat": "kabupaten",
+        "id": "bener-meriah"
+      },
+      "kategori": "akses",
+      "status": "mendesak",
+      "uraian": "22 ruas jalan putus dan baru dua yang ditangani; sembilan titik jembatan rusak belum ditangani. Jalan nasional Bireuen–Takengon terputus dan menghambat distribusi logistik.",
+      "jumlah": {
+        "nilai": 22,
+        "satuan": "ruas jalan putus"
+      },
+      "sumber": [
+        {
+          "nama": "ANTARA",
+          "url": "https://www.antaranews.com/berita/5906507/bpbd-20-desa-di-bener-meriah-aceh-terisolir-akibat-banjir-bandang",
+          "tanggal_terbit": "2026-12-08"
+        }
+      ],
+      "diperbarui": "2026-12-09T10:30:00+07:00"
+    },
+    {
+      "id": "bener-meriah-air-2026-12-08",
+      "target": {
+        "tingkat": "kabupaten",
+        "id": "bener-meriah"
+      },
+      "kategori": "air_bersih",
+      "status": "dilaporkan",
+      "uraian": "23 titik sarana air bersih dan fasilitas PDAM rusak di empat IKK.",
+      "jumlah": {
+        "nilai": 23,
+        "satuan": "titik sarana air rusak"
+      },
+      "sumber": [
+        {
+          "nama": "ANTARA",
+          "url": "https://www.antaranews.com/berita/5906507/bpbd-20-desa-di-bener-meriah-aceh-terisolir-akibat-banjir-bandang",
+          "tanggal_terbit": "2026-12-08"
+        }
+      ],
+      "diperbarui": "2026-12-09T10:30:00+07:00"
+    },
+    {
+      "id": "bener-meriah-hunian-2026-12-08",
+      "target": {
+        "tingkat": "kabupaten",
+        "id": "bener-meriah"
+      },
+      "kategori": "hunian",
+      "status": "dilaporkan",
+      "uraian": "54 KK mengungsi di Lampahan Timur, Kecamatan Timang Gajah. Rumah rusak berat 23, sedang 75, ringan 87.",
+      "jumlah": {
+        "nilai": 54,
+        "satuan": "KK mengungsi"
+      },
+      "sumber": [
+        {
+          "nama": "ANTARA",
+          "url": "https://www.antaranews.com/berita/5906507/bpbd-20-desa-di-bener-meriah-aceh-terisolir-akibat-banjir-bandang",
+          "tanggal_terbit": "2026-12-08"
+        }
+      ],
+      "diperbarui": "2026-12-09T10:30:00+07:00"
+    },
+    {
+      "id": "bener-meriah-pangan-2026-12-08",
+      "target": {
+        "tingkat": "kabupaten",
+        "id": "bener-meriah"
+      },
+      "kategori": "pangan",
+      "status": "dilaporkan",
+      "uraian": "BPBD meminta pemenuhan kebutuhan dasar warga terdampak di 38 desa, 20 di antaranya terisolasi. Jenis dan jumlah belum dirinci sumber.",
+      "sumber": [
+        {
+          "nama": "ANTARA",
+          "url": "https://www.antaranews.com/berita/5906507/bpbd-20-desa-di-bener-meriah-aceh-terisolir-akibat-banjir-bandang",
+          "tanggal_terbit": "2026-12-08"
+        }
+      ],
+      "diperbarui": "2026-12-09T10:30:00+07:00"
+    },
+    {
+      "id": "karang-ampar-akses-2026-12-09",
+      "target": {
+        "tingkat": "area",
+        "id": "aceh-tengah/ketol/karang-ampar",
+        "kabupaten": "aceh-tengah"
+      },
+      "kategori": "akses",
+      "status": "mendesak",
+      "uraian": "Jembatan bailey penghubung Karang Ampar (Kecamatan Ketol) hanyut pada malam 8 Desember. Logistik sementara diseberangkan dengan tali sling.",
+      "sumber": [
+        {
+          "nama": "masakini.co",
+          "url": "https://masakini.co/2026/12/09/jembatan-bailey-hanyut-petugas-pasang-tali-sling-untuk-salurkan-logistik-ke-tiga-desa-terisolasi/",
+          "tanggal_terbit": "2026-12-09"
+        }
+      ],
+      "diperbarui": "2026-12-09T10:30:00+07:00"
+    },
+    {
+      "id": "karang-ampar-pangan-2026-12-09",
+      "target": {
+        "tingkat": "area",
+        "id": "aceh-tengah/ketol/karang-ampar",
+        "kabupaten": "aceh-tengah"
+      },
+      "kategori": "pangan",
+      "status": "dilaporkan",
+      "uraian": "Warga Karang Ampar kesulitan mendapatkan kebutuhan pokok sejak jembatan hanyut. Jenis dan jumlah belum dirinci sumber.",
+      "sumber": [
+        {
+          "nama": "masakini.co",
+          "url": "https://masakini.co/2026/12/09/jembatan-bailey-hanyut-petugas-pasang-tali-sling-untuk-salurkan-logistik-ke-tiga-desa-terisolasi/",
+          "tanggal_terbit": "2026-12-09"
+        }
+      ],
+      "diperbarui": "2026-12-09T10:30:00+07:00"
+    },
+    {
+      "id": "bergang-akses-2026-12-09",
+      "target": {
+        "tingkat": "area",
+        "id": "aceh-tengah/ketol/bergang",
+        "kabupaten": "aceh-tengah"
+      },
+      "kategori": "akses",
+      "status": "mendesak",
+      "uraian": "Jembatan bailey penghubung Bergang (Kecamatan Ketol) hanyut pada malam 8 Desember. Logistik sementara diseberangkan dengan tali sling.",
+      "sumber": [
+        {
+          "nama": "masakini.co",
+          "url": "https://masakini.co/2026/12/09/jembatan-bailey-hanyut-petugas-pasang-tali-sling-untuk-salurkan-logistik-ke-tiga-desa-terisolasi/",
+          "tanggal_terbit": "2026-12-09"
+        }
+      ],
+      "diperbarui": "2026-12-09T10:30:00+07:00"
+    },
+    {
+      "id": "bergang-pangan-2026-12-09",
+      "target": {
+        "tingkat": "area",
+        "id": "aceh-tengah/ketol/bergang",
+        "kabupaten": "aceh-tengah"
+      },
+      "kategori": "pangan",
+      "status": "dilaporkan",
+      "uraian": "Warga Bergang kesulitan mendapatkan kebutuhan pokok sejak jembatan hanyut. Jenis dan jumlah belum dirinci sumber.",
+      "sumber": [
+        {
+          "nama": "masakini.co",
+          "url": "https://masakini.co/2026/12/09/jembatan-bailey-hanyut-petugas-pasang-tali-sling-untuk-salurkan-logistik-ke-tiga-desa-terisolasi/",
+          "tanggal_terbit": "2026-12-09"
+        }
+      ],
+      "diperbarui": "2026-12-09T10:30:00+07:00"
+    },
+    {
+      "id": "pantan-reduk-akses-2026-12-09",
+      "target": {
+        "tingkat": "area",
+        "id": "aceh-tengah/ketol/pantan-reduk",
+        "kabupaten": "aceh-tengah"
+      },
+      "kategori": "akses",
+      "status": "mendesak",
+      "uraian": "Jembatan bailey penghubung Pantan Reduk (Kecamatan Ketol) hanyut pada malam 8 Desember. Logistik sementara diseberangkan dengan tali sling.",
+      "sumber": [
+        {
+          "nama": "masakini.co",
+          "url": "https://masakini.co/2026/12/09/jembatan-bailey-hanyut-petugas-pasang-tali-sling-untuk-salurkan-logistik-ke-tiga-desa-terisolasi/",
+          "tanggal_terbit": "2026-12-09"
+        }
+      ],
+      "diperbarui": "2026-12-09T10:30:00+07:00"
+    },
+    {
+      "id": "pantan-reduk-pangan-2026-12-09",
+      "target": {
+        "tingkat": "area",
+        "id": "aceh-tengah/ketol/pantan-reduk",
+        "kabupaten": "aceh-tengah"
+      },
+      "kategori": "pangan",
+      "status": "dilaporkan",
+      "uraian": "Warga Pantan Reduk kesulitan mendapatkan kebutuhan pokok sejak jembatan hanyut. Jenis dan jumlah belum dirinci sumber.",
+      "sumber": [
+        {
+          "nama": "masakini.co",
+          "url": "https://masakini.co/2026/12/09/jembatan-bailey-hanyut-petugas-pasang-tali-sling-untuk-salurkan-logistik-ke-tiga-desa-terisolasi/",
+          "tanggal_terbit": "2026-12-09"
+        }
+      ],
+      "diperbarui": "2026-12-09T10:30:00+07:00"
+    },
+    {
+      "id": "gayo-lues-hunian-2026-12-07",
+      "target": {
+        "tingkat": "kabupaten",
+        "id": "gayo-lues"
+      },
+      "kategori": "hunian",
+      "status": "dilaporkan",
+      "uraian": "14 KK mengungsi akibat banjir di Desa Palok (Blangkejeren) dan longsor di Gumpang Pekan dan Gumpang Jabo (Putri Betung).",
+      "jumlah": {
+        "nilai": 14,
+        "satuan": "KK mengungsi"
+      },
+      "sumber": [
+        {
+          "nama": "Metro TV",
+          "url": "https://www.metrotvnews.com/read/kELCyYMg-banjir-dan-longsor-di-gayo-lues-putus-akses-jalan-belasan-kk-mengungsi",
+          "tanggal_terbit": "2026-12-07"
+        }
+      ],
+      "diperbarui": "2026-12-09T10:30:00+07:00"
+    },
+    {
+      "id": "gayo-lues-akses-2026-12-07",
+      "target": {
+        "tingkat": "kabupaten",
+        "id": "gayo-lues"
+      },
+      "kategori": "akses",
+      "status": "dilaporkan",
+      "uraian": "Longsor menutup akses jalan di Kecamatan Putri Betung; penanganan material longsor masih berlangsung saat berita terbit.",
+      "sumber": [
+        {
+          "nama": "Metro TV",
+          "url": "https://www.metrotvnews.com/read/kELCyYMg-banjir-dan-longsor-di-gayo-lues-putus-akses-jalan-belasan-kk-mengungsi",
+          "tanggal_terbit": "2026-12-07"
+        }
+      ],
+      "diperbarui": "2026-12-09T10:30:00+07:00"
+    }
+  ]
+}

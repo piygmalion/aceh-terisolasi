@@ -1,0 +1,89 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { gabungkanArea, bandingkanPrioritas, alasanPrioritas, ringkas, validasiLaporanWarga } from "../lib/operasi.mjs";
+import { bacaJson } from "../lib/berkas.mjs";
+
+const titik = (id, props = {}, c = [96.9, 4.6]) => ({
+  type: "Feature", geometry: { type: "Point", coordinates: c },
+  properties: { id, nama: id, jenis: "desa", kabupaten: "Aceh Tengah", status_akses: "terputus", sumber: [], ...props },
+});
+const fc = (features) => ({ type: "FeatureCollection", features });
+
+test("gabungkanArea: data yang belum ada tetap null, bukan nol", () => {
+  const [r] = gabungkanArea({ areas: fc([titik("a")]) });
+  assert.equal(r.penduduk, null);
+  assert.deepEqual(r.bangunan_publik, []);
+  assert.equal(r.peringatan.tingkat, "tidak_tersedia");
+  assert.equal(ringkas([r]).jiwa, null);
+});
+
+test("gabungkanArea: menempelkan peringatan, kebutuhan, penduduk, bangunan, jaringan, laporan", () => {
+  const [r] = gabungkanArea({
+    areas: fc([titik("x/y/a")]),
+    peringatanPerArea: [{ id: "x/y/a", tingkat: "siaga", alasan: ["hujan lebat"], status_cuaca: "ok", prakiraan_dari: "area" }],
+    kebutuhan: { kebutuhan: [
+      { id: "k1", target: { tingkat: "area", id: "x/y/a" }, status: "mendesak" },
+      { id: "k2", target: { tingkat: "kabupaten", id: "aceh-tengah" }, status: "mendesak" },
+    ] },
+    penduduk: { area: [{ area_id: "x/y/a", jiwa: 500, metode: "laporan BPBD" }] },
+    bangunan: fc([{ type: "Feature", geometry: { type: "Point", coordinates: [96.9, 4.6] }, properties: { id: "b", area_id: "x/y/a", jenis: "sekolah" } }]),
+    jaringan: { desa: [{ id: "x/y/a", penilaian: "terputus_menurut_model" }], potongan: [{ id: "ruas/1", nama: "Jembatan Z", desa_pulih_bila_dibuka: ["x/y/a"] }] },
+    laporan: fc([{ type: "Feature", geometry: { type: "Point", coordinates: [96.9, 4.6] }, properties: { id: "l", area_id: "x/y/a" } }]),
+  });
+  assert.equal(r.peringatan.tingkat, "siaga");
+  assert.equal(r.kebutuhan.length, 1, "kebutuhan kabupaten tidak masuk ke area");
+  assert.equal(r.jumlah_mendesak, 1);
+  assert.equal(r.penduduk.jiwa, 500);
+  assert.equal(r.bangunan_publik.length, 1);
+  assert.deepEqual(r.ruas_pembuka.map((x) => x.id), ["ruas/1"]);
+  assert.equal(r.laporan_warga.length, 1);
+  assert.equal(r.kabupaten_slug, "aceh-tengah");
+  assert.ok(alasanPrioritas(r).includes("peringatan siaga"));
+});
+
+test("urutan prioritas: peringatan, lalu akses, lalu kebutuhan mendesak, lalu jiwa", () => {
+  const b = (id, tingkat, akses, mendesak = 0, jiwa) => ({
+    id, nama: id, status_akses: akses, peringatan: { tingkat }, jumlah_mendesak: mendesak,
+    penduduk: jiwa == null ? null : { jiwa }, bangunan_publik: [],
+  });
+  const urut = [
+    b("normal-terputus", "normal", "terputus"),
+    b("siaga-terbatas", "siaga", "terbatas"),
+    b("normal-terputus-mendesak", "normal", "terputus", 1),
+    b("normal-terputus-jiwa", "normal", "terputus", 0, 900),
+    b("belum", "tidak_tersedia", "terputus", 3, 5000),
+    b("normal-terbatas", "normal", "terbatas"),
+  ].sort(bandingkanPrioritas).map((x) => x.id);
+  assert.deepEqual(urut, ["siaga-terbatas", "normal-terputus-mendesak", "normal-terputus-jiwa", "normal-terputus", "normal-terbatas", "belum"]);
+});
+
+const lapor = (ubah = {}) => ({
+  type: "Feature", geometry: { type: "Point", coordinates: [96.9, 4.6] },
+  properties: {
+    id: "tdm-1", kategori: "akses", status_verifikasi: "belum_diverifikasi", uraian: "Jalan tertutup longsor",
+    waktu_kejadian: "2026-12-09T08:00:00+07:00", waktu_lapor: "2026-12-09T09:00:00+07:00",
+    sumber: { nama: "The Drying Memories" }, ...ubah,
+  },
+});
+
+test("laporan warga: contoh sah lolos", () => {
+  assert.deepEqual(validasiLaporanWarga(fc([lapor()])), []);
+});
+
+test("laporan warga: data pribadi, koordinat luar Aceh, dan kategori asing ditolak", () => {
+  const g = validasiLaporanWarga(fc([
+    lapor({ id: "a", nama_pelapor: "Budi" }),
+    lapor({ id: "b", uraian: "Hubungi saya di 081234567890" }),
+    lapor({ id: "c", kategori: "politik" }),
+    { ...lapor({ id: "d" }), geometry: { type: "Point", coordinates: [106.8, -6.2] } },
+    lapor({ id: "e", area_id: "tidak/ada" }),
+  ]), { idArea: new Set(["aceh-tengah/ketol/bergang"]) });
+  for (const pola of ["nama_pelapor", "nomor telepon", "kategori tidak dikenal", "di luar Aceh", "area_id tidak/ada"]) {
+    assert.ok(g.some((x) => x.includes(pola)), `galat "${pola}" tidak muncul: ${g.join("; ")}`);
+  }
+});
+
+test("berkas laporan-warga.geojson di repo sah", async () => {
+  const [lap, areas] = await Promise.all([bacaJson("data/laporan-warga.geojson"), bacaJson("data/daerah-terisolasi.geojson")]);
+  assert.deepEqual(validasiLaporanWarga(lap, { idArea: new Set(areas.features.map((f) => f.properties.id)) }), []);
+});

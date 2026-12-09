@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Peringatan dini dan kebutuhan bantuan · Daerah terisolasi Aceh</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+  <link rel="stylesheet" href="./gaya.css" />
+</head>
+<body>
+  <header>
+    <h1>Peringatan dini dan kebutuhan bantuan</h1>
+    <p class="sub">Daerah terisolasi di Aceh Tengah, Bener Meriah, Gayo Lues, dan Aceh Tenggara setelah hujan deras 7 Desember 2026.</p>
+    <p id="status-data" class="status" role="status">Memuat data…</p>
+  </header>
+  <main>
+    <div id="peta" aria-label="Peta peringatan dan kebutuhan"></div>
+    <section id="panel" aria-live="polite">
+      <div class="filter">
+        <label for="pilih-kab">Kabupaten</label>
+        <select id="pilih-kab"><option value="">Semua</option></select>
+      </div>
+      <ul class="legenda" aria-label="Legenda tingkat">
+        <li><span class="titik awas"></span>Awas</li>
+        <li><span class="titik siaga"></span>Siaga</li>
+        <li><span class="titik waspada"></span>Waspada</li>
+        <li><span class="titik normal"></span>Normal</li>
+        <li><span class="titik tidak_tersedia"></span>Prakiraan belum tersedia</li>
+      </ul>
+      <div id="daftar"></div>
+    </section>
+  </main>
+  <footer>
+    <p>Tingkat adalah turunan dari prakiraan BMKG dan status akses, <strong>bukan status resmi BMKG atau BPBD</strong>. Risiko: BNPB InaRISK (snapshot Agustus 2026). Kebutuhan hanya yang disebut sumber bertanggal. <a href="../docs/metodologi-peringatan.md">Metodologi</a>.</p>
+  </footer>
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

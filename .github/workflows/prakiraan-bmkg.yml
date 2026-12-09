@@ -1,0 +1,37 @@
+name: Prakiraan BMKG
+
+on:
+  schedule:
+    # Setiap 3 jam (menit 17 agar tidak bertumpuk dengan jadwal lain).
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prakiraan-bmkg
+  cancel-in-progress: false
+
+jobs:
+  ambil:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Ambil prakiraan BMKG
+        run: npm run peringatan
+      - name: Commit bila berubah
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/peringatan/prakiraan-bmkg.json
+          if git diff --staged --quiet; then
+            echo "Tidak ada perubahan"
+          else
+            git commit -m "chore(bmkg): segarkan prakiraan [otomatis]"
+            git pull --rebase origin main
+            git push
+          fi

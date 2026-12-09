@@ -1,0 +1,9 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "judul": "Laporan kondisi dari warga",
+    "catatan": "Belum ada laporan. Fase berikutnya: laporan diunggah warga lewat proyek The Drying Memories, lalu ditulis ke berkas ini. Skema: docs/skema-laporan-warga.md",
+    "diperbarui": null
+  },
+  "features": []
+}
