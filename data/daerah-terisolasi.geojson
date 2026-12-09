@@ -695,8 +695,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     96.86478,
-     4.70399
+     96.912,
+     4.697
     ]
    },
    "properties": {
@@ -706,9 +706,9 @@
     "kabupaten": "Bener Meriah",
     "kecamatan": "Bukit",
     "desa_rujukan": "Pilar Jaya",
-    "kode_wilayah": "1117052029",
+    "kode_wilayah": "1117052032",
     "status_akses": "terputus",
-    "keterangan": "Terisolasi akibat banjir bandang dan longsor sejak 5 Des; data BPBD Bener Meriah per 7 Des 22.00 WIB (20 desa, 22 ruas jalan, 9 titik jembatan). Jembatan di Pilar Jaya putus.",
+    "keterangan": "Terisolasi akibat banjir bandang dan longsor sejak 5 Des; data BPBD Bener Meriah per 7 Des 22.00 WIB (20 desa, 22 ruas jalan, 9 titik jembatan). Jembatan di Pilar Jaya putus. Koreksi 9 Des: kode wilayah sebelumnya 1117052029 (itu Kute Tanyung) dan titik ikut salah; kode benar 11.17.05.2032 (Kepmendagri 146.1-4717/2020), titik indikatif dari Wikidata Q12505523.",
     "presisi_lokasi": "desa",
     "tanggal_kejadian": "2026-12-05",
     "diperbarui": "2026-12-09T10:30:00+07:00",
@@ -722,6 +722,16 @@
       "nama": "JournalArta (Pusdalops BPBD Bener Meriah)",
       "url": "https://journalarta.com/news/2026/12/07/bener-meriah-tanggap-darurat-banjir-longsor/",
       "tanggal_terbit": "2026-12-07"
+     },
+     {
+      "nama": "Kepmendagri No. 146.1-4717 Tahun 2020 (lampiran kode desa)",
+      "url": "https://sibermatadesa.dpmd.jatimprov.go.id/uploads/regulasi/224-Kepmendagri%20berserta%20Lampiran%20Nomor%20146.1-4717%20Tahun%202020%20Tentang%20Penetapan%20Nama,%20Kode%20dan%20Jumlah%20Desa%20Seluruh%20Indonesia%20Tahun%202020.pdf",
+      "tanggal_terbit": "2020"
+     },
+     {
+      "nama": "Wikipedia/Wikidata: Pilar Jaya, Bukit, Bener Meriah",
+      "url": "https://id.wikipedia.org/wiki/Pilar_Jaya,_Bukit,_Bener_Meriah",
+      "tanggal_terbit": "2023-12"
      }
     ]
    }

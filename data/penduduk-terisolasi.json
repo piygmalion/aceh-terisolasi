@@ -2,11 +2,11 @@
   "metadata": {
     "judul": "Estimasi warga di desa terisolasi, Aceh Tengah–Tenggara, Desember 2026",
     "diperbarui": "2026-12-09T17:45:00+07:00",
-    "jumlah_desa": 35,
-    "total_jiwa": 15004,
-    "total_kk": 3517,
-    "total_jiwa_p3ke": 11034,
-    "catatan": "SEMUA ANGKA ADALAH ESTIMASI penduduk terdaftar, bukan hitungan warga yang terjebak. Belum ada angka jiwa/KK terisolasi per desa dari BPBD untuk kejadian 7–8 Desember 2026. Ganti dengan angka BPBD (metode: \"laporan BPBD\") begitu tersedia."
+    "jumlah_desa": 34,
+    "total_jiwa": 14538,
+    "total_kk": 3441,
+    "total_jiwa_p3ke": 10881,
+    "catatan": "SEMUA ANGKA ADALAH ESTIMASI penduduk terdaftar, bukan hitungan warga yang terjebak. Belum ada angka jiwa/KK terisolasi per desa dari BPBD untuk kejadian 7–8 Desember 2026. Ganti dengan angka BPBD (metode: \"laporan BPBD\") begitu tersedia. Pilar Jaya (Bukit, Bener Meriah) dikeluarkan sementara pada 9 Des: data sebelumnya tercocok ke Kute Tanyung karena kode wilayah salah (1117052029). Ambil ulang dengan kode 1117052032."
   },
   "area": [
     {
@@ -486,41 +486,6 @@
       "tahun_data": 2026,
       "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
       "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 586 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
-      "sumber": [
-        {
-          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
-          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
-          "tanggal_terbit": "2026-08-23"
-        },
-        {
-          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
-          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
-          "tanggal_terbit": "2026-08-25"
-        }
-      ]
-    },
-    {
-      "area_id": "bener-meriah/bukit/pilar-jaya",
-      "nama": "Pilar Jaya",
-      "kabupaten": "Bener Meriah",
-      "jiwa": 466,
-      "kk": 76,
-      "rentang_jiwa": {
-        "min": 153,
-        "max": 466
-      },
-      "kelompok_rentan": {
-        "bayi_0_1": 1,
-        "balita_1_4": 11,
-        "anak_5_12": 51,
-        "lansia_60_plus": 11,
-        "penyandang_disabilitas": 1
-      },
-      "jiwa_p3ke": 153,
-      "penduduk_desil_1_2_p3ke": 67,
-      "tahun_data": 2026,
-      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
-      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 153 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
       "sumber": [
         {
           "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
