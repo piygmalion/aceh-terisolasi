@@ -41,7 +41,7 @@
     {
       "nama": "Aceh Tengah",
       "kejadian": "Banjir bandang & longsor 8 Des 2026 malam (hujan lebat)",
-      "status": "Tanggap darurat 8-21 Des 2026",
+      "status": "Tanggap darurat 8-21 Des 2026 (Kep. Bupati Aceh Tengah 360/766/BPBD/2026, ditetapkan 8 Des; lampiran 14 desa di 6 kecamatan; dapat diperpanjang berdasarkan kajian BPBD)",
       "desa_terisolasi": "12 (IDN Times) / 7 (popularitas) - angka berubah antarlaporan",
       "terdampak": "931 KK / 2.426 jiwa di 14 desa, 6 kecamatan",
       "pengungsi": "tidak ada (BPBD); laporan lain 34 KK - perlu verifikasi",
@@ -58,8 +58,10 @@
         "https://sumut.idntimes.com/news/sumatra-utara/jembatan-putus-dan-longsor-12-desa-di-aceh-tengah-terisolasi-00-qynp2-kzxkfx",
         "https://popularitas.com/berita/7-desa-di-aceh-tengah-terisolasi-akibat-banjir-dan-longsor/",
         "https://masakini.co/2026/12/09/usai-diguyur-hujan-lebat-semalaman-ini-10-titik-bencana-susulan-di-aceh-tengah/",
-        "https://www.acehnow.com/banjir-bandang-putuskan-jembatan-bailey-dusun-ayun-tiga-desa-di-ketol-terisolasi-dan-terancam-kekurangan-sembako/"
-      ]
+        "https://www.acehnow.com/banjir-bandang-putuskan-jembatan-bailey-dusun-ayun-tiga-desa-di-ketol-terisolasi-dan-terancam-kekurangan-sembako/",
+        "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/sk-bupati-aceh-tengah-360-766-bpbd-2026.pdf"
+      ],
+      "celah_data": "Serempah, Bergang, Karang Ampar, Pantan Reduk, Bintang Pepara, Arul Pertik, Mekar Maju terisolasi setelah SK terbit dan belum tercantum di lampiran SK 360/766/BPBD/2026"
     },
     {
       "nama": "Gayo Lues",

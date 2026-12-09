@@ -1,6 +1,6 @@
 # Sumber dan metode: daerah terisolasi
 
-Data per 9 Desember 2026, 10.30 WIB. Mencakup hujan deras 4–8 Desember 2026 di Aceh Tengah, Bener Meriah, dan Gayo Lues.
+Data per 9 Desember 2026, 19.30 WIB. Mencakup hujan deras 4–8 Desember 2026 di Aceh Tengah, Bener Meriah, dan Gayo Lues.
 
 ## Isi berkas
 
@@ -16,7 +16,7 @@ Properti tiap fitur:
 | `nama`, `kabupaten`, `kecamatan` | Nama tampil. `desa_rujukan` adalah desa tempat titik diletakkan. |
 | `kode_wilayah` | Kode desa Kemendagri (10 digit) dari desa rujukan. |
 | `status_akses` | `terputus`, `terbatas`, `belum_diketahui`, atau `pulih` |
-| `presisi_lokasi` | `desa` (pusat perkiraan desa) atau `perkiraan` (ruas/jembatan diletakkan di desa yang disebut sumber) |
+| `presisi_lokasi` | `desa` (pusat perkiraan desa), `perkiraan` (ruas/jembatan diletakkan di desa yang disebut sumber), atau `titik_sumber` (koordinat dari stempel GPS foto/video lapangan) |
 | `tanggal_kejadian` | Tanggal kejadian menurut sumber |
 | `sumber` | Daftar `{nama, url, tanggal_terbit}` |
 
@@ -26,7 +26,7 @@ Titik adalah rata-rata simpul poligon batas desa (kode Kemendagri) dari fixture 
 
 ## Ringkasan per kabupaten
 
-- **Aceh Tengah:** 14 desa terputus (12 desa data sementara BPBD, ditambah Bintang Pepara dari Waspada dan Arul Gading dari masakini), 3 ruas jalan, 1 jembatan darurat. Status tanggap darurat 8–21 Desember 2026.
+- **Aceh Tengah:** 14 desa terputus (12 desa data sementara BPBD, ditambah Bintang Pepara dari Waspada dan Arul Gading dari masakini), 5 ruas jalan, 2 jembatan. Status tanggap darurat 8–21 Desember 2026 lewat Keputusan Bupati 360/766/BPBD/2026; lampirannya memuat 14 desa, dan 7 desa terisolasi di peta belum tercantum di sana. Dua ruas dan satu jembatan baru berasal dari laporan lapangan grup WhatsApp Humansight yang sudah diverifikasi lewat stempel GPS: lihat [SUMBER-humansight-2026-12-09.md](SUMBER-humansight-2026-12-09.md).
 - **Bener Meriah:** 20 desa terputus (data BPBD per 7 Des 22.00 WIB), 6 ruas/jembatan dari Pusdalops. BPBD mencatat 22 ruas jalan terputus dan 9 titik jembatan rusak; hanya yang disebut namanya yang dipetakan. Tanggap darurat 6–19 Desember 2026.
 - **Gayo Lues:** jalan nasional Blangkejeren–Kutacane di Dusun Jabo, Gumpang Lempuh terputus (amblas sekitar 5 m per 7 Des), longsor di Gumpang Pekan, dan jalan Kuning–Remukut sebagian hanyut. Belum ada daftar resmi desa terisolasi.
 - **Aceh Tenggara:** belum ada laporan desa terisolasi akibat hujan 4–8 Desember yang bisa diverifikasi. Akses ke Gayo Lues lewat jalan nasional di Putri Betung terputus (tercatat di Gayo Lues). Jembatan Mbarung (Babussalam) rusak sejak bencana 2025 dan tidak dimasukkan karena bukan dampak hujan ini.
@@ -44,6 +44,9 @@ Titik adalah rata-rata simpul poligon batas desa (kode Kemendagri) dari fixture 
 - Belum ada data BNPB per desa. Pembaruan berikutnya sebaiknya memakai rilis Pusdalops BPBA atau BPBD.
 
 ## Daftar sumber
+
+- Keputusan Bupati Aceh Tengah No. 360/766/BPBD/2026, 8 Des 2026: [rujukan/sk-bupati-aceh-tengah-360-766-bpbd-2026.pdf](rujukan/sk-bupati-aceh-tengah-360-766-bpbd-2026.pdf)
+- WhatsApp grup Humansight (Mahlizar Re-upload), 9 Des 2026: [SUMBER-humansight-2026-12-09.md](SUMBER-humansight-2026-12-09.md)
 
 - ANTARA, 9 Des 2026: https://www.antaranews.com/berita/5909331/bpbd-pastikan-bantuan-masuk-ke-12-kampung-terisolir-di-aceh-tengah
 - IDN Times, 9 Des 2026: https://sumut.idntimes.com/news/sumatra-utara/jembatan-putus-dan-longsor-12-desa-di-aceh-tengah-terisolasi-00-qynp2-kzxkfx
