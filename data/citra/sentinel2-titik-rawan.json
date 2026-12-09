@@ -503,6 +503,41 @@
    "tautan": {
     "sentinel2": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=3.80325&lng=97.49756&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-09T23%3A59%3A59.999Z&dateMode=SINGLE",
     "sentinel1_radar": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=3.80325&lng=97.49756&datasetId=S1_CDAS_IW_VVVH&layerId=8_RGB-RATIO&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-12T23%3A59%3A59.999Z&dateMode=SINGLE"
+   },
+   "radar": {
+    "satelit": "Sentinel-1 IW GRD (VV+VH), gamma0 terortorektifikasi",
+    "lintasan": "menaik (ascending) Sentinel-1C",
+    "sebelum": {
+     "tanggal": "2026-11-24",
+     "gambar": "chip/gayo-lues--jalan-nasional-blangkejeren-kutacane-dusun-jabo-gumpang-lempuh--s1-20261124.jpg",
+     "waktu": "25 Nov 2026 ±06.11 WIB (24 Nov 23.11 UTC)"
+    },
+    "sesudah": {
+     "tanggal": "2026-12-06",
+     "gambar": "chip/gayo-lues--jalan-nasional-blangkejeren-kutacane-dusun-jabo-gumpang-lempuh--s1-20261206.jpg",
+     "waktu": "7 Des 2026 ±06.11 WIB (6 Des 23.11 UTC)"
+    },
+    "batas": [
+     [
+      3.791926,
+      97.486286
+     ],
+     [
+      3.814574,
+      97.508834
+     ]
+    ],
+    "gambar_perubahan": "chip/gayo-lues--jalan-nasional-blangkejeren-kutacane-dusun-jabo-gumpang-lempuh--s1-perubahan.png",
+    "piksel_dinilai_persen_r500": 85,
+    "piksel_dinilai_persen_kotak": 92,
+    "turun_kuat_ha_kotak": 0.0,
+    "naik_kuat_ha_kotak": 0.0,
+    "turun_kuat_ha_r500": 0.0,
+    "naik_kuat_ha_r500": 0.0,
+    "median_dVV_db_r500": 0.04,
+    "metode": "rata-rata 10 m + filter 5x5; tidak dinilai: VV > 3 dB (layover) atau VH < -26 dB (bayangan); turun/naik kuat = VV dan VH berubah > 3 dB; gugus < 10 piksel dibuang",
+    "sumber": "Ekspor Copernicus Browser (Sentinel Hub), akun pemilik proyek",
+    "catatan": "Sesudah jalan amblas (5 Des), tetapi diambil pagi 7 Des, sebelum atau saat awal hujan deras 7 Des. Lintasan radar berikutnya yang sama di titik ini: 19 Des."
    }
   },
   {

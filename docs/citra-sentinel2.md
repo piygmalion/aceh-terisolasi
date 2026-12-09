@@ -56,7 +56,19 @@ Bila titik rawan baru ditambahkan, jalankan ulang. Jendela tanggal ada di kedua 
 ## Batas yang perlu diingat
 
 - Pada 26 titik: 8 tanpa citra cerah sama sekali, 12 hanya *terbatas*, 6 *baik*. Aceh Tengah dan Bener Meriah hampir selalu berawan; adegan terbaik sesudah hujan hanya 9 Des.
-- Sentinel-1 (radar) tembus awan dan ada akuisisi 9 Des di wilayah ini (terlihat di Copernicus Browser). Belum diolah di sini karena unduhan membutuhkan akun Copernicus Data Space.
+- Sentinel-1 (radar) dibahas di bagian berikut.
+
+## Radar Sentinel-1 (tembus awan)
+
+Katalog Copernicus (9 Des 2026 malam) untuk 8 titik yang tertutup awan: **7 titik di Aceh Tengah/Bener Meriah belum punya lintasan radar sesudah 7 Des** (terakhir 5 Des 23.19 UTC). Lintasan berikutnya: 11 Des ±18.50 WIB (menurun) dan 17 Des ±06.19 WIB (menaik). Hanya **Gumpang Lempuh** (jalan amblas 5 Des) punya lintasan sesudah kejadian: Sentinel-1C menaik 25 Nov dan 7 Des ±06.11 WIB.
+
+Untuk titik itu, VV dan VH gamma0 terortorektifikasi diekspor dari Copernicus Browser (Analytical, TIFF 32-bit float, akun pemilik proyek) dan diolah dengan `scripts/citra/analisis_sentinel1.py`: dirata-rata ke 10 m dan filter 5×5; piksel layover (VV > 3 dB) dan bayangan radar (VH < −26 dB) tidak dinilai; perubahan kuat = VV dan VH sama-sama berubah lebih dari 3 dB, gugus ≥ 10 piksel. Hasil disimpan sebagai `radar` pada titik itu di `sentinel2-titik-rawan.json` dan tampil di tab Detail.
+
+Hasil Gumpang Lempuh: 85% area 500 m bisa dinilai, **tidak ada perubahan hamburan balik yang kuat**. Amblasan ±5 m terlalu kecil untuk radar 10 m, jadi ini bukan bukti jalan utuh.
+
+```bash
+python3 -I scripts/citra/analisis_sentinel1.py . <id titik> 2026-11-24 <folder sebelum> 2026-12-06 <folder sesudah> "<lintasan>" "<waktu sebelum>" "<waktu sesudah>" "<catatan>"
+```
 EOF
 cat > scripts/citra/requirements.txt <<'E'
 # Analisis citra Sentinel-2 (docs/citra-sentinel2.md). Tidak dipakai oleh situs.

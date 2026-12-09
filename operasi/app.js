@@ -243,6 +243,7 @@ function gambarTambahan() {
 // ---------- citra Sentinel-2 di titik rawan ----------
 const KREDIT_CITRA = 'Contains modified <a href="https://dataspace.copernicus.eu/" target="_blank" rel="noopener">Copernicus Sentinel</a> data 2026';
 const citraAda = () => (S.data.citra?.titik ?? []).filter((t) => t.sesudah || t.sebelum);
+// citra Copernicus Sentinel-1 juga memakai kredit yang sama
 const citraUntuk = (id) => (S.data.citra?.titik ?? []).find((t) => t.id === id);
 const urlCitra = (f) => `./data/citra/${encodeURI(f)}`;
 const overlayCitra = new Map(); // kunci -> L.imageOverlay (gambar baru diunduh saat ditambahkan ke peta)
@@ -277,6 +278,16 @@ function tampilkanCitra(id, jenis) {
   const t = citraUntuk(id);
   grup.citraDipilih.clearLayers();
   if (!t || jenis === "tutup") return;
+  if (jenis.startsWith("radar-") && t.radar) {
+    const r = t.radar;
+    const g = jenis === "radar-sebelum" ? r.sebelum.gambar : r.sesudah.gambar;
+    lapisGambar(`${id}|${g}`, g, r.batas).addTo(grup.citraDipilih);
+    if (jenis === "radar-ubah") lapisGambar(`${id}|radar-ubah`, r.gambar_perubahan, r.batas).addTo(grup.citraDipilih);
+    const lebarR = window.innerWidth >= 800;
+    if (!lebarR) setPanel(true, true);
+    peta.fitBounds(r.batas, { maxZoom: 15, paddingTopLeft: lebarR ? [430, 20] : [10, 70], paddingBottomRight: lebarR ? [20, 20] : [10, Math.round(window.innerHeight * 0.5)] });
+    return;
+  }
   const s = jenis === "sebelum" ? t.sebelum : t.sesudah;
   if (!s) return;
   lapisGambar(`${id}|${jenis === "sebelum" ? "sebelum" : "sesudah"}|pilih`, s.gambar, s.batas).addTo(grup.citraDipilih);
@@ -296,9 +307,10 @@ function citraHtml(r) {
   const s2 = amanUrl(t.tautan?.sentinel2), s1 = amanUrl(t.tautan?.sentinel1_radar);
   const tautan = s2 || s1 ? `<p class="kecil">Lihat sendiri di Copernicus Browser: ${s2 ? `<a href="${esc(s2)}" target="_blank" rel="noopener">Sentinel-2 (optik)</a>` : ""}${s2 && s1 ? " · " : ""}${s1 ? `<a href="${esc(s1)}" target="_blank" rel="noopener">Sentinel-1 (radar, tembus awan)</a>` : ""}</p>` : "";
   const kredit = `<p class="kecil">${KREDIT_CITRA}.</p>`;
+  const radar = radarHtml(t);
   if (!t.sebelum && !t.sesudah) {
     return `<h3>Citra satelit (Sentinel-2)</h3>
-    <p class="kosong">Belum ada citra Sentinel-2 yang cukup cerah di titik ini antara 10 Nov dan 9 Des 2026 (${esc(t.adegan_diperiksa)} adegan diperiksa, semuanya tertutup awan di sekitar titik). Radar Sentinel-1 tembus awan dan bisa dilihat lewat tautan di bawah.</p>${tautan}${kredit}`;
+    <p class="kosong">Belum ada citra Sentinel-2 yang cukup cerah di titik ini antara 10 Nov dan 9 Des 2026 (${esc(t.adegan_diperiksa)} adegan diperiksa, semuanya tertutup awan di sekitar titik).${radar ? "" : " Radar Sentinel-1 tembus awan dan bisa dilihat lewat tautan di bawah."}</p>${radar}${tautan}${kredit}`;
   }
   const kartu = (label, s) => s
     ? `<figure><img src="${esc(urlCitra(s.gambar))}" alt="Citra ${esc(label.toLowerCase())} ${esc(tgl(s.tanggal))}" loading="lazy" width="250" height="250"><figcaption>${esc(label)}: ${esc(tgl(s.tanggal))}</figcaption></figure>`
@@ -325,7 +337,26 @@ function citraHtml(r) {
   ${temuan}
   ${p ? '<p class="kecil">Arti warna: merah = tanah terbuka baru, biru = air/basah baru (pekat: 200 m atau lebih dari awan; pucat: dekat awan, lebih mungkin salah), putih tipis = tidak bisa dinilai (awan/bayangan).</p>' : ""}
   <p class="catatan"><strong>Dugaan dari citra, bukan konfirmasi kerusakan.</strong> ${esc(m.peringatan ?? "")}</p>
-  ${tautan}${kredit}`;
+  ${radar}${tautan}${kredit}`;
+}
+
+function radarHtml(t) {
+  const r = t.radar;
+  if (!r) return "";
+  const kartu = (label, s) => `<figure><img src="${esc(urlCitra(s.gambar))}" alt="Radar ${esc(label.toLowerCase())}" loading="lazy" width="250" height="250"><figcaption>${esc(label)}: ${esc(s.waktu ?? tgl(s.tanggal))}</figcaption></figure>`;
+  const ada = r.turun_kuat_ha_kotak + r.naik_kuat_ha_kotak > 0;
+  return `<h3>Radar Sentinel-1 (tembus awan)</h3>
+  <div class="citra-pasangan">${kartu("Sebelum", r.sebelum)}${kartu("Sesudah", r.sesudah)}</div>
+  <p class="tombol-citra">Tampilkan di peta:
+    <button type="button" data-citra="radar-sebelum">sebelum</button>
+    <button type="button" data-citra="radar-sesudah">sesudah</button>
+    <button type="button" data-citra="radar-ubah">tanda perubahan</button>
+    <button type="button" data-citra="tutup">sembunyikan</button></p>
+  <p>${esc(r.piksel_dinilai_persen_r500)}% area 500 m di sekitar titik bisa dinilai (sisanya bayangan lereng atau layover). ${ada
+    ? `Hamburan balik turun kuat ${ha(r.turun_kuat_ha_kotak)} (dugaan genangan atau permukaan halus baru, biru) dan naik kuat ${ha(r.naik_kuat_ha_kotak)} (dugaan puing atau tanah teraduk, oranye) di kotak 2,5 km.`
+    : "Tidak ada perubahan hamburan balik yang kuat (lebih dari 3 dB di VV dan VH). Amblasan selebar badan jalan biasanya terlalu kecil untuk radar 10 m, jadi ini <strong>bukan bukti jalan utuh</strong>."}</p>
+  ${r.catatan ? `<p class="kecil">${esc(r.catatan)}</p>` : ""}
+  <p class="kecil">Gambar abu-abu = kekuatan pantulan radar VV (terang = kasar/miring ke satelit). Lintasan ${esc(r.lintasan)}.</p>`;
 }
 
 // ---------- jaringan jalan (model) ----------
