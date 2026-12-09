@@ -1,6 +1,6 @@
 # Sumber: WhatsApp grup Humansight, 9 Desember 2026
 
-Laporan lapangan dari grup WhatsApp Humansight dengan kredit **Mahlizar Re-upload**. Video diteruskan dari grup ke grup, jadi setiap laporan diperiksa sebelum masuk peta.
+Laporan lapangan dari grup WhatsApp Humansight dengan kredit **Mahlizar Safdi**. Video diteruskan dari grup ke grup, jadi setiap laporan diperiksa sebelum masuk peta.
 
 Pemilik video sudah mengizinkan videonya diunggah ulang. Nomor telepon dan identitas lain tidak dicatat di repo ini.
 
@@ -50,3 +50,23 @@ Salinan SK dibagikan di grup pada 9 Des 14.21: [`rujukan/sk-bupati-aceh-tengah-3
 Desa terisolasi yang **belum tercantum** di lampiran: Serempah, Bergang, Karang Ampar, Pantan Reduk, Bintang Pepara (Ketol), serta Arul Pertik dan Mekar Maju (Rusip Antara). Desa-desa ini terisolasi pada malam 8–9 Des, setelah SK terbit.
 
 Linung Bulen I/II, Wihlah Setie, Lumut, Toweren, Rawe, dan Gunung Suku tercantum di SK sebagai wilayah tanggap darurat. Belum ada sumber yang menyebut desa-desa itu terisolasi, jadi tidak ditambahkan ke peta.
+
+## Pembaruan malam 9 Desember (chat pribadi dengan pelapor)
+
+Pelapor yang sama mengirim laporan lanjutan lewat chat pribadi pada 9 Des pukul 21.37–22.21 WIB. Ekspor chat diunggah pemilik ke Drive pada 10 Des.
+
+| Laporan | Bukti | Dipakai di |
+| --- | --- | --- |
+| Warga Arul Pertik gotong royong membuat akses sementara dari bambu di jembatan yang roboh | Video iPhone dengan metadata asli: 9 Des 2026 16.02 WIB, GPS 4,6322°N 96,6463°E; 6 foto gotong royong; video siang jembatan yang sama | `ruas/aceh-tengah/jembatan-arul-pertik` (titik dipindah ke koordinat GPS) |
+| Longsor jalan kawasan Pucuk Deku, Kec. Bies, "barusan terjadi" | GPS Map Camera: Rabu 9 Des 2026 20.11 WIB, 4,6063°N 96,7796°E | `ruas/aceh-tengah/jalan-pucuk-deku-bies` (baru) |
+| Lintas Takengon–Blangkejeren di Jamur Mesin tidak bisa dilalui roda 2 dan 4 | Foto pihak ketiga yang diteruskan, stempel Timemark dengan koordinat 4,2981°N 97,1541°E tanpa jam; BPBD mencatat longsor di ruas yang sama (KM 21 Kute Robel) | `ruas/aceh-tengah/jalan-takengon-blangkejeren-jamur-mesin` (baru) |
+| Longsor baru di Kampung Gegarang, Kec. Bintang, "baru aja terjadi" (22.09) | Video malam tanpa stempel; lokasi cocok dengan data BPBD | `ruas/aceh-tengah/jalan-mendale-bintang-gegarang` turun dari terputus ke terbatas, karena BPBD 16.30 menyatakan akses sudah terbuka |
+| Desa terisolir di Ketol: Bah 699 jiwa/213 KK, Pantan Reduk 423/160, Karang Ampar 550/181, Bergang 522/165 | Angkanya sama persis dengan data BPBD 9 Des 16.30 | keterangan desa Ketol |
+| Data Penanganan BPBD Aceh Tengah 9 Des 2026 16.30 (PDF 8 halaman, bertanda tangan dan cap Kalaksa BPBD) | Dokumen resmi | [`rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf`](rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf); KK/jiwa per desa, status Remesen (pulih), Pilar, ringkasan kabupaten |
+
+Tidak dipakai sebagai laporan baru:
+
+- **Krueng Pameu** dan **rumah warga Pilar Jaya dusun 2 "terendam lagi baru saja"** (21.43): berkasnya identik byte demi byte dengan video yang dikirim ke grup pada pagi 9 Des pukul 10.02. Video Krueng Pameu sudah di peta (stempel 8 Des 21.45). Video Pilar Jaya tetap tanpa bukti tanggal.
+- **Foto malam Gegarang** (2 foto): gelap dan tanpa stempel.
+
+Ringkasan data BPBD 9 Des 16.30: 8 kecamatan dan 27 desa terdampak (5.100 KK / 16.465 jiwa); 12 kampung terisolir (1.581 KK / 5.034 jiwa) dengan akses roda 2 dan 4 tertutup; tidak ada korban jiwa dan tidak ada titik pengungsian. Serempah dan Bintang Pepara, yang di peta berstatus terputus menurut sumber lain, tidak ada di daftar 12 kampung BPBD.
