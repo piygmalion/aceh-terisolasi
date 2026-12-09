@@ -1,6 +1,6 @@
 # ADR-001: Unggahan kondisi terkini dari warga ke peta operasi
 
-**Status:** Diusulkan (belum dibangun)
+**Status:** Diterima. Fase 1 dibangun 9 Desember 2026 (lihat *Catatan pembangunan Fase 1* di bawah)
 **Tanggal:** 9 Desember 2026
 **Pemutus:** pemilik repo (piygmalion)
 **Terkait:** [skema-laporan-warga.md](skema-laporan-warga.md), [peta-operasi.md](peta-operasi.md), repo `piygmalion/thedryingmemories`
@@ -234,3 +234,11 @@ Token: workflow cukup memakai `GITHUB_TOKEN`. The Drying Memories butuh satu **f
 - **Dari warga untuk warga.** Untuk sementara penyaringan dipegang tim pemilik sendiri lewat `/admin/laporan`, bukan lembaga. Laporan tampil di peta sebagai "belum diverifikasi" (garis putus-putus) segera setelah tim menyaringnya.
 - Status `terverifikasi` dipakai bila tim sudah memastikan kondisi itu (misalnya lewat kontak pelapor atau sumber kedua). `diverifikasi_oleh` diisi nama tim, mis. "Tim The Drying Memories", bukan nama orang. Akun verifikator per lembaga (Fase 3, butir 10) ditunda sampai ada lembaga yang ikut.
 - **Tetap paket Vercel Hobby dan tim Vercel yang sama**, tanpa proyek atau paket baru. Karena Hobby hanya mengizinkan cron harian, tarikan 15 menit dan `repository_dispatch` dijalankan GitHub Actions di repo ini. Satu-satunya cron baru di The Drying Memories adalah tugas retensi harian (Fase 2), yang masih dalam batas Hobby.
+
+## Catatan pembangunan Fase 1 (9 Desember 2026)
+
+- **The Drying Memories:** migrasi `supabase/migrations/0004_laporan_warga.sql`, `lib/laporan.ts`, `POST /api/laporan`, `GET /api/laporan/publik`, halaman statis `public/lapor/` (± 6 KB gzip, antrean IndexedDB, service worker), panel `/admin/laporan`.
+- **Video warga ikut tampil.** Video di `/admin/kiriman` yang sudah disetujui bisa diberi kategori, daerah atau koordinat, lalu dicentang "Tampilkan di peta operasi". Ekspor memberi kolom `video` berisi tautan tetap `/api/kiriman/<id>/video` yang mengalihkan ke signed URL 1 jam, karena bucket video tetap privat.
+- **Terbit hanya bila berubah.** "Laporan warga" tidak dimasukkan ke pemicu `workflow_run` "Terbitkan situs"; workflow ini memanggil `gh workflow run pages.yml` hanya setelah berkas berubah, agar situs tidak diterbitkan ulang tiap 15 menit.
+- **Bila situs TDM tidak terjangkau,** skrip menulis peringatan dan mempertahankan berkas lama, tanpa menggagalkan workflow.
+- Foto (Fase 2) belum dibangun; kolom `foto` di skema tetap disiapkan.
