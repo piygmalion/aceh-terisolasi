@@ -242,3 +242,26 @@ test("potong-manual boleh menurunkan keyakinan menjadi 'sedang' (lokasi dugaan)"
   assert.match(p.cara, /dugaan/);
   assert.equal(p.dipakai_di_skenario_utama, true);
 });
+
+test("dugaan titik putus: klaster desa laporan yang penyebabnya belum terpetakan", () => {
+  // Desa Z dilaporkan terputus, tetapi Jalan Z tidak ada di laporan: model menunjuk ruas buntu ke Desa Z.
+  const f = fitur.filter((x) => !["Jalan Z", "Jembatan Uji"].includes(x.properties.nama));
+  const h = analisisJaringan({ jaringan: uraiOverpass(overpass), fitur: f });
+  const z = h.desa.find((x) => x.nama === "Desa Z");
+  assert.equal(z.penjelasan.jenis, "belum_terjelaskan");
+  assert.ok(z.penjelasan.dugaan, "desa Z mendapat dugaan");
+  const g = h.dugaan_titik_putus.find((x) => x.ruas === z.penjelasan.dugaan.ruas);
+  assert.ok(g.desa_laporan.includes("aceh-tengah/uji/z"));
+  // ruas dengan permukiman lain paling sedikit dipilih: Kampung Lain (bukan laporan) ikut di belakang Jalan Z
+  assert.ok(g.desa_osm_lain.length <= 1);
+  assert.match(z.penjelasan.teks, /Dugaan model/);
+  assert.equal(h.ringkasan.dugaan_titik_putus, h.dugaan_titik_putus.length);
+});
+
+test("antara menghormati keyakinan 'sedang'", () => {
+  const manual = { "ruas/aceh-tengah/jalan-z": { antara: ["Dusun Empat", "Desa Z"], keyakinan: "sedang" } };
+  const h = analisisJaringan({ jaringan: uraiOverpass(overpass), fitur, manual });
+  const p = h.potongan.find((x) => x.nama === "Jalan Z");
+  assert.equal(p.keyakinan, "sedang");
+  assert.match(p.cara, /lokasi dugaan/);
+});

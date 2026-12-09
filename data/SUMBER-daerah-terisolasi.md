@@ -49,6 +49,15 @@ Titik adalah rata-rata simpul poligon batas desa (kode Kemendagri) dari fixture 
 - Bener Meriah melaporkan 22 ruas jalan putus, tetapi daftar lengkapnya belum dirilis. Yang sudah tercatat dari berita: 10 ruas/jembatan (6 terputus, 2 terbatas, 2 sudah pulih). Belum masuk: jembatan Samarena (Bandar/Bukit, hanya keterangan foto Kompas) dan jembatan Kanis–Suku (Bener Kelipah, tergenang). Daftar lengkap perlu diminta ke Pusdalops BPBD Bener Meriah.
 - Pilar Jaya: AJNN 8 Des menyebut aksesnya sudah terbuka, tetapi angka 18 desa dari Kanal Aceh 9 Des belum merinci nama desa. Status dibiarkan terputus sampai ada konfirmasi.
 
+## Pembaruan 9 Des 2026 21.30 WIB: Bener Meriah dari berita dan klaster jalan
+
+- Jembatan Pilar Jaya–Delung Tue (Bukit) ambruk 6 Des (Kompas, Tribun Gayo). Kalak BPBD (Tribun Gayo dan AJNN, 8 Des) menyebut akses Pilar Jaya sudah diperbaiki 7 Des malam, tetapi rilis BPBD 9 Des (Kanal Aceh: tinggal 18 desa di tiga kecamatan) masih menghitungnya. Status dibiarkan terputus sampai ada konfirmasi. Jembatan tidak ada di OSM; model memotong jalan Delung Tue–Pilar Jaya, tetapi masih menemukan jalan lain. Dugaan klaster menunjuk ruas penghubung sekitar 2 km dari titik itu.
+- Jalan Mesidah–Syiah Utama amblas di Desa Sosial, 7 Des (Kodim 0119/Bener Meriah).
+- Longsor menimbun jalan di Kampung Tembolon, 6 Des, lalu lintas sempat terhenti (cuplikan unggahan Tribun Gayo); 9 Des delapan warga terjebak di seberang sungai di Tembolon (Tribun Gayo). Status terbatas. Analisis klaster menunjuk ruas yang masuk ke Tembolon (1,9 km dari titik laporan) sebagai titik putus bersama Tembolon dan Rusip.
+- Genangan banjir di badan jalan Burni Telong (Wih Pesam), 6 Des (detik, Metro TV). Status terbatas.
+- Kini tercatat 14 ruas/jembatan Bener Meriah dari berita: 8 terputus, 4 terbatas, 2 pulih. Sisanya dari 22 ruas belum disebut di berita mana pun yang bisa diakses.
+- Jembatan Kanis–Suku (Bener Kelipah) hanya disebut "air meluap"; tempat Kanis tidak ada di OSM, jadi belum dipetakan.
+
 ## Celah yang perlu dicek ulang
 
 - Daftar BPBD bersifat sementara. ANTARA menyebut 12 desa di tujuh kecamatan, tetapi hanya lima kecamatan yang namanya disebut.
@@ -79,3 +88,10 @@ Titik adalah rata-rata simpul poligon batas desa (kode Kemendagri) dari fixture 
 - Kanal Aceh, 9 Des 2026: https://www.kanalaceh.com/2026/12/09/sempat-terisolasi-akses-2-kampung-di-bener-meriah-kembali-terbuka/
 - Waspada, 8 Des 2026: https://www.waspada.id/berita/akses-menuju-bah-dan-serempah-terputus-diterjang-luapan-sungai-peusangan-puluhan-siswa-tak-bisa-ikut-ujian
 - RRI Takengon, 9 Des 2026: https://rri.co.id/takengon/regional/2956801/bpbd-gayo-lues-perbarui-data-kerusakan-rumah-pascabencana
+- detikNews, 6 Des 2026: https://news.detik.com/berita/d-8786381/banjir-dan-longsor-di-bener-meriah-sejumlah-akses-jalan-putus-total
+- Metro TV / ANTARA, 6 Des 2026: https://www.metrotvnews.com/read/kpLCvoOe-akses-jalan-dan-jembatan-7-kecamatan-di-bener-meriah-putus-diterjang-banjir
+- Kompas.com, 6 Des 2026: https://regional.kompas.com/read/2026/12/06/231305778/jembatan-ambruk-di-bener-meriah-warga-pilar-jaya-terisolasi
+- Tribun Gayo, 8 Des 2026: https://gayo.tribunnews.com/bener-meriah/55474/dampak-banjir-bandang-dan-longsor-di-bener-meriah-28-ribu-warga-terdampak-20-kampung-terisolasi
+- Tribun Gayo, 9 Des 2026: https://gayo.tribunnews.com/bener-meriah/55488/tim-sar-dikerahkan-evakuasi-delapan-warga-terjebak-banjir-bandang-di-tembolan-bener-meriah
+- Kodim 0119/Bener Meriah (Instagram), 7 Des 2026: https://www.instagram.com/p/Dgor2iNkSC5/
+- Kanal Aceh, 8 Des 2026: https://www.kanalaceh.com/2026/12/08/20-desa-di-bener-meriah-dilaporkan-terisolir/

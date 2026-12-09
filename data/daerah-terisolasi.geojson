@@ -2,9 +2,9 @@
  "type": "FeatureCollection",
  "metadata": {
   "judul": "Daerah terisolasi dan akses terputus, Aceh Tengah–Tenggara, hujan deras 4–8 Desember 2026",
-  "diperbarui": "2026-12-09T20:30:00+07:00",
+  "diperbarui": "2026-12-09T21:30:00+07:00",
   "catatan_koordinat": "Titik = pusat perkiraan poligon desa (kode Kemendagri), bukan lokasi pasti. Ruas jalan dan jembatan ditempatkan di desa yang disebut sumber (presisi_lokasi = perkiraan). Titik dengan presisi_lokasi = titik_sumber diambil dari stempel GPS foto/video lapangan.",
-  "jumlah": 57
+  "jumlah": 61
  },
  "features": [
   {
@@ -773,10 +773,10 @@
     "desa_rujukan": "Pilar Jaya",
     "kode_wilayah": "1117052032",
     "status_akses": "terputus",
-    "keterangan": "Terisolasi akibat banjir bandang dan longsor sejak 5 Des; data BPBD Bener Meriah per 7 Des 22.00 WIB (20 desa, 22 ruas jalan, 9 titik jembatan). Jembatan di Pilar Jaya putus. Koreksi 9 Des: kode wilayah sebelumnya 1117052029 (itu Kute Tanyung) dan titik ikut salah; kode benar 11.17.05.2032 (Kepmendagri 146.1-4717/2020), titik indikatif dari Wikidata Q12505523.",
+    "keterangan": "Terisolasi akibat banjir bandang dan longsor sejak 5 Des; data BPBD Bener Meriah per 7 Des 22.00 WIB (20 desa, 22 ruas jalan, 9 titik jembatan). Jembatan di Pilar Jaya putus. Koreksi 9 Des: kode wilayah sebelumnya 1117052029 (itu Kute Tanyung) dan titik ikut salah; kode benar 11.17.05.2032 (Kepmendagri 146.1-4717/2020), titik indikatif dari Wikidata Q12505523. Kalak BPBD (8 Des) menyebut akses sudah diperbaiki 7 Des malam, tetapi rilis BPBD 9 Des masih menghitungnya di antara 18 desa terisolasi.",
     "presisi_lokasi": "desa",
     "tanggal_kejadian": "2026-12-05",
-    "diperbarui": "2026-12-09T10:30:00+07:00",
+    "diperbarui": "2026-12-09T21:30:00+07:00",
     "sumber": [
      {
       "nama": "CNN Indonesia (Kalak BPBD Bener Meriah, Ilham Abdi; data 7 Des 22.00 WIB)",
@@ -1939,7 +1939,7 @@
     ]
    },
    "properties": {
-    "diperbarui": "2026-12-09T20:30:00+07:00",
+    "diperbarui": "2026-12-09T21:30:00+07:00",
     "id": "ruas/bener-meriah/jembatan-rusip-syiah-utama",
     "jenis": "jembatan",
     "nama": "Jembatan Rusip (Syiah Utama)",
@@ -1951,7 +1951,9 @@
     "keterangan": "Badan jalan di ujung Jembatan Rusip amblas tergerus sungai Minggu 6 Des 05.00 WIB; akses kendaraan ke pusat Kecamatan Syiah Utama (lintas Samarkilang–Pondok Baru) putus total. Per 7 Des 17.00 WIB alat berat mulai menimbun. Titik = jembatan OSM 81 m dekat Rusip.",
     "presisi_lokasi": "perkiraan",
     "tanggal_kejadian": "2026-12-06",
-    "desa_terdampak": [],
+    "desa_terdampak": [
+     "bener-meriah/syiah-utama/rusip"
+    ],
     "sumber": [
      {
       "nama": "Kompas.com (Kalak BPBD Bener Meriah, Ilham Abdi; Danramil Syiah Utama)",
@@ -2087,6 +2089,161 @@
       "nama": "Kanal Aceh (Kalak BPBD Bener Meriah, Ilham Abdi)",
       "url": "https://www.kanalaceh.com/2026/12/09/sempat-terisolasi-akses-2-kampung-di-bener-meriah-kembali-terbuka/",
       "tanggal_terbit": "2026-12-09"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     96.90719,
+     4.70769
+    ]
+   },
+   "properties": {
+    "id": "ruas/bener-meriah/jembatan-pilar-jaya-delung-tue",
+    "jenis": "jembatan",
+    "nama": "Jembatan Pilar Jaya–Delung Tue",
+    "kabupaten": "Bener Meriah",
+    "kecamatan": "Bukit",
+    "desa_rujukan": "Pilar Jaya",
+    "kode_wilayah": "1117052032",
+    "status_akses": "terputus",
+    "keterangan": "Jembatan penghubung Pilar Jaya–Delung Tue ambruk 6 Des; tanah di sekitar jembatan turun dan menutup badan jalan. Kalak BPBD (8 Des) menyebut akses Pilar Jaya sudah diperbaiki 7 Des malam, tetapi rilis BPBD 9 Des (18 desa di tiga kecamatan) masih menghitung Pilar Jaya. Jembatannya tidak ada di OSM; titik = permukiman Pilar Jaya, potongan model di jalan Delung Tue–Pilar Jaya dekat Pilar Jaya (dugaan lokasi).",
+    "presisi_lokasi": "desa",
+    "tanggal_kejadian": "2026-12-06",
+    "diperbarui": "2026-12-09T21:30:00+07:00",
+    "desa_terdampak": [
+     "bener-meriah/bukit/pilar-jaya"
+    ],
+    "sumber": [
+     {
+      "nama": "Kompas.com (Babinsa Koramil 06/Bukit)",
+      "url": "https://regional.kompas.com/read/2026/12/06/231305778/jembatan-ambruk-di-bener-meriah-warga-pilar-jaya-terisolasi",
+      "tanggal_terbit": "2026-12-06"
+     },
+     {
+      "nama": "Tribun Gayo (Instagram, video jembatan Pilar Jaya–Delung Tue)",
+      "url": "https://www.instagram.com/reel/Dgpo0JATNX7/",
+      "tanggal_terbit": "2026-12-06"
+     },
+     {
+      "nama": "Tribun Gayo (Kalak BPBD Bener Meriah: Pilar Jaya sudah bisa diakses 7 Des malam)",
+      "url": "https://gayo.tribunnews.com/bener-meriah/55474/dampak-banjir-bandang-dan-longsor-di-bener-meriah-28-ribu-warga-terdampak-20-kampung-terisolasi",
+      "tanggal_terbit": "2026-12-08"
+     },
+     {
+      "nama": "Kanal Aceh (BPBD: tinggal 18 desa di tiga kecamatan)",
+      "url": "https://www.kanalaceh.com/2026/12/09/sempat-terisolasi-akses-2-kampung-di-bener-meriah-kembali-terbuka/",
+      "tanggal_terbit": "2026-12-09"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     97.00996,
+     4.75084
+    ]
+   },
+   "properties": {
+    "id": "ruas/bener-meriah/jalan-mesidah-syiah-utama-sosial",
+    "jenis": "ruas_jalan",
+    "nama": "Jalan Mesidah–Syiah Utama (amblas di Sosial)",
+    "kabupaten": "Bener Meriah",
+    "kecamatan": "Mesidah",
+    "desa_rujukan": "Sosial",
+    "kode_wilayah": "1117092007",
+    "status_akses": "terputus",
+    "keterangan": "Badan jalan Mesidah menuju Syiah Utama amblas sekitar 5 m, dalam 60 cm, di Desa Sosial; tidak bisa dilalui roda dua maupun roda empat (7 Des). Titik = permukiman Sosial; potongan model di jalan penghubung terdekat (dugaan lokasi).",
+    "presisi_lokasi": "desa",
+    "tanggal_kejadian": "2026-12-07",
+    "diperbarui": "2026-12-09T21:30:00+07:00",
+    "sumber": [
+     {
+      "nama": "Kodim 0119/Bener Meriah (Instagram, Pgs Danramil 01/Bandar)",
+      "url": "https://www.instagram.com/p/Dgor2iNkSC5/",
+      "tanggal_terbit": "2026-12-07"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     97.0619,
+     4.70876
+    ]
+   },
+   "properties": {
+    "id": "ruas/bener-meriah/longsor-jalan-tembolon",
+    "jenis": "ruas_jalan",
+    "nama": "Longsor jalan Syiah Utama–Pondok Baru di Tembolon",
+    "kabupaten": "Bener Meriah",
+    "kecamatan": "Syiah Utama",
+    "desa_rujukan": "Tembolon",
+    "kode_wilayah": "1117032014",
+    "status_akses": "terbatas",
+    "keterangan": "Tanah dan batu menimbun badan jalan di wilayah Kampung Tembolon sekitar pukul 13.05 WIB 6 Des; lalu lintas dua arah sempat terhenti. Status lanjutannya belum dilaporkan. Teks dari cuplikan unggahan Tribun Gayo; artikel lengkap belum bisa dibuka. Titik = permukiman Tembolon.",
+    "presisi_lokasi": "desa",
+    "tanggal_kejadian": "2026-12-06",
+    "diperbarui": "2026-12-09T21:30:00+07:00",
+    "desa_terdampak": [
+     "bener-meriah/syiah-utama/tembolon"
+    ],
+    "sumber": [
+     {
+      "nama": "Tribun Gayo (Facebook, jembatan Rusip dan longsor Tembolon)",
+      "url": "https://www.facebook.com/tribungayocom/posts/tribungayocom-redelong-badan-jalan-di-ujung-jembatan-kampung-rusip-kecamatan-syi/1226886226576185/",
+      "tanggal_terbit": "2026-12-06"
+     },
+     {
+      "nama": "Tribun Gayo (8 warga terjebak di seberang sungai di Tembolon, 9 Des)",
+      "url": "https://gayo.tribunnews.com/bener-meriah/55488/tim-sar-dikerahkan-evakuasi-delapan-warga-terjebak-banjir-bandang-di-tembolan-bener-meriah",
+      "tanggal_terbit": "2026-12-09"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     96.81299,
+     4.71296
+    ]
+   },
+   "properties": {
+    "id": "ruas/bener-meriah/genangan-jalan-burni-telong",
+    "jenis": "ruas_jalan",
+    "nama": "Genangan banjir badan jalan Burni Telong",
+    "kabupaten": "Bener Meriah",
+    "kecamatan": "Wih Pesam",
+    "desa_rujukan": "Burni Telong",
+    "kode_wilayah": "1117062028",
+    "status_akses": "terbatas",
+    "keterangan": "Genangan banjir di badan jalan Desa Burni Telong (Pusdalops BPBD, 6 Des). Tidak disebut tertutup total.",
+    "presisi_lokasi": "desa",
+    "tanggal_kejadian": "2026-12-06",
+    "diperbarui": "2026-12-09T21:30:00+07:00",
+    "sumber": [
+     {
+      "nama": "detikNews (Pusdalops BPBD Bener Meriah)",
+      "url": "https://news.detik.com/berita/d-8786381/banjir-dan-longsor-di-bener-meriah-sejumlah-akses-jalan-putus-total",
+      "tanggal_terbit": "2026-12-06"
+     },
+     {
+      "nama": "Metro TV / ANTARA (Kalak BPBD Bener Meriah)",
+      "url": "https://www.metrotvnews.com/read/kpLCvoOe-akses-jalan-dan-jembatan-7-kecamatan-di-bener-meriah-putus-diterjang-banjir",
+      "tanggal_terbit": "2026-12-06"
      }
     ]
    }

@@ -1,6 +1,6 @@
 # Analisis jaringan jalan: daerah terisolasi
 
-Dibuat 2026-12-09T12:53:54.181Z dari data jalan OpenStreetMap (diambil 2026-12-09T10:50:38.582Z) dan `data/daerah-terisolasi.geojson`.
+Dibuat 2026-12-09T13:00:28.493Z dari data jalan OpenStreetMap (diambil 2026-12-09T10:50:38.582Z) dan `data/daerah-terisolasi.geojson`.
 Ini model bantu, bukan laporan lapangan. Status resmi tetap mengikuti BPBD. Metode ada di `docs/metodologi-jaringan.md`.
 
 ## Ringkasan
@@ -11,9 +11,9 @@ Ini model bantu, bukan laporan lapangan. Status resmi tetap mengikuti BPBD. Meto
 - Lebih dari 3 km dari jalan OSM terdekat: 7
 - Tidak terhubung bahkan di kondisi normal (celah data OSM): 2
 - Terputus menurut model: 8
-- Ruas/jembatan putus yang berhasil dicocokkan ke jalan OSM: 10
+- Ruas/jembatan putus yang berhasil dicocokkan ke jalan OSM: 12
 - Ruas/jembatan yang belum bisa dicocokkan: 3
-- Pencocokan berkeyakinan rendah (tidak dipakai di skenario utama): 5
+- Pencocokan berkeyakinan rendah (tidak dipakai di skenario utama): 6
 - Desa OSM lain yang ikut terputus menurut model (perlu verifikasi): 4
 - Celah data OSM di jalan utama yang disambung otomatis (≤ 200 m): Jalan Lintas Tengah Sumatera (146 m)
 
@@ -43,6 +43,24 @@ Ini model bantu, bukan laporan lapangan. Status resmi tetap mengikuti BPBD. Meto
 | Jembatan Arul Pertik | terputus | belum: Jembatan/jalan ini belum ada di OpenStreetMap; penyebab dicatat dari sumber | rendah | 0 |
 | Jalan Rembune–Pantan Pediangan | pulih | w268826417:6 (jalan terdekat, 26 m) | rendah | 0 |
 | Jalan Pantan Pediangan–Batu Lepes | pulih | w268826417:6 (jalan terdekat, 461 m) | rendah | 0 |
+| Jembatan Pilar Jaya–Delung Tue | terputus | w669207086:0 (antara Delungtue–Pilarjaya dekat Pilarjaya (lokasi dugaan), 3 m) | sedang | 0 |
+| Jalan Mesidah–Syiah Utama (amblas di Sosial) | terputus | w1460820037:0 (manual (lokasi dugaan)) | sedang | 0 |
+| Longsor jalan Syiah Utama–Pondok Baru di Tembolon | terbatas | w1306101717:0 (manual (lokasi dugaan)) | sedang | 0 |
+| Genangan banjir badan jalan Burni Telong | terbatas | Jalan Takengon-Bireuen (jalan terdekat, 12 m) | rendah | 0 |
+
+## Dugaan titik putus per klaster
+
+Desa yang dilaporkan terisolasi tetapi penyebabnya belum terpetakan, dikelompokkan menurut ruas jalan yang mereka pakai bersama. Ruas di bawah memutus kelompok itu tanpa (atau dengan sesedikit mungkin) memutus permukiman lain yang tidak dilaporkan. Dugaan untuk dicek di lapangan, bukan laporan kerusakan.
+
+| Ruas OSM | Jenis jalan | Desa laporan yang terputus | Permukiman lain ikut terputus | Laporan terdekat (≤ 3 km) |
+| --- | --- | --- | --- | --- |
+| w676361911:0 | jalan penghubung desa, 2979 m | Atu Payung, Serule | - | - |
+| w1306101717:0 | jalan penghubung desa, 5113 m | Tembolon, Rusip | - | Longsor jalan Syiah Utama–Pondok Baru di Tembolon (1.9 km, terbatas) |
+| w667762647:1 | jalan kecil, 7045 m | Gewat | - | - |
+| w228560118:0 (jembatan) | jalan permukiman, 22 m | Bergang, Karang Ampar, Bintang Pepara | - | - |
+| w235083297:0 (jembatan) | jalan nasional, 29 m | Arul Gading | - | Jalan Nagan Raya–Aceh Tengah (Leter S, arah Celala) (2.5 km, terputus) |
+| w1460816901:19 | jalan penghubung desa, 58 m | Pilar Jaya | - | Jembatan Pilar Jaya–Delung Tue (2 km, terputus) |
+| w669211058:0 | jalan penghubung desa, 6555 m | Perumpaken Benjadi | - | Jembatan penghubung Simpur–Perumpaken Benjadi–Hakim Peteri Pintu (2.6 km, terputus) |
 
 ## Ruas kritis yang perlu dipantau
 
@@ -70,10 +88,10 @@ Ruas yang belum dilaporkan putus, tetapi bila putus akan memutus desa laporan ya
 
 Mengapa tiap desa terisolasi. "Model" berarti terbukti di graf jalan OSM; "sumber" berarti disebut berita/BPBD tetapi belum bisa diuji di OSM.
 
-- Penyebab belum terpetakan: 8 desa
+- Penyebab belum terpetakan: 5 desa
 - Penyebab disebut sumber, tetapi jalannya belum ada di OSM: 4 desa
 - Jalan utama putus; masih ada jalan lain yang jauh lebih panjang: 3 desa
-- Sumber menyebut penyebab, tetapi model masih menemukan jalan lain: 3 desa
+- Sumber menyebut penyebab, tetapi model masih menemukan jalan lain: 6 desa
 - Terputus: penyebabnya ada di peta: 14 desa
 - Akses sudah pulih: 3 desa
 
@@ -93,21 +111,21 @@ Mengapa tiap desa terisolasi. "Model" berarti terbukti di graf jalan OSM; "sumbe
 | Bah | Ketol | Sumber menyebut penyebab, tetapi model masih menemukan jalan lain | Jembatan Bah (tanggul dan badan jalan jebol) (sumber) |
 | Terang Engon | Silih Nara | Jalan utama putus; masih ada jalan lain yang jauh lebih panjang | Jalan Remesen–Paya Pelu (model); Jembatan menuju Terang Engon (Jl. Angkup, Mulie Jadi) (model) |
 | Arul Gading | Celala | Penyebab belum terpetakan | - |
-| Pilar Jaya | Bukit | Penyebab belum terpetakan | - |
-| Tembolon | Syiah Utama | Penyebab belum terpetakan | - |
-| Goneng | Syiah Utama | Terputus: penyebabnya ada di peta | Jembatan Rusip (Syiah Utama) (model) |
-| Pasir Putih | Syiah Utama | Terputus: penyebabnya ada di peta | Jembatan Rusip (Syiah Utama) (model) |
+| Pilar Jaya | Bukit | Sumber menyebut penyebab, tetapi model masih menemukan jalan lain | Jembatan Pilar Jaya–Delung Tue (sumber) |
+| Tembolon | Syiah Utama | Sumber menyebut penyebab, tetapi model masih menemukan jalan lain | Longsor jalan Syiah Utama–Pondok Baru di Tembolon (sumber) |
+| Goneng | Syiah Utama | Terputus: penyebabnya ada di peta | Jembatan Rusip (Syiah Utama) (model); Jembatan Pilar Jaya–Delung Tue (model) |
+| Pasir Putih | Syiah Utama | Terputus: penyebabnya ada di peta | Jembatan Rusip (Syiah Utama) (model); Jembatan Pilar Jaya–Delung Tue (model) |
 | Gerpa | Syiah Utama | Terputus: penyebabnya ada di peta | Jembatan Rusip (Syiah Utama) (model) |
-| Geruti Jaya | Syiah Utama | Terputus: penyebabnya ada di peta | Jembatan Rusip (Syiah Utama) (model) |
+| Geruti Jaya | Syiah Utama | Terputus: penyebabnya ada di peta | Jembatan Rusip (Syiah Utama) (model); Jembatan Pilar Jaya–Delung Tue (model) |
 | Uning | Syiah Utama | Terputus: penyebabnya ada di peta | Jembatan Rusip (Syiah Utama) (model) |
 | Kutelah Lane | Syiah Utama | Terputus: penyebabnya ada di peta | Jembatan Rusip (Syiah Utama) (model) |
-| Tempen Baru | Syiah Utama | Terputus: penyebabnya ada di peta | Jembatan Rusip (Syiah Utama) (model) |
+| Tempen Baru | Syiah Utama | Terputus: penyebabnya ada di peta | Jembatan Rusip (Syiah Utama) (model); Jembatan Pilar Jaya–Delung Tue (model) |
 | Payung | Syiah Utama | Terputus: penyebabnya ada di peta | Jembatan Rusip (Syiah Utama) (model) |
-| Rata Mulie | Syiah Utama | Terputus: penyebabnya ada di peta | Jembatan Rusip (Syiah Utama) (model) |
+| Rata Mulie | Syiah Utama | Terputus: penyebabnya ada di peta | Jembatan Rusip (Syiah Utama) (model); Jembatan Pilar Jaya–Delung Tue (model) |
 | Wihni Durin | Syiah Utama | Terputus: penyebabnya ada di peta | Jembatan Rusip (Syiah Utama) (model) |
-| Blang Panu | Syiah Utama | Terputus: penyebabnya ada di peta | Jembatan Rusip (Syiah Utama) (model) |
+| Blang Panu | Syiah Utama | Terputus: penyebabnya ada di peta | Jembatan Rusip (Syiah Utama) (model); Jembatan Pilar Jaya–Delung Tue (model) |
 | Kerlang | Syiah Utama | Terputus: penyebabnya ada di peta | Jembatan Rusip (Syiah Utama) (model) |
-| Rusip | Syiah Utama | Penyebab belum terpetakan | - |
+| Rusip | Syiah Utama | Sumber menyebut penyebab, tetapi model masih menemukan jalan lain | Jembatan Rusip (Syiah Utama) (sumber) |
 | Pantan Pediangan | Timang Gajah | Akses sudah pulih | Jalan Rembune–Pantan Pediangan (sumber); Jalan Pantan Pediangan–Batu Lepes (sumber) |
 | Rembune | Timang Gajah | Akses sudah pulih | Jalan Rembune–Pantan Pediangan (sumber) |
 | Perumpaken Benjadi | Mesidah | Sumber menyebut penyebab, tetapi model masih menemukan jalan lain | Jembatan penghubung Simpur–Perumpaken Benjadi–Hakim Peteri Pintu (sumber) |
@@ -134,7 +152,7 @@ Mengapa tiap desa terisolasi. "Model" berarti terbukti di graf jalan OSM; "sumbe
 | Terang Engon | Silih Nara | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 25.4 | 35 |
 | Arul Gading | Celala | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 29.1 | 29.1 |
 | Pilar Jaya | Bukit | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 5.4 | 5.4 |
-| Tembolon | Syiah Utama | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 28.9 | 28.9 |
+| Tembolon | Syiah Utama | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 28.9 | 30.5 |
 | Goneng | Syiah Utama | terputus | Lebih dari 3 km dari jalan OSM terdekat | 60.2 | - |
 | Pasir Putih | Syiah Utama | terputus | Lebih dari 3 km dari jalan OSM terdekat | 64.7 | - |
 | Gerpa | Syiah Utama | terputus | Terputus menurut model | 58.1 | - |
@@ -147,7 +165,7 @@ Mengapa tiap desa terisolasi. "Model" berarti terbukti di graf jalan OSM; "sumbe
 | Wihni Durin | Syiah Utama | terputus | Terputus menurut model | 44.4 | - |
 | Blang Panu | Syiah Utama | terputus | Lebih dari 3 km dari jalan OSM terdekat | 56.8 | - |
 | Kerlang | Syiah Utama | terputus | Terputus menurut model | 56.7 | - |
-| Rusip | Syiah Utama | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 38.2 | 38.2 |
+| Rusip | Syiah Utama | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 38.2 | 39.8 |
 | Pantan Pediangan | Timang Gajah | pulih | Masih terhubung menurut model (penyebab putus belum terpetakan) | 18.8 | 18.8 |
 | Rembune | Timang Gajah | pulih | Masih terhubung menurut model (penyebab putus belum terpetakan) | 15 | 15 |
 | Perumpaken Benjadi | Mesidah | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 37.5 | 37.5 |

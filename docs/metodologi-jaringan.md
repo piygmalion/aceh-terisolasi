@@ -60,6 +60,17 @@ Setiap desa laporan mendapat `penjelasan` di `hasil-analisis.json`: jenis, kalim
 | `belum_terjelaskan` | Ruas/jembatan penyebabnya belum ada di data. Ini daftar yang perlu dicari. |
 | `sudah_pulih` | Status desa sudah `pulih` menurut sumber. |
 
+## Dugaan titik putus per klaster
+
+Untuk desa yang dilaporkan terisolasi tetapi penyebabnya belum terpetakan (`belum_terjelaskan` atau `sumber_tidak_cocok_model`), model mencari sendiri titik putus yang paling masuk akal:
+
+1. Cari semua ruas pemutus (bridge pada graf) di rute desa itu, yaitu ruas yang bila hilang memecah jaringan jalan.
+2. Uji tiap calon: desa laporan mana yang ikut terputus, dan permukiman OSM mana yang ikut terputus padahal tidak dilaporkan terisolasi.
+3. Pilih ruas yang memutus paling banyak desa laporan sekaligus (klaster tetangga yang memakai jalan yang sama) dengan permukiman lain sesedikit mungkin, lalu utamakan jembatan.
+4. Laporan ruas/jembatan dalam radius 3 km dicantumkan sebagai pembanding.
+
+Hasilnya ada di `dugaan_titik_putus` (hasil-analisis.json), bagian "Dugaan titik putus per klaster" di `RINGKASAN.md`, dan garis cokelat putus-putus di peta mode analisis. Ini dugaan untuk dicek di lapangan, bukan laporan kerusakan, dan tidak mengubah skenario utama.
+
 ## Batasan
 
 - Titik ruas/jembatan di `daerah-terisolasi.geojson` sebagian besar diletakkan di pusat desa yang disebut sumber (`presisi_lokasi: perkiraan`). Karena itu pencocokan berkeyakinan rendah tidak dipakai di skenario utama. Periksa kolom "Dicocokkan ke" dan "Keyakinan" di `RINGKASAN.md`, lalu perbaiki lewat `data/jaringan/potong-manual.json`.

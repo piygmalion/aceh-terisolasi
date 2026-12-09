@@ -240,15 +240,16 @@ const KEYAKINAN = {
   sedang: { label: "Keyakinan sedang", warna: "#ea580c", dash: null, ket: "jalan nasional atau jembatan OSM terdekat" },
   rendah: { label: "Keyakinan rendah", warna: "#6b7280", dash: "6 6", ket: "sekadar jalan terdekat; tidak dipakai di model" },
 };
-const WARNA_KORIDOR = "#2563eb", WARNA_KRITIS = "#7c3aed";
+const WARNA_KORIDOR = "#2563eb", WARNA_KRITIS = "#7c3aed", WARNA_DUGAAN = "#b45309";
 const geomRuas = new Map(); // id ruas -> [[lat,lng],...]
 const garisKritis = new Map(); // id ruas -> polyline
+const garisDugaan = new Map(); // id ruas dugaan -> polyline
 const garisPutus = new Map(); // id fitur laporan -> polyline
 const ll = (c) => c.map(([x, y]) => [y, x]);
 
 function gambarJaringan() {
   for (const k of ["koridor", "kritis", "putusModel", "pusat", "sorot"]) grup[k].clearLayers();
-  geomRuas.clear(); garisKritis.clear(); garisPutus.clear();
+  geomRuas.clear(); garisKritis.clear(); garisPutus.clear(); garisDugaan.clear();
   const fitur = S.data.lapisJaringan?.features ?? [];
   const namaDesa = new Map((S.data.jaringan?.desa ?? []).map((d) => [d.id, d.nama]));
   const laporan = new Map((S.data.jaringan?.potongan ?? []).map((p) => [p.id, p]));
@@ -276,6 +277,17 @@ function gambarJaringan() {
       .bindPopup(`<strong>Ruas kritis${k.jembatan ? " (jembatan)" : ""}</strong>${k.nama_jalan_osm ? `<br>${esc(k.nama_jalan_osm)}` : ""}<br>Bila ruas ini putus, <strong>${k.desa_terputus_bila_putus.length} desa</strong> terputus menurut model: ${daftar}.<p class="kecil">Daftar pantau, bukan laporan kerusakan. Ruas OSM ${esc(k.ruas)}.</p>`)
       .addTo(grup.kritis);
     garisKritis.set(k.ruas, pl);
+  }
+  // Dugaan titik putus: ruas yang menurut model memutus klaster desa laporan yang penyebabnya belum terpetakan.
+  for (const g of S.data.jaringan?.dugaan_titik_putus ?? []) {
+    const geo = geomRuas.get(g.ruas);
+    if (!geo) continue;
+    const desa = g.desa_laporan.map((x) => esc(namaDesa.get(x) ?? x)).join(", ");
+    const dekat = g.laporan_terdekat?.length ? `<br>Laporan terdekat: ${g.laporan_terdekat.map((x) => `${esc(x.nama)} (${esc(String(x.km).replace(".", ","))} km)`).join("; ")}.` : "";
+    const pl = L.polyline(geo, { renderer, color: WARNA_DUGAAN, weight: 9, opacity: 0.95, dashArray: "3 7", lineCap: "round", bubblingMouseEvents: false })
+      .bindPopup(`<strong>Dugaan titik putus${g.jembatan ? " (jembatan)" : ""}</strong><br>Bila ruas ini putus, model menjelaskan mengapa ${desa} terisolasi${g.desa_osm_lain.length ? `; ${g.desa_osm_lain.length} permukiman lain di belakangnya tidak dilaporkan terisolasi` : ", tanpa memutus permukiman lain yang tidak dilaporkan"}.${dekat}<p class="kecil">Dugaan dari pola jalan, bukan laporan kerusakan. Cek di lapangan. Ruas OSM ${esc(g.ruas)}.</p>`)
+      .addTo(grup.kritis);
+    garisDugaan.set(g.ruas, pl);
   }
   for (const f of ruas.filter((x) => x.properties.putus)) {
     const p = f.properties, y = KEYAKINAN[p.keyakinan] ?? KEYAKINAN.rendah, lap = laporan.get(p.putus);
@@ -463,6 +475,12 @@ function renderJalan() {
   ${Object.entries(h.per_kabupaten ?? {}).map(([kab, x]) => `<tr><td>${esc(kab)}</td><td>${x.desa_laporan}</td>${kolom.map((k) => `<td>${x.penilaian?.[k] ?? 0}</td>`).join("")}<td>${x.km_normal ? esc(x.km_normal.median) : "—"}</td><td>${x.ruas_putus_dipakai ?? 0}/${x.ruas_putus_dilaporkan ?? 0}</td></tr>`).join("")}
   </tbody></table>
 
+  ${h.dugaan_titik_putus?.length ? `<h3>Dugaan titik putus</h3>
+  <p class="kecil">Desa yang dilaporkan terisolasi tetapi penyebabnya belum terpetakan, dikelompokkan menurut jalan yang mereka pakai bersama. Ruas ini memutus kelompok itu tanpa memutus permukiman lain yang tidak dilaporkan. Dugaan untuk dicek, bukan laporan.</p>
+  <ul class="daftar-jalan">${h.dugaan_titik_putus.map((g) => `<li><button type="button" data-dugaan="${esc(g.ruas)}">
+    <strong>${esc(g.desa_laporan.map((x) => namaDesa.get(x)?.nama ?? x).join(", "))}</strong>${g.jembatan ? " · jembatan" : ""}
+    <span class="kecil" style="display:block">${g.laporan_terdekat?.length ? `Laporan terdekat: ${esc(g.laporan_terdekat[0].nama)} (${esc(String(g.laporan_terdekat[0].km).replace(".", ","))} km)` : "Belum ada laporan kerusakan di dekatnya"}</span></button></li>`).join("")}</ul>` : ""}
+
   <h3>Ruas kritis untuk dipantau</h3>
   <p class="kecil">Belum dilaporkan putus, tetapi bila putus akan memutus desa yang menurut model masih terjangkau.</p>
   ${kritis.length ? `<ul class="daftar-jalan">${kritis.slice(0, 8).map((k) => `<li><button type="button" data-kritis="${esc(k.ruas)}">
@@ -484,6 +502,7 @@ function renderJalan() {
   </ul>
   <p class="catatan">Geometri jalan © kontributor OpenStreetMap (ODbL). Desa tanpa jalan OSM dekat atau jalan yang belum dipetakan tidak terhitung.</p>`;
   el.querySelectorAll("[data-kritis]").forEach((b) => b.addEventListener("click", () => tunjukkanKritis(b.dataset.kritis)));
+  el.querySelectorAll("[data-dugaan]").forEach((b) => b.addEventListener("click", () => tunjukkanDugaan(b.dataset.dugaan)));
   el.querySelectorAll("[data-putus]").forEach((b) => b.addEventListener("click", () => tunjukkanPutus(b.dataset.putus)));
   el.querySelectorAll("[data-kawasan]").forEach((b) => b.addEventListener("click", () => { if (S.mode !== "analisis") setMode("analisis"); tunjukkanKawasan(b.dataset.kawasan); }));
 }
@@ -495,6 +514,18 @@ function tampilkanGaris(pl) {
   if (window.innerWidth >= 800) pl.openPopup(b.getCenter());
 }
 /** Tampilkan seluruh jalur kritis: semua ruas yang memutus himpunan desa yang sama. */
+function tunjukkanDugaan(ruasId) {
+  const g = (S.data.jaringan?.dugaan_titik_putus ?? []).find((x) => x.ruas === ruasId);
+  const pl = garisDugaan.get(ruasId);
+  if (!g || !pl) return;
+  if (S.mode !== "analisis") setMode("analisis");
+  const b = L.latLngBounds([]).extend(pl.getBounds());
+  for (const id of g.desa_laporan) { const m = penanda.get(id); if (m) b.extend(m.getLatLng()); }
+  if (window.innerWidth < 800) setPanel(true, true);
+  peta.fitBounds(b, { maxZoom: 13, paddingTopLeft: window.innerWidth >= 800 ? [440, 40] : [20, 90], paddingBottomRight: window.innerWidth >= 800 ? [40, 40] : [20, window.innerHeight * 0.6] });
+  pl.openPopup();
+}
+
 function tunjukkanKritis(ruasId) {
   const daftar = S.data.jaringan?.ruas_kritis ?? [];
   const k = daftar.find((x) => x.ruas === ruasId);
@@ -692,6 +723,7 @@ function renderLegendaAnalisis() {
     <ul class="arti-warna arti-garis">
       <li>${garis(WARNA_KORIDOR, 6)}<span><strong>Rute dari ibu kota ke desa</strong> <span class="kecil">makin tebal, makin banyak desa bergantung padanya</span></span></li>
       ${S.data.jaringan?.ruas_kritis?.length ? `<li>${garis(WARNA_KRITIS, 8)}<span><strong>Ruas kritis</strong> <span class="kecil">bila putus, ${desaKritis.size} desa ikut terputus</span></span></li>` : ""}
+      ${S.data.jaringan?.dugaan_titik_putus?.length ? `<li>${garis(WARNA_DUGAAN, 7, true)}<span><strong>Dugaan titik putus</strong> <span class="kecil">pola jalan menunjuk ruas ini sebagai penyebab; perlu dicek</span></span></li>` : ""}
       <li>${garis(KEYAKINAN.tinggi.warna, 8)}<span><strong>Jalan atau jembatan putus</strong> <span class="kecil">menurut laporan</span></span></li>
       <li><span class="label-pusat contoh"><span>★</span></span><span><strong>Ibu kota kabupaten</strong> <span class="kecil">titik awal rute</span></span></li>
     </ul>

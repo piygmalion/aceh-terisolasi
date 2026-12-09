@@ -84,6 +84,29 @@
       ],
       "keyakinan": "sedang",
       "catatan": "Beritamerdeka 7 Des: jembatan penghubung Simpur, Perumpakan Benjadi, Hakim Putri Pintu ambruk. Jembatan OSM 26 m (way 669211065) adalah jembatan terakhir di jalur bersama ketiga desa dari Simpang Tiga Redelong."
+    },
+    "ruas/bener-meriah/jembatan-pilar-jaya-delung-tue": {
+      "antara": [
+        "Delungtue",
+        "Pilarjaya"
+      ],
+      "dekat": "Pilarjaya",
+      "keyakinan": "sedang",
+      "catatan": "Jembatan tidak ada di OSM. Kompas 6 Des: jembatan penghubung menuju Pilar Jaya ambruk; Tribun Gayo: jembatan menghubungkan Pilar Jaya dengan Delung Tue. Dipotong di jalan Delung Tue–Pilar Jaya, ruas terdekat ke Pilar Jaya."
+    },
+    "ruas/bener-meriah/jalan-mesidah-syiah-utama-sosial": {
+      "ruas": [
+        "w1460820037:0"
+      ],
+      "keyakinan": "sedang",
+      "catatan": "Kodim 0119 7 Des: badan jalan Mesidah menuju Syiah Utama amblas di Desa Sosial. Ruas penghubung (tertiary) terdekat ke permukiman Sosial, 21 m."
+    },
+    "ruas/bener-meriah/longsor-jalan-tembolon": {
+      "ruas": [
+        "w1306101717:0"
+      ],
+      "keyakinan": "sedang",
+      "catatan": "Longsor di wilayah Kampung Tembolon (Tribun Gayo 6 Des). Ruas penghubung yang masuk ke Tembolon dari arah Pondok Baru; ruas ini juga dugaan titik putus Tembolon dan Rusip menurut analisis klaster."
     }
   }
 }
