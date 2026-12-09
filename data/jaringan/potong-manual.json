@@ -1,0 +1,56 @@
+{
+  "catatan": "Penimpa pencocokan otomatis. Kunci = id fitur ruas/jembatan di daerah-terisolasi.geojson. Bentuk: {\"antara\": [tempatA, tempatB], \"dekat\": tempat} untuk ruas yang sumbernya menyebut dua ujung (dipotong di jalur terpendek OSM di antara keduanya, pada bagian terdekat ke titik laporan atau ke tempat \"dekat\"), atau {\"way\": [id way OSM]} / {\"ruas\": [\"w123:0\"]} bila ruasnya sudah dicek langsung di peta. Selalu sertakan catatan yang mengutip sumber.",
+  "potongan": {
+    "ruas/aceh-tengah/jalan-mendale-bintang-gegarang": {
+      "antara": [
+        "Mendale",
+        "Gegarang"
+      ],
+      "dekat": "Gegarang",
+      "catatan": "masakini.co 9 Des 2026: jalan Mendale–Bintang di Anar-Anar dan Desa Gegarang tertutup longsor."
+    },
+    "ruas/aceh-tengah/jalan-remesen-paya-pelu": {
+      "antara": [
+        "Remesen",
+        "Paya Pelu"
+      ],
+      "catatan": "masakini.co 9 Des 2026: jalan penghubung Remesen–Paya Pelu tertutup longsor."
+    },
+    "ruas/aceh-tengah/jalan-burlah-kekuyang": {
+      "antara": [
+        "Burlah",
+        "Kekuyang"
+      ],
+      "catatan": "IDN Times 9 Des 2026: longsor dan amblas di ruas Burlah–Kekuyang."
+    },
+    "ruas/bener-meriah/jembatan-kampung-baru-76": {
+      "antara": [
+        "Kampung Baru",
+        "Lampahan Barat"
+      ],
+      "catatan": "JournalArta 7 Des 2026: jembatan putus di Kampung Baru 76–Lampahan Barat. OSM menulis desa ini \"Kampungbaru\"; dipilih yang terdekat ke titik laporan."
+    },
+    "ruas/bener-meriah/jalan-pantan-sinaku-pantan-keriko": {
+      "antara": [
+        "Pantan Sinaku",
+        "Pantan Keriko"
+      ],
+      "catatan": "JournalArta 7 Des 2026: jalan Pantan Kriko/Pantan Sinaku amblas; longsor menutup jalur ke Dusun Pantan Keriko."
+    },
+    "ruas/gayo-lues/jalan-nasional-blangkejeren-kutacane-dusun-jabo-gumpang-lempuh": {
+      "antara": [
+        "Blangkejeren",
+        "Kutacane"
+      ],
+      "dekat": "Gumpang Lempuh",
+      "catatan": "portalsatu 5 Des 2026, Metro TV 7 Des 2026: jalan nasional Gayo Lues–Aceh Tenggara di Dusun Jabo, Gumpang Lempuh amblas sekitar 5 m."
+    },
+    "ruas/gayo-lues/jalan-kuning-remukut": {
+      "antara": [
+        "Kuning",
+        "Remukut"
+      ],
+      "catatan": "Agara News 6 Des 2026: badan jalan kabupaten menuju Desa Remukut sebagian hanyut."
+    }
+  }
+}

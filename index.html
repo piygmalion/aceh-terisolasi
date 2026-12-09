@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="description" content="Peta operasi daerah terisolasi di Aceh Tengah, Bener Meriah, Gayo Lues, dan Aceh Tenggara setelah hujan deras 7 Desember 2026.">
+<title>Peta operasi · Daerah terisolasi Aceh Tengah–Tenggara</title>
+<link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="./operasi/gaya.css">
+<link rel="manifest" href="./manifest.webmanifest">
+</head>
+<body>
+<div id="peta" role="region" aria-label="Peta operasi"></div>
+
+<div id="sisi">
+<header id="kepala">
+  <div class="judul">
+    <h1>Peta operasi daerah terisolasi</h1>
+    <p>Aceh Tengah · Bener Meriah · Gayo Lues · Aceh Tenggara — hujan deras 7 Desember 2026</p>
+  </div>
+  <p id="status-data" role="status">Memuat data…</p>
+</header>
+
+<aside id="panel" class="ciut" aria-label="Panel operasi">
+  <button id="pegangan" type="button" aria-expanded="false" aria-controls="panel-isi">
+    <span class="garis" aria-hidden="true"></span><span id="pegangan-teks">Lihat daftar prioritas</span>
+  </button>
+  <ul id="angka" class="angka" aria-label="Ringkasan"></ul>
+  <nav class="tab" role="tablist">
+    <button role="tab" type="button" data-tab="prioritas" aria-selected="true">Prioritas</button>
+    <button role="tab" type="button" data-tab="lapisan" aria-selected="false">Lapisan</button>
+    <button role="tab" type="button" data-tab="detail" aria-selected="false" disabled>Detail</button>
+  </nav>
+  <div id="panel-isi">
+    <section id="tab-prioritas" role="tabpanel">
+      <div class="saring">
+        <select id="f-kab" aria-label="Kabupaten"><option value="">Semua kabupaten</option></select>
+        <select id="f-akses" aria-label="Status akses">
+          <option value="">Semua status akses</option>
+          <option value="terputus">Terputus</option>
+          <option value="terbatas">Terbatas</option>
+          <option value="belum_diketahui">Belum diketahui</option>
+          <option value="pulih">Pulih</option>
+        </select>
+        <input id="f-cari" type="search" placeholder="Cari desa, ruas, kecamatan" aria-label="Cari">
+      </div>
+      <div id="kabupaten"></div>
+      <p class="catatan">Urutan: tingkat peringatan, lalu status akses, kebutuhan mendesak, jumlah jiwa, bangunan publik. <a href="https://github.com/piygmalion/aceh-terisolasi/blob/main/docs/peta-operasi.md" target="_blank" rel="noopener">Cara membaca</a></p>
+      <ol id="daftar" class="daftar"></ol>
+    </section>
+    <section id="tab-lapisan" role="tabpanel" hidden>
+      <h2>Warnai titik menurut</h2>
+      <div class="pilih" role="radiogroup">
+        <label><input type="radio" name="warna" value="akses" checked> Status akses</label>
+        <label><input type="radio" name="warna" value="peringatan"> Peringatan dini</label>
+      </div>
+      <ul id="legenda" class="legenda"></ul>
+      <h2>Lapisan</h2>
+      <ul id="lapisan" class="lapisan"></ul>
+      <h2>Peta dasar</h2>
+      <div class="pilih" role="radiogroup">
+        <label><input type="radio" name="dasar" value="osm"> Jalan (OpenStreetMap)</label>
+        <label><input type="radio" name="dasar" value="satelit"> Citra satelit (Esri)</label>
+        <label><input type="radio" name="dasar" value="tanpa"> Tanpa peta dasar (hemat data)</label>
+      </div>
+      <h2>Sumber dan tanggal data</h2>
+      <ul id="sumber-data" class="sumber-data"></ul>
+      <p class="catatan">Bukan situs resmi pemerintah. Tingkat peringatan adalah turunan internal; untuk evakuasi ikuti BMKG dan BPBD setempat.</p>
+      <p class="catatan">Halaman lain: <a href="./peta/">peta daerah terisolasi</a> · <a href="./peringatan/">peringatan dan kebutuhan</a></p>
+    </section>
+    <section id="tab-detail" role="tabpanel" hidden aria-live="polite"></section>
+  </div>
+  <footer>
+    Bukan situs resmi pemerintah. Tingkat peringatan adalah turunan internal dari prakiraan BMKG dan status akses; untuk evakuasi ikuti BMKG dan BPBD setempat. Titik desa adalah perkiraan pusat desa.
+  </footer>
+</aside>
+</div>
+
+<script src="./vendor/leaflet/leaflet.js"></script>
+<script type="module" src="./operasi/app.js"></script>
+</body>
+</html>

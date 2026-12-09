@@ -1,0 +1,63 @@
+name: Jaringan jalan
+
+# Ambil graf jalan OSM (Overpass memblokir sebagian server cloud, tidak GitHub Actions)
+# lalu hitung desa yang terputus. Hasil di data/jaringan/.
+on:
+  workflow_dispatch:
+  schedule:
+    # Senin 02.40 UTC: segarkan data jalan OSM sepekan sekali.
+    - cron: "40 2 * * 1"
+  push:
+    branches: [main]
+    paths:
+      - data/daerah-terisolasi.geojson
+      - data/jaringan/potong-manual.json
+      - lib/jaringan.mjs
+      - scripts/analisis-jaringan.mjs
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jaringan-jalan
+  cancel-in-progress: false
+
+jobs:
+  analisis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Ambil jaringan jalan OSM
+        id: ambil
+        # Saat dipicu push, pakai data OSM yang sudah ada bila tersedia.
+        if: github.event_name != 'push' || hashFiles('data/jaringan/jalan-osm.json') == ''
+        run: npm run ambil:jalan
+      - name: Analisis keterputusan
+        run: npm run analisis:jalan
+      - name: Commit bila berubah
+        # Hasil analisis adalah berkas turunan: bila main sudah maju (mis. run lain baru
+        # saja commit), hitung ulang di atas main terbaru alih-alih me-rebase berkas turunan.
+        env:
+          OSM_BARU: ${{ steps.ambil.outcome == 'success' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ "$OSM_BARU" = "true" ]; then cp data/jaringan/jalan-osm.json "$RUNNER_TEMP/jalan-osm.json"; fi
+          for coba in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            if [ "$OSM_BARU" = "true" ]; then cp "$RUNNER_TEMP/jalan-osm.json" data/jaringan/jalan-osm.json; fi
+            npm run analisis:jalan
+            git add data/jaringan/
+            if git diff --staged --quiet; then
+              echo "Tidak ada perubahan"
+              exit 0
+            fi
+            git commit -m "chore(jaringan): perbarui analisis jaringan jalan [otomatis]"
+            if git push origin HEAD:main; then exit 0; fi
+            echo "main berubah saat push; ulangi ($coba)"
+          done
+          exit 1

@@ -1,0 +1,1084 @@
+{
+  "metadata": {
+    "dibuat": "2026-12-09T10:45:55.788Z",
+    "osm_diambil": "2026-12-09T10:45:50.683Z",
+    "sumber_jalan": "OpenStreetMap lewat Overpass API",
+    "lisensi_jalan": "© kontributor OpenStreetMap, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+    "sumber_laporan": "data/daerah-terisolasi.geojson",
+    "catatan": "Model bantu. Status resmi mengikuti BPBD. Lihat docs/metodologi-jaringan.md."
+  },
+  "ringkasan": {
+    "desa_laporan": 35,
+    "penilaian": {
+      "masih_terhubung_menurut_model": 26,
+      "jauh_dari_jalan": 7,
+      "tidak_terhubung_di_osm": 2
+    },
+    "potongan_dipakai": 5,
+    "potongan_tidak_cocok": 2,
+    "potongan_keyakinan_rendah": 1,
+    "desa_osm_dugaan_terputus": 0,
+    "celah_osm_disambung": [
+      {
+        "id": "sambung:n652729996-n6360245811",
+        "nama": "Jalan Lintas Tengah Sumatera",
+        "m": 146
+      }
+    ],
+    "pusat": [
+      "Takengon",
+      "Simpang Tiga Redelong",
+      "Blangkejeren",
+      "Kutacane"
+    ],
+    "pusat_tidak_ditemukan": []
+  },
+  "desa": [
+    {
+      "id": "aceh-tengah/bintang/jamur-konyel",
+      "nama": "Jamur Konyel",
+      "kabupaten": "Aceh Tengah",
+      "kecamatan": "Bintang",
+      "status_laporan": "terputus",
+      "titik_dari": "permukiman OSM 13352262795",
+      "jarak_ke_jalan_m": 6,
+      "normal": {
+        "terjangkau": true,
+        "km": 37.9,
+        "via_pusat": "aceh-tengah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 38.4,
+        "via_pusat": "aceh-tengah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 38.4,
+        "via_pusat": "aceh-tengah"
+      },
+      "penilaian": "masih_terhubung_menurut_model"
+    },
+    {
+      "id": "aceh-tengah/bintang/atu-payung",
+      "nama": "Atu Payung",
+      "kabupaten": "Aceh Tengah",
+      "kecamatan": "Bintang",
+      "status_laporan": "terputus",
+      "titik_dari": "permukiman OSM 13352299501",
+      "jarak_ke_jalan_m": 33,
+      "normal": {
+        "terjangkau": true,
+        "km": 44.8,
+        "via_pusat": "aceh-tengah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 45.3,
+        "via_pusat": "aceh-tengah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 45.3,
+        "via_pusat": "aceh-tengah"
+      },
+      "penilaian": "masih_terhubung_menurut_model"
+    },
+    {
+      "id": "aceh-tengah/bintang/serule",
+      "nama": "Serule",
+      "kabupaten": "Aceh Tengah",
+      "kecamatan": "Bintang",
+      "status_laporan": "terputus",
+      "titik_dari": "pusat poligon desa",
+      "jarak_ke_jalan_m": 1435,
+      "normal": {
+        "terjangkau": true,
+        "km": 63.7,
+        "via_pusat": "aceh-tengah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 64.2,
+        "via_pusat": "aceh-tengah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 64.2,
+        "via_pusat": "aceh-tengah"
+      },
+      "penilaian": "masih_terhubung_menurut_model"
+    },
+    {
+      "id": "aceh-tengah/linge/gewat",
+      "nama": "Gewat",
+      "kabupaten": "Aceh Tengah",
+      "kecamatan": "Linge",
+      "status_laporan": "terputus",
+      "titik_dari": "permukiman OSM 13352299739",
+      "jarak_ke_jalan_m": 34,
+      "normal": {
+        "terjangkau": true,
+        "km": 62.7,
+        "via_pusat": "aceh-tengah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 62.7,
+        "via_pusat": "aceh-tengah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 62.7,
+        "via_pusat": "aceh-tengah"
+      },
+      "penilaian": "masih_terhubung_menurut_model"
+    },
+    {
+      "id": "aceh-tengah/rusip-antara/mekar-maju",
+      "nama": "Mekar Maju",
+      "kabupaten": "Aceh Tengah",
+      "kecamatan": "Rusip Antara",
+      "status_laporan": "terputus",
+      "titik_dari": "pusat poligon desa",
+      "jarak_ke_jalan_m": 108,
+      "normal": {
+        "terjangkau": true,
+        "km": 32.5,
+        "via_pusat": "aceh-tengah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 33.1,
+        "via_pusat": "aceh-tengah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 33.1,
+        "via_pusat": "aceh-tengah"
+      },
+      "penilaian": "masih_terhubung_menurut_model"
+    },
+    {
+      "id": "aceh-tengah/rusip-antara/arul-pertik",
+      "nama": "Arul Pertik",
+      "kabupaten": "Aceh Tengah",
+      "kecamatan": "Rusip Antara",
+      "status_laporan": "terputus",
+      "titik_dari": "pusat poligon desa",
+      "jarak_ke_jalan_m": 897,
+      "normal": {
+        "terjangkau": true,
+        "km": 51.8,
+        "via_pusat": "aceh-tengah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 52.4,
+        "via_pusat": "aceh-tengah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 52.4,
+        "via_pusat": "aceh-tengah"
+      },
+      "penilaian": "masih_terhubung_menurut_model"
+    },
+    {
+      "id": "aceh-tengah/ketol/bergang",
+      "nama": "Bergang",
+      "kabupaten": "Aceh Tengah",
+      "kecamatan": "Ketol",
+      "status_laporan": "terputus",
+      "titik_dari": "permukiman OSM 13352299708",
+      "jarak_ke_jalan_m": 1,
+      "normal": {
+        "terjangkau": true,
+        "km": 35.7,
+        "via_pusat": "bener-meriah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 35.7,
+        "via_pusat": "bener-meriah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 38.8,
+        "via_pusat": "bener-meriah"
+      },
+      "penilaian": "masih_terhubung_menurut_model"
+    },
+    {
+      "id": "aceh-tengah/ketol/karang-ampar",
+      "nama": "Karang Ampar",
+      "kabupaten": "Aceh Tengah",
+      "kecamatan": "Ketol",
+      "status_laporan": "terputus",
+      "titik_dari": "pusat poligon desa",
+      "jarak_ke_jalan_m": 4502,
+      "normal": {
+        "terjangkau": true,
+        "km": 48.8,
+        "via_pusat": "bener-meriah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 48.8,
+        "via_pusat": "bener-meriah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 51.8,
+        "via_pusat": "bener-meriah"
+      },
+      "penilaian": "jauh_dari_jalan"
+    },
+    {
+      "id": "aceh-tengah/ketol/pantan-reduk",
+      "nama": "Pantan Reduk",
+      "kabupaten": "Aceh Tengah",
+      "kecamatan": "Ketol",
+      "status_laporan": "terputus",
+      "titik_dari": "pusat poligon desa",
+      "jarak_ke_jalan_m": 2091,
+      "normal": {
+        "terjangkau": false
+      },
+      "setelah_putus": {
+        "terjangkau": false
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": false
+      },
+      "penilaian": "tidak_terhubung_di_osm"
+    },
+    {
+      "id": "aceh-tengah/ketol/bintang-pepara",
+      "nama": "Bintang Pepara",
+      "kabupaten": "Aceh Tengah",
+      "kecamatan": "Ketol",
+      "status_laporan": "terputus",
+      "titik_dari": "permukiman OSM 13352299707",
+      "jarak_ke_jalan_m": 11,
+      "normal": {
+        "terjangkau": true,
+        "km": 38.9,
+        "via_pusat": "aceh-tengah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 38.9,
+        "via_pusat": "aceh-tengah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 39,
+        "via_pusat": "aceh-tengah"
+      },
+      "penilaian": "masih_terhubung_menurut_model"
+    },
+    {
+      "id": "aceh-tengah/ketol/serempah",
+      "nama": "Serempah",
+      "kabupaten": "Aceh Tengah",
+      "kecamatan": "Ketol",
+      "status_laporan": "terputus",
+      "titik_dari": "pusat poligon desa",
+      "jarak_ke_jalan_m": 733,
+      "normal": {
+        "terjangkau": false
+      },
+      "setelah_putus": {
+        "terjangkau": false
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": false
+      },
+      "penilaian": "tidak_terhubung_di_osm"
+    },
+    {
+      "id": "aceh-tengah/ketol/bah",
+      "nama": "Bah",
+      "kabupaten": "Aceh Tengah",
+      "kecamatan": "Ketol",
+      "status_laporan": "terputus",
+      "titik_dari": "permukiman OSM 13352299585",
+      "jarak_ke_jalan_m": 5,
+      "normal": {
+        "terjangkau": true,
+        "km": 26.3,
+        "via_pusat": "aceh-tengah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 26.3,
+        "via_pusat": "aceh-tengah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 26.3,
+        "via_pusat": "aceh-tengah"
+      },
+      "penilaian": "masih_terhubung_menurut_model"
+    },
+    {
+      "id": "aceh-tengah/silih-nara/terang-engon",
+      "nama": "Terang Engon",
+      "kabupaten": "Aceh Tengah",
+      "kecamatan": "Silih Nara",
+      "status_laporan": "terputus",
+      "titik_dari": "permukiman OSM 13352299721",
+      "jarak_ke_jalan_m": 4,
+      "normal": {
+        "terjangkau": true,
+        "km": 25.4,
+        "via_pusat": "aceh-tengah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 26.1,
+        "via_pusat": "aceh-tengah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 26.1,
+        "via_pusat": "aceh-tengah"
+      },
+      "penilaian": "masih_terhubung_menurut_model"
+    },
+    {
+      "id": "aceh-tengah/celala/arul-gading",
+      "nama": "Arul Gading",
+      "kabupaten": "Aceh Tengah",
+      "kecamatan": "Celala",
+      "status_laporan": "terputus",
+      "titik_dari": "permukiman OSM 13352299792",
+      "jarak_ke_jalan_m": 12,
+      "normal": {
+        "terjangkau": true,
+        "km": 29.1,
+        "via_pusat": "aceh-tengah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 29.1,
+        "via_pusat": "aceh-tengah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 29.1,
+        "via_pusat": "aceh-tengah"
+      },
+      "penilaian": "masih_terhubung_menurut_model"
+    },
+    {
+      "id": "bener-meriah/bukit/pilar-jaya",
+      "nama": "Pilar Jaya",
+      "kabupaten": "Bener Meriah",
+      "kecamatan": "Bukit",
+      "status_laporan": "terputus",
+      "titik_dari": "permukiman OSM 13352348794",
+      "jarak_ke_jalan_m": 3,
+      "normal": {
+        "terjangkau": true,
+        "km": 5.4,
+        "via_pusat": "bener-meriah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 5.4,
+        "via_pusat": "bener-meriah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 5.4,
+        "via_pusat": "bener-meriah"
+      },
+      "penilaian": "masih_terhubung_menurut_model"
+    },
+    {
+      "id": "bener-meriah/syiah-utama/tembolon",
+      "nama": "Tembolon",
+      "kabupaten": "Bener Meriah",
+      "kecamatan": "Syiah Utama",
+      "status_laporan": "terputus",
+      "titik_dari": "permukiman OSM 13352281059",
+      "jarak_ke_jalan_m": 8,
+      "normal": {
+        "terjangkau": true,
+        "km": 28.9,
+        "via_pusat": "bener-meriah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 28.9,
+        "via_pusat": "bener-meriah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 28.9,
+        "via_pusat": "bener-meriah"
+      },
+      "penilaian": "masih_terhubung_menurut_model"
+    },
+    {
+      "id": "bener-meriah/syiah-utama/goneng",
+      "nama": "Goneng",
+      "kabupaten": "Bener Meriah",
+      "kecamatan": "Syiah Utama",
+      "status_laporan": "terputus",
+      "titik_dari": "pusat poligon desa",
+      "jarak_ke_jalan_m": 5355,
+      "normal": {
+        "terjangkau": true,
+        "km": 60.2,
+        "via_pusat": "bener-meriah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 60.2,
+        "via_pusat": "bener-meriah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 60.2,
+        "via_pusat": "bener-meriah"
+      },
+      "penilaian": "jauh_dari_jalan"
+    },
+    {
+      "id": "bener-meriah/syiah-utama/pasir-putih",
+      "nama": "Pasir Putih",
+      "kabupaten": "Bener Meriah",
+      "kecamatan": "Syiah Utama",
+      "status_laporan": "terputus",
+      "titik_dari": "pusat poligon desa",
+      "jarak_ke_jalan_m": 8433,
+      "normal": {
+        "terjangkau": true,
+        "km": 64.7,
+        "via_pusat": "bener-meriah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 64.7,
+        "via_pusat": "bener-meriah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 64.7,
+        "via_pusat": "bener-meriah"
+      },
+      "penilaian": "jauh_dari_jalan"
+    },
+    {
+      "id": "bener-meriah/syiah-utama/gerpa",
+      "nama": "Gerpa",
+      "kabupaten": "Bener Meriah",
+      "kecamatan": "Syiah Utama",
+      "status_laporan": "terputus",
+      "titik_dari": "pusat poligon desa",
+      "jarak_ke_jalan_m": 1857,
+      "normal": {
+        "terjangkau": true,
+        "km": 58.1,
+        "via_pusat": "bener-meriah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 58.1,
+        "via_pusat": "bener-meriah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 58.1,
+        "via_pusat": "bener-meriah"
+      },
+      "penilaian": "masih_terhubung_menurut_model"
+    },
+    {
+      "id": "bener-meriah/syiah-utama/geruti-jaya",
+      "nama": "Geruti Jaya",
+      "kabupaten": "Bener Meriah",
+      "kecamatan": "Syiah Utama",
+      "status_laporan": "terputus",
+      "titik_dari": "pusat poligon desa",
+      "jarak_ke_jalan_m": 6106,
+      "normal": {
+        "terjangkau": true,
+        "km": 62.4,
+        "via_pusat": "bener-meriah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 62.4,
+        "via_pusat": "bener-meriah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 62.4,
+        "via_pusat": "bener-meriah"
+      },
+      "penilaian": "jauh_dari_jalan"
+    },
+    {
+      "id": "bener-meriah/syiah-utama/uning",
+      "nama": "Uning",
+      "kabupaten": "Bener Meriah",
+      "kecamatan": "Syiah Utama",
+      "status_laporan": "terputus",
+      "titik_dari": "pusat poligon desa",
+      "jarak_ke_jalan_m": 1473,
+      "normal": {
+        "terjangkau": true,
+        "km": 56.4,
+        "via_pusat": "bener-meriah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 56.4,
+        "via_pusat": "bener-meriah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 56.4,
+        "via_pusat": "bener-meriah"
+      },
+      "penilaian": "masih_terhubung_menurut_model"
+    },
+    {
+      "id": "bener-meriah/syiah-utama/kutelah-lane",
+      "nama": "Kutelah Lane",
+      "kabupaten": "Bener Meriah",
+      "kecamatan": "Syiah Utama",
+      "status_laporan": "terputus",
+      "titik_dari": "pusat poligon desa",
+      "jarak_ke_jalan_m": 2371,
+      "normal": {
+        "terjangkau": true,
+        "km": 59.6,
+        "via_pusat": "bener-meriah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 59.6,
+        "via_pusat": "bener-meriah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 59.6,
+        "via_pusat": "bener-meriah"
+      },
+      "penilaian": "masih_terhubung_menurut_model"
+    },
+    {
+      "id": "bener-meriah/syiah-utama/tempen-baru",
+      "nama": "Tempen Baru",
+      "kabupaten": "Bener Meriah",
+      "kecamatan": "Syiah Utama",
+      "status_laporan": "terputus",
+      "titik_dari": "pusat poligon desa",
+      "jarak_ke_jalan_m": 7787,
+      "normal": {
+        "terjangkau": true,
+        "km": 62.6,
+        "via_pusat": "bener-meriah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 62.6,
+        "via_pusat": "bener-meriah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 62.6,
+        "via_pusat": "bener-meriah"
+      },
+      "penilaian": "jauh_dari_jalan"
+    },
+    {
+      "id": "bener-meriah/syiah-utama/payung",
+      "nama": "Payung",
+      "kabupaten": "Bener Meriah",
+      "kecamatan": "Syiah Utama",
+      "status_laporan": "terputus",
+      "titik_dari": "pusat poligon desa",
+      "jarak_ke_jalan_m": 1343,
+      "normal": {
+        "terjangkau": true,
+        "km": 56.1,
+        "via_pusat": "bener-meriah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 56.1,
+        "via_pusat": "bener-meriah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 56.1,
+        "via_pusat": "bener-meriah"
+      },
+      "penilaian": "masih_terhubung_menurut_model"
+    },
+    {
+      "id": "bener-meriah/syiah-utama/rata-mulie",
+      "nama": "Rata Mulie",
+      "kabupaten": "Bener Meriah",
+      "kecamatan": "Syiah Utama",
+      "status_laporan": "terputus",
+      "titik_dari": "pusat poligon desa",
+      "jarak_ke_jalan_m": 3160,
+      "normal": {
+        "terjangkau": true,
+        "km": 60,
+        "via_pusat": "bener-meriah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 60,
+        "via_pusat": "bener-meriah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 60,
+        "via_pusat": "bener-meriah"
+      },
+      "penilaian": "jauh_dari_jalan"
+    },
+    {
+      "id": "bener-meriah/syiah-utama/wihni-durin",
+      "nama": "Wihni Durin",
+      "kabupaten": "Bener Meriah",
+      "kecamatan": "Syiah Utama",
+      "status_laporan": "terputus",
+      "titik_dari": "pusat poligon desa",
+      "jarak_ke_jalan_m": 1051,
+      "normal": {
+        "terjangkau": true,
+        "km": 44.4,
+        "via_pusat": "bener-meriah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 44.4,
+        "via_pusat": "bener-meriah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 44.4,
+        "via_pusat": "bener-meriah"
+      },
+      "penilaian": "masih_terhubung_menurut_model"
+    },
+    {
+      "id": "bener-meriah/syiah-utama/blang-panu",
+      "nama": "Blang Panu",
+      "kabupaten": "Bener Meriah",
+      "kecamatan": "Syiah Utama",
+      "status_laporan": "terputus",
+      "titik_dari": "pusat poligon desa",
+      "jarak_ke_jalan_m": 7777,
+      "normal": {
+        "terjangkau": true,
+        "km": 56.8,
+        "via_pusat": "bener-meriah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 56.8,
+        "via_pusat": "bener-meriah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 56.8,
+        "via_pusat": "bener-meriah"
+      },
+      "penilaian": "jauh_dari_jalan"
+    },
+    {
+      "id": "bener-meriah/syiah-utama/kerlang",
+      "nama": "Kerlang",
+      "kabupaten": "Bener Meriah",
+      "kecamatan": "Syiah Utama",
+      "status_laporan": "terputus",
+      "titik_dari": "pusat poligon desa",
+      "jarak_ke_jalan_m": 442,
+      "normal": {
+        "terjangkau": true,
+        "km": 56.7,
+        "via_pusat": "bener-meriah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 56.7,
+        "via_pusat": "bener-meriah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 56.7,
+        "via_pusat": "bener-meriah"
+      },
+      "penilaian": "masih_terhubung_menurut_model"
+    },
+    {
+      "id": "bener-meriah/syiah-utama/rusip",
+      "nama": "Rusip",
+      "kabupaten": "Bener Meriah",
+      "kecamatan": "Syiah Utama",
+      "status_laporan": "terputus",
+      "titik_dari": "permukiman OSM 13352281060",
+      "jarak_ke_jalan_m": 12,
+      "normal": {
+        "terjangkau": true,
+        "km": 38.2,
+        "via_pusat": "bener-meriah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 38.2,
+        "via_pusat": "bener-meriah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 38.2,
+        "via_pusat": "bener-meriah"
+      },
+      "penilaian": "masih_terhubung_menurut_model"
+    },
+    {
+      "id": "bener-meriah/timang-gajah/pantan-pediangan",
+      "nama": "Pantan Pediangan",
+      "kabupaten": "Bener Meriah",
+      "kecamatan": "Timang Gajah",
+      "status_laporan": "terputus",
+      "titik_dari": "permukiman OSM 13352348779",
+      "jarak_ke_jalan_m": 24,
+      "normal": {
+        "terjangkau": true,
+        "km": 18.8,
+        "via_pusat": "bener-meriah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 18.8,
+        "via_pusat": "bener-meriah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 18.8,
+        "via_pusat": "bener-meriah"
+      },
+      "penilaian": "masih_terhubung_menurut_model"
+    },
+    {
+      "id": "bener-meriah/timang-gajah/rembune",
+      "nama": "Rembune",
+      "kabupaten": "Bener Meriah",
+      "kecamatan": "Timang Gajah",
+      "status_laporan": "terputus",
+      "titik_dari": "permukiman OSM 13352348784",
+      "jarak_ke_jalan_m": 5,
+      "normal": {
+        "terjangkau": true,
+        "km": 15,
+        "via_pusat": "bener-meriah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 15,
+        "via_pusat": "bener-meriah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 15,
+        "via_pusat": "bener-meriah"
+      },
+      "penilaian": "masih_terhubung_menurut_model"
+    },
+    {
+      "id": "bener-meriah/mesidah/perumpaken-benjadi",
+      "nama": "Perumpaken Benjadi",
+      "kabupaten": "Bener Meriah",
+      "kecamatan": "Mesidah",
+      "status_laporan": "terputus",
+      "titik_dari": "pusat poligon desa",
+      "jarak_ke_jalan_m": 910,
+      "normal": {
+        "terjangkau": true,
+        "km": 37.5,
+        "via_pusat": "bener-meriah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 37.5,
+        "via_pusat": "bener-meriah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 37.5,
+        "via_pusat": "bener-meriah"
+      },
+      "penilaian": "masih_terhubung_menurut_model"
+    },
+    {
+      "id": "bener-meriah/mesidah/simpur",
+      "nama": "Simpur",
+      "kabupaten": "Bener Meriah",
+      "kecamatan": "Mesidah",
+      "status_laporan": "terputus",
+      "titik_dari": "permukiman OSM 13352281056",
+      "jarak_ke_jalan_m": 3,
+      "normal": {
+        "terjangkau": true,
+        "km": 40.1,
+        "via_pusat": "bener-meriah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 40.1,
+        "via_pusat": "bener-meriah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 40.1,
+        "via_pusat": "bener-meriah"
+      },
+      "penilaian": "masih_terhubung_menurut_model"
+    },
+    {
+      "id": "bener-meriah/mesidah/hakim-peteri-pintu",
+      "nama": "Hakim Peteri Pintu",
+      "kabupaten": "Bener Meriah",
+      "kecamatan": "Mesidah",
+      "status_laporan": "terputus",
+      "titik_dari": "permukiman OSM 13352281057",
+      "jarak_ke_jalan_m": 36,
+      "normal": {
+        "terjangkau": true,
+        "km": 42.1,
+        "via_pusat": "bener-meriah"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 42.1,
+        "via_pusat": "bener-meriah"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 42.1,
+        "via_pusat": "bener-meriah"
+      },
+      "penilaian": "masih_terhubung_menurut_model"
+    },
+    {
+      "id": "gayo-lues/putri-betung/gumpang-pekan",
+      "nama": "Gumpang Pekan",
+      "kabupaten": "Gayo Lues",
+      "kecamatan": "Putri Betung",
+      "status_laporan": "belum_diketahui",
+      "titik_dari": "permukiman OSM 13352611472",
+      "jarak_ke_jalan_m": 64,
+      "normal": {
+        "terjangkau": true,
+        "km": 41.6,
+        "via_pusat": "gayo-lues"
+      },
+      "setelah_putus": {
+        "terjangkau": true,
+        "km": 58.8,
+        "via_pusat": "aceh-tenggara"
+      },
+      "jika_terbatas_ikut_putus": {
+        "terjangkau": true,
+        "km": 58.8,
+        "via_pusat": "aceh-tenggara"
+      },
+      "penilaian": "masih_terhubung_menurut_model"
+    }
+  ],
+  "potongan": [
+    {
+      "id": "ruas/aceh-tengah/jalan-mendale-bintang-gegarang",
+      "nama": "Jalan Mendale–Bintang (Gegarang)",
+      "jenis": "ruas_jalan",
+      "status_laporan": "terputus",
+      "dipotong": true,
+      "cara": "antara Mendale–Gegarang dekat Gegarang",
+      "keyakinan": "tinggi",
+      "ruas_osm": [
+        "w43700649:7"
+      ],
+      "jarak_cocok_m": 15,
+      "catatan": "masakini.co 9 Des 2026: jalan Mendale–Bintang di Anar-Anar dan Desa Gegarang tertutup longsor.",
+      "dipakai_di_skenario_utama": true,
+      "desa_pulih_bila_dibuka": []
+    },
+    {
+      "id": "ruas/aceh-tengah/jalan-remesen-paya-pelu",
+      "nama": "Jalan Remesen–Paya Pelu",
+      "jenis": "ruas_jalan",
+      "status_laporan": "terputus",
+      "dipotong": true,
+      "cara": "antara Remesen–Payapelu",
+      "keyakinan": "tinggi",
+      "ruas_osm": [
+        "w228976150:21"
+      ],
+      "jarak_cocok_m": 635,
+      "catatan": "masakini.co 9 Des 2026: jalan penghubung Remesen–Paya Pelu tertutup longsor.",
+      "dipakai_di_skenario_utama": true,
+      "desa_pulih_bila_dibuka": []
+    },
+    {
+      "id": "ruas/aceh-tengah/jalan-burlah-kekuyang",
+      "nama": "Jalan Burlah–Kekuyang",
+      "jenis": "ruas_jalan",
+      "status_laporan": "terbatas",
+      "dipotong": true,
+      "cara": "antara Burlah–Kekuyang",
+      "keyakinan": "tinggi",
+      "ruas_osm": [
+        "w228560112:0"
+      ],
+      "jarak_cocok_m": 1595,
+      "catatan": "IDN Times 9 Des 2026: longsor dan amblas di ruas Burlah–Kekuyang.",
+      "dipakai_di_skenario_utama": false,
+      "desa_pulih_bila_dibuka": []
+    },
+    {
+      "id": "ruas/aceh-tengah/jembatan-darurat-pilar-jaya-rusip-antara",
+      "nama": "Jembatan darurat Pilar Jaya (Rusip Antara)",
+      "jenis": "jembatan",
+      "status_laporan": "terbatas",
+      "dipotong": false,
+      "cara": "otomatis",
+      "keyakinan": "rendah",
+      "alasan": "Jalan OSM terdekat 2288 m, melebihi ambang 1500 m; isi potong-manual.json",
+      "dipakai_di_skenario_utama": false,
+      "desa_pulih_bila_dibuka": []
+    },
+    {
+      "id": "ruas/bener-meriah/jalan-nasional-bireuen-takengon-lampahan-timur",
+      "nama": "Jalan nasional Bireuen–Takengon (Lampahan Timur)",
+      "jenis": "ruas_jalan",
+      "status_laporan": "terbatas",
+      "dipotong": true,
+      "cara": "jalan nasional terdekat",
+      "keyakinan": "sedang",
+      "ruas_osm": [
+        "w228604223:46"
+      ],
+      "jarak_cocok_m": 711,
+      "dipakai_di_skenario_utama": false,
+      "desa_pulih_bila_dibuka": []
+    },
+    {
+      "id": "ruas/bener-meriah/jembatan-kampung-baru-76",
+      "nama": "Jembatan Kampung Baru 76",
+      "jenis": "jembatan",
+      "status_laporan": "terputus",
+      "dipotong": true,
+      "cara": "antara Kampungbaru–Lampahan Barat",
+      "keyakinan": "tinggi",
+      "ruas_osm": [
+        "w228619051:1"
+      ],
+      "jarak_cocok_m": 98,
+      "catatan": "JournalArta 7 Des 2026: jembatan putus di Kampung Baru 76–Lampahan Barat. OSM menulis desa ini \"Kampungbaru\"; dipilih yang terdekat ke titik laporan.",
+      "dipakai_di_skenario_utama": true,
+      "desa_pulih_bila_dibuka": []
+    },
+    {
+      "id": "ruas/bener-meriah/jembatan-suka-jadi",
+      "nama": "Jembatan Suka Jadi",
+      "jenis": "jembatan",
+      "status_laporan": "terputus",
+      "dipotong": true,
+      "cara": "jembatan OSM terdekat",
+      "keyakinan": "sedang",
+      "ruas_osm": [
+        "w228531000:0"
+      ],
+      "jarak_cocok_m": 620,
+      "dipakai_di_skenario_utama": true,
+      "desa_pulih_bila_dibuka": []
+    },
+    {
+      "id": "ruas/bener-meriah/jalan-karang-rejo",
+      "nama": "Jalan Karang Rejo",
+      "jenis": "ruas_jalan",
+      "status_laporan": "terputus",
+      "dipotong": true,
+      "cara": "jalan terdekat",
+      "keyakinan": "rendah",
+      "ruas_osm": [
+        "w679266316:0"
+      ],
+      "jarak_cocok_m": 107,
+      "dipakai_di_skenario_utama": false,
+      "desa_pulih_bila_dibuka": []
+    },
+    {
+      "id": "ruas/bener-meriah/jembatan-umah-besi",
+      "nama": "Jembatan Umah Besi",
+      "jenis": "jembatan",
+      "status_laporan": "terbatas",
+      "dipotong": true,
+      "cara": "jembatan OSM terdekat",
+      "keyakinan": "sedang",
+      "ruas_osm": [
+        "w228604228:0"
+      ],
+      "jarak_cocok_m": 1035,
+      "dipakai_di_skenario_utama": false,
+      "desa_pulih_bila_dibuka": []
+    },
+    {
+      "id": "ruas/bener-meriah/jalan-pantan-sinaku-pantan-keriko",
+      "nama": "Jalan Pantan Sinaku–Pantan Keriko",
+      "jenis": "ruas_jalan",
+      "status_laporan": "terputus",
+      "dipotong": false,
+      "cara": "antara",
+      "keyakinan": "rendah",
+      "alasan": "Tempat tidak ada di OSM: Pantan Keriko",
+      "dipakai_di_skenario_utama": false,
+      "desa_pulih_bila_dibuka": []
+    },
+    {
+      "id": "ruas/gayo-lues/jalan-nasional-blangkejeren-kutacane-dusun-jabo-gumpang-lempuh",
+      "nama": "Jalan nasional Blangkejeren–Kutacane (Dusun Jabo, Gumpang Lempuh)",
+      "jenis": "ruas_jalan",
+      "status_laporan": "terputus",
+      "dipotong": true,
+      "cara": "antara Blangkejeren–Kutacane dekat Gumpanglempuh",
+      "keyakinan": "tinggi",
+      "ruas_osm": [
+        "w566522244:5"
+      ],
+      "jarak_cocok_m": 226,
+      "catatan": "portalsatu 5 Des 2026, Metro TV 7 Des 2026: jalan nasional Gayo Lues–Aceh Tenggara di Dusun Jabo, Gumpang Lempuh amblas sekitar 5 m.",
+      "dipakai_di_skenario_utama": true,
+      "desa_pulih_bila_dibuka": []
+    },
+    {
+      "id": "ruas/gayo-lues/jalan-kuning-remukut",
+      "nama": "Jalan Kuning–Remukut",
+      "jenis": "ruas_jalan",
+      "status_laporan": "terbatas",
+      "dipotong": true,
+      "cara": "antara Kuning–Remukut",
+      "keyakinan": "tinggi",
+      "ruas_osm": [
+        "w679722118:0"
+      ],
+      "jarak_cocok_m": 1058,
+      "catatan": "Agara News 6 Des 2026: badan jalan kabupaten menuju Desa Remukut sebagian hanyut.",
+      "dipakai_di_skenario_utama": false,
+      "desa_pulih_bila_dibuka": []
+    }
+  ],
+  "desa_osm_dugaan_terputus": []
+}
