@@ -3,8 +3,8 @@
   "metadata": {
     "judul": "Bangunan publik di desa terisolasi, Aceh Tengah–Tenggara, Desember 2026",
     "diperbarui": "2026-12-09T17:45:00+07:00",
-    "jumlah": 49,
-    "catatan": "Hanya bangunan yang tercatat di sumber. Daftar ini BELUM lengkap: OpenStreetMap hampir kosong di desa-desa ini, dan inventaris data-bencana-aceh hanya mencatat fasilitas yang didata pascabencana 2025. Bangunan dicocokkan ke desa lewat batas indikatif Geoportal Aceh dan kecamatan sumber. Lihat data/SUMBER-bangunan-penduduk.md. Pilar Jaya (Bukit, Bener Meriah) dikeluarkan sementara pada 9 Des: data sebelumnya tercocok ke Kute Tanyung karena kode wilayah salah (1117052029). Ambil ulang dengan kode 1117052032."
+    "jumlah": 50,
+    "catatan": "Hanya bangunan yang tercatat di sumber. Daftar ini BELUM lengkap: OpenStreetMap hampir kosong di desa-desa ini, dan inventaris data-bencana-aceh hanya mencatat fasilitas yang didata pascabencana 2025. Bangunan dicocokkan ke desa lewat batas indikatif Geoportal Aceh dan kecamatan sumber. Lihat data/SUMBER-bangunan-penduduk.md."
   },
   "features": [
     {
@@ -923,6 +923,35 @@
           {
             "nama": "Kemendikdasmen, Data Sekolah (NPSN 10112290)",
             "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/10112290",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ],
+        "diperbarui": "2026-12-09T17:45:00+07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.9064,
+          4.7088
+        ]
+      },
+      "properties": {
+        "id": "sekolah/10105150",
+        "nama": "SD NEGERI PILAR JAYA",
+        "jenis": "sekolah",
+        "subjenis": "SD negeri",
+        "area_id": "bener-meriah/bukit/pilar-jaya",
+        "kabupaten": "Bener Meriah",
+        "kecamatan": "Bukit",
+        "presisi_lokasi": "titik_sumber",
+        "keterangan": null,
+        "sumber": [
+          {
+            "nama": "Kemendikdasmen, Data Sekolah (NPSN 10105150)",
+            "url": "https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/10105150",
             "tanggal_terbit": "2026-12-09"
           }
         ],

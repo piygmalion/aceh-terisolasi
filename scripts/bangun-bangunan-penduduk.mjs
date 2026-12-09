@@ -149,8 +149,18 @@ export async function bangun(dir) {
   for (const f of areas.features) {
     const p = f.properties;
     if (p.jenis !== "desa") continue;
-    const pr = PR.get(p.kode_wilayah);
-    const q = P3.get(p.kode_wilayah);
+    // Profil desa dicocokkan lewat kode, tetapi namanya harus sama. Di Kec. Bukit kode profil
+    // tidak sama dengan kode Kepmendagri (contoh: profil memberi Pilar Jaya kode 1117052029,
+    // Kepmendagri 1117052032). Bila nama berbeda, pakai baris profil bernama sama di kecamatan
+    // yang sama, dan lewati P3KE karena kode P3KE tidak bisa dipastikan.
+    let pr = PR.get(p.kode_wilayah);
+    let q = P3.get(p.kode_wilayah);
+    let lewatNama = false;
+    if (!pr || normal(pr.desa_kelurahan) !== normal(p.nama)) {
+      pr = profil.data.find((r) => normal(r.desa_kelurahan) === normal(p.nama) && normal(r.lokasi?.kecamatan) === normal(p.kecamatan));
+      q = null;
+      lewatNama = Boolean(pr);
+    }
     if (!pr?.demografi?.jumlah_populasi) continue;
     const d = pr.demografi;
     const jiwaP3ke = q?.demografi?.jumlah_penduduk ?? null;
@@ -173,7 +183,7 @@ export async function bangun(dir) {
       penduduk_desil_1_2_p3ke: q?.demografi?.penduduk_desil_1_2 ?? null,
       tahun_data: Number(profil.metadata.terakhir_diperbarui.slice(0, 4)),
       metode: "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
-      keterangan: `Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) ${jiwaP3ke ?? "-"} jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.`,
+      keterangan: (lewatNama ? `Kode profil desa untuk ${p.nama} (${pr.kode_desa_kelurahan}) berbeda dengan kode Kepmendagri (${p.kode_wilayah}), jadi baris profil dicocokkan lewat nama desa dan kecamatan. Pembanding P3KE tidak dipakai. ` : "") + `Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. ${jiwaP3ke != null ? `Pembanding P3KE (Geoportal Aceh) ${jiwaP3ke} jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. ` : ""}Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.`,
       sumber: [
         { nama: "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)", url: profil.metadata.sumber_url, tanggal_terbit: profil.metadata.terakhir_diperbarui },
         ...(q ? [{ nama: "Geoportal Aceh, layer Titik_Desa (P3KE)", url: "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457", tanggal_terbit: p3ke.metadata.terakhir_diperbarui }] : []),

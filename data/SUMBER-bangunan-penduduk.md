@@ -38,6 +38,16 @@ Duplikat antarsumber digabung per desa lewat nama yang dinormalkan; sumbernya di
 | Inventaris pascabencana 2025 di `data-bencana-aceh`: sarana pendidikan (Disdik Aceh), fasilitas kesehatan, ibadah, pemerintahan (Google Spreadsheet) | Puskesmas, masjid, meunasah, kantor desa/camat, ditambah kondisi saat pendataan 2025 | pembaruan 23 Agt 2026 |
 | OpenStreetMap lewat Overpass API (`maps.mail.ru`), basis data per 9 Des 2026 10.33 UTC | Amenity, healthcare, office, building publik | 9 Des 2026 |
 
+## Koreksi Pilar Jaya (Kec. Bukit, Bener Meriah)
+
+Kode Kepmendagri Pilar Jaya adalah 1117052032 (lihat `SUMBER-daerah-terisolasi.md`). Data profil desa memakai kode lain untuk desa-desa di Kec. Bukit: di sana Pilar Jaya berkode 1117052029, dan kode 1117052032 dinamai Sedie Jadi. Karena itu:
+
+- **Batas desa** memakai poligon Geoportal Aceh berkode 1117052032. SD Negeri Pilar Jaya (Dapodik) dan koordinat Pilar Jaya di Wikidata sama-sama jatuh di dalam poligon ini.
+- **Penduduk** (466 jiwa, 76 KK) diambil dari baris profil yang bernama Pilar Jaya di Kec. Bukit, dicocokkan lewat nama, bukan kode. Pembanding P3KE tidak dipakai untuk desa ini karena kodenya tidak bisa dipastikan.
+- **Sekolah**: unduhan Kemendikdasmen baru menjangkau radius 5 km dari pusat poligon lama, jadi bagian timur poligon baru belum tercakup. Ambil ulang dengan titik di (4.695, 96.916) saat komputer pemilik tersambung.
+
+Pemeriksaan silang nama dusun Dapodik dengan poligon menunjukkan kode desa lain di Bener Meriah mungkin juga bergeser (misalnya SD Negeri Tembolon, SD Negeri Simpur, SD Negeri Trans Wihni Durin jatuh di luar poligon desa bernama sama). Di Aceh Tengah hampir semua cocok. Kode Bener Meriah perlu dicek ulang dengan daftar Kepmendagri.
+
 ## Celah yang perlu ditutup
 
 - **Masjid dan meunasah hampir pasti kurang.** Hampir setiap kampung Gayo punya masjid atau mersah, tetapi baru 6 yang tercatat. SIMAS Kemenag (simas.kemenag.go.id) belum bisa diambil otomatis; perlu ekspor per kecamatan.
