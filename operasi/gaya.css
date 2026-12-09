@@ -248,3 +248,13 @@ body.mode-analisis .leaflet-tile-pane { filter: grayscale(1) contrast(.9) bright
 .penjelasan-dijelaskan_sumber, .penjelasan-sumber_tidak_cocok_model { border-color: #a16207; background: #fefce8; }
 .penjelasan-sudah_pulih { border-color: #15803d; background: #f0fdf4; }
 ul.penyebab { margin: 4px 0 8px; padding-left: 18px; }
+
+/* citra Sentinel-2 di tab Detail */
+.citra-pasangan { display: flex; gap: 8px; margin: 6px 0; }
+.citra-pasangan figure { margin: 0; flex: 1; max-width: 160px; }
+.citra-pasangan img { width: 100%; height: auto; aspect-ratio: 1; display: block; border-radius: 4px; background: #e2e8f0; }
+.citra-pasangan figcaption { font-size: 12px; color: var(--abu); }
+.kosong-citra div { aspect-ratio: 1; display: grid; place-items: center; background: #e2e8f0; border-radius: 4px; color: var(--abu); font-size: 12px; }
+.tombol-citra { font-size: 13px; }
+.tombol-citra button { font: inherit; padding: 4px 8px; margin: 2px 2px 2px 0; border: 1px solid var(--garis); border-radius: 6px; background: #fff; cursor: pointer; }
+.tombol-citra button:hover { background: var(--latar); }
