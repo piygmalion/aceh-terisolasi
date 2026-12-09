@@ -24,7 +24,7 @@
 
 <aside id="panel" class="ciut" aria-label="Panel operasi">
   <button id="pegangan" type="button" aria-expanded="false" aria-controls="panel-isi">
-    <span class="garis" aria-hidden="true"></span><span id="pegangan-teks">Lihat daftar prioritas</span>
+    <span class="garis" aria-hidden="true"></span><span id="pegangan-teks">Lihat daftar desa</span>
   </button>
   <ul id="angka" class="angka" aria-label="Ringkasan"></ul>
   <nav class="tab" role="tablist">
@@ -36,12 +36,12 @@
     <section id="tab-prioritas" role="tabpanel">
       <div class="saring">
         <select id="f-kab" aria-label="Kabupaten"><option value="">Semua kabupaten</option></select>
-        <select id="f-akses" aria-label="Status akses">
-          <option value="">Semua status akses</option>
+        <select id="f-akses" aria-label="Keadaan jalan">
+          <option value="">Semua keadaan jalan</option>
           <option value="terputus">Terputus</option>
           <option value="terbatas">Terbatas</option>
-          <option value="belum_diketahui">Belum diketahui</option>
-          <option value="pulih">Pulih</option>
+          <option value="belum_diketahui">Belum ada kabar</option>
+          <option value="pulih">Sudah pulih</option>
         </select>
         <input id="f-cari" type="search" placeholder="Cari desa, ruas, kecamatan" aria-label="Cari">
       </div>
@@ -50,12 +50,11 @@
       <ol id="daftar" class="daftar"></ol>
     </section>
     <section id="tab-lapisan" role="tabpanel" hidden>
-      <h2>Warnai titik menurut</h2>
+      <h2>Warnai tanda menurut</h2>
       <div class="pilih" role="radiogroup">
-        <label><input type="radio" name="warna" value="akses" checked> Status akses</label>
-        <label><input type="radio" name="warna" value="peringatan"> Peringatan dini</label>
+        <label><input type="radio" name="warna" value="akses" checked> Keadaan jalan</label>
+        <label><input type="radio" name="warna" value="peringatan"> Peringatan hujan (BMKG)</label>
       </div>
-      <ul id="legenda" class="legenda"></ul>
       <h2>Lapisan</h2>
       <ul id="lapisan" class="lapisan"></ul>
       <h2>Peta dasar</h2>
@@ -76,6 +75,13 @@
   </footer>
 </aside>
 </div>
+
+<section id="arti" aria-labelledby="arti-tombol">
+  <button id="arti-tombol" type="button" aria-expanded="true" aria-controls="arti-isi">
+    <span class="arti-judul">Arti tanda di peta</span><span class="arti-buka" aria-hidden="true"></span>
+  </button>
+  <div id="arti-isi"></div>
+</section>
 
 <script src="./vendor/leaflet/leaflet.js"></script>
 <script type="module" src="./operasi/app.js"></script>
