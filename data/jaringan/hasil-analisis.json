@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "dibuat": "2026-12-09T12:53:54.181Z",
+    "dibuat": "2026-12-09T13:00:28.493Z",
     "osm_diambil": "2026-12-09T10:50:38.582Z",
     "sumber_jalan": "OpenStreetMap lewat Overpass API",
     "lisensi_jalan": "© kontributor OpenStreetMap, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
@@ -17,18 +17,19 @@
       "terputus_menurut_model": 8
     },
     "penjelasan": {
-      "belum_terjelaskan": 8,
+      "belum_terjelaskan": 5,
       "dijelaskan_sumber": 4,
       "memutar_lewat_jalan_lain": 3,
-      "sumber_tidak_cocok_model": 3,
+      "sumber_tidak_cocok_model": 6,
       "terputus_dijelaskan": 14,
       "sudah_pulih": 3
     },
-    "potongan_dipakai": 10,
+    "potongan_dipakai": 12,
     "potongan_tidak_cocok": 3,
-    "potongan_keyakinan_rendah": 5,
+    "potongan_keyakinan_rendah": 6,
     "desa_osm_dugaan_terputus": 4,
     "ruas_kritis": 17,
+    "dugaan_titik_putus": 7,
     "celah_osm_disambung": [
       {
         "id": "sambung:n652729996-n6360245811",
@@ -73,8 +74,8 @@
         "median": 56.3,
         "maks": 64.7
       },
-      "ruas_putus_dilaporkan": 10,
-      "ruas_putus_dipakai": 4
+      "ruas_putus_dilaporkan": 14,
+      "ruas_putus_dipakai": 6
     },
     "Gayo Lues": {
       "desa_laporan": 1,
@@ -457,8 +458,15 @@
       ],
       "penjelasan": {
         "jenis": "belum_terjelaskan",
-        "teks": "Dilaporkan terisolasi, tetapi ruas atau jembatan penyebabnya belum ada di data.",
-        "penyebab": []
+        "teks": "Dilaporkan terisolasi, tetapi ruas atau jembatan penyebabnya belum ada di data. Dugaan model: titik putusnya di ruas jalan penghubung desa, 3 km, OSM w676361911:0, yang juga memutus Serule. Cek di lapangan.",
+        "penyebab": [],
+        "dugaan": {
+          "ruas": "w676361911:0",
+          "desa_sekelompok": [
+            "aceh-tengah/bintang/serule"
+          ],
+          "desa_osm_lain": 0
+        }
       }
     },
     {
@@ -649,8 +657,15 @@
       ],
       "penjelasan": {
         "jenis": "belum_terjelaskan",
-        "teks": "Dilaporkan terisolasi, tetapi ruas atau jembatan penyebabnya belum ada di data.",
-        "penyebab": []
+        "teks": "Dilaporkan terisolasi, tetapi ruas atau jembatan penyebabnya belum ada di data. Dugaan model: titik putusnya di ruas jalan penghubung desa, 3 km, OSM w676361911:0, yang juga memutus Atu Payung. Cek di lapangan.",
+        "penyebab": [],
+        "dugaan": {
+          "ruas": "w676361911:0",
+          "desa_sekelompok": [
+            "aceh-tengah/bintang/atu-payung"
+          ],
+          "desa_osm_lain": 0
+        }
       }
     },
     {
@@ -819,8 +834,13 @@
       "rute_setelah_putus": "sama",
       "penjelasan": {
         "jenis": "belum_terjelaskan",
-        "teks": "Dilaporkan terisolasi, tetapi ruas atau jembatan penyebabnya belum ada di data.",
-        "penyebab": []
+        "teks": "Dilaporkan terisolasi, tetapi ruas atau jembatan penyebabnya belum ada di data. Dugaan model: titik putusnya di ruas jalan kecil, 7 km, OSM w667762647:1. Cek di lapangan.",
+        "penyebab": [],
+        "dugaan": {
+          "ruas": "w667762647:1",
+          "desa_sekelompok": [],
+          "desa_osm_lain": 0
+        }
       }
     },
     {
@@ -2585,7 +2605,7 @@
       "rute_setelah_putus": "sama",
       "penjelasan": {
         "jenis": "sumber_tidak_cocok_model",
-        "teks": "Menurut sumber, terisolasi karena Jembatan Bailey Dusun Ayun (Bergang). Model masih menemukan jalan lain: cek apakah jalan itu benar ada dan bisa dilalui, atau ada titik putus lain.",
+        "teks": "Menurut sumber, terisolasi karena Jembatan Bailey Dusun Ayun (Bergang). Model masih menemukan jalan lain: cek apakah jalan itu benar ada dan bisa dilalui, atau ada titik putus lain. Dugaan model: titik putusnya di sebuah jembatan jalan permukiman, 0 km, OSM w228560118:0, yang juga memutus Bergang, Karang Ampar. Cek di lapangan.",
         "penyebab": [
           {
             "id": "ruas/aceh-tengah/jembatan-bailey-dusun-ayun-bergang",
@@ -2595,7 +2615,15 @@
             "sumber": true,
             "dasar": "sumber"
           }
-        ]
+        ],
+        "dugaan": {
+          "ruas": "w228560118:0",
+          "desa_sekelompok": [
+            "aceh-tengah/ketol/bergang",
+            "aceh-tengah/ketol/karang-ampar"
+          ],
+          "desa_osm_lain": 0
+        }
       }
     },
     {
@@ -3443,8 +3471,13 @@
       "rute_setelah_putus": "sama",
       "penjelasan": {
         "jenis": "belum_terjelaskan",
-        "teks": "Dilaporkan terisolasi, tetapi ruas atau jembatan penyebabnya belum ada di data.",
-        "penyebab": []
+        "teks": "Dilaporkan terisolasi, tetapi ruas atau jembatan penyebabnya belum ada di data. Dugaan model: titik putusnya di sebuah jembatan jalan nasional, 0 km, OSM w235083297:0. Cek di lapangan.",
+        "penyebab": [],
+        "dugaan": {
+          "ruas": "w235083297:0",
+          "desa_sekelompok": [],
+          "desa_osm_lain": 0
+        }
       }
     },
     {
@@ -3517,9 +3550,23 @@
       ],
       "rute_setelah_putus": "sama",
       "penjelasan": {
-        "jenis": "belum_terjelaskan",
-        "teks": "Dilaporkan terisolasi, tetapi ruas atau jembatan penyebabnya belum ada di data.",
-        "penyebab": []
+        "jenis": "sumber_tidak_cocok_model",
+        "teks": "Menurut sumber, terisolasi karena Jembatan Pilar Jaya–Delung Tue. Model masih menemukan jalan lain: cek apakah jalan itu benar ada dan bisa dilalui, atau ada titik putus lain. Dugaan model: titik putusnya di ruas jalan penghubung desa, 0,1 km, OSM w1460816901:19. Cek di lapangan.",
+        "penyebab": [
+          {
+            "id": "ruas/bener-meriah/jembatan-pilar-jaya-delung-tue",
+            "nama": "Jembatan Pilar Jaya–Delung Tue",
+            "status_laporan": "terputus",
+            "model": false,
+            "sumber": true,
+            "dasar": "sumber"
+          }
+        ],
+        "dugaan": {
+          "ruas": "w1460816901:19",
+          "desa_sekelompok": [],
+          "desa_osm_lain": 0
+        }
       }
     },
     {
@@ -3537,13 +3584,11 @@
       },
       "setelah_putus": {
         "terjangkau": true,
-        "km": 28.9,
+        "km": 30.5,
         "via_pusat": "bener-meriah"
       },
       "jika_terbatas_ikut_putus": {
-        "terjangkau": true,
-        "km": 28.9,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
       "penilaian": "masih_terhubung_menurut_model",
       "rute_normal": [
@@ -3607,11 +3652,68 @@
         "w1306101717:0",
         "w669015014:0"
       ],
-      "rute_setelah_putus": "sama",
+      "rute_setelah_putus": [
+        "w51806210:7",
+        "w51806210:6",
+        "w51806210:5",
+        "w51806210:4",
+        "w51806210:3",
+        "w51806210:2",
+        "w51806210:1",
+        "w51806210:0",
+        "w678404424:0",
+        "w678404424:1",
+        "w678404424:2",
+        "w678404426:11",
+        "w678404426:10",
+        "w678404426:9",
+        "w228862506:0",
+        "w228862506:1",
+        "w228863663:0",
+        "w228620054:2",
+        "w228620054:1",
+        "w228620054:0",
+        "w234072303:0",
+        "w228616230:3",
+        "w228616230:4",
+        "w669017207:0",
+        "w669017207:1",
+        "w681798967:0",
+        "w681798966:0",
+        "w681798966:1",
+        "w669016244:0",
+        "w669016245:0",
+        "w669016250:0",
+        "w669015637:0",
+        "w679381454:0",
+        "w679381462:0",
+        "w669015641:1",
+        "w669015641:0",
+        "w669015650:0",
+        "w1306101718:0",
+        "w1306101717:0",
+        "w669015014:0"
+      ],
       "penjelasan": {
-        "jenis": "belum_terjelaskan",
-        "teks": "Dilaporkan terisolasi, tetapi ruas atau jembatan penyebabnya belum ada di data.",
-        "penyebab": []
+        "jenis": "sumber_tidak_cocok_model",
+        "teks": "Menurut sumber, terisolasi karena Longsor jalan Syiah Utama–Pondok Baru di Tembolon. Model masih menemukan jalan lain: cek apakah jalan itu benar ada dan bisa dilalui, atau ada titik putus lain. Dugaan model: titik putusnya di ruas jalan penghubung desa, 5,1 km, OSM w1306101717:0, yang juga memutus Rusip. Cek di lapangan.",
+        "penyebab": [
+          {
+            "id": "ruas/bener-meriah/longsor-jalan-tembolon",
+            "nama": "Longsor jalan Syiah Utama–Pondok Baru di Tembolon",
+            "status_laporan": "terbatas",
+            "model": false,
+            "sumber": true,
+            "dasar": "sumber"
+          }
+        ],
+        "dugaan": {
+          "ruas": "w1306101717:0",
+          "desa_sekelompok": [
+            "bener-meriah/syiah-utama/rusip"
+          ],
+          "desa_osm_lain": 0
+        }
       }
     },
     {
@@ -3722,11 +3824,19 @@
       "rute_setelah_putus": null,
       "penjelasan": {
         "jenis": "terputus_dijelaskan",
-        "teks": "Terputus karena Jembatan Rusip (Syiah Utama). Tidak ada jalan lain di data OSM. (Titik desa lebih dari 3 km dari jalan OSM; dinilai dari jalan terdekatnya.)",
+        "teks": "Terputus karena Jembatan Rusip (Syiah Utama) dan Jembatan Pilar Jaya–Delung Tue. Tidak ada jalan lain di data OSM. (Titik desa lebih dari 3 km dari jalan OSM; dinilai dari jalan terdekatnya.)",
         "penyebab": [
           {
             "id": "ruas/bener-meriah/jembatan-rusip-syiah-utama",
             "nama": "Jembatan Rusip (Syiah Utama)",
+            "status_laporan": "terputus",
+            "model": true,
+            "sumber": false,
+            "dasar": "model"
+          },
+          {
+            "id": "ruas/bener-meriah/jembatan-pilar-jaya-delung-tue",
+            "nama": "Jembatan Pilar Jaya–Delung Tue",
             "status_laporan": "terputus",
             "model": true,
             "sumber": false,
@@ -3843,11 +3953,19 @@
       "rute_setelah_putus": null,
       "penjelasan": {
         "jenis": "terputus_dijelaskan",
-        "teks": "Terputus karena Jembatan Rusip (Syiah Utama). Tidak ada jalan lain di data OSM. (Titik desa lebih dari 3 km dari jalan OSM; dinilai dari jalan terdekatnya.)",
+        "teks": "Terputus karena Jembatan Rusip (Syiah Utama) dan Jembatan Pilar Jaya–Delung Tue. Tidak ada jalan lain di data OSM. (Titik desa lebih dari 3 km dari jalan OSM; dinilai dari jalan terdekatnya.)",
         "penyebab": [
           {
             "id": "ruas/bener-meriah/jembatan-rusip-syiah-utama",
             "nama": "Jembatan Rusip (Syiah Utama)",
+            "status_laporan": "terputus",
+            "model": true,
+            "sumber": false,
+            "dasar": "model"
+          },
+          {
+            "id": "ruas/bener-meriah/jembatan-pilar-jaya-delung-tue",
+            "nama": "Jembatan Pilar Jaya–Delung Tue",
             "status_laporan": "terputus",
             "model": true,
             "sumber": false,
@@ -4086,11 +4204,19 @@
       "rute_setelah_putus": null,
       "penjelasan": {
         "jenis": "terputus_dijelaskan",
-        "teks": "Terputus karena Jembatan Rusip (Syiah Utama). Tidak ada jalan lain di data OSM. (Titik desa lebih dari 3 km dari jalan OSM; dinilai dari jalan terdekatnya.)",
+        "teks": "Terputus karena Jembatan Rusip (Syiah Utama) dan Jembatan Pilar Jaya–Delung Tue. Tidak ada jalan lain di data OSM. (Titik desa lebih dari 3 km dari jalan OSM; dinilai dari jalan terdekatnya.)",
         "penyebab": [
           {
             "id": "ruas/bener-meriah/jembatan-rusip-syiah-utama",
             "nama": "Jembatan Rusip (Syiah Utama)",
+            "status_laporan": "terputus",
+            "model": true,
+            "sumber": false,
+            "dasar": "model"
+          },
+          {
+            "id": "ruas/bener-meriah/jembatan-pilar-jaya-delung-tue",
+            "nama": "Jembatan Pilar Jaya–Delung Tue",
             "status_laporan": "terputus",
             "model": true,
             "sumber": false,
@@ -4439,11 +4565,19 @@
       "rute_setelah_putus": null,
       "penjelasan": {
         "jenis": "terputus_dijelaskan",
-        "teks": "Terputus karena Jembatan Rusip (Syiah Utama). Tidak ada jalan lain di data OSM. (Titik desa lebih dari 3 km dari jalan OSM; dinilai dari jalan terdekatnya.)",
+        "teks": "Terputus karena Jembatan Rusip (Syiah Utama) dan Jembatan Pilar Jaya–Delung Tue. Tidak ada jalan lain di data OSM. (Titik desa lebih dari 3 km dari jalan OSM; dinilai dari jalan terdekatnya.)",
         "penyebab": [
           {
             "id": "ruas/bener-meriah/jembatan-rusip-syiah-utama",
             "nama": "Jembatan Rusip (Syiah Utama)",
+            "status_laporan": "terputus",
+            "model": true,
+            "sumber": false,
+            "dasar": "model"
+          },
+          {
+            "id": "ruas/bener-meriah/jembatan-pilar-jaya-delung-tue",
+            "nama": "Jembatan Pilar Jaya–Delung Tue",
             "status_laporan": "terputus",
             "model": true,
             "sumber": false,
@@ -4655,11 +4789,19 @@
       "rute_setelah_putus": null,
       "penjelasan": {
         "jenis": "terputus_dijelaskan",
-        "teks": "Terputus karena Jembatan Rusip (Syiah Utama). Tidak ada jalan lain di data OSM. (Titik desa lebih dari 3 km dari jalan OSM; dinilai dari jalan terdekatnya.)",
+        "teks": "Terputus karena Jembatan Rusip (Syiah Utama) dan Jembatan Pilar Jaya–Delung Tue. Tidak ada jalan lain di data OSM. (Titik desa lebih dari 3 km dari jalan OSM; dinilai dari jalan terdekatnya.)",
         "penyebab": [
           {
             "id": "ruas/bener-meriah/jembatan-rusip-syiah-utama",
             "nama": "Jembatan Rusip (Syiah Utama)",
+            "status_laporan": "terputus",
+            "model": true,
+            "sumber": false,
+            "dasar": "model"
+          },
+          {
+            "id": "ruas/bener-meriah/jembatan-pilar-jaya-delung-tue",
+            "nama": "Jembatan Pilar Jaya–Delung Tue",
             "status_laporan": "terputus",
             "model": true,
             "sumber": false,
@@ -4864,11 +5006,19 @@
       "rute_setelah_putus": null,
       "penjelasan": {
         "jenis": "terputus_dijelaskan",
-        "teks": "Terputus karena Jembatan Rusip (Syiah Utama). Tidak ada jalan lain di data OSM. (Titik desa lebih dari 3 km dari jalan OSM; dinilai dari jalan terdekatnya.)",
+        "teks": "Terputus karena Jembatan Rusip (Syiah Utama) dan Jembatan Pilar Jaya–Delung Tue. Tidak ada jalan lain di data OSM. (Titik desa lebih dari 3 km dari jalan OSM; dinilai dari jalan terdekatnya.)",
         "penyebab": [
           {
             "id": "ruas/bener-meriah/jembatan-rusip-syiah-utama",
             "nama": "Jembatan Rusip (Syiah Utama)",
+            "status_laporan": "terputus",
+            "model": true,
+            "sumber": false,
+            "dasar": "model"
+          },
+          {
+            "id": "ruas/bener-meriah/jembatan-pilar-jaya-delung-tue",
+            "nama": "Jembatan Pilar Jaya–Delung Tue",
             "status_laporan": "terputus",
             "model": true,
             "sumber": false,
@@ -5014,13 +5164,11 @@
       },
       "setelah_putus": {
         "terjangkau": true,
-        "km": 38.2,
+        "km": 39.8,
         "via_pusat": "bener-meriah"
       },
       "jika_terbatas_ikut_putus": {
-        "terjangkau": true,
-        "km": 38.2,
-        "via_pusat": "bener-meriah"
+        "terjangkau": false
       },
       "penilaian": "masih_terhubung_menurut_model",
       "rute_normal": [
@@ -5085,11 +5233,69 @@
         "w669015014:0",
         "w669015014:1"
       ],
-      "rute_setelah_putus": "sama",
+      "rute_setelah_putus": [
+        "w51806210:7",
+        "w51806210:6",
+        "w51806210:5",
+        "w51806210:4",
+        "w51806210:3",
+        "w51806210:2",
+        "w51806210:1",
+        "w51806210:0",
+        "w678404424:0",
+        "w678404424:1",
+        "w678404424:2",
+        "w678404426:11",
+        "w678404426:10",
+        "w678404426:9",
+        "w228862506:0",
+        "w228862506:1",
+        "w228863663:0",
+        "w228620054:2",
+        "w228620054:1",
+        "w228620054:0",
+        "w234072303:0",
+        "w228616230:3",
+        "w228616230:4",
+        "w669017207:0",
+        "w669017207:1",
+        "w681798967:0",
+        "w681798966:0",
+        "w681798966:1",
+        "w669016244:0",
+        "w669016245:0",
+        "w669016250:0",
+        "w669015637:0",
+        "w679381454:0",
+        "w679381462:0",
+        "w669015641:1",
+        "w669015641:0",
+        "w669015650:0",
+        "w1306101718:0",
+        "w1306101717:0",
+        "w669015014:0",
+        "w669015014:1"
+      ],
       "penjelasan": {
-        "jenis": "belum_terjelaskan",
-        "teks": "Dilaporkan terisolasi, tetapi ruas atau jembatan penyebabnya belum ada di data.",
-        "penyebab": []
+        "jenis": "sumber_tidak_cocok_model",
+        "teks": "Menurut sumber, terisolasi karena Jembatan Rusip (Syiah Utama). Model masih menemukan jalan lain: cek apakah jalan itu benar ada dan bisa dilalui, atau ada titik putus lain. Dugaan model: titik putusnya di ruas jalan penghubung desa, 5,1 km, OSM w1306101717:0, yang juga memutus Tembolon. Cek di lapangan.",
+        "penyebab": [
+          {
+            "id": "ruas/bener-meriah/jembatan-rusip-syiah-utama",
+            "nama": "Jembatan Rusip (Syiah Utama)",
+            "status_laporan": "terputus",
+            "model": false,
+            "sumber": true,
+            "dasar": "sumber"
+          }
+        ],
+        "dugaan": {
+          "ruas": "w1306101717:0",
+          "desa_sekelompok": [
+            "bener-meriah/syiah-utama/tembolon"
+          ],
+          "desa_osm_lain": 0
+        }
       }
     },
     {
@@ -5591,7 +5797,7 @@
       "rute_setelah_putus": "sama",
       "penjelasan": {
         "jenis": "sumber_tidak_cocok_model",
-        "teks": "Menurut sumber, terisolasi karena Jembatan penghubung Simpur–Perumpaken Benjadi–Hakim Peteri Pintu. Model masih menemukan jalan lain: cek apakah jalan itu benar ada dan bisa dilalui, atau ada titik putus lain.",
+        "teks": "Menurut sumber, terisolasi karena Jembatan penghubung Simpur–Perumpaken Benjadi–Hakim Peteri Pintu. Model masih menemukan jalan lain: cek apakah jalan itu benar ada dan bisa dilalui, atau ada titik putus lain. Dugaan model: titik putusnya di ruas jalan penghubung desa, 6,6 km, OSM w669211058:0. Cek di lapangan.",
         "penyebab": [
           {
             "id": "ruas/bener-meriah/jembatan-penghubung-mesidah",
@@ -5601,7 +5807,12 @@
             "sumber": true,
             "dasar": "sumber"
           }
-        ]
+        ],
+        "dugaan": {
+          "ruas": "w669211058:0",
+          "desa_sekelompok": [],
+          "desa_osm_lain": 0
+        }
       }
     },
     {
@@ -6391,6 +6602,9 @@
         "w669014206:0"
       ],
       "catatan": "Kompas 8 Des, Tribun Gayo 6 Des: badan jalan di ujung Jembatan Rusip amblas, akses ke pusat Kec. Syiah Utama putus total. Jembatan OSM 81 m (way 669014206), 460 m dari permukiman Rusip, dan ruas jalan sebelum jembatan.",
+      "desa_terdampak": [
+        "bener-meriah/syiah-utama/rusip"
+      ],
       "dipakai_di_skenario_utama": true,
       "desa_pulih_bila_dibuka": [
         "bener-meriah/syiah-utama/gerpa",
@@ -6744,6 +6958,74 @@
       ],
       "dipakai_di_skenario_utama": false,
       "desa_pulih_bila_dibuka": []
+    },
+    {
+      "id": "ruas/bener-meriah/jembatan-pilar-jaya-delung-tue",
+      "nama": "Jembatan Pilar Jaya–Delung Tue",
+      "jenis": "jembatan",
+      "status_laporan": "terputus",
+      "dipotong": true,
+      "cara": "antara Delungtue–Pilarjaya dekat Pilarjaya (lokasi dugaan)",
+      "keyakinan": "sedang",
+      "ruas_osm": [
+        "w669207086:0"
+      ],
+      "jarak_cocok_m": 3,
+      "catatan": "Jembatan tidak ada di OSM. Kompas 6 Des: jembatan penghubung menuju Pilar Jaya ambruk; Tribun Gayo: jembatan menghubungkan Pilar Jaya dengan Delung Tue. Dipotong di jalan Delung Tue–Pilar Jaya, ruas terdekat ke Pilar Jaya.",
+      "desa_terdampak": [
+        "bener-meriah/bukit/pilar-jaya"
+      ],
+      "dipakai_di_skenario_utama": true,
+      "desa_pulih_bila_dibuka": []
+    },
+    {
+      "id": "ruas/bener-meriah/jalan-mesidah-syiah-utama-sosial",
+      "nama": "Jalan Mesidah–Syiah Utama (amblas di Sosial)",
+      "jenis": "ruas_jalan",
+      "status_laporan": "terputus",
+      "dipotong": true,
+      "cara": "manual (lokasi dugaan)",
+      "keyakinan": "sedang",
+      "ruas_osm": [
+        "w1460820037:0"
+      ],
+      "catatan": "Kodim 0119 7 Des: badan jalan Mesidah menuju Syiah Utama amblas di Desa Sosial. Ruas penghubung (tertiary) terdekat ke permukiman Sosial, 21 m.",
+      "dipakai_di_skenario_utama": true,
+      "desa_pulih_bila_dibuka": []
+    },
+    {
+      "id": "ruas/bener-meriah/longsor-jalan-tembolon",
+      "nama": "Longsor jalan Syiah Utama–Pondok Baru di Tembolon",
+      "jenis": "ruas_jalan",
+      "status_laporan": "terbatas",
+      "dipotong": true,
+      "cara": "manual (lokasi dugaan)",
+      "keyakinan": "sedang",
+      "ruas_osm": [
+        "w1306101717:0"
+      ],
+      "catatan": "Longsor di wilayah Kampung Tembolon (Tribun Gayo 6 Des). Ruas penghubung yang masuk ke Tembolon dari arah Pondok Baru; ruas ini juga dugaan titik putus Tembolon dan Rusip menurut analisis klaster.",
+      "desa_terdampak": [
+        "bener-meriah/syiah-utama/tembolon"
+      ],
+      "dipakai_di_skenario_utama": false,
+      "desa_pulih_bila_dibuka": []
+    },
+    {
+      "id": "ruas/bener-meriah/genangan-jalan-burni-telong",
+      "nama": "Genangan banjir badan jalan Burni Telong",
+      "jenis": "ruas_jalan",
+      "status_laporan": "terbatas",
+      "dipotong": true,
+      "cara": "jalan terdekat",
+      "keyakinan": "rendah",
+      "ruas_osm": [
+        "w228605847:51"
+      ],
+      "jarak_cocok_m": 12,
+      "nama_jalan_osm": "Jalan Takengon-Bireuen",
+      "dipakai_di_skenario_utama": false,
+      "desa_pulih_bila_dibuka": []
     }
   ],
   "ruas_kritis": [
@@ -6933,6 +7215,182 @@
       "dilalui_desa": 2,
       "desa_terputus_bila_putus": [
         "bener-meriah/syiah-utama/rusip"
+      ]
+    }
+  ],
+  "dugaan_titik_putus": [
+    {
+      "ruas": "w676361911:0",
+      "nama_jalan_osm": null,
+      "kelas": "tertiary",
+      "jembatan": false,
+      "m": 2979,
+      "titik": [
+        97.10881,
+        4.50251
+      ],
+      "desa_laporan": [
+        "aceh-tengah/bintang/atu-payung",
+        "aceh-tengah/bintang/serule"
+      ],
+      "desa_laporan_pulih": [],
+      "desa_osm_lain": [],
+      "laporan_terdekat": [],
+      "untuk_desa": [
+        "aceh-tengah/bintang/atu-payung",
+        "aceh-tengah/bintang/serule"
+      ]
+    },
+    {
+      "ruas": "w1306101717:0",
+      "nama_jalan_osm": null,
+      "kelas": "tertiary",
+      "jembatan": false,
+      "m": 5113,
+      "titik": [
+        97.04494,
+        4.71035
+      ],
+      "desa_laporan": [
+        "bener-meriah/syiah-utama/tembolon",
+        "bener-meriah/syiah-utama/rusip"
+      ],
+      "desa_laporan_pulih": [],
+      "desa_osm_lain": [],
+      "laporan_terdekat": [
+        {
+          "id": "ruas/bener-meriah/longsor-jalan-tembolon",
+          "nama": "Longsor jalan Syiah Utama–Pondok Baru di Tembolon",
+          "status": "terbatas",
+          "km": 1.9
+        }
+      ],
+      "untuk_desa": [
+        "bener-meriah/syiah-utama/tembolon",
+        "bener-meriah/syiah-utama/rusip"
+      ]
+    },
+    {
+      "ruas": "w667762647:1",
+      "nama_jalan_osm": null,
+      "kelas": "unclassified",
+      "jembatan": false,
+      "m": 7045,
+      "titik": [
+        96.98911,
+        4.41544
+      ],
+      "desa_laporan": [
+        "aceh-tengah/linge/gewat"
+      ],
+      "desa_laporan_pulih": [],
+      "desa_osm_lain": [],
+      "laporan_terdekat": [],
+      "untuk_desa": [
+        "aceh-tengah/linge/gewat"
+      ]
+    },
+    {
+      "ruas": "w228560118:0",
+      "nama_jalan_osm": null,
+      "kelas": "residential",
+      "jembatan": true,
+      "m": 22,
+      "titik": [
+        96.6825,
+        4.75665
+      ],
+      "desa_laporan": [
+        "aceh-tengah/ketol/bergang",
+        "aceh-tengah/ketol/karang-ampar",
+        "aceh-tengah/ketol/bintang-pepara"
+      ],
+      "desa_laporan_pulih": [],
+      "desa_osm_lain": [],
+      "laporan_terdekat": [],
+      "untuk_desa": [
+        "aceh-tengah/ketol/bintang-pepara"
+      ]
+    },
+    {
+      "ruas": "w235083297:0",
+      "nama_jalan_osm": null,
+      "kelas": "trunk",
+      "jembatan": true,
+      "m": 29,
+      "titik": [
+        96.66903,
+        4.55715
+      ],
+      "desa_laporan": [
+        "aceh-tengah/celala/arul-gading"
+      ],
+      "desa_laporan_pulih": [],
+      "desa_osm_lain": [],
+      "laporan_terdekat": [
+        {
+          "id": "ruas/aceh-tengah/jalan-nagan-raya-celala-leter-s",
+          "nama": "Jalan Nagan Raya–Aceh Tengah (Leter S, arah Celala)",
+          "status": "terputus",
+          "km": 2.5
+        }
+      ],
+      "untuk_desa": [
+        "aceh-tengah/celala/arul-gading"
+      ]
+    },
+    {
+      "ruas": "w1460816901:19",
+      "nama_jalan_osm": null,
+      "kelas": "tertiary",
+      "jembatan": false,
+      "m": 58,
+      "titik": [
+        96.89106,
+        4.71658
+      ],
+      "desa_laporan": [
+        "bener-meriah/bukit/pilar-jaya"
+      ],
+      "desa_laporan_pulih": [],
+      "desa_osm_lain": [],
+      "laporan_terdekat": [
+        {
+          "id": "ruas/bener-meriah/jembatan-pilar-jaya-delung-tue",
+          "nama": "Jembatan Pilar Jaya–Delung Tue",
+          "status": "terputus",
+          "km": 2
+        }
+      ],
+      "untuk_desa": [
+        "bener-meriah/bukit/pilar-jaya"
+      ]
+    },
+    {
+      "ruas": "w669211058:0",
+      "nama_jalan_osm": null,
+      "kelas": "tertiary",
+      "jembatan": false,
+      "m": 6555,
+      "titik": [
+        97.06481,
+        4.75229
+      ],
+      "desa_laporan": [
+        "bener-meriah/mesidah/perumpaken-benjadi"
+      ],
+      "desa_laporan_pulih": [],
+      "desa_osm_lain": [],
+      "laporan_terdekat": [
+        {
+          "id": "ruas/bener-meriah/jembatan-penghubung-mesidah",
+          "nama": "Jembatan penghubung Simpur–Perumpaken Benjadi–Hakim Peteri Pintu",
+          "status": "terputus",
+          "km": 2.6
+        }
+      ],
+      "untuk_desa": [
+        "bener-meriah/mesidah/perumpaken-benjadi"
       ]
     }
   ],
