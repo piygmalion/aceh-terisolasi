@@ -33,7 +33,7 @@ Berkas ini publik. Kolom `nama_pelapor`, `telepon`, `email`, dan `nik` ditolak o
 1. Warga mengirim lewat `thedryingmemories.id/lapor`. Tanpa sinyal, laporan disimpan di ponsel dan terkirim sendiri nanti.
 2. Laporan masuk ke Supabase The Drying Memories berstatus `menunggu` (privat).
 3. Tim menyaring di `/admin/laporan` (dan memberi titik pada video di `/admin/kiriman`), lalu menekan **Tampilkan**.
-4. Workflow "Laporan warga" di repo ini menarik ekspor publik tiap 15 menit, atau langsung bila dibangunkan, membuang laporan yang melanggar `validasiLaporanWarga()`, menulis berkas, lalu memicu "Terbitkan situs" bila ada perubahan.
+4. Workflow "Laporan warga" di repo ini menarik ekspor publik tiap 7 jam, atau langsung bila dibangunkan, membuang laporan yang melanggar `validasiLaporanWarga()`, menulis berkas, lalu memicu "Terbitkan situs" bila ada perubahan.
 5. Laporan yang kemudian ditolak hilang dari peta pada tarikan berikutnya.
 
 Laporan warga **tidak** mengubah status akses atau urutan prioritas. Petugas yang memindahkan isinya ke `daerah-terisolasi.geojson` atau `kebutuhan-bantuan.json` setelah diverifikasi, dengan sumber yang jelas.

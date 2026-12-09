@@ -2,12 +2,15 @@ name: Prakiraan BMKG
 
 on:
   schedule:
-    # Setiap 3 jam (menit 17 agar tidak bertumpuk dengan jadwal lain).
-    - cron: "17 */3 * * *"
+    # Dipicu tiap jam (menit 17), tetapi hanya mengambil data bila pengambilan terakhir
+    # sudah ±7 jam lalu (scripts/gerbang-jadwal.mjs). Pemicu tiap jam membuat jadwal
+    # tetap jalan walau GitHub menunda atau melewatkan sebagian pemicu terjadwal.
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: prakiraan-bmkg
@@ -16,14 +19,20 @@ concurrency:
 jobs:
   ambil:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Sudah waktunya? (tiap 7 jam)
+        id: gerbang
+        run: node scripts/gerbang-jadwal.mjs data/peringatan/prakiraan-bmkg.json metadata.diambil_pada 7
       - name: Ambil prakiraan BMKG
+        if: steps.gerbang.outputs.jalan == 'true'
         run: npm run peringatan
-      - name: Commit bila berubah
+      - name: Commit bila berubah, lalu terbitkan situs
+        if: steps.gerbang.outputs.jalan == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -34,4 +43,8 @@ jobs:
             git commit -m "chore(bmkg): segarkan prakiraan [otomatis]"
             git pull --rebase origin main
             git push
+            # Commit dengan GITHUB_TOKEN tidak memicu "push"; workflow_dispatch tetap bisa.
+            gh workflow run pages.yml --ref main
           fi
+        env:
+          GH_TOKEN: ${{ github.token }}

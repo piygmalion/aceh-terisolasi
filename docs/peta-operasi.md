@@ -59,7 +59,7 @@ Kode: `bandingkanPrioritas` di `lib/operasi.mjs`, diuji di `test/operasi.test.mj
 | `data/daerah-terisolasi.geojson` | ya | titik desa dan ruas/jembatan putus | manual dari laporan BPBD lewat media |
 | `data/kebutuhan-bantuan.json` | ya | kebutuhan per daerah atau kabupaten | manual, wajib bersumber |
 | `data/rujukan/kabupaten.json`, `data/rujukan/risiko-inarisk.json` | ya | rujukan kabupaten dan risiko InaRISK | tetap |
-| `data/peringatan/prakiraan-bmkg.json` | tidak | prakiraan BMKG | workflow "Prakiraan BMKG" setiap 3 jam |
+| `data/peringatan/prakiraan-bmkg.json` | tidak | prakiraan BMKG | workflow "Prakiraan BMKG" setiap 7 jam |
 | `data/jaringan/hasil-analisis.json` | tidak | model jalan: desa terputus, ruas yang perlu dibuka, ruas kritis, ringkasan per kabupaten, id ruas rute tiap desa | workflow "Jaringan jalan" |
 | `data/jaringan/lapisan-peta.geojson` | tidak | geometri ringan (±40 KB gzip) untuk ruas yang dipakai rute, ruas putus, ruas kritis, ibu kota, dan garis tempel desa→jalan | workflow "Jaringan jalan" |
 | `data/bangunan-publik.geojson` | tidak | titik bangunan publik di daerah terisolasi | lihat bentuk di bawah |
