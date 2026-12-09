@@ -1,0 +1,52 @@
+{
+  "dibuat": "2026-12-09",
+  "catatan": "Dikumpulkan lewat pencarian web + pembacaan artikel (Firecrawl belum terautentikasi). Semua angka dikutip dari sumber; jangan dianggap final. Data Aceh Tenggara untuk Desember 2026 belum ditemukan.",
+  "status_provinsi": {"status": "Siaga Darurat Bencana Hidrometeorologi", "periode": "2026-11-11 s.d. 2027-01-31", "dasar": "Kepgub Aceh No. 300.2/875/2026", "sumber": "https://bnpb.go.id/berita/perkembangan-situasi-dan-penanganan-bencana-di-tanah-air-7-desember-2026"},
+  "kabupaten": [
+    {
+      "nama": "Bener Meriah",
+      "kejadian": "Banjir bandang & longsor sejak 5-6 Des 2026",
+      "status": "Tanggap darurat 6-19 Des 2026 (Kep. Bupati 360/603/SK/2026)",
+      "desa_terisolasi": 20, "desa_terdampak": 38, "kecamatan_terdampak": 10,
+      "terdampak": "8.475 KK / 28.460 jiwa (BPBD, 7 Des); BNPB 7 Des pagi: 2.131 KK / 4.489 jiwa",
+      "pengungsi": "54 KK di Lampahan Timur, Timang Gajah",
+      "rumah_rusak": {"berat": 23, "sedang": 75, "ringan": 87},
+      "korban": "0 meninggal, 5 luka",
+      "infrastruktur": "22 ruas jalan putus (2 tertangani), 9 jembatan rusak, jalan nasional Bireuen-Takengon putus, 23 titik air bersih/PDAM rusak, 15 sekolah rusak",
+      "kebutuhan": ["pangan & non-pangan", "BBM (kendala utama)", "pembukaan akses", "perbaikan infrastruktur"],
+      "sumber": ["https://www.liputan6.com/regional/read/8350561/banjir-bandang-terjang-bener-meriah-aceh-20-desa-terisolir", "https://bnpb.go.id/berita/perkembangan-situasi-dan-penanganan-bencana-di-tanah-air-7-desember-2026"],
+      "celah_data": "Nama 18 dari 20 desa terisolasi belum didapat (Kompas & infoaceh menolak diakses otomatis)"
+    },
+    {
+      "nama": "Aceh Tengah",
+      "kejadian": "Banjir bandang & longsor 8 Des 2026 malam (hujan lebat)",
+      "status": "Tanggap darurat 8-21 Des 2026",
+      "desa_terisolasi": "12 (IDN Times) / 7 (popularitas) - angka berubah antarlaporan",
+      "terdampak": "931 KK / 2.426 jiwa di 14 desa, 6 kecamatan",
+      "pengungsi": "tidak ada (BPBD); laporan lain 34 KK - perlu verifikasi",
+      "korban": "belum ada korban jiwa",
+      "infrastruktur": ">15 jembatan rusak, ~7 jembatan besar perlu Bailey; longsor ruas Genting Gerbang-Celala, Mendale-Bintang, Takengon-Bintang, Bintang-Simpang Kraft",
+      "kebutuhan": ["sembako (stok kios di Ketol menipis)", "6 ekskavator", "jembatan Bailey & gelagar kayu", "BBM alat berat", "logistik via jalur langsir Bireuen-Takengon & Aceh Utara-Bener Meriah"],
+      "sumber": ["https://sumut.idntimes.com/news/sumatra-utara/jembatan-putus-dan-longsor-12-desa-di-aceh-tengah-terisolasi-00-qynp2-kzxkfx", "https://popularitas.com/berita/7-desa-di-aceh-tengah-terisolasi-akibat-banjir-dan-longsor/", "https://masakini.co/2026/12/09/usai-diguyur-hujan-lebat-semalaman-ini-10-titik-bencana-susulan-di-aceh-tengah/", "https://www.acehnow.com/banjir-bandang-putuskan-jembatan-bailey-dusun-ayun-tiga-desa-di-ketol-terisolasi-dan-terancam-kekurangan-sembako/"]
+    },
+    {
+      "nama": "Gayo Lues",
+      "kejadian": "Longsor 5 Des 2026 01.00 WIB; banjir & longsor dilaporkan 7 Des",
+      "desa_terdampak": ["Palok (Blangkejeren)", "Gumpang Pekan (Putri Betung)", "Gumpang Jabo (Putri Betung)"],
+      "pengungsi": "14 KK",
+      "rumah_rusak": {"berat": 4, "sedang": 10},
+      "infrastruktur": "4 titik longsor jalan nasional Blangkejeren-batas Aceh Tenggara (Km 512+100 s.d. 513+700), dibuka kembali 5 Des 12.00 WIB; jalan lintas ambles ~5 m",
+      "sumber": ["https://www.viva.co.id/berita/nasional/1948827-longsor-tutup-empat-titik-jalan-blangkejeren-kutacane-kementerian-pu-kerahkan-alat-berat", "https://www.metrotvnews.com/read/kELCyYMg-banjir-dan-longsor-di-gayo-lues-putus-akses-jalan-belasan-kk-mengungsi"]
+    },
+    {
+      "nama": "Aceh Utara",
+      "kejadian": "Krueng Pirak meluap, ~6-7 Des 2026",
+      "desa_terdampak": "35 desa di Matangkuli, Pirak Timu, Lhoksukon, Paya Bakong; TMA 20-90 cm",
+      "sumber": ["https://bnpb.go.id/berita/perkembangan-situasi-dan-penanganan-bencana-di-tanah-air-7-desember-2026"]
+    },
+    {
+      "nama": "Aceh Tenggara",
+      "catatan": "Belum ada laporan Desember 2026 yang terverifikasi. Hasil pencarian yang muncul berasal dari Oktober/November 2026 dan tidak dimasukkan."
+    }
+  ]
+}
