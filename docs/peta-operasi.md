@@ -1,0 +1,95 @@
+# Peta operasi: cara membaca dan bentuk data
+
+`index.html` adalah halaman pertama situs: satu peta yang memandu operasi di daerah terisolasi Aceh Tengah, Bener Meriah, Gayo Lues, dan Aceh Tenggara setelah hujan deras 7 Desember 2026.
+
+Halaman ini **bukan situs resmi pemerintah**. Tingkat peringatan adalah turunan internal (lihat [metodologi-peringatan.md](metodologi-peringatan.md)). Untuk evakuasi, ikuti BMKG dan BPBD setempat.
+
+## Isi layar
+
+- **Peta.** Lingkaran penuh = desa terisolasi. Lingkaran berongga = ruas jalan atau jembatan putus. Warna bisa diganti di tab *Lapisan*: menurut status akses (bawaan) atau tingkat peringatan dini. Label kabupaten menunjukkan tingkat peringatan kabupaten dan hilang saat peta diperbesar.
+- **Angka ringkas.** Jumlah titik terputus dan terbatas, daerah berperingatan awas/siaga, daerah dengan kebutuhan mendesak, dan jumlah jiwa. Jiwa hanya dijumlah dari daerah yang punya data penduduk; bila belum ada, tertulis "belum ada data", bukan nol.
+- **Tab Prioritas.** Kartu kabupaten (tingkat peringatan, jumlah daerah, kebutuhan tingkat kabupaten), lalu daftar semua daerah urut prioritas.
+- **Tab Lapisan.** Nyalakan atau matikan lapisan, pilih peta dasar, dan lihat sumber serta tanggal setiap data.
+- **Tab Detail.** Semua yang diketahui tentang satu daerah: status akses, alasan peringatan, warga, bangunan publik, kebutuhan, hasil model jalan, laporan warga, dan sumber.
+
+Alamat halaman menyimpan daerah yang dipilih (`/#aceh-tengah/ketol/bergang`), jadi tautan bisa dibagikan ke petugas lain.
+
+## Urutan prioritas
+
+Bukan skor. Daerah dibandingkan berurutan, dan setiap baris menulis alasannya:
+
+1. Tingkat peringatan dini: awas, siaga, waspada, normal, lalu "prakiraan belum tersedia".
+2. Status akses: terputus, terbatas, belum diketahui, pulih.
+3. Ada kebutuhan berstatus `mendesak` untuk daerah itu.
+4. Jumlah jiwa menurut data penduduk (yang belum punya data diletakkan di belakang).
+5. Jumlah bangunan publik tercatat.
+
+Kode: `bandingkanPrioritas` di `lib/operasi.mjs`, diuji di `test/operasi.test.mjs`.
+
+## Untuk ponsel murah dan sinyal lemah
+
+- Peta memakai Leaflet yang disimpan di `vendor/leaflet/` (tanpa CDN, tanpa WebGL) dan menggambar titik di canvas.
+- Unduhan pertama tanpa ubin peta sekitar 80 KB (gzip).
+- *Tanpa peta dasar (hemat data)* mematikan ubin. Pilihan ini otomatis bila ponsel dalam mode hemat data atau koneksi 2G, dan diingat di perangkat.
+- `sw.js` menyimpan halaman, data terakhir, dan sampai 400 ubin peta. Bila sinyal putus atau data tidak datang dalam 12 detik, halaman memakai data tersimpan dan menulis **"Luring: menampilkan data tersimpan"**.
+
+## Berkas yang dibaca
+
+| Berkas | Wajib | Isi | Dibuat oleh |
+| --- | --- | --- | --- |
+| `data/daerah-terisolasi.geojson` | ya | titik desa dan ruas/jembatan putus | manual dari laporan BPBD lewat media |
+| `data/kebutuhan-bantuan.json` | ya | kebutuhan per daerah atau kabupaten | manual, wajib bersumber |
+| `data/rujukan/kabupaten.json`, `data/rujukan/risiko-inarisk.json` | ya | rujukan kabupaten dan risiko InaRISK | tetap |
+| `data/peringatan/prakiraan-bmkg.json` | tidak | prakiraan BMKG | workflow "Prakiraan BMKG" setiap 3 jam |
+| `data/jaringan/hasil-analisis.json` | tidak | model jalan: desa terputus, ruas yang perlu dibuka | workflow "Jaringan jalan" |
+| `data/bangunan-publik.geojson` | tidak | titik bangunan publik di daerah terisolasi | lihat bentuk di bawah |
+| `data/penduduk-terisolasi.json` | tidak | jumlah warga per daerah | lihat bentuk di bawah |
+| `data/laporan-warga.geojson` | tidak | laporan kondisi dari warga | fase berikutnya, lihat [skema-laporan-warga.md](skema-laporan-warga.md) |
+
+Berkas yang tidak wajib boleh belum ada. Lapisannya ditampilkan "belum tersedia" dan halaman tetap jalan. Semua berkas digabung lewat `id` daerah dari `daerah-terisolasi.geojson` (format `kabupaten/kecamatan/desa`).
+
+### `data/bangunan-publik.geojson`
+
+FeatureCollection titik. `properties`:
+
+| Kolom | Isi |
+| --- | --- |
+| `id` | unik |
+| `nama` | nama bangunan |
+| `jenis` | `sekolah`, `puskesmas`, `posyandu`, `masjid`, `meunasah`, `kantor_desa`, `lainnya` |
+| `area_id` | id daerah terisolasi tempat bangunan berada, atau `null` |
+| `kabupaten` | nama kabupaten |
+| `presisi_lokasi` | opsional: `titik_osm` atau `desa` (titik perkiraan) |
+| `sumber` | `[{ nama, url, tanggal_terbit }]` |
+| `diperbarui` | tanggal ISO |
+
+### `data/penduduk-terisolasi.json`
+
+```json
+{
+  "metadata": { "diperbarui": "2026-12-09T12:00:00+07:00" },
+  "area": [
+    {
+      "area_id": "aceh-tengah/ketol/bergang",
+      "jiwa": 0,
+      "kk": null,
+      "tahun_data": 2024,
+      "metode": "laporan BPBD",
+      "keterangan": "opsional",
+      "sumber": [{ "nama": "...", "url": "https://...", "tanggal_terbit": "2026-12-09" }]
+    }
+  ]
+}
+```
+
+`jiwa` hanya diisi dari sumber yang menyebut angka atau dari estimasi yang metodenya tertulis di `metode`. Daerah tanpa data cukup tidak dicantumkan.
+
+## Menjalankan di komputer
+
+```bash
+npm run serve   # buka http://localhost:8080/
+```
+
+## Menerbitkan
+
+`.github/workflows/pages.yml` menerbitkan situs ke GitHub Pages setiap ada push ke `main` dan setiap workflow pembaru data selesai. Sekali saja, pemilik repo perlu memilih **Settings → Pages → Source: GitHub Actions**.
