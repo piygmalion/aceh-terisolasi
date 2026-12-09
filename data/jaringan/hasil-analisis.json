@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "dibuat": "2026-12-09T10:57:45.391Z",
+    "dibuat": "2026-12-09T11:10:20.306Z",
     "osm_diambil": "2026-12-09T10:50:38.582Z",
     "sumber_jalan": "OpenStreetMap lewat Overpass API",
     "lisensi_jalan": "© kontributor OpenStreetMap, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
@@ -18,7 +18,7 @@
     "potongan_tidak_cocok": 2,
     "potongan_keyakinan_rendah": 1,
     "desa_osm_dugaan_terputus": 0,
-    "ruas_kritis": 19,
+    "ruas_kritis": 32,
     "celah_osm_disambung": [
       {
         "id": "sambung:n652729996-n6360245811",
@@ -44,7 +44,7 @@
       },
       "km_normal": {
         "min": 25.4,
-        "median": 38.9,
+        "median": 38.4,
         "maks": 63.7
       },
       "ruas_putus_dilaporkan": 4,
@@ -58,7 +58,7 @@
       },
       "km_normal": {
         "min": 5.4,
-        "median": 56.4,
+        "median": 56.3,
         "maks": 64.7
       },
       "ruas_putus_dilaporkan": 6,
@@ -6085,6 +6085,152 @@
         "bener-meriah/syiah-utama/gerpa",
         "bener-meriah/syiah-utama/geruti-jaya",
         "bener-meriah/syiah-utama/kerlang"
+      ]
+    },
+    {
+      "ruas": "w669012652:0",
+      "nama_jalan_osm": null,
+      "kelas": "track",
+      "jembatan": false,
+      "dilalui_desa": 3,
+      "desa_terputus_bila_putus": [
+        "bener-meriah/syiah-utama/kutelah-lane",
+        "bener-meriah/syiah-utama/payung",
+        "bener-meriah/syiah-utama/rata-mulie"
+      ]
+    },
+    {
+      "ruas": "w669012655:0",
+      "nama_jalan_osm": null,
+      "kelas": "track",
+      "jembatan": true,
+      "dilalui_desa": 3,
+      "desa_terputus_bila_putus": [
+        "bener-meriah/syiah-utama/kutelah-lane",
+        "bener-meriah/syiah-utama/payung",
+        "bener-meriah/syiah-utama/rata-mulie"
+      ]
+    },
+    {
+      "ruas": "w667571442:0",
+      "nama_jalan_osm": null,
+      "kelas": "track",
+      "jembatan": false,
+      "dilalui_desa": 3,
+      "desa_terputus_bila_putus": [
+        "bener-meriah/syiah-utama/kutelah-lane",
+        "bener-meriah/syiah-utama/payung",
+        "bener-meriah/syiah-utama/rata-mulie"
+      ]
+    },
+    {
+      "ruas": "w669211058:0",
+      "nama_jalan_osm": null,
+      "kelas": "tertiary",
+      "jembatan": false,
+      "dilalui_desa": 3,
+      "desa_terputus_bila_putus": [
+        "bener-meriah/mesidah/perumpaken-benjadi",
+        "bener-meriah/mesidah/simpur",
+        "bener-meriah/mesidah/hakim-peteri-pintu"
+      ]
+    },
+    {
+      "ruas": "w676361911:0",
+      "nama_jalan_osm": null,
+      "kelas": "tertiary",
+      "jembatan": false,
+      "dilalui_desa": 2,
+      "desa_terputus_bila_putus": [
+        "aceh-tengah/bintang/atu-payung",
+        "aceh-tengah/bintang/serule"
+      ]
+    },
+    {
+      "ruas": "w228950825:2",
+      "nama_jalan_osm": null,
+      "kelas": "tertiary",
+      "jembatan": false,
+      "dilalui_desa": 2,
+      "desa_terputus_bila_putus": [
+        "aceh-tengah/ketol/bergang",
+        "aceh-tengah/ketol/karang-ampar"
+      ]
+    },
+    {
+      "ruas": "w228950825:1",
+      "nama_jalan_osm": null,
+      "kelas": "tertiary",
+      "jembatan": false,
+      "dilalui_desa": 2,
+      "desa_terputus_bila_putus": [
+        "aceh-tengah/ketol/bergang",
+        "aceh-tengah/ketol/karang-ampar"
+      ]
+    },
+    {
+      "ruas": "w678018572:0",
+      "nama_jalan_osm": null,
+      "kelas": "track",
+      "jembatan": true,
+      "dilalui_desa": 2,
+      "desa_terputus_bila_putus": [
+        "bener-meriah/syiah-utama/kutelah-lane",
+        "bener-meriah/syiah-utama/rata-mulie"
+      ]
+    },
+    {
+      "ruas": "w678018571:0",
+      "nama_jalan_osm": null,
+      "kelas": "track",
+      "jembatan": false,
+      "dilalui_desa": 2,
+      "desa_terputus_bila_putus": [
+        "bener-meriah/syiah-utama/kutelah-lane",
+        "bener-meriah/syiah-utama/rata-mulie"
+      ]
+    },
+    {
+      "ruas": "w669211065:0",
+      "nama_jalan_osm": null,
+      "kelas": "tertiary",
+      "jembatan": true,
+      "dilalui_desa": 2,
+      "desa_terputus_bila_putus": [
+        "bener-meriah/mesidah/simpur",
+        "bener-meriah/mesidah/hakim-peteri-pintu"
+      ]
+    },
+    {
+      "ruas": "w1460820033:0",
+      "nama_jalan_osm": null,
+      "kelas": "tertiary",
+      "jembatan": false,
+      "dilalui_desa": 2,
+      "desa_terputus_bila_putus": [
+        "bener-meriah/mesidah/simpur",
+        "bener-meriah/mesidah/hakim-peteri-pintu"
+      ]
+    },
+    {
+      "ruas": "w1460820033:1",
+      "nama_jalan_osm": null,
+      "kelas": "tertiary",
+      "jembatan": false,
+      "dilalui_desa": 2,
+      "desa_terputus_bila_putus": [
+        "bener-meriah/mesidah/simpur",
+        "bener-meriah/mesidah/hakim-peteri-pintu"
+      ]
+    },
+    {
+      "ruas": "w676361911:1",
+      "nama_jalan_osm": null,
+      "kelas": "tertiary",
+      "jembatan": false,
+      "dilalui_desa": 2,
+      "desa_terputus_bila_putus": [
+        "aceh-tengah/bintang/serule"
       ]
     }
   ],

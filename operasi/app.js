@@ -397,6 +397,7 @@ peta.on("zoomend", () => peta.getContainer().classList.toggle("zoom-dekat", peta
 
 // ---------- panel ----------
 function bukaTab(nama) {
+  if (nama === "prioritas") grup.sorot.clearLayers(); // kembali ke daftar: tidak ada desa terpilih
   document.querySelectorAll(".tab [role=tab]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === nama)));
   for (const t of ["prioritas", "jalan", "lapisan", "detail"]) $(`tab-${t}`).hidden = t !== nama;
 }
@@ -586,6 +587,7 @@ function pilih(id, terbang) {
 function pilihKabupaten(slug) {
   const k = S.kabupaten.find((x) => x.id === slug);
   if (!k) return;
+  grup.sorot.clearLayers();
   const kb = S.kebutuhanKab.get(slug) ?? [];
   const area = S.baris.filter((r) => r.kabupaten_slug === slug);
   const risiko = k.risiko_kabupaten;
