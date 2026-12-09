@@ -21,7 +21,8 @@ FeatureCollection; setiap laporan satu titik `[lng, lat]` di wilayah Aceh, dibul
 | `sumber` | ya | `{ "nama": "The Drying Memories", "url": "https://..." }` (url opsional) |
 | `area_id` | tidak | id daerah dari `daerah-terisolasi.geojson` bila laporan tentang daerah itu |
 | `foto` | tidak | daftar URL `https://` foto yang sudah dibersihkan metadatanya |
-| `video` | tidak | daftar URL `https://` video warga (tautan tetap ke The Drying Memories); di peta hanya tautan, tidak dimuat otomatis |
+| `video` | tidak | daftar URL `https://` video warga (tautan tetap ke The Drying Memories); di peta tampil sebagai tombol "Putar video" yang memutar di tempat; video baru dimuat saat diketuk |
+| `video_durasi` | tidak | daftar durasi dalam detik (atau `null`), urutannya sama dengan `video`; ditampilkan di tombol putar |
 | `diverifikasi_oleh` | tidak | nama lembaga (bukan perorangan), mis. "BPBD Aceh Tengah" |
 
 ## Privasi

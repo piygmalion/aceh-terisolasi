@@ -23,6 +23,8 @@ export const TINGKAT = {
 
 export const BIRU_FASILITAS = "#1d4e9e";
 export const UNGU_LAPORAN = "#6d28d9";
+/** Warna layar video: ungu tua yang gelap, agar tombol putar putih terlihat jelas. */
+export const LAYAR_VIDEO = "#1f1235";
 
 const LAMBANG = {
   x: '<path d="M-2.6-2.6 2.6 2.6M2.6-2.6-2.6 2.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
@@ -78,11 +80,22 @@ export function svgFasilitas(jenis, ukuran = 1) {
     <rect x="0" y="0" width="20" height="20" rx="4" fill="${BIRU_FASILITAS}" stroke="#fff" stroke-width="1.8"/>${p}</svg>`;
 }
 
-/** SVG tanda laporan warga: gelembung percakapan; garis putus-putus = belum diverifikasi. */
-export function svgLaporan(terverifikasi, ukuran = 1) {
+/**
+ * SVG tanda laporan warga: gelembung percakapan; garis putus-putus = belum diverifikasi.
+ * `video`: lencana putar di pojok kanan bawah, agar warga tahu ada video yang bisa diputar.
+ * `jumlah` > 1: angka di pojok kanan atas, untuk beberapa laporan di titik yang sama.
+ */
+export function svgLaporan(terverifikasi, ukuran = 1, { video = false, jumlah = 1 } = {}) {
   const s = 26 * ukuran;
+  const isi = terverifikasi ? UNGU_LAPORAN : "#fff", garis = terverifikasi ? "#fff" : UNGU_LAPORAN;
+  const putar = video
+    ? `<circle cx="22" cy="21" r="6.6" fill="${LAYAR_VIDEO}" stroke="#fff" stroke-width="1.6"/><path d="M20.3 18.1v5.8l4.9-2.9z" fill="#fff"/>`
+    : "";
+  const angka = jumlah > 1
+    ? `<circle cx="23" cy="3.5" r="5.4" fill="#fff" stroke="${UNGU_LAPORAN}" stroke-width="1.4"/><text x="23" y="6.4" text-anchor="middle" font-size="8" font-weight="700" font-family="system-ui,sans-serif" fill="${UNGU_LAPORAN}">${jumlah > 9 ? "9+" : jumlah}</text>`
+    : "";
   return `<svg class="tanda-svg" width="${s}" height="${s}" viewBox="0 0 26 26" aria-hidden="true">
     <path d="M4 3.5h18a2.5 2.5 0 0 1 2.5 2.5v10a2.5 2.5 0 0 1-2.5 2.5h-9l-5.5 5v-5H4A2.5 2.5 0 0 1 1.5 16V6A2.5 2.5 0 0 1 4 3.5z"
-      fill="${terverifikasi ? UNGU_LAPORAN : "#fff"}" stroke="${terverifikasi ? "#fff" : UNGU_LAPORAN}" stroke-width="1.8" ${terverifikasi ? "" : 'stroke-dasharray="3 2"'}/>
-    <path d="M7 9h12M7 13h8" stroke="${terverifikasi ? "#fff" : UNGU_LAPORAN}" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+      fill="${isi}" stroke="${garis}" stroke-width="1.8" ${terverifikasi ? "" : 'stroke-dasharray="3 2"'}/>
+    <path d="M7 9h12M7 13h8" stroke="${garis}" stroke-width="1.8" stroke-linecap="round"/>${putar}${angka}</svg>`;
 }
