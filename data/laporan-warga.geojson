@@ -2,8 +2,297 @@
   "type": "FeatureCollection",
   "metadata": {
     "judul": "Laporan kondisi dari warga",
-    "catatan": "Belum ada laporan. Fase berikutnya: laporan diunggah warga lewat proyek The Drying Memories, lalu ditulis ke berkas ini. Skema: docs/skema-laporan-warga.md",
-    "diperbarui": null
+    "catatan": "Dari warga untuk warga lewat The Drying Memories (thedryingmemories.id/lapor). Tampil setelah disaring tim; garis putus-putus berarti belum diverifikasi. Skema: docs/skema-laporan-warga.md",
+    "sumber": "https://thedryingmemories.id/api/laporan/publik",
+    "diperbarui": "2026-12-09T12:28:18.567Z",
+    "dibuang_validasi": 0
   },
-  "features": []
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.673,
+          4.535
+        ]
+      },
+      "properties": {
+        "id": "tdm-video-6297d6f8",
+        "kategori": "akses",
+        "uraian": "Jalan akses Nagan Raya–Aceh Tengah tertutup longsor di km Leter S. Stempel GPS 4°32'5\"N 96°40'24\"E; dikirim pagi 9 Des 2026. Sumber: Mahlizar Re-upload, 9 Des 2026.",
+        "waktu_kejadian": "2026-12-09T00:00:00+00:00",
+        "waktu_lapor": "2026-12-09T12:03:37.052856+00:00",
+        "status_verifikasi": "belum_diverifikasi",
+        "sumber": {
+          "nama": "The Drying Memories (video warga)",
+          "url": "https://thedryingmemories.id/id#bergerak"
+        },
+        "area_id": "ruas/aceh-tengah/jalan-nagan-raya-celala-leter-s",
+        "video": [
+          "https://thedryingmemories.id/api/kiriman/6297d6f8-5bd0-454f-9f56-7fd6871cbe51/video"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.683,
+          4.686
+        ]
+      },
+      "properties": {
+        "id": "tdm-video-7197ab08",
+        "kategori": "akses",
+        "uraian": "Kondisi jembatan dan jalan Kp. Bah, Rabu 9 Des 2026. Sumber: Mahlizar Re-upload, 9 Des 2026.",
+        "waktu_kejadian": "2026-12-09T00:00:00+00:00",
+        "waktu_lapor": "2026-12-09T12:03:34.506642+00:00",
+        "status_verifikasi": "belum_diverifikasi",
+        "sumber": {
+          "nama": "The Drying Memories (video warga)",
+          "url": "https://thedryingmemories.id/id#bergerak"
+        },
+        "area_id": "aceh-tengah/ketol/bah",
+        "video": [
+          "https://thedryingmemories.id/api/kiriman/7197ab08-a3f7-4b42-b187-f38923092f9c/video"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.683,
+          4.686
+        ]
+      },
+      "properties": {
+        "id": "tdm-video-cf5891a8",
+        "kategori": "banjir_longsor",
+        "uraian": "Tanggul sungai Kp. Bah (dibangun relawan pascabencana 2025) jebol lagi; akses ke Bah dan Serempah putus. Dikirim pagi 9 Des 2026. Sumber: Mahlizar Re-upload, 9 Des 2026.",
+        "waktu_kejadian": "2026-12-09T00:00:00+00:00",
+        "waktu_lapor": "2026-12-09T12:03:31.425762+00:00",
+        "status_verifikasi": "belum_diverifikasi",
+        "sumber": {
+          "nama": "The Drying Memories (video warga)",
+          "url": "https://thedryingmemories.id/id#bergerak"
+        },
+        "area_id": "aceh-tengah/ketol/bah",
+        "video": [
+          "https://thedryingmemories.id/api/kiriman/cf5891a8-8648-4432-a547-24e61851f0c9/video"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.683,
+          4.686
+        ]
+      },
+      "properties": {
+        "id": "tdm-video-db4b21c6",
+        "kategori": "banjir_longsor",
+        "uraian": "Tanggul sungai Kp. Bah jebol lagi; akses ke Bah dan Serempah putus. Dikirim pagi 9 Des 2026. Sumber: Mahlizar Re-upload, 9 Des 2026.",
+        "waktu_kejadian": "2026-12-09T00:00:00+00:00",
+        "waktu_lapor": "2026-12-09T12:03:32.771473+00:00",
+        "status_verifikasi": "belum_diverifikasi",
+        "sumber": {
+          "nama": "The Drying Memories (video warga)",
+          "url": "https://thedryingmemories.id/id#bergerak"
+        },
+        "area_id": "aceh-tengah/ketol/bah",
+        "video": [
+          "https://thedryingmemories.id/api/kiriman/db4b21c6-3734-4cb4-a81e-70d75ca50585/video"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.683,
+          4.686
+        ]
+      },
+      "properties": {
+        "id": "tdm-video-e4870e96",
+        "kategori": "akses",
+        "uraian": "Jembatan ke Desa Bah putus, dikirim pagi 9 Des 2026. Desa Bah terisolasi menurut BPBD dan tercantum di SK tanggap darurat. Sumber: Mahlizar Re-upload, 9 Des 2026.",
+        "waktu_kejadian": "2026-12-09T00:00:00+00:00",
+        "waktu_lapor": "2026-12-09T12:03:29.542358+00:00",
+        "status_verifikasi": "belum_diverifikasi",
+        "sumber": {
+          "nama": "The Drying Memories (video warga)",
+          "url": "https://thedryingmemories.id/id#bergerak"
+        },
+        "area_id": "aceh-tengah/ketol/bah",
+        "video": [
+          "https://thedryingmemories.id/api/kiriman/e4870e96-c304-4b15-82c2-c97693db3f9b/video"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.548,
+          4.688
+        ]
+      },
+      "properties": {
+        "id": "tdm-video-1129a5c3",
+        "kategori": "akses",
+        "uraian": "Jembatan menuju Arul Pertik dan Mekar Maju (dibangun relawan) hanyut lagi, malam 8–9 Des 2026. Desa terisolasi menurut BPBD Aceh Tengah. Sumber: Mahlizar Re-upload, 9 Des 2026.",
+        "waktu_kejadian": "2026-12-08T16:00:00+00:00",
+        "waktu_lapor": "2026-12-09T12:03:26.660584+00:00",
+        "status_verifikasi": "belum_diverifikasi",
+        "sumber": {
+          "nama": "The Drying Memories (video warga)",
+          "url": "https://thedryingmemories.id/id#bergerak"
+        },
+        "area_id": "aceh-tengah/rusip-antara/arul-pertik",
+        "video": [
+          "https://thedryingmemories.id/api/kiriman/1129a5c3-5e38-4b70-a23b-f7b61c8f0de6/video"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.548,
+          4.688
+        ]
+      },
+      "properties": {
+        "id": "tdm-video-924af12c",
+        "kategori": "akses",
+        "uraian": "Jembatan menuju Arul Pertik dan Mekar Maju hanyut lagi, malam 8–9 Des 2026. Sumber: Mahlizar Re-upload, 9 Des 2026.",
+        "waktu_kejadian": "2026-12-08T16:00:00+00:00",
+        "waktu_lapor": "2026-12-09T12:03:28.10697+00:00",
+        "status_verifikasi": "belum_diverifikasi",
+        "sumber": {
+          "nama": "The Drying Memories (video warga)",
+          "url": "https://thedryingmemories.id/id#bergerak"
+        },
+        "area_id": "aceh-tengah/rusip-antara/arul-pertik",
+        "video": [
+          "https://thedryingmemories.id/api/kiriman/924af12c-169e-4eca-83a2-fbe39e2e0449/video"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.548,
+          4.688
+        ]
+      },
+      "properties": {
+        "id": "tdm-video-bd6a0959",
+        "kategori": "akses",
+        "uraian": "Jembatan menuju Arul Pertik dan Mekar Maju hanyut lagi, malam 8–9 Des 2026. Sumber: Mahlizar Re-upload, 9 Des 2026.",
+        "waktu_kejadian": "2026-12-08T16:00:00+00:00",
+        "waktu_lapor": "2026-12-09T12:03:27.610241+00:00",
+        "status_verifikasi": "belum_diverifikasi",
+        "sumber": {
+          "nama": "The Drying Memories (video warga)",
+          "url": "https://thedryingmemories.id/id#bergerak"
+        },
+        "area_id": "aceh-tengah/rusip-antara/arul-pertik",
+        "video": [
+          "https://thedryingmemories.id/api/kiriman/bd6a0959-183a-4b1c-94fb-16e7580a4895/video"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.548,
+          4.688
+        ]
+      },
+      "properties": {
+        "id": "tdm-video-d09298ca",
+        "kategori": "akses",
+        "uraian": "Jembatan menuju Arul Pertik dan Mekar Maju hanyut lagi, malam 8–9 Des 2026. Sumber: Mahlizar Re-upload, 9 Des 2026.",
+        "waktu_kejadian": "2026-12-08T16:00:00+00:00",
+        "waktu_lapor": "2026-12-09T12:03:28.865566+00:00",
+        "status_verifikasi": "belum_diverifikasi",
+        "sumber": {
+          "nama": "The Drying Memories (video warga)",
+          "url": "https://thedryingmemories.id/id#bergerak"
+        },
+        "area_id": "aceh-tengah/rusip-antara/arul-pertik",
+        "video": [
+          "https://thedryingmemories.id/api/kiriman/d09298ca-09b3-43d0-b041-50d7c3796ce7/video"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.683,
+          4.641
+        ]
+      },
+      "properties": {
+        "id": "tdm-video-dc15436e",
+        "kategori": "akses",
+        "uraian": "Jembatan menuju Terang Engon hanyut diterjang luapan sungai. Stempel GPS kamera: Selasa 8 Des 2026 pagi. Sumber: Mahlizar Re-upload, 9 Des 2026.",
+        "waktu_kejadian": "2026-12-08T00:00:00+00:00",
+        "waktu_lapor": "2026-12-09T12:03:20.956854+00:00",
+        "status_verifikasi": "belum_diverifikasi",
+        "sumber": {
+          "nama": "The Drying Memories (video warga)",
+          "url": "https://thedryingmemories.id/id#bergerak"
+        },
+        "area_id": "ruas/aceh-tengah/jembatan-terang-engon",
+        "video": [
+          "https://thedryingmemories.id/api/kiriman/dc15436e-dcd7-43f3-b0ac-35b542d4fd6d/video"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.683,
+          4.641
+        ]
+      },
+      "properties": {
+        "id": "tdm-video-f63d4727",
+        "kategori": "akses",
+        "uraian": "Jembatan menuju Terang Engon hanyut; pelapor menyebut jembatan 4 sampai 5 hanyut lagi. Direkam 8 Des 2026 pagi (lokasi sama dengan foto berstempel GPS). Sumber: Mahlizar Re-upload, 9 Des 2026.",
+        "waktu_kejadian": "2026-12-08T00:00:00+00:00",
+        "waktu_lapor": "2026-12-09T12:03:22.312336+00:00",
+        "status_verifikasi": "belum_diverifikasi",
+        "sumber": {
+          "nama": "The Drying Memories (video warga)",
+          "url": "https://thedryingmemories.id/id#bergerak"
+        },
+        "area_id": "ruas/aceh-tengah/jembatan-terang-engon",
+        "video": [
+          "https://thedryingmemories.id/api/kiriman/f63d4727-4127-4fc4-add6-cd7d4a3f0f55/video"
+        ]
+      }
+    }
+  ]
 }
