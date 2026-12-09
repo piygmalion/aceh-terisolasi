@@ -6,7 +6,13 @@ Halaman ini **bukan situs resmi pemerintah**. Tingkat peringatan adalah turunan 
 
 ## Isi layar
 
-- **Peta.** Lingkaran penuh = desa terisolasi. Lingkaran berongga = ruas jalan atau jembatan putus. Warna bisa diganti di tab *Lapisan*: menurut status akses (bawaan) atau tingkat peringatan dini. Label kabupaten menunjukkan tingkat peringatan kabupaten dan hilang saat peta diperbesar.
+- **Peta.** Bentuk tanda menjawab *apa ini*, warna menjawab *seberapa parah*:
+  - pin berisi rumah = desa terisolasi;
+  - belah ketupat seperti rambu jalan = ruas jalan atau jembatan rusak (ikon jembatan untuk jembatan);
+  - kotak biru seperti papan petunjuk = sekolah, masjid/meunasah, puskesmas/posyandu, kantor desa (muncul dari zoom 11);
+  - gelembung ungu = laporan warga (garis putus-putus = belum diverifikasi).
+
+  Warna bawaan = keadaan jalan (merah terputus, kuning terbatas, abu belum ada kabar, hijau sudah pulih); di tab *Lapisan* bisa diganti ke peringatan hujan. Dari zoom 11 setiap tanda diberi lambang kecil (✕ ! ? ✓) agar terbaca juga oleh yang sulit membedakan warna, dan nama tempat tampil di bawah tanda (nama yang bertumpuk disembunyikan, yang prioritasnya lebih tinggi didahulukan). Kotak *Arti tanda di peta* menjelaskan semuanya; terbuka di layar lebar, bisa dibuka dengan satu ketukan di ponsel. Simbol dibuat di `operasi/tanda.mjs`.
 - **Angka ringkas.** Jumlah titik terputus dan terbatas, daerah berperingatan awas/siaga, daerah dengan kebutuhan mendesak, dan jumlah jiwa. Jiwa hanya dijumlah dari daerah yang punya data penduduk; bila belum ada, tertulis "belum ada data", bukan nol.
 - **Tab Prioritas.** Kartu kabupaten (tingkat peringatan, jumlah daerah, kebutuhan tingkat kabupaten), lalu daftar semua daerah urut prioritas.
 - **Tab Jalan.** Analisis jaringan jalan: temuan utama, tabel per kabupaten, ruas kritis yang perlu dipantau, dan ruas/jembatan putus beserta tingkat keyakinan pencocokannya. Mengklik baris memperbesar peta ke ruas itu. Di peta: garis biru = rute dari ibu kota ke desa laporan (makin tebal makin banyak desa yang lewat), ungu = ruas kritis, merah/oranye/abu = ruas putus menurut keyakinan tinggi/sedang/rendah, ★ = ibu kota kabupaten. Memilih desa menyorot rutenya (kuning) dan rute memutar bila ada (oranye putus-putus).

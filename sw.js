@@ -3,7 +3,7 @@
 // - Data (./data/): ambil dari jaringan dulu; bila gagal atau lebih dari 12 detik, pakai simpanan
 //   dan beri tanda header x-dari-simpanan agar halaman menulis "Luring".
 // - Ubin peta: simpanan dulu, dibatasi 400 ubin.
-const VERSI = "operasi-v2"; // naikkan setiap kali kerangka (index.html, operasi/, lib/) berubah
+const VERSI = "operasi-v3"; // naikkan setiap kali kerangka (index.html, operasi/, lib/) berubah
 const KERANGKA = `${VERSI}-kerangka`;
 const DATA = `${VERSI}-data`;
 const UBIN = `${VERSI}-ubin`;
@@ -14,6 +14,7 @@ const DAFTAR_KERANGKA = [
   "./index.html",
   "./operasi/app.js",
   "./operasi/gaya.css",
+  "./operasi/tanda.mjs",
   "./lib/peringatan.mjs",
   "./lib/bmkg.mjs",
   "./lib/wilayah.mjs",
