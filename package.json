@@ -11,6 +11,7 @@
     "cek-data": "node scripts/cek-data.mjs",
     "ambil:bmkg": "node scripts/ambil-prakiraan-bmkg.mjs",
     "peringatan": "node scripts/ambil-prakiraan-bmkg.mjs",
-    "serve": "node scripts/serve.mjs"
+    "serve": "node scripts/serve.mjs",
+    "bangun:bangunan": "node scripts/bangun-bangunan-penduduk.mjs"
   }
 }

@@ -1,0 +1,1238 @@
+{
+  "metadata": {
+    "judul": "Estimasi warga di desa terisolasi, Aceh Tengah–Tenggara, Desember 2026",
+    "diperbarui": "2026-12-09T17:45:00+07:00",
+    "jumlah_desa": 35,
+    "total_jiwa": 15004,
+    "total_kk": 3517,
+    "total_jiwa_p3ke": 11034,
+    "catatan": "SEMUA ANGKA ADALAH ESTIMASI penduduk terdaftar, bukan hitungan warga yang terjebak. Belum ada angka jiwa/KK terisolasi per desa dari BPBD untuk kejadian 7–8 Desember 2026. Ganti dengan angka BPBD (metode: \"laporan BPBD\") begitu tersedia."
+  },
+  "area": [
+    {
+      "area_id": "aceh-tengah/bintang/jamur-konyel",
+      "nama": "Jamur Konyel",
+      "kabupaten": "Aceh Tengah",
+      "jiwa": 499,
+      "kk": 113,
+      "rentang_jiwa": {
+        "min": 370,
+        "max": 499
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": 2,
+        "balita_1_4": 19,
+        "anak_5_12": 76,
+        "lansia_60_plus": 18,
+        "penyandang_disabilitas": 2
+      },
+      "jiwa_p3ke": 370,
+      "penduduk_desil_1_2_p3ke": 267,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 370 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "aceh-tengah/bintang/atu-payung",
+      "nama": "Atu Payung",
+      "kabupaten": "Aceh Tengah",
+      "jiwa": 377,
+      "kk": 88,
+      "rentang_jiwa": {
+        "min": 286,
+        "max": 377
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": 3,
+        "balita_1_4": 22,
+        "anak_5_12": 49,
+        "lansia_60_plus": 24,
+        "penyandang_disabilitas": null
+      },
+      "jiwa_p3ke": 286,
+      "penduduk_desil_1_2_p3ke": 180,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 286 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "aceh-tengah/bintang/serule",
+      "nama": "Serule",
+      "kabupaten": "Aceh Tengah",
+      "jiwa": 698,
+      "kk": 169,
+      "rentang_jiwa": {
+        "min": 524,
+        "max": 698
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": 2,
+        "balita_1_4": 45,
+        "anak_5_12": 99,
+        "lansia_60_plus": 45,
+        "penyandang_disabilitas": 2
+      },
+      "jiwa_p3ke": 524,
+      "penduduk_desil_1_2_p3ke": 349,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 524 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "aceh-tengah/linge/gewat",
+      "nama": "Gewat",
+      "kabupaten": "Aceh Tengah",
+      "jiwa": 302,
+      "kk": 73,
+      "rentang_jiwa": {
+        "min": 216,
+        "max": 302
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": 1,
+        "balita_1_4": 21,
+        "anak_5_12": 48,
+        "lansia_60_plus": 15,
+        "penyandang_disabilitas": null
+      },
+      "jiwa_p3ke": 216,
+      "penduduk_desil_1_2_p3ke": 97,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 216 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "aceh-tengah/rusip-antara/mekar-maju",
+      "nama": "Mekar Maju",
+      "kabupaten": "Aceh Tengah",
+      "jiwa": 409,
+      "kk": 96,
+      "rentang_jiwa": {
+        "min": 288,
+        "max": 409
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": 1,
+        "balita_1_4": 20,
+        "anak_5_12": 54,
+        "lansia_60_plus": 23,
+        "penyandang_disabilitas": 2
+      },
+      "jiwa_p3ke": 288,
+      "penduduk_desil_1_2_p3ke": 124,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 288 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "aceh-tengah/rusip-antara/arul-pertik",
+      "nama": "Arul Pertik",
+      "kabupaten": "Aceh Tengah",
+      "jiwa": 840,
+      "kk": 196,
+      "rentang_jiwa": {
+        "min": 642,
+        "max": 840
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": 1,
+        "balita_1_4": 47,
+        "anak_5_12": 117,
+        "lansia_60_plus": 51,
+        "penyandang_disabilitas": null
+      },
+      "jiwa_p3ke": 642,
+      "penduduk_desil_1_2_p3ke": 326,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 642 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "aceh-tengah/ketol/bergang",
+      "nama": "Bergang",
+      "kabupaten": "Aceh Tengah",
+      "jiwa": 659,
+      "kk": 160,
+      "rentang_jiwa": {
+        "min": 505,
+        "max": 659
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": 2,
+        "balita_1_4": 32,
+        "anak_5_12": 94,
+        "lansia_60_plus": 33,
+        "penyandang_disabilitas": null
+      },
+      "jiwa_p3ke": 505,
+      "penduduk_desil_1_2_p3ke": 190,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 505 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "aceh-tengah/ketol/karang-ampar",
+      "nama": "Karang Ampar",
+      "kabupaten": "Aceh Tengah",
+      "jiwa": 715,
+      "kk": 176,
+      "rentang_jiwa": {
+        "min": 504,
+        "max": 715
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": null,
+        "balita_1_4": 36,
+        "anak_5_12": 112,
+        "lansia_60_plus": 37,
+        "penyandang_disabilitas": null
+      },
+      "jiwa_p3ke": 504,
+      "penduduk_desil_1_2_p3ke": 229,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 504 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "aceh-tengah/ketol/pantan-reduk",
+      "nama": "Pantan Reduk",
+      "kabupaten": "Aceh Tengah",
+      "jiwa": 590,
+      "kk": 164,
+      "rentang_jiwa": {
+        "min": 426,
+        "max": 590
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": 2,
+        "balita_1_4": 26,
+        "anak_5_12": 72,
+        "lansia_60_plus": 48,
+        "penyandang_disabilitas": 2
+      },
+      "jiwa_p3ke": 426,
+      "penduduk_desil_1_2_p3ke": 178,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 426 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "aceh-tengah/ketol/bintang-pepara",
+      "nama": "Bintang Pepara",
+      "kabupaten": "Aceh Tengah",
+      "jiwa": 322,
+      "kk": 86,
+      "rentang_jiwa": {
+        "min": 237,
+        "max": 322
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": 2,
+        "balita_1_4": 17,
+        "anak_5_12": 37,
+        "lansia_60_plus": 19,
+        "penyandang_disabilitas": null
+      },
+      "jiwa_p3ke": 237,
+      "penduduk_desil_1_2_p3ke": 77,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 237 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "aceh-tengah/ketol/serempah",
+      "nama": "Serempah",
+      "kabupaten": "Aceh Tengah",
+      "jiwa": 533,
+      "kk": 125,
+      "rentang_jiwa": {
+        "min": 403,
+        "max": 533
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": 1,
+        "balita_1_4": 32,
+        "anak_5_12": 71,
+        "lansia_60_plus": 31,
+        "penyandang_disabilitas": 2
+      },
+      "jiwa_p3ke": 403,
+      "penduduk_desil_1_2_p3ke": 180,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 403 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "aceh-tengah/ketol/bah",
+      "nama": "Bah",
+      "kabupaten": "Aceh Tengah",
+      "jiwa": 905,
+      "kk": 206,
+      "rentang_jiwa": {
+        "min": 679,
+        "max": 905
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": 4,
+        "balita_1_4": 29,
+        "anak_5_12": 127,
+        "lansia_60_plus": 69,
+        "penyandang_disabilitas": 5
+      },
+      "jiwa_p3ke": 679,
+      "penduduk_desil_1_2_p3ke": 315,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 679 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "aceh-tengah/silih-nara/terang-engon",
+      "nama": "Terang Engon",
+      "kabupaten": "Aceh Tengah",
+      "jiwa": 275,
+      "kk": 64,
+      "rentang_jiwa": {
+        "min": 196,
+        "max": 275
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": 4,
+        "balita_1_4": 9,
+        "anak_5_12": 45,
+        "lansia_60_plus": 11,
+        "penyandang_disabilitas": null
+      },
+      "jiwa_p3ke": 196,
+      "penduduk_desil_1_2_p3ke": 132,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 196 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "aceh-tengah/celala/arul-gading",
+      "nama": "Arul Gading",
+      "kabupaten": "Aceh Tengah",
+      "jiwa": 789,
+      "kk": 186,
+      "rentang_jiwa": {
+        "min": 586,
+        "max": 789
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": 7,
+        "balita_1_4": 57,
+        "anak_5_12": 106,
+        "lansia_60_plus": 35,
+        "penyandang_disabilitas": 3
+      },
+      "jiwa_p3ke": 586,
+      "penduduk_desil_1_2_p3ke": 400,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 586 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "bener-meriah/bukit/pilar-jaya",
+      "nama": "Pilar Jaya",
+      "kabupaten": "Bener Meriah",
+      "jiwa": 466,
+      "kk": 76,
+      "rentang_jiwa": {
+        "min": 153,
+        "max": 466
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": 1,
+        "balita_1_4": 11,
+        "anak_5_12": 51,
+        "lansia_60_plus": 11,
+        "penyandang_disabilitas": 1
+      },
+      "jiwa_p3ke": 153,
+      "penduduk_desil_1_2_p3ke": 67,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 153 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "bener-meriah/syiah-utama/tembolon",
+      "nama": "Tembolon",
+      "kabupaten": "Bener Meriah",
+      "jiwa": 465,
+      "kk": 111,
+      "rentang_jiwa": {
+        "min": 317,
+        "max": 465
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": 2,
+        "balita_1_4": 28,
+        "anak_5_12": 65,
+        "lansia_60_plus": 27,
+        "penyandang_disabilitas": 1
+      },
+      "jiwa_p3ke": 317,
+      "penduduk_desil_1_2_p3ke": 215,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 317 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "bener-meriah/syiah-utama/goneng",
+      "nama": "Goneng",
+      "kabupaten": "Bener Meriah",
+      "jiwa": 142,
+      "kk": 31,
+      "rentang_jiwa": {
+        "min": 106,
+        "max": 142
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": 1,
+        "balita_1_4": 16,
+        "anak_5_12": 15,
+        "lansia_60_plus": 5,
+        "penyandang_disabilitas": 1
+      },
+      "jiwa_p3ke": 106,
+      "penduduk_desil_1_2_p3ke": 64,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 106 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "bener-meriah/syiah-utama/pasir-putih",
+      "nama": "Pasir Putih",
+      "kabupaten": "Bener Meriah",
+      "jiwa": 94,
+      "kk": 27,
+      "rentang_jiwa": {
+        "min": 70,
+        "max": 94
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": 1,
+        "balita_1_4": 5,
+        "anak_5_12": 13,
+        "lansia_60_plus": 6,
+        "penyandang_disabilitas": null
+      },
+      "jiwa_p3ke": 70,
+      "penduduk_desil_1_2_p3ke": 54,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 70 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "bener-meriah/syiah-utama/gerpa",
+      "nama": "Gerpa",
+      "kabupaten": "Bener Meriah",
+      "jiwa": 190,
+      "kk": 42,
+      "rentang_jiwa": {
+        "min": 147,
+        "max": 190
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": 1,
+        "balita_1_4": 17,
+        "anak_5_12": 26,
+        "lansia_60_plus": 8,
+        "penyandang_disabilitas": null
+      },
+      "jiwa_p3ke": 147,
+      "penduduk_desil_1_2_p3ke": 118,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 147 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "bener-meriah/syiah-utama/geruti-jaya",
+      "nama": "Geruti Jaya",
+      "kabupaten": "Bener Meriah",
+      "jiwa": 126,
+      "kk": 30,
+      "rentang_jiwa": {
+        "min": 97,
+        "max": 126
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": null,
+        "balita_1_4": 7,
+        "anak_5_12": 21,
+        "lansia_60_plus": 5,
+        "penyandang_disabilitas": 2
+      },
+      "jiwa_p3ke": 97,
+      "penduduk_desil_1_2_p3ke": 68,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 97 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "bener-meriah/syiah-utama/uning",
+      "nama": "Uning",
+      "kabupaten": "Bener Meriah",
+      "jiwa": 140,
+      "kk": 34,
+      "rentang_jiwa": {
+        "min": 96,
+        "max": 140
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": null,
+        "balita_1_4": 7,
+        "anak_5_12": 24,
+        "lansia_60_plus": 9,
+        "penyandang_disabilitas": 1
+      },
+      "jiwa_p3ke": 96,
+      "penduduk_desil_1_2_p3ke": 65,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 96 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "bener-meriah/syiah-utama/kutelah-lane",
+      "nama": "Kutelah Lane",
+      "kabupaten": "Bener Meriah",
+      "jiwa": 186,
+      "kk": 40,
+      "rentang_jiwa": {
+        "min": 145,
+        "max": 186
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": null,
+        "balita_1_4": 14,
+        "anak_5_12": 23,
+        "lansia_60_plus": 15,
+        "penyandang_disabilitas": null
+      },
+      "jiwa_p3ke": 145,
+      "penduduk_desil_1_2_p3ke": 85,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 145 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "bener-meriah/syiah-utama/tempen-baru",
+      "nama": "Tempen Baru",
+      "kabupaten": "Bener Meriah",
+      "jiwa": 191,
+      "kk": 44,
+      "rentang_jiwa": {
+        "min": 141,
+        "max": 191
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": 1,
+        "balita_1_4": 10,
+        "anak_5_12": 27,
+        "lansia_60_plus": 10,
+        "penyandang_disabilitas": null
+      },
+      "jiwa_p3ke": 141,
+      "penduduk_desil_1_2_p3ke": 88,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 141 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "bener-meriah/syiah-utama/payung",
+      "nama": "Payung",
+      "kabupaten": "Bener Meriah",
+      "jiwa": 227,
+      "kk": 51,
+      "rentang_jiwa": {
+        "min": 183,
+        "max": 227
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": null,
+        "balita_1_4": 18,
+        "anak_5_12": 33,
+        "lansia_60_plus": 12,
+        "penyandang_disabilitas": null
+      },
+      "jiwa_p3ke": 183,
+      "penduduk_desil_1_2_p3ke": 119,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 183 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "bener-meriah/syiah-utama/rata-mulie",
+      "nama": "Rata Mulie",
+      "kabupaten": "Bener Meriah",
+      "jiwa": 281,
+      "kk": 60,
+      "rentang_jiwa": {
+        "min": 199,
+        "max": 281
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": 1,
+        "balita_1_4": 23,
+        "anak_5_12": 46,
+        "lansia_60_plus": 5,
+        "penyandang_disabilitas": 1
+      },
+      "jiwa_p3ke": 199,
+      "penduduk_desil_1_2_p3ke": 147,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 199 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "bener-meriah/syiah-utama/wihni-durin",
+      "nama": "Wihni Durin",
+      "kabupaten": "Bener Meriah",
+      "jiwa": 550,
+      "kk": 127,
+      "rentang_jiwa": {
+        "min": 458,
+        "max": 550
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": null,
+        "balita_1_4": 29,
+        "anak_5_12": 86,
+        "lansia_60_plus": 31,
+        "penyandang_disabilitas": 1
+      },
+      "jiwa_p3ke": 458,
+      "penduduk_desil_1_2_p3ke": 344,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 458 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "bener-meriah/syiah-utama/blang-panu",
+      "nama": "Blang Panu",
+      "kabupaten": "Bener Meriah",
+      "jiwa": 389,
+      "kk": 89,
+      "rentang_jiwa": {
+        "min": 284,
+        "max": 389
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": 1,
+        "balita_1_4": 28,
+        "anak_5_12": 51,
+        "lansia_60_plus": 22,
+        "penyandang_disabilitas": 3
+      },
+      "jiwa_p3ke": 284,
+      "penduduk_desil_1_2_p3ke": 164,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 284 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "bener-meriah/syiah-utama/kerlang",
+      "nama": "Kerlang",
+      "kabupaten": "Bener Meriah",
+      "jiwa": 207,
+      "kk": 49,
+      "rentang_jiwa": {
+        "min": 144,
+        "max": 207
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": 3,
+        "balita_1_4": 13,
+        "anak_5_12": 26,
+        "lansia_60_plus": 7,
+        "penyandang_disabilitas": 1
+      },
+      "jiwa_p3ke": 144,
+      "penduduk_desil_1_2_p3ke": 71,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 144 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "bener-meriah/syiah-utama/rusip",
+      "nama": "Rusip",
+      "kabupaten": "Bener Meriah",
+      "jiwa": 469,
+      "kk": 123,
+      "rentang_jiwa": {
+        "min": 370,
+        "max": 469
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": 3,
+        "balita_1_4": 24,
+        "anak_5_12": 54,
+        "lansia_60_plus": 35,
+        "penyandang_disabilitas": 2
+      },
+      "jiwa_p3ke": 370,
+      "penduduk_desil_1_2_p3ke": 264,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 370 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "bener-meriah/timang-gajah/pantan-pediangan",
+      "nama": "Pantan Pediangan",
+      "kabupaten": "Bener Meriah",
+      "jiwa": 227,
+      "kk": 53,
+      "rentang_jiwa": {
+        "min": 179,
+        "max": 227
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": null,
+        "balita_1_4": 19,
+        "anak_5_12": 29,
+        "lansia_60_plus": 14,
+        "penyandang_disabilitas": null
+      },
+      "jiwa_p3ke": 179,
+      "penduduk_desil_1_2_p3ke": 74,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 179 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "bener-meriah/timang-gajah/rembune",
+      "nama": "Rembune",
+      "kabupaten": "Bener Meriah",
+      "jiwa": 405,
+      "kk": 93,
+      "rentang_jiwa": {
+        "min": 330,
+        "max": 405
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": null,
+        "balita_1_4": 20,
+        "anak_5_12": 41,
+        "lansia_60_plus": 24,
+        "penyandang_disabilitas": 2
+      },
+      "jiwa_p3ke": 330,
+      "penduduk_desil_1_2_p3ke": 176,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 330 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "bener-meriah/mesidah/perumpaken-benjadi",
+      "nama": "Perumpaken Benjadi",
+      "kabupaten": "Bener Meriah",
+      "jiwa": 217,
+      "kk": 55,
+      "rentang_jiwa": {
+        "min": 154,
+        "max": 217
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": null,
+        "balita_1_4": 14,
+        "anak_5_12": 27,
+        "lansia_60_plus": 8,
+        "penyandang_disabilitas": 1
+      },
+      "jiwa_p3ke": 154,
+      "penduduk_desil_1_2_p3ke": 94,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 154 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "bener-meriah/mesidah/simpur",
+      "nama": "Simpur",
+      "kabupaten": "Bener Meriah",
+      "jiwa": 599,
+      "kk": 138,
+      "rentang_jiwa": {
+        "min": 416,
+        "max": 599
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": 5,
+        "balita_1_4": 40,
+        "anak_5_12": 90,
+        "lansia_60_plus": 18,
+        "penyandang_disabilitas": null
+      },
+      "jiwa_p3ke": 416,
+      "penduduk_desil_1_2_p3ke": 183,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 416 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "bener-meriah/mesidah/hakim-peteri-pintu",
+      "nama": "Hakim Peteri Pintu",
+      "kabupaten": "Bener Meriah",
+      "jiwa": 344,
+      "kk": 74,
+      "rentang_jiwa": {
+        "min": 277,
+        "max": 344
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": null,
+        "balita_1_4": 16,
+        "anak_5_12": 57,
+        "lansia_60_plus": 9,
+        "penyandang_disabilitas": 1
+      },
+      "jiwa_p3ke": 277,
+      "penduduk_desil_1_2_p3ke": 189,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 277 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "area_id": "gayo-lues/putri-betung/gumpang-pekan",
+      "nama": "Gumpang Pekan",
+      "kabupaten": "Gayo Lues",
+      "jiwa": 1176,
+      "kk": 268,
+      "rentang_jiwa": {
+        "min": 906,
+        "max": 1176
+      },
+      "kelompok_rentan": {
+        "bayi_0_1": 1,
+        "balita_1_4": 70,
+        "anak_5_12": 150,
+        "lansia_60_plus": 58,
+        "penyandang_disabilitas": 2
+      },
+      "jiwa_p3ke": 906,
+      "penduduk_desil_1_2_p3ke": 462,
+      "tahun_data": 2026,
+      "metode": "estimasi dari profil desa pascabencana (bukan hitungan warga saat ini)",
+      "keterangan": "Angka penduduk terdaftar di profil desa, bukan jumlah orang yang saat ini berada di desa. Pembanding P3KE (Geoportal Aceh) 906 jiwa; P3KE hanya mencakup keluarga di basis data kesejahteraan sehingga biasanya lebih rendah. Pakai rentang untuk perencanaan logistik sampai BPBD merilis angka warga terisolasi.",
+      "sumber": [
+        {
+          "nama": "Profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, dihimpun di data-bencana-aceh)",
+          "url": "https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0",
+          "tanggal_terbit": "2026-08-23"
+        },
+        {
+          "nama": "Geoportal Aceh, layer Titik_Desa (P3KE)",
+          "url": "https://geoportal.acehprov.go.id/portal/apps/experiencebuilder/experience/?id=612279fd5d23491b859302329618b457",
+          "tanggal_terbit": "2026-08-25"
+        }
+      ]
+    }
+  ]
+}
