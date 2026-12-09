@@ -1,0 +1,1398 @@
+{
+ "metadata": {
+  "dibuat": "2026-12-09T14:08:06+00:00",
+  "sumber": "Sentinel-2 L2A (ESA/Copernicus), salinan COG publik di AWS Open Data (bucket sentinel-cogs, Element 84)",
+  "kredit": "Contains modified Copernicus Sentinel data 2026",
+  "lisensi": "Data Sentinel Copernicus: bebas dan terbuka (Legal Notice on the use of Copernicus Sentinel Data and Service Information)",
+  "jendela": "10 Nov – 9 Des 2026; sebelum = adegan paling cerah sebelum 7 Des, sesudah = adegan paling cerah 7–9 Des",
+  "kotak_m": 2500,
+  "resolusi_m": 10,
+  "crs_analisis": "EPSG:32647 (UTM 47N)",
+  "metode": {
+   "cerah": "SCL kelas 4–7 di kedua adegan DAN lolos uji sendiri (awan = B02 > 0,10, B04 < 1,15 x B02, B08 > 0,15; bukan gelap NIR < 0,12 di darat), dikurangi 80 m di sekitar awan/bayangan; pantulan = DN x 1e-4 (offset BOA sudah diterapkan earthsearch)",
+   "tanah_terbuka_baru": "NDVI sebelum > 0,45, NDVI sesudah < 0,30, turun > 0,25, MNDWI sesudah < 0; gugus >= 5 piksel",
+   "air_baru": "MNDWI (B03,B11) sebelum < -0,05 dan sesudah > 0,10; gugus >= 5 piksel",
+   "jauh_awan": "tanda >= 200 m dari awan/bayangan di kedua adegan digambar pekat; yang lebih dekat digambar pucat (lebih mungkin salah)",
+   "kabut_tipis": "beda median pantulan biru (B02) antar-adegan > 0,02 menandakan salah satu adegan berkabut tipis; titik itu dinilai terbatas",
+   "ruas_bertanda": "piksel berubah di koridor ±20 m ruas OSM (jalan-osm.json) dalam kotak",
+   "tanpa_jalur_pengganti": "ruas adalah jembatan graf (networkx.bridges) pada graf jalan OSM: bila putus, jaringan terbelah"
+  },
+  "peringatan": "Hasil ini DUGAAN dari citra satelit, bukan konfirmasi kerusakan. Awan, kabut tipis, bayangan, panen/tebang, dan sungai keruh bisa memberi tanda palsu; longsor kecil di bawah tajuk pohon atau jembatan sempit (<10 m) bisa tidak terlihat. Pastikan dengan laporan lapangan/BPBD."
+ },
+ "titik": [
+  {
+   "id": "ruas/aceh-tengah/jalan-mendale-bintang-gegarang",
+   "nama": "Jalan Mendale–Bintang (Gegarang)",
+   "jenis": "ruas_jalan",
+   "presisi_lokasi": "perkiraan",
+   "tanggal_kejadian": "2026-12-08",
+   "adegan_diperiksa": 6,
+   "sebelum": {
+    "tanggal": "2026-11-14",
+    "adegan": "S2B_47NKF_20261114_0_L2A",
+    "cerah_persen": 46,
+    "gambar": "chip/aceh-tengah--jalan-mendale-bintang-gegarang--20261114.jpg",
+    "batas": [
+     [
+      4.620626,
+      96.966935
+     ],
+     [
+      4.643294,
+      96.989525
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/11/S2B_47NKF_20261114_0_L2A/"
+   },
+   "sesudah": null,
+   "perubahan": null,
+   "kualitas": "tidak_ada_citra_cerah",
+   "tautan": {
+    "sentinel2": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.63196&lng=96.97823&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-09T23%3A59%3A59.999Z&dateMode=SINGLE",
+    "sentinel1_radar": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.63196&lng=96.97823&datasetId=S1_CDAS_IW_VVVH&layerId=8_RGB-RATIO&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-12T23%3A59%3A59.999Z&dateMode=SINGLE"
+   }
+  },
+  {
+   "id": "ruas/aceh-tengah/jalan-remesen-paya-pelu",
+   "nama": "Jalan Remesen–Paya Pelu",
+   "jenis": "ruas_jalan",
+   "presisi_lokasi": "perkiraan",
+   "tanggal_kejadian": "2026-12-08",
+   "adegan_diperiksa": 6,
+   "sebelum": {
+    "tanggal": "2026-12-04",
+    "adegan": "S2B_47NKF_20261204_0_L2A",
+    "cerah_persen": 63,
+    "gambar": "chip/aceh-tengah--jalan-remesen-paya-pelu--20261204.jpg",
+    "batas": [
+     [
+      4.600615,
+      96.724933
+     ],
+     [
+      4.623285,
+      96.747526
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/12/S2B_47NKF_20261204_0_L2A/"
+   },
+   "sesudah": {
+    "tanggal": "2026-12-09",
+    "adegan": "S2C_47NKF_20261209_1_L2A",
+    "cerah_persen": 54,
+    "gambar": "chip/aceh-tengah--jalan-remesen-paya-pelu--20261209.jpg",
+    "batas": [
+     [
+      4.600615,
+      96.724933
+     ],
+     [
+      4.623285,
+      96.747526
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/12/S2C_47NKF_20261209_1_L2A/"
+   },
+   "perubahan": {
+    "piksel_cerah_bersama_persen": 18,
+    "tanah_terbuka_baru_ha": 0.0,
+    "air_baru_ha": 0.0,
+    "tanah_terbuka_baru_ha_kotak": 0.05,
+    "air_baru_ha_kotak": 0.24,
+    "tanah_terbuka_baru_ha_jauh_awan": 0.0,
+    "air_baru_ha_jauh_awan": 0.0,
+    "kabut_tipis": null,
+    "median_dNDVI_r500": -0.02,
+    "ruas_osm_bertanda": [
+     {
+      "ruas": "w235110853:0",
+      "kelas": "tertiary",
+      "persen_piksel_berubah": 4.9,
+      "persen_jauh_awan": 0.0,
+      "tanpa_jalur_pengganti": false,
+      "ruas_putus_model": false
+     }
+    ],
+    "gambar": "chip/aceh-tengah--jalan-remesen-paya-pelu--perubahan.png"
+   },
+   "kualitas": "terbatas",
+   "tautan": {
+    "sentinel2": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.61195&lng=96.73623&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-09T23%3A59%3A59.999Z&dateMode=SINGLE",
+    "sentinel1_radar": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.61195&lng=96.73623&datasetId=S1_CDAS_IW_VVVH&layerId=8_RGB-RATIO&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-12T23%3A59%3A59.999Z&dateMode=SINGLE"
+   }
+  },
+  {
+   "id": "ruas/aceh-tengah/jalan-burlah-kekuyang",
+   "nama": "Jalan Burlah–Kekuyang",
+   "jenis": "ruas_jalan",
+   "presisi_lokasi": "perkiraan",
+   "tanggal_kejadian": "2026-12-08",
+   "adegan_diperiksa": 6,
+   "sebelum": {
+    "tanggal": "2026-11-24",
+    "adegan": "S2B_47NKF_20261124_0_L2A",
+    "cerah_persen": 93,
+    "gambar": "chip/aceh-tengah--jalan-burlah-kekuyang--20261124.jpg",
+    "batas": [
+     [
+      4.706153,
+      96.63989
+     ],
+     [
+      4.728827,
+      96.66249
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/11/S2B_47NKF_20261124_0_L2A/"
+   },
+   "sesudah": {
+    "tanggal": "2026-12-09",
+    "adegan": "S2C_47NKF_20261209_1_L2A",
+    "cerah_persen": 43,
+    "gambar": "chip/aceh-tengah--jalan-burlah-kekuyang--20261209.jpg",
+    "batas": [
+     [
+      4.706153,
+      96.63989
+     ],
+     [
+      4.728827,
+      96.66249
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/12/S2C_47NKF_20261209_1_L2A/"
+   },
+   "perubahan": {
+    "piksel_cerah_bersama_persen": 1,
+    "tanah_terbuka_baru_ha": 0.0,
+    "air_baru_ha": 0.0,
+    "tanah_terbuka_baru_ha_kotak": 0.0,
+    "air_baru_ha_kotak": 0.0,
+    "tanah_terbuka_baru_ha_jauh_awan": 0.0,
+    "air_baru_ha_jauh_awan": 0.0,
+    "kabut_tipis": null,
+    "median_dNDVI_r500": -0.005,
+    "ruas_osm_bertanda": [],
+    "gambar": "chip/aceh-tengah--jalan-burlah-kekuyang--perubahan.png"
+   },
+   "kualitas": "terbatas",
+   "tautan": {
+    "sentinel2": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.71749&lng=96.65119&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-09T23%3A59%3A59.999Z&dateMode=SINGLE",
+    "sentinel1_radar": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.71749&lng=96.65119&datasetId=S1_CDAS_IW_VVVH&layerId=8_RGB-RATIO&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-12T23%3A59%3A59.999Z&dateMode=SINGLE"
+   }
+  },
+  {
+   "id": "ruas/aceh-tengah/jembatan-darurat-pilar-jaya-rusip-antara",
+   "nama": "Jembatan darurat Pilar Jaya (Rusip Antara)",
+   "jenis": "jembatan",
+   "presisi_lokasi": "desa",
+   "tanggal_kejadian": "2026-12-08",
+   "adegan_diperiksa": 6,
+   "sebelum": {
+    "tanggal": "2026-12-04",
+    "adegan": "S2B_47NKF_20261204_0_L2A",
+    "cerah_persen": 66,
+    "gambar": "chip/aceh-tengah--jembatan-darurat-pilar-jaya-rusip-antara--20261204.jpg",
+    "batas": [
+     [
+      4.581024,
+      96.581773
+     ],
+     [
+      4.603696,
+      96.604367
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/12/S2B_47NKF_20261204_0_L2A/"
+   },
+   "sesudah": null,
+   "perubahan": null,
+   "kualitas": "tidak_ada_citra_cerah",
+   "tautan": {
+    "sentinel2": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.59236&lng=96.59307&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-09T23%3A59%3A59.999Z&dateMode=SINGLE",
+    "sentinel1_radar": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.59236&lng=96.59307&datasetId=S1_CDAS_IW_VVVH&layerId=8_RGB-RATIO&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-12T23%3A59%3A59.999Z&dateMode=SINGLE"
+   }
+  },
+  {
+   "id": "ruas/bener-meriah/jalan-nasional-bireuen-takengon-lampahan-timur",
+   "nama": "Jalan nasional Bireuen–Takengon (Lampahan Timur)",
+   "jenis": "ruas_jalan",
+   "presisi_lokasi": "perkiraan",
+   "tanggal_kejadian": "2026-12-05",
+   "adegan_diperiksa": 7,
+   "sebelum": {
+    "tanggal": "2026-11-14",
+    "adegan": "S2B_47NKF_20261114_0_L2A",
+    "cerah_persen": 69,
+    "gambar": "chip/bener-meriah--jalan-nasional-bireuen-takengon-lampahan-timur--20261114.jpg",
+    "batas": [
+     [
+      4.748194,
+      96.76449
+     ],
+     [
+      4.770866,
+      96.78709
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/11/S2B_47NKF_20261114_0_L2A/"
+   },
+   "sesudah": null,
+   "perubahan": null,
+   "kualitas": "tidak_ada_citra_cerah",
+   "tautan": {
+    "sentinel2": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.75953&lng=96.77579&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-09T23%3A59%3A59.999Z&dateMode=SINGLE",
+    "sentinel1_radar": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.75953&lng=96.77579&datasetId=S1_CDAS_IW_VVVH&layerId=8_RGB-RATIO&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-12T23%3A59%3A59.999Z&dateMode=SINGLE"
+   }
+  },
+  {
+   "id": "ruas/bener-meriah/jembatan-kampung-baru-76",
+   "nama": "Jembatan Kampung Baru 76",
+   "jenis": "jembatan",
+   "presisi_lokasi": "perkiraan",
+   "tanggal_kejadian": "2026-12-05",
+   "adegan_diperiksa": 7,
+   "sebelum": {
+    "tanggal": "2026-11-14",
+    "adegan": "S2B_47NKF_20261114_0_L2A",
+    "cerah_persen": 94,
+    "gambar": "chip/bener-meriah--jembatan-kampung-baru-76--20261114.jpg",
+    "batas": [
+     [
+      4.732834,
+      96.7444
+     ],
+     [
+      4.755506,
+      96.766999
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/11/S2B_47NKF_20261114_0_L2A/"
+   },
+   "sesudah": {
+    "tanggal": "2026-12-09",
+    "adegan": "S2C_47NKF_20261209_1_L2A",
+    "cerah_persen": 57,
+    "gambar": "chip/bener-meriah--jembatan-kampung-baru-76--20261209.jpg",
+    "batas": [
+     [
+      4.732834,
+      96.7444
+     ],
+     [
+      4.755506,
+      96.766999
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/12/S2C_47NKF_20261209_1_L2A/"
+   },
+   "perubahan": {
+    "piksel_cerah_bersama_persen": 9,
+    "tanah_terbuka_baru_ha": 0.0,
+    "air_baru_ha": 0.0,
+    "tanah_terbuka_baru_ha_kotak": 0.0,
+    "air_baru_ha_kotak": 0.0,
+    "tanah_terbuka_baru_ha_jauh_awan": 0.0,
+    "air_baru_ha_jauh_awan": 0.0,
+    "kabut_tipis": null,
+    "median_dNDVI_r500": 0.081,
+    "ruas_osm_bertanda": [],
+    "gambar": "chip/bener-meriah--jembatan-kampung-baru-76--perubahan.png"
+   },
+   "kualitas": "terbatas",
+   "tautan": {
+    "sentinel2": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.74417&lng=96.7557&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-09T23%3A59%3A59.999Z&dateMode=SINGLE",
+    "sentinel1_radar": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.74417&lng=96.7557&datasetId=S1_CDAS_IW_VVVH&layerId=8_RGB-RATIO&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-12T23%3A59%3A59.999Z&dateMode=SINGLE"
+   }
+  },
+  {
+   "id": "ruas/bener-meriah/jembatan-suka-jadi",
+   "nama": "Jembatan Suka Jadi",
+   "jenis": "jembatan",
+   "presisi_lokasi": "perkiraan",
+   "tanggal_kejadian": "2026-12-05",
+   "adegan_diperiksa": 6,
+   "sebelum": {
+    "tanggal": "2026-11-14",
+    "adegan": "S2B_47NKF_20261114_0_L2A",
+    "cerah_persen": 76,
+    "gambar": "chip/bener-meriah--jembatan-suka-jadi--20261114.jpg",
+    "batas": [
+     [
+      4.692644,
+      96.784992
+     ],
+     [
+      4.715316,
+      96.807588
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/11/S2B_47NKF_20261114_0_L2A/"
+   },
+   "sesudah": {
+    "tanggal": "2026-12-09",
+    "adegan": "S2C_47NKF_20261209_1_L2A",
+    "cerah_persen": 60,
+    "gambar": "chip/bener-meriah--jembatan-suka-jadi--20261209.jpg",
+    "batas": [
+     [
+      4.692644,
+      96.784992
+     ],
+     [
+      4.715316,
+      96.807588
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/12/S2C_47NKF_20261209_1_L2A/"
+   },
+   "perubahan": {
+    "piksel_cerah_bersama_persen": 15,
+    "tanah_terbuka_baru_ha": 0.0,
+    "air_baru_ha": 0.0,
+    "tanah_terbuka_baru_ha_kotak": 0.0,
+    "air_baru_ha_kotak": 0.0,
+    "tanah_terbuka_baru_ha_jauh_awan": 0.0,
+    "air_baru_ha_jauh_awan": 0.0,
+    "kabut_tipis": null,
+    "median_dNDVI_r500": 0.027,
+    "ruas_osm_bertanda": [],
+    "gambar": "chip/bener-meriah--jembatan-suka-jadi--perubahan.png"
+   },
+   "kualitas": "terbatas",
+   "tautan": {
+    "sentinel2": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.70398&lng=96.79629&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-09T23%3A59%3A59.999Z&dateMode=SINGLE",
+    "sentinel1_radar": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.70398&lng=96.79629&datasetId=S1_CDAS_IW_VVVH&layerId=8_RGB-RATIO&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-12T23%3A59%3A59.999Z&dateMode=SINGLE"
+   }
+  },
+  {
+   "id": "ruas/bener-meriah/jalan-karang-rejo",
+   "nama": "Jalan Karang Rejo",
+   "jenis": "ruas_jalan",
+   "presisi_lokasi": "perkiraan",
+   "tanggal_kejadian": "2026-12-05",
+   "adegan_diperiksa": 7,
+   "sebelum": {
+    "tanggal": "2026-11-14",
+    "adegan": "S2B_47NKF_20261114_0_L2A",
+    "cerah_persen": 72,
+    "gambar": "chip/bener-meriah--jalan-karang-rejo--20261114.jpg",
+    "batas": [
+     [
+      4.705955,
+      96.824992
+     ],
+     [
+      4.728625,
+      96.847588
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/11/S2B_47NKF_20261114_0_L2A/"
+   },
+   "sesudah": null,
+   "perubahan": null,
+   "kualitas": "tidak_ada_citra_cerah",
+   "tautan": {
+    "sentinel2": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.71729&lng=96.83629&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-09T23%3A59%3A59.999Z&dateMode=SINGLE",
+    "sentinel1_radar": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.71729&lng=96.83629&datasetId=S1_CDAS_IW_VVVH&layerId=8_RGB-RATIO&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-12T23%3A59%3A59.999Z&dateMode=SINGLE"
+   }
+  },
+  {
+   "id": "ruas/bener-meriah/jembatan-umah-besi",
+   "nama": "Jembatan Umah Besi",
+   "jenis": "jembatan",
+   "presisi_lokasi": "perkiraan",
+   "tanggal_kejadian": "2026-12-05",
+   "adegan_diperiksa": 7,
+   "sebelum": {
+    "tanggal": "2026-11-14",
+    "adegan": "S2B_47NKF_20261114_0_L2A",
+    "cerah_persen": 95,
+    "gambar": "chip/bener-meriah--jembatan-umah-besi--20261114.jpg",
+    "batas": [
+     [
+      4.795523,
+      96.719548
+     ],
+     [
+      4.818197,
+      96.742151
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/11/S2B_47NKF_20261114_0_L2A/"
+   },
+   "sesudah": {
+    "tanggal": "2026-12-09",
+    "adegan": "S2C_47NKF_20261209_1_L2A",
+    "cerah_persen": 85,
+    "gambar": "chip/bener-meriah--jembatan-umah-besi--20261209.jpg",
+    "batas": [
+     [
+      4.795523,
+      96.719548
+     ],
+     [
+      4.818197,
+      96.742151
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/12/S2C_47NKF_20261209_1_L2A/"
+   },
+   "perubahan": {
+    "piksel_cerah_bersama_persen": 19,
+    "tanah_terbuka_baru_ha": 0.07,
+    "air_baru_ha": 0.0,
+    "tanah_terbuka_baru_ha_kotak": 0.07,
+    "air_baru_ha_kotak": 0.0,
+    "tanah_terbuka_baru_ha_jauh_awan": 0.0,
+    "air_baru_ha_jauh_awan": 0.0,
+    "kabut_tipis": null,
+    "median_dNDVI_r500": 0.033,
+    "ruas_osm_bertanda": [],
+    "gambar": "chip/bener-meriah--jembatan-umah-besi--perubahan.png"
+   },
+   "kualitas": "terbatas",
+   "tautan": {
+    "sentinel2": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.80686&lng=96.73085&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-09T23%3A59%3A59.999Z&dateMode=SINGLE",
+    "sentinel1_radar": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.80686&lng=96.73085&datasetId=S1_CDAS_IW_VVVH&layerId=8_RGB-RATIO&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-12T23%3A59%3A59.999Z&dateMode=SINGLE"
+   }
+  },
+  {
+   "id": "ruas/bener-meriah/jalan-pantan-sinaku-pantan-keriko",
+   "nama": "Jalan Pantan Sinaku–Pantan Keriko",
+   "jenis": "ruas_jalan",
+   "presisi_lokasi": "perkiraan",
+   "tanggal_kejadian": "2026-12-05",
+   "adegan_diperiksa": 6,
+   "sebelum": null,
+   "sesudah": null,
+   "perubahan": null,
+   "kualitas": "tidak_ada_citra_cerah",
+   "tautan": {
+    "sentinel2": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.91425&lng=96.80303&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-09T23%3A59%3A59.999Z&dateMode=SINGLE",
+    "sentinel1_radar": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.91425&lng=96.80303&datasetId=S1_CDAS_IW_VVVH&layerId=8_RGB-RATIO&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-12T23%3A59%3A59.999Z&dateMode=SINGLE"
+   }
+  },
+  {
+   "id": "ruas/gayo-lues/jalan-nasional-blangkejeren-kutacane-dusun-jabo-gumpang-lempuh",
+   "nama": "Jalan nasional Blangkejeren–Kutacane (Dusun Jabo, Gumpang Lempuh)",
+   "jenis": "ruas_jalan",
+   "presisi_lokasi": "perkiraan",
+   "tanggal_kejadian": "2026-12-04",
+   "adegan_diperiksa": 14,
+   "sebelum": {
+    "tanggal": "2026-11-16",
+    "adegan": "S2C_47NLE_20261116_0_L2A",
+    "cerah_persen": 55,
+    "gambar": "chip/gayo-lues--jalan-nasional-blangkejeren-kutacane-dusun-jabo-gumpang-lempuh--20261116.jpg",
+    "batas": [
+     [
+      3.791926,
+      97.486286
+     ],
+     [
+      3.814574,
+      97.508834
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/LE/2026/11/S2C_47NLE_20261116_0_L2A/"
+   },
+   "sesudah": null,
+   "perubahan": null,
+   "kualitas": "tidak_ada_citra_cerah",
+   "tautan": {
+    "sentinel2": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=3.80325&lng=97.49756&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-09T23%3A59%3A59.999Z&dateMode=SINGLE",
+    "sentinel1_radar": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=3.80325&lng=97.49756&datasetId=S1_CDAS_IW_VVVH&layerId=8_RGB-RATIO&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-12T23%3A59%3A59.999Z&dateMode=SINGLE"
+   },
+   "radar": {
+    "satelit": "Sentinel-1 IW GRD (VV+VH), gamma0 terortorektifikasi",
+    "lintasan": "menaik (ascending) Sentinel-1C",
+    "sebelum": {
+     "tanggal": "2026-11-24",
+     "gambar": "chip/gayo-lues--jalan-nasional-blangkejeren-kutacane-dusun-jabo-gumpang-lempuh--s1-20261124.jpg",
+     "waktu": "25 Nov 2026 ±06.11 WIB (24 Nov 23.11 UTC)"
+    },
+    "sesudah": {
+     "tanggal": "2026-12-06",
+     "gambar": "chip/gayo-lues--jalan-nasional-blangkejeren-kutacane-dusun-jabo-gumpang-lempuh--s1-20261206.jpg",
+     "waktu": "7 Des 2026 ±06.11 WIB (6 Des 23.11 UTC)"
+    },
+    "batas": [
+     [
+      3.791926,
+      97.486286
+     ],
+     [
+      3.814574,
+      97.508834
+     ]
+    ],
+    "gambar_perubahan": "chip/gayo-lues--jalan-nasional-blangkejeren-kutacane-dusun-jabo-gumpang-lempuh--s1-perubahan.png",
+    "piksel_dinilai_persen_r500": 85,
+    "piksel_dinilai_persen_kotak": 92,
+    "turun_kuat_ha_kotak": 0.0,
+    "naik_kuat_ha_kotak": 0.0,
+    "turun_kuat_ha_r500": 0.0,
+    "naik_kuat_ha_r500": 0.0,
+    "median_dVV_db_r500": 0.04,
+    "metode": "rata-rata 10 m + filter 5x5; tidak dinilai: VV > 3 dB (layover) atau VH < -26 dB (bayangan); turun/naik kuat = VV dan VH berubah > 3 dB; gugus < 10 piksel dibuang",
+    "sumber": "Ekspor Copernicus Browser (Sentinel Hub), akun pemilik proyek",
+    "catatan": "Sesudah jalan amblas (5 Des), tetapi diambil pagi 7 Des, sebelum atau saat awal hujan deras 7 Des. Lintasan radar berikutnya yang sama di titik ini: 19 Des."
+   }
+  },
+  {
+   "id": "ruas/gayo-lues/jalan-kuning-remukut",
+   "nama": "Jalan Kuning–Remukut",
+   "jenis": "ruas_jalan",
+   "presisi_lokasi": "perkiraan",
+   "tanggal_kejadian": "2026-12-05",
+   "adegan_diperiksa": 6,
+   "sebelum": {
+    "tanggal": "2026-11-24",
+    "adegan": "S2B_47NLE_20261124_0_L2A",
+    "cerah_persen": 46,
+    "gambar": "chip/gayo-lues--jalan-kuning-remukut--20261124.jpg",
+    "batas": [
+     [
+      4.080182,
+      97.222269
+     ],
+     [
+      4.102838,
+      97.244831
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/LE/2026/11/S2B_47NLE_20261124_0_L2A/"
+   },
+   "sesudah": {
+    "tanggal": "2026-12-09",
+    "adegan": "S2C_47NLE_20261209_1_L2A",
+    "cerah_persen": 64,
+    "gambar": "chip/gayo-lues--jalan-kuning-remukut--20261209.jpg",
+    "batas": [
+     [
+      4.080182,
+      97.222269
+     ],
+     [
+      4.102838,
+      97.244831
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/LE/2026/12/S2C_47NLE_20261209_1_L2A/"
+   },
+   "perubahan": {
+    "piksel_cerah_bersama_persen": 0,
+    "tanah_terbuka_baru_ha": 0.0,
+    "air_baru_ha": 0.0,
+    "tanah_terbuka_baru_ha_kotak": 0.0,
+    "air_baru_ha_kotak": 0.0,
+    "tanah_terbuka_baru_ha_jauh_awan": 0.0,
+    "air_baru_ha_jauh_awan": 0.0,
+    "kabut_tipis": null,
+    "median_dNDVI_r500": null,
+    "ruas_osm_bertanda": [],
+    "gambar": "chip/gayo-lues--jalan-kuning-remukut--perubahan.png"
+   },
+   "kualitas": "terbatas",
+   "tautan": {
+    "sentinel2": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.09151&lng=97.23355&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-09T23%3A59%3A59.999Z&dateMode=SINGLE",
+    "sentinel1_radar": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.09151&lng=97.23355&datasetId=S1_CDAS_IW_VVVH&layerId=8_RGB-RATIO&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-12T23%3A59%3A59.999Z&dateMode=SINGLE"
+   }
+  },
+  {
+   "id": "ruas/aceh-tengah/jalan-nagan-raya-celala-leter-s",
+   "nama": "Jalan Nagan Raya–Aceh Tengah (Leter S, arah Celala)",
+   "jenis": "ruas_jalan",
+   "presisi_lokasi": "titik_sumber",
+   "tanggal_kejadian": "2026-12-09",
+   "adegan_diperiksa": 6,
+   "sebelum": {
+    "tanggal": "2026-11-24",
+    "adegan": "S2B_47NKF_20261124_0_L2A",
+    "cerah_persen": 98,
+    "gambar": "chip/aceh-tengah--jalan-nagan-raya-celala-leter-s--20261124.jpg",
+    "batas": [
+     [
+      4.523385,
+      96.662035
+     ],
+     [
+      4.546055,
+      96.684625
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/11/S2B_47NKF_20261124_0_L2A/"
+   },
+   "sesudah": {
+    "tanggal": "2026-12-09",
+    "adegan": "S2C_47NKF_20261209_1_L2A",
+    "cerah_persen": 98,
+    "gambar": "chip/aceh-tengah--jalan-nagan-raya-celala-leter-s--20261209.jpg",
+    "batas": [
+     [
+      4.523385,
+      96.662035
+     ],
+     [
+      4.546055,
+      96.684625
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/12/S2C_47NKF_20261209_1_L2A/"
+   },
+   "perubahan": {
+    "piksel_cerah_bersama_persen": 77,
+    "tanah_terbuka_baru_ha": 0.0,
+    "air_baru_ha": 0.0,
+    "tanah_terbuka_baru_ha_kotak": 0.0,
+    "air_baru_ha_kotak": 0.0,
+    "tanah_terbuka_baru_ha_jauh_awan": 0.0,
+    "air_baru_ha_jauh_awan": 0.0,
+    "kabut_tipis": null,
+    "median_dNDVI_r500": -0.011,
+    "ruas_osm_bertanda": [],
+    "gambar": "chip/aceh-tengah--jalan-nagan-raya-celala-leter-s--perubahan.png"
+   },
+   "kualitas": "baik",
+   "tautan": {
+    "sentinel2": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.53472&lng=96.67333&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-09T23%3A59%3A59.999Z&dateMode=SINGLE",
+    "sentinel1_radar": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.53472&lng=96.67333&datasetId=S1_CDAS_IW_VVVH&layerId=8_RGB-RATIO&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-12T23%3A59%3A59.999Z&dateMode=SINGLE"
+   }
+  },
+  {
+   "id": "ruas/aceh-tengah/jembatan-terang-engon",
+   "nama": "Jembatan menuju Terang Engon (Jl. Angkup, Mulie Jadi)",
+   "jenis": "jembatan",
+   "presisi_lokasi": "titik_sumber",
+   "tanggal_kejadian": "2026-12-08",
+   "adegan_diperiksa": 6,
+   "sebelum": {
+    "tanggal": "2026-11-24",
+    "adegan": "S2B_47NKF_20261124_0_L2A",
+    "cerah_persen": 100,
+    "gambar": "chip/aceh-tengah--jembatan-terang-engon--20261124.jpg",
+    "batas": [
+     [
+      4.629956,
+      96.671273
+     ],
+     [
+      4.652628,
+      96.693869
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/11/S2B_47NKF_20261124_0_L2A/"
+   },
+   "sesudah": {
+    "tanggal": "2026-12-09",
+    "adegan": "S2C_47NKF_20261209_1_L2A",
+    "cerah_persen": 98,
+    "gambar": "chip/aceh-tengah--jembatan-terang-engon--20261209.jpg",
+    "batas": [
+     [
+      4.629956,
+      96.671273
+     ],
+     [
+      4.652628,
+      96.693869
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/12/S2C_47NKF_20261209_1_L2A/"
+   },
+   "perubahan": {
+    "piksel_cerah_bersama_persen": 75,
+    "tanah_terbuka_baru_ha": 0.05,
+    "air_baru_ha": 0.13,
+    "tanah_terbuka_baru_ha_kotak": 0.05,
+    "air_baru_ha_kotak": 1.02,
+    "tanah_terbuka_baru_ha_jauh_awan": 0.0,
+    "air_baru_ha_jauh_awan": 0.14,
+    "kabut_tipis": null,
+    "median_dNDVI_r500": -0.01,
+    "ruas_osm_bertanda": [],
+    "gambar": "chip/aceh-tengah--jembatan-terang-engon--perubahan.png"
+   },
+   "kualitas": "baik",
+   "tautan": {
+    "sentinel2": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.641292&lng=96.682571&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-09T23%3A59%3A59.999Z&dateMode=SINGLE",
+    "sentinel1_radar": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.641292&lng=96.682571&datasetId=S1_CDAS_IW_VVVH&layerId=8_RGB-RATIO&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-12T23%3A59%3A59.999Z&dateMode=SINGLE"
+   }
+  },
+  {
+   "id": "ruas/aceh-tengah/jalan-krueng-pameu-rusip-antara",
+   "nama": "Jalan di tepi Krueng Pameu (Merandeh Paya)",
+   "jenis": "ruas_jalan",
+   "presisi_lokasi": "titik_sumber",
+   "tanggal_kejadian": "2026-12-08",
+   "adegan_diperiksa": 6,
+   "sebelum": {
+    "tanggal": "2026-11-24",
+    "adegan": "S2B_47NKF_20261124_0_L2A",
+    "cerah_persen": 99,
+    "gambar": "chip/aceh-tengah--jalan-krueng-pameu-rusip-antara--20261124.jpg",
+    "batas": [
+     [
+      4.732271,
+      96.439258
+     ],
+     [
+      4.754949,
+      96.461862
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/11/S2B_47NKF_20261124_0_L2A/"
+   },
+   "sesudah": {
+    "tanggal": "2026-12-09",
+    "adegan": "S2C_47NKF_20261209_1_L2A",
+    "cerah_persen": 100,
+    "gambar": "chip/aceh-tengah--jalan-krueng-pameu-rusip-antara--20261209.jpg",
+    "batas": [
+     [
+      4.732271,
+      96.439258
+     ],
+     [
+      4.754949,
+      96.461862
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/12/S2C_47NKF_20261209_1_L2A/"
+   },
+   "perubahan": {
+    "piksel_cerah_bersama_persen": 63,
+    "tanah_terbuka_baru_ha": 0.67,
+    "air_baru_ha": 0.0,
+    "tanah_terbuka_baru_ha_kotak": 0.67,
+    "air_baru_ha_kotak": 0.0,
+    "tanah_terbuka_baru_ha_jauh_awan": 0.06,
+    "air_baru_ha_jauh_awan": 0.0,
+    "kabut_tipis": null,
+    "median_dNDVI_r500": 0.023,
+    "ruas_osm_bertanda": [
+     {
+      "ruas": "w234735744:0",
+      "kelas": "residential",
+      "persen_piksel_berubah": 10.1,
+      "persen_jauh_awan": 2.2,
+      "tanpa_jalur_pengganti": false,
+      "ruas_putus_model": false
+     },
+     {
+      "ruas": "w228593077:1",
+      "kelas": "unclassified",
+      "persen_piksel_berubah": 1.9,
+      "persen_jauh_awan": 0.0,
+      "tanpa_jalur_pengganti": false,
+      "ruas_putus_model": false
+     }
+    ],
+    "gambar": "chip/aceh-tengah--jalan-krueng-pameu-rusip-antara--perubahan.png"
+   },
+   "kualitas": "baik",
+   "tautan": {
+    "sentinel2": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.74361&lng=96.45056&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-09T23%3A59%3A59.999Z&dateMode=SINGLE",
+    "sentinel1_radar": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.74361&lng=96.45056&datasetId=S1_CDAS_IW_VVVH&layerId=8_RGB-RATIO&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-12T23%3A59%3A59.999Z&dateMode=SINGLE"
+   }
+  },
+  {
+   "id": "ruas/aceh-tengah/jembatan-bailey-dusun-ayun-bergang",
+   "nama": "Jembatan Bailey Dusun Ayun (Bergang)",
+   "jenis": "jembatan",
+   "presisi_lokasi": "perkiraan",
+   "tanggal_kejadian": "2026-12-08",
+   "adegan_diperiksa": 7,
+   "sebelum": {
+    "tanggal": "2026-11-14",
+    "adegan": "S2B_47NKF_20261114_0_L2A",
+    "cerah_persen": 95,
+    "gambar": "chip/aceh-tengah--jembatan-bailey-dusun-ayun-bergang--20261114.jpg",
+    "batas": [
+     [
+      4.805763,
+      96.695698
+     ],
+     [
+      4.828437,
+      96.718302
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/11/S2B_47NKF_20261114_0_L2A/"
+   },
+   "sesudah": {
+    "tanggal": "2026-12-09",
+    "adegan": "S2C_47NKF_20261209_1_L2A",
+    "cerah_persen": 88,
+    "gambar": "chip/aceh-tengah--jembatan-bailey-dusun-ayun-bergang--20261209.jpg",
+    "batas": [
+     [
+      4.805763,
+      96.695698
+     ],
+     [
+      4.828437,
+      96.718302
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/12/S2C_47NKF_20261209_1_L2A/"
+   },
+   "perubahan": {
+    "piksel_cerah_bersama_persen": 63,
+    "tanah_terbuka_baru_ha": 0.0,
+    "air_baru_ha": 0.0,
+    "tanah_terbuka_baru_ha_kotak": 0.0,
+    "air_baru_ha_kotak": 0.06,
+    "tanah_terbuka_baru_ha_jauh_awan": 0.0,
+    "air_baru_ha_jauh_awan": 0.0,
+    "kabut_tipis": null,
+    "median_dNDVI_r500": 0.067,
+    "ruas_osm_bertanda": [],
+    "gambar": "chip/aceh-tengah--jembatan-bailey-dusun-ayun-bergang--perubahan.png"
+   },
+   "kualitas": "baik",
+   "tautan": {
+    "sentinel2": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.8171&lng=96.707&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-09T23%3A59%3A59.999Z&dateMode=SINGLE",
+    "sentinel1_radar": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.8171&lng=96.707&datasetId=S1_CDAS_IW_VVVH&layerId=8_RGB-RATIO&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-12T23%3A59%3A59.999Z&dateMode=SINGLE"
+   }
+  },
+  {
+   "id": "ruas/aceh-tengah/jembatan-bah-tanggul",
+   "nama": "Jembatan Bah (tanggul dan badan jalan jebol)",
+   "jenis": "jembatan",
+   "presisi_lokasi": "perkiraan",
+   "tanggal_kejadian": "2026-12-08",
+   "adegan_diperiksa": 6,
+   "sebelum": {
+    "tanggal": "2026-11-14",
+    "adegan": "S2B_47NKF_20261114_0_L2A",
+    "cerah_persen": 71,
+    "gambar": "chip/aceh-tengah--jembatan-bah-tanggul--20261114.jpg",
+    "batas": [
+     [
+      4.674564,
+      96.692701
+     ],
+     [
+      4.697236,
+      96.715298
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/11/S2B_47NKF_20261114_0_L2A/"
+   },
+   "sesudah": {
+    "tanggal": "2026-12-09",
+    "adegan": "S2C_47NKF_20261209_1_L2A",
+    "cerah_persen": 97,
+    "gambar": "chip/aceh-tengah--jembatan-bah-tanggul--20261209.jpg",
+    "batas": [
+     [
+      4.674564,
+      96.692701
+     ],
+     [
+      4.697236,
+      96.715298
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/12/S2C_47NKF_20261209_1_L2A/"
+   },
+   "perubahan": {
+    "piksel_cerah_bersama_persen": 39,
+    "tanah_terbuka_baru_ha": 0.0,
+    "air_baru_ha": 2.05,
+    "tanah_terbuka_baru_ha_kotak": 0.75,
+    "air_baru_ha_kotak": 2.29,
+    "tanah_terbuka_baru_ha_jauh_awan": 0.17,
+    "air_baru_ha_jauh_awan": 0.26,
+    "kabut_tipis": null,
+    "median_dNDVI_r500": 0.029,
+    "ruas_osm_bertanda": [],
+    "gambar": "chip/aceh-tengah--jembatan-bah-tanggul--perubahan.png"
+   },
+   "kualitas": "terbatas",
+   "tautan": {
+    "sentinel2": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.6859&lng=96.704&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-09T23%3A59%3A59.999Z&dateMode=SINGLE",
+    "sentinel1_radar": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.6859&lng=96.704&datasetId=S1_CDAS_IW_VVVH&layerId=8_RGB-RATIO&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-12T23%3A59%3A59.999Z&dateMode=SINGLE"
+   }
+  },
+  {
+   "id": "ruas/aceh-tengah/jembatan-arul-pertik",
+   "nama": "Jembatan Arul Pertik",
+   "jenis": "jembatan",
+   "presisi_lokasi": "desa",
+   "tanggal_kejadian": "2026-12-08",
+   "adegan_diperiksa": 6,
+   "sebelum": {
+    "tanggal": "2026-11-14",
+    "adegan": "S2B_47NKF_20261114_0_L2A",
+    "cerah_persen": 100,
+    "gambar": "chip/aceh-tengah--jembatan-arul-pertik--20261114.jpg",
+    "batas": [
+     [
+      4.635933,
+      96.619762
+     ],
+     [
+      4.658607,
+      96.642358
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/11/S2B_47NKF_20261114_0_L2A/"
+   },
+   "sesudah": {
+    "tanggal": "2026-12-09",
+    "adegan": "S2C_47NKF_20261209_1_L2A",
+    "cerah_persen": 49,
+    "gambar": "chip/aceh-tengah--jembatan-arul-pertik--20261209.jpg",
+    "batas": [
+     [
+      4.635933,
+      96.619762
+     ],
+     [
+      4.658607,
+      96.642358
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/12/S2C_47NKF_20261209_1_L2A/"
+   },
+   "perubahan": {
+    "piksel_cerah_bersama_persen": 58,
+    "tanah_terbuka_baru_ha": 0.0,
+    "air_baru_ha": 0.0,
+    "tanah_terbuka_baru_ha_kotak": 0.0,
+    "air_baru_ha_kotak": 0.0,
+    "tanah_terbuka_baru_ha_jauh_awan": 0.0,
+    "air_baru_ha_jauh_awan": 0.0,
+    "kabut_tipis": null,
+    "median_dNDVI_r500": 0.017,
+    "ruas_osm_bertanda": [],
+    "gambar": "chip/aceh-tengah--jembatan-arul-pertik--perubahan.png"
+   },
+   "kualitas": "terbatas",
+   "tautan": {
+    "sentinel2": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.64727&lng=96.63106&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-09T23%3A59%3A59.999Z&dateMode=SINGLE",
+    "sentinel1_radar": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.64727&lng=96.63106&datasetId=S1_CDAS_IW_VVVH&layerId=8_RGB-RATIO&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-12T23%3A59%3A59.999Z&dateMode=SINGLE"
+   }
+  },
+  {
+   "id": "ruas/bener-meriah/jembatan-rusip-syiah-utama",
+   "nama": "Jembatan Rusip (Syiah Utama)",
+   "jenis": "jembatan",
+   "presisi_lokasi": "perkiraan",
+   "tanggal_kejadian": "2026-12-06",
+   "adegan_diperiksa": 7,
+   "sebelum": {
+    "tanggal": "2026-11-14",
+    "adegan": "S2B_47NKF_20261114_0_L2A",
+    "cerah_persen": 100,
+    "gambar": "chip/bener-meriah--jembatan-rusip-syiah-utama--20261114.jpg",
+    "batas": [
+     [
+      4.707767,
+      97.116304
+     ],
+     [
+      4.730433,
+      97.138895
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/11/S2B_47NKF_20261114_0_L2A/"
+   },
+   "sesudah": {
+    "tanggal": "2026-12-09",
+    "adegan": "S2C_47NKF_20261209_1_L2A",
+    "cerah_persen": 89,
+    "gambar": "chip/bener-meriah--jembatan-rusip-syiah-utama--20261209.jpg",
+    "batas": [
+     [
+      4.707767,
+      97.116304
+     ],
+     [
+      4.730433,
+      97.138895
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/12/S2C_47NKF_20261209_1_L2A/"
+   },
+   "perubahan": {
+    "piksel_cerah_bersama_persen": 59,
+    "tanah_terbuka_baru_ha": 0.0,
+    "air_baru_ha": 0.0,
+    "tanah_terbuka_baru_ha_kotak": 0.25,
+    "air_baru_ha_kotak": 0.24,
+    "tanah_terbuka_baru_ha_jauh_awan": 0.0,
+    "air_baru_ha_jauh_awan": 0.0,
+    "kabut_tipis": null,
+    "median_dNDVI_r500": 0.013,
+    "ruas_osm_bertanda": [],
+    "gambar": "chip/bener-meriah--jembatan-rusip-syiah-utama--perubahan.png"
+   },
+   "kualitas": "terbatas",
+   "tautan": {
+    "sentinel2": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.7191&lng=97.1276&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-09T23%3A59%3A59.999Z&dateMode=SINGLE",
+    "sentinel1_radar": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.7191&lng=97.1276&datasetId=S1_CDAS_IW_VVVH&layerId=8_RGB-RATIO&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-12T23%3A59%3A59.999Z&dateMode=SINGLE"
+   }
+  },
+  {
+   "id": "ruas/bener-meriah/jembatan-penghubung-mesidah",
+   "nama": "Jembatan penghubung Simpur–Perumpaken Benjadi–Hakim Peteri Pintu",
+   "jenis": "jembatan",
+   "presisi_lokasi": "perkiraan",
+   "tanggal_kejadian": "2026-12-05",
+   "adegan_diperiksa": 7,
+   "sebelum": {
+    "tanggal": "2026-12-04",
+    "adegan": "S2B_47NKF_20261204_0_L2A",
+    "cerah_persen": 100,
+    "gambar": "chip/bener-meriah--jembatan-penghubung-mesidah--20261204.jpg",
+    "batas": [
+     [
+      4.747167,
+      97.076003
+     ],
+     [
+      4.769833,
+      97.098597
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/12/S2B_47NKF_20261204_0_L2A/"
+   },
+   "sesudah": {
+    "tanggal": "2026-12-09",
+    "adegan": "S2C_47NKF_20261209_1_L2A",
+    "cerah_persen": 60,
+    "gambar": "chip/bener-meriah--jembatan-penghubung-mesidah--20261209.jpg",
+    "batas": [
+     [
+      4.747167,
+      97.076003
+     ],
+     [
+      4.769833,
+      97.098597
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/12/S2C_47NKF_20261209_1_L2A/"
+   },
+   "perubahan": {
+    "piksel_cerah_bersama_persen": 75,
+    "tanah_terbuka_baru_ha": 0.0,
+    "air_baru_ha": 0.0,
+    "tanah_terbuka_baru_ha_kotak": 0.0,
+    "air_baru_ha_kotak": 0.0,
+    "tanah_terbuka_baru_ha_jauh_awan": 0.0,
+    "air_baru_ha_jauh_awan": 0.0,
+    "kabut_tipis": null,
+    "median_dNDVI_r500": -0.043,
+    "ruas_osm_bertanda": [],
+    "gambar": "chip/bener-meriah--jembatan-penghubung-mesidah--perubahan.png"
+   },
+   "kualitas": "baik",
+   "tautan": {
+    "sentinel2": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.7585&lng=97.0873&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-09T23%3A59%3A59.999Z&dateMode=SINGLE",
+    "sentinel1_radar": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.7585&lng=97.0873&datasetId=S1_CDAS_IW_VVVH&layerId=8_RGB-RATIO&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-12T23%3A59%3A59.999Z&dateMode=SINGLE"
+   }
+  },
+  {
+   "id": "ruas/bener-meriah/jalan-rembune-pantan-pediangan",
+   "nama": "Jalan Rembune–Pantan Pediangan",
+   "jenis": "ruas_jalan",
+   "presisi_lokasi": "perkiraan",
+   "tanggal_kejadian": "2026-12-06",
+   "adegan_diperiksa": 7,
+   "sebelum": null,
+   "sesudah": null,
+   "perubahan": null,
+   "kualitas": "tidak_ada_citra_cerah",
+   "tautan": {
+    "sentinel2": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.7626&lng=96.80059&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-09T23%3A59%3A59.999Z&dateMode=SINGLE",
+    "sentinel1_radar": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.7626&lng=96.80059&datasetId=S1_CDAS_IW_VVVH&layerId=8_RGB-RATIO&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-12T23%3A59%3A59.999Z&dateMode=SINGLE"
+   }
+  },
+  {
+   "id": "ruas/bener-meriah/jalan-pantan-pediangan-batu-lepes",
+   "nama": "Jalan Pantan Pediangan–Batu Lepes",
+   "jenis": "ruas_jalan",
+   "presisi_lokasi": "perkiraan",
+   "tanggal_kejadian": "2026-12-06",
+   "adegan_diperiksa": 7,
+   "sebelum": null,
+   "sesudah": null,
+   "perubahan": null,
+   "kualitas": "tidak_ada_citra_cerah",
+   "tautan": {
+    "sentinel2": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.77167&lng=96.79954&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-09T23%3A59%3A59.999Z&dateMode=SINGLE",
+    "sentinel1_radar": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.77167&lng=96.79954&datasetId=S1_CDAS_IW_VVVH&layerId=8_RGB-RATIO&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-12T23%3A59%3A59.999Z&dateMode=SINGLE"
+   }
+  },
+  {
+   "id": "ruas/bener-meriah/jembatan-pilar-jaya-delung-tue",
+   "nama": "Jembatan Pilar Jaya–Delung Tue",
+   "jenis": "jembatan",
+   "presisi_lokasi": "desa",
+   "tanggal_kejadian": "2026-12-06",
+   "adegan_diperiksa": 7,
+   "sebelum": {
+    "tanggal": "2026-11-24",
+    "adegan": "S2B_47NKF_20261124_0_L2A",
+    "cerah_persen": 64,
+    "gambar": "chip/bener-meriah--jembatan-pilar-jaya-delung-tue--20261124.jpg",
+    "batas": [
+     [
+      4.696355,
+      96.895892
+     ],
+     [
+      4.719025,
+      96.918487
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/11/S2B_47NKF_20261124_0_L2A/"
+   },
+   "sesudah": {
+    "tanggal": "2026-12-09",
+    "adegan": "S2C_47NKF_20261209_0_L2A",
+    "cerah_persen": 98,
+    "gambar": "chip/bener-meriah--jembatan-pilar-jaya-delung-tue--20261209.jpg",
+    "batas": [
+     [
+      4.696355,
+      96.895892
+     ],
+     [
+      4.719025,
+      96.918487
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/12/S2C_47NKF_20261209_0_L2A/"
+   },
+   "perubahan": {
+    "piksel_cerah_bersama_persen": 47,
+    "tanah_terbuka_baru_ha": 0.0,
+    "air_baru_ha": 0.0,
+    "tanah_terbuka_baru_ha_kotak": 0.0,
+    "air_baru_ha_kotak": 0.0,
+    "tanah_terbuka_baru_ha_jauh_awan": 0.0,
+    "air_baru_ha_jauh_awan": 0.0,
+    "kabut_tipis": null,
+    "median_dNDVI_r500": -0.005,
+    "ruas_osm_bertanda": [],
+    "gambar": "chip/bener-meriah--jembatan-pilar-jaya-delung-tue--perubahan.png"
+   },
+   "kualitas": "terbatas",
+   "tautan": {
+    "sentinel2": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.70769&lng=96.90719&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-09T23%3A59%3A59.999Z&dateMode=SINGLE",
+    "sentinel1_radar": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.70769&lng=96.90719&datasetId=S1_CDAS_IW_VVVH&layerId=8_RGB-RATIO&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-12T23%3A59%3A59.999Z&dateMode=SINGLE"
+   }
+  },
+  {
+   "id": "ruas/bener-meriah/jalan-mesidah-syiah-utama-sosial",
+   "nama": "Jalan Mesidah–Syiah Utama (amblas di Sosial)",
+   "jenis": "ruas_jalan",
+   "presisi_lokasi": "desa",
+   "tanggal_kejadian": "2026-12-07",
+   "adegan_diperiksa": 7,
+   "sebelum": {
+    "tanggal": "2026-12-04",
+    "adegan": "S2B_47NKF_20261204_0_L2A",
+    "cerah_persen": 85,
+    "gambar": "chip/bener-meriah--jalan-mesidah-syiah-utama-sosial--20261204.jpg",
+    "batas": [
+     [
+      4.739506,
+      96.998662
+     ],
+     [
+      4.762174,
+      97.021257
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/12/S2B_47NKF_20261204_0_L2A/"
+   },
+   "sesudah": {
+    "tanggal": "2026-12-09",
+    "adegan": "S2C_47NKF_20261209_1_L2A",
+    "cerah_persen": 78,
+    "gambar": "chip/bener-meriah--jalan-mesidah-syiah-utama-sosial--20261209.jpg",
+    "batas": [
+     [
+      4.739506,
+      96.998662
+     ],
+     [
+      4.762174,
+      97.021257
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/12/S2C_47NKF_20261209_1_L2A/"
+   },
+   "perubahan": {
+    "piksel_cerah_bersama_persen": 60,
+    "tanah_terbuka_baru_ha": 0.0,
+    "air_baru_ha": 0.0,
+    "tanah_terbuka_baru_ha_kotak": 0.0,
+    "air_baru_ha_kotak": 0.0,
+    "tanah_terbuka_baru_ha_jauh_awan": 0.0,
+    "air_baru_ha_jauh_awan": 0.0,
+    "kabut_tipis": null,
+    "median_dNDVI_r500": 0.014,
+    "ruas_osm_bertanda": [],
+    "gambar": "chip/bener-meriah--jalan-mesidah-syiah-utama-sosial--perubahan.png"
+   },
+   "kualitas": "baik",
+   "tautan": {
+    "sentinel2": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.75084&lng=97.00996&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-09T23%3A59%3A59.999Z&dateMode=SINGLE",
+    "sentinel1_radar": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.75084&lng=97.00996&datasetId=S1_CDAS_IW_VVVH&layerId=8_RGB-RATIO&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-12T23%3A59%3A59.999Z&dateMode=SINGLE"
+   }
+  },
+  {
+   "id": "ruas/bener-meriah/longsor-jalan-tembolon",
+   "nama": "Longsor jalan Syiah Utama–Pondok Baru di Tembolon",
+   "jenis": "ruas_jalan",
+   "presisi_lokasi": "desa",
+   "tanggal_kejadian": "2026-12-06",
+   "adegan_diperiksa": 7,
+   "sebelum": {
+    "tanggal": "2026-11-14",
+    "adegan": "S2B_47NKF_20261114_0_L2A",
+    "cerah_persen": 100,
+    "gambar": "chip/bener-meriah--longsor-jalan-tembolon--20261114.jpg",
+    "batas": [
+     [
+      4.697427,
+      97.050604
+     ],
+     [
+      4.720093,
+      97.073196
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/11/S2B_47NKF_20261114_0_L2A/"
+   },
+   "sesudah": {
+    "tanggal": "2026-12-09",
+    "adegan": "S2C_47NKF_20261209_1_L2A",
+    "cerah_persen": 99,
+    "gambar": "chip/bener-meriah--longsor-jalan-tembolon--20261209.jpg",
+    "batas": [
+     [
+      4.697427,
+      97.050604
+     ],
+     [
+      4.720093,
+      97.073196
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/12/S2C_47NKF_20261209_1_L2A/"
+   },
+   "perubahan": {
+    "piksel_cerah_bersama_persen": 54,
+    "tanah_terbuka_baru_ha": 0.0,
+    "air_baru_ha": 1.12,
+    "tanah_terbuka_baru_ha_kotak": 0.0,
+    "air_baru_ha_kotak": 1.12,
+    "tanah_terbuka_baru_ha_jauh_awan": 0.0,
+    "air_baru_ha_jauh_awan": 0.27,
+    "kabut_tipis": null,
+    "median_dNDVI_r500": 0.028,
+    "ruas_osm_bertanda": [
+     {
+      "ruas": "w1306101719:0",
+      "kelas": "track",
+      "persen_piksel_berubah": 23.3,
+      "persen_jauh_awan": 0.0,
+      "tanpa_jalur_pengganti": true,
+      "ruas_putus_model": false
+     },
+     {
+      "ruas": "w1293778391:0",
+      "kelas": "track",
+      "persen_piksel_berubah": 20.5,
+      "persen_jauh_awan": 0.0,
+      "tanpa_jalur_pengganti": true,
+      "ruas_putus_model": false
+     },
+     {
+      "ruas": "w1293778392:0",
+      "kelas": "track",
+      "persen_piksel_berubah": 8.9,
+      "persen_jauh_awan": 4.7,
+      "tanpa_jalur_pengganti": true,
+      "ruas_putus_model": false
+     }
+    ],
+    "gambar": "chip/bener-meriah--longsor-jalan-tembolon--perubahan.png"
+   },
+   "kualitas": "terbatas",
+   "tautan": {
+    "sentinel2": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.70876&lng=97.0619&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-09T23%3A59%3A59.999Z&dateMode=SINGLE",
+    "sentinel1_radar": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.70876&lng=97.0619&datasetId=S1_CDAS_IW_VVVH&layerId=8_RGB-RATIO&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-12T23%3A59%3A59.999Z&dateMode=SINGLE"
+   }
+  },
+  {
+   "id": "ruas/bener-meriah/genangan-jalan-burni-telong",
+   "nama": "Genangan banjir badan jalan Burni Telong",
+   "jenis": "ruas_jalan",
+   "presisi_lokasi": "desa",
+   "tanggal_kejadian": "2026-12-06",
+   "adegan_diperiksa": 6,
+   "sebelum": {
+    "tanggal": "2026-11-14",
+    "adegan": "S2B_47NKF_20261114_0_L2A",
+    "cerah_persen": 95,
+    "gambar": "chip/bener-meriah--genangan-jalan-burni-telong--20261114.jpg",
+    "batas": [
+     [
+      4.701624,
+      96.801691
+     ],
+     [
+      4.724296,
+      96.824288
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/11/S2B_47NKF_20261114_0_L2A/"
+   },
+   "sesudah": {
+    "tanggal": "2026-12-09",
+    "adegan": "S2C_47NKF_20261209_1_L2A",
+    "cerah_persen": 35,
+    "gambar": "chip/bener-meriah--genangan-jalan-burni-telong--20261209.jpg",
+    "batas": [
+     [
+      4.701624,
+      96.801691
+     ],
+     [
+      4.724296,
+      96.824288
+     ]
+    ],
+    "sumber": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/N/KF/2026/12/S2C_47NKF_20261209_1_L2A/"
+   },
+   "perubahan": {
+    "piksel_cerah_bersama_persen": 0,
+    "tanah_terbuka_baru_ha": 0.0,
+    "air_baru_ha": 0.0,
+    "tanah_terbuka_baru_ha_kotak": 0.0,
+    "air_baru_ha_kotak": 0.0,
+    "tanah_terbuka_baru_ha_jauh_awan": 0.0,
+    "air_baru_ha_jauh_awan": 0.0,
+    "kabut_tipis": null,
+    "median_dNDVI_r500": null,
+    "ruas_osm_bertanda": [],
+    "gambar": "chip/bener-meriah--genangan-jalan-burni-telong--perubahan.png"
+   },
+   "kualitas": "terbatas",
+   "tautan": {
+    "sentinel2": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.71296&lng=96.81299&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-09T23%3A59%3A59.999Z&dateMode=SINGLE",
+    "sentinel1_radar": "https://browser.dataspace.copernicus.eu/?zoom=15&lat=4.71296&lng=96.81299&datasetId=S1_CDAS_IW_VVVH&layerId=8_RGB-RATIO&fromTime=2026-12-07T00%3A00%3A00.000Z&toTime=2026-12-12T23%3A59%3A59.999Z&dateMode=SINGLE"
+   }
+  }
+ ]
+}

@@ -65,6 +65,7 @@ Kode: `bandingkanPrioritas` di `lib/operasi.mjs`, diuji di `test/operasi.test.mj
 | `data/bangunan-publik.geojson` | tidak | titik bangunan publik di daerah terisolasi | lihat bentuk di bawah |
 | `data/penduduk-terisolasi.json` | tidak | jumlah warga per daerah | lihat bentuk di bawah |
 | `data/laporan-warga.geojson` | tidak | laporan kondisi dari warga | fase berikutnya, lihat [skema-laporan-warga.md](skema-laporan-warga.md) |
+| `data/citra/sentinel2-titik-rawan.json` | tidak | citra Sentinel-2 sebelum/sesudah dan tanda perubahan (dugaan) per ruas/jembatan putus | `scripts/citra/`, lihat [citra-sentinel2.md](citra-sentinel2.md) |
 
 Berkas yang tidak wajib boleh belum ada. Lapisannya ditampilkan "belum tersedia" dan halaman tetap jalan. Semua berkas digabung lewat `id` daerah dari `daerah-terisolasi.geojson` (format `kabupaten/kecamatan/desa`).
 

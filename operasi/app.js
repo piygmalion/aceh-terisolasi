@@ -32,6 +32,7 @@ const BERKAS = {
   penduduk: { url: "./data/penduduk-terisolasi.json" },
   laporan: { url: "./data/laporan-warga.geojson" },
   batasDesa: { url: "./data/rujukan/batas-desa-terisolasi.geojson" },
+  citra: { url: "./data/citra/sentinel2-titik-rawan.json" },
 };
 
 // ---------- utilitas ----------
@@ -78,7 +79,7 @@ const S = {
   dasar: null,
   mode: "lapangan",
   kawasan: [],
-  terlihat: { sorot: true, desa: true, ruas: true, kabupaten: true, bangunan: true, laporan: true, dugaan: false, koridor: false, kritis: false, putusModel: false, pusat: false, batas: false, kawasan: false },
+  terlihat: { sorot: true, desa: true, ruas: true, kabupaten: true, bangunan: true, laporan: true, dugaan: false, koridor: false, kritis: false, putusModel: false, pusat: false, batas: false, kawasan: false, citra: false, citraUbah: false, citraDipilih: true },
   dipilih: null,
 };
 
@@ -91,6 +92,8 @@ const renderer = L.canvas({ padding: 0.3 });
 peta.createPane("fasilitas").style.zIndex = 590;
 // Kawasan dan batas desa di bawah garis jalan (overlayPane = 400), dengan kanvas sendiri.
 peta.createPane("kawasan").style.zIndex = 350;
+// Potongan citra Sentinel-2 di atas peta dasar, di bawah kawasan dan garis jalan.
+peta.createPane("citra").style.zIndex = 300;
 const rendererKawasan = L.canvas({ padding: 0.3, pane: "kawasan" });
 const DASAR = {
   osm: () => L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }),
@@ -132,6 +135,9 @@ const grup = {
   ruas: L.layerGroup(),
   desa: L.layerGroup(),
   laporan: L.layerGroup(),
+  citra: L.layerGroup(),
+  citraUbah: L.layerGroup(),
+  citraDipilih: L.layerGroup(),
 };
 const penanda = new Map(); // id area -> marker
 
@@ -232,6 +238,125 @@ function gambarTambahan() {
       .bindTooltip(`${esc(d.nama)}: dugaan terputus menurut model, perlu dicek`)
       .addTo(grup.dugaan);
   }
+}
+
+// ---------- citra Sentinel-2 di titik rawan ----------
+const KREDIT_CITRA = 'Contains modified <a href="https://dataspace.copernicus.eu/" target="_blank" rel="noopener">Copernicus Sentinel</a> data 2026';
+const citraAda = () => (S.data.citra?.titik ?? []).filter((t) => t.sesudah || t.sebelum);
+// citra Copernicus Sentinel-1 juga memakai kredit yang sama
+const citraUntuk = (id) => (S.data.citra?.titik ?? []).find((t) => t.id === id);
+const urlCitra = (f) => `./data/citra/${encodeURI(f)}`;
+const overlayCitra = new Map(); // kunci -> L.imageOverlay (gambar baru diunduh saat ditambahkan ke peta)
+
+function lapisGambar(kunci, gambar, batas) {
+  if (!overlayCitra.has(kunci)) {
+    overlayCitra.set(kunci, L.imageOverlay(urlCitra(gambar), batas, { pane: "citra", interactive: false, attribution: KREDIT_CITRA, alt: "" }));
+  }
+  return overlayCitra.get(kunci);
+}
+
+/** Bingkai ringan selalu; gambar hanya dari zoom 12 dan bila bingkainya terlihat, agar hemat data. */
+function gambarCitra() {
+  grup.citra.clearLayers();
+  grup.citraUbah.clearLayers();
+  const z = peta.getZoom(), layar = peta.getBounds();
+  for (const t of citraAda()) {
+    const s = t.sesudah ?? t.sebelum;
+    const b = L.latLngBounds(s.batas);
+    L.rectangle(b, { renderer, color: "#0f766e", weight: 1, dashArray: "3 3", fill: false })
+      .bindTooltip(`${esc(t.nama)}: citra ${esc(tgl(s.tanggal))}`)
+      .on("click", () => pilih(t.id, true))
+      .addTo(grup.citra);
+    if (z < 12 || !layar.intersects(b)) continue;
+    lapisGambar(`${t.id}|${t.sesudah ? "sesudah" : "sebelum"}`, s.gambar, s.batas).addTo(grup.citra);
+    if (t.perubahan?.gambar) lapisGambar(`${t.id}|ubah`, t.perubahan.gambar, s.batas).addTo(grup.citraUbah);
+  }
+}
+peta.on("moveend", () => { if (S.data.citra && (S.terlihat.citra || S.terlihat.citraUbah)) gambarCitra(); });
+
+function tampilkanCitra(id, jenis) {
+  const t = citraUntuk(id);
+  grup.citraDipilih.clearLayers();
+  if (!t || jenis === "tutup") return;
+  if (jenis.startsWith("radar-") && t.radar) {
+    const r = t.radar;
+    const g = jenis === "radar-sebelum" ? r.sebelum.gambar : r.sesudah.gambar;
+    lapisGambar(`${id}|${g}`, g, r.batas).addTo(grup.citraDipilih);
+    if (jenis === "radar-ubah") lapisGambar(`${id}|radar-ubah`, r.gambar_perubahan, r.batas).addTo(grup.citraDipilih);
+    const lebarR = window.innerWidth >= 800;
+    if (!lebarR) setPanel(true, true);
+    peta.fitBounds(r.batas, { maxZoom: 15, paddingTopLeft: lebarR ? [430, 20] : [10, 70], paddingBottomRight: lebarR ? [20, 20] : [10, Math.round(window.innerHeight * 0.5)] });
+    return;
+  }
+  const s = jenis === "sebelum" ? t.sebelum : t.sesudah;
+  if (!s) return;
+  lapisGambar(`${id}|${jenis === "sebelum" ? "sebelum" : "sesudah"}|pilih`, s.gambar, s.batas).addTo(grup.citraDipilih);
+  if (jenis === "ubah" && t.perubahan?.gambar) lapisGambar(`${id}|ubah|pilih`, t.perubahan.gambar, s.batas).addTo(grup.citraDipilih);
+  // Ponsel: panel turun ke setengah layar dan peta diberi ruang di atasnya.
+  const lebar = window.innerWidth >= 800;
+  if (!lebar) setPanel(true, true);
+  peta.fitBounds(s.batas, { maxZoom: 15, paddingTopLeft: lebar ? [430, 20] : [10, 70], paddingBottomRight: lebar ? [20, 20] : [10, Math.round(window.innerHeight * 0.5)] });
+}
+
+const ha = (x) => `${angka.format(x)} ha`;
+function citraHtml(r) {
+  if (r.jenis === "desa" || !S.data.citra) return "";
+  const t = citraUntuk(r.id);
+  if (!t) return "";
+  const m = S.data.citra.metadata ?? {};
+  const s2 = amanUrl(t.tautan?.sentinel2), s1 = amanUrl(t.tautan?.sentinel1_radar);
+  const tautan = s2 || s1 ? `<p class="kecil">Lihat sendiri di Copernicus Browser: ${s2 ? `<a href="${esc(s2)}" target="_blank" rel="noopener">Sentinel-2 (optik)</a>` : ""}${s2 && s1 ? " · " : ""}${s1 ? `<a href="${esc(s1)}" target="_blank" rel="noopener">Sentinel-1 (radar, tembus awan)</a>` : ""}</p>` : "";
+  const kredit = `<p class="kecil">${KREDIT_CITRA}.</p>`;
+  const radar = radarHtml(t);
+  if (!t.sebelum && !t.sesudah) {
+    return `<h3>Citra satelit (Sentinel-2)</h3>
+    <p class="kosong">Belum ada citra Sentinel-2 yang cukup cerah di titik ini antara 10 Nov dan 9 Des 2026 (${esc(t.adegan_diperiksa)} adegan diperiksa, semuanya tertutup awan di sekitar titik).${radar ? "" : " Radar Sentinel-1 tembus awan dan bisa dilihat lewat tautan di bawah."}</p>${radar}${tautan}${kredit}`;
+  }
+  const kartu = (label, s) => s
+    ? `<figure><img src="${esc(urlCitra(s.gambar))}" alt="Citra ${esc(label.toLowerCase())} ${esc(tgl(s.tanggal))}" loading="lazy" width="250" height="250"><figcaption>${esc(label)}: ${esc(tgl(s.tanggal))}</figcaption></figure>`
+    : `<figure class="kosong-citra"><div>tertutup awan</div><figcaption>${esc(label)}: tidak ada</figcaption></figure>`;
+  const p = t.perubahan;
+  let temuan = "";
+  if (p) {
+    const ada = p.tanah_terbuka_baru_ha_kotak + p.air_baru_ha_kotak > 0;
+    const terbatas = t.kualitas === "terbatas" ? ` Penilaian <strong>terbatas</strong>${p.kabut_tipis ? `: citra ${esc(p.kabut_tipis)} berkabut tipis` : ": sebagian besar tertutup awan"}.` : "";
+    temuan = `<p>${esc(p.piksel_cerah_bersama_persen)}% area 500 m di sekitar titik cerah di kedua citra.${terbatas}</p>
+    ${ada
+      ? `<ul><li>Tanah terbuka baru (dugaan longsor/erosi): <strong>${ha(p.tanah_terbuka_baru_ha_kotak)}</strong> di kotak 2,5 km${p.tanah_terbuka_baru_ha_jauh_awan < p.tanah_terbuka_baru_ha_kotak ? `, ${ha(p.tanah_terbuka_baru_ha_jauh_awan)} di antaranya jauh dari awan` : ""}.</li>
+         <li>Air/permukaan basah baru (dugaan luapan atau alur sungai bergeser): <strong>${ha(p.air_baru_ha_kotak)}</strong>${p.air_baru_ha_jauh_awan < p.air_baru_ha_kotak ? `, ${ha(p.air_baru_ha_jauh_awan)} jauh dari awan` : ""}.</li></ul>`
+      : `<p>Tidak terlihat perubahan tutupan lahan yang jelas di bagian yang cerah. <strong>Ini bukan bukti jalan atau jembatan utuh</strong>: kerusakan selebar badan jalan, di bawah tajuk pohon, atau di bagian berawan tidak terlihat pada resolusi 10 m.</p>`}
+    ${p.ruas_osm_bertanda.length ? `<p class="kecil">Ruas jalan OSM yang koridornya ikut berubah: ${p.ruas_osm_bertanda.slice(0, 4).map((x) => `${esc(x.ruas)} (${esc(x.persen_piksel_berubah)}%${x.tanpa_jalur_pengganti ? ", tanpa jalur pengganti" : ""}${x.ruas_putus_model ? ", sama dengan ruas putus di model" : ""})`).join("; ")}.</p>` : ""}`;
+  }
+  return `<h3>Citra satelit (Sentinel-2)</h3>
+  <div class="citra-pasangan">${kartu("Sebelum", t.sebelum)}${kartu("Sesudah", t.sesudah)}</div>
+  <p class="tombol-citra">Tampilkan di peta:
+    ${t.sebelum ? '<button type="button" data-citra="sebelum">sebelum</button>' : ""}
+    ${t.sesudah ? '<button type="button" data-citra="sesudah">sesudah</button>' : ""}
+    ${p?.gambar ? '<button type="button" data-citra="ubah">tanda perubahan</button>' : ""}
+    <button type="button" data-citra="tutup">sembunyikan</button></p>
+  ${temuan}
+  ${p ? '<p class="kecil">Arti warna: merah = tanah terbuka baru, biru = air/basah baru (pekat: 200 m atau lebih dari awan; pucat: dekat awan, lebih mungkin salah), putih tipis = tidak bisa dinilai (awan/bayangan).</p>' : ""}
+  <p class="catatan"><strong>Dugaan dari citra, bukan konfirmasi kerusakan.</strong> ${esc(m.peringatan ?? "")}</p>
+  ${radar}${tautan}${kredit}`;
+}
+
+function radarHtml(t) {
+  const r = t.radar;
+  if (!r) return "";
+  const kartu = (label, s) => `<figure><img src="${esc(urlCitra(s.gambar))}" alt="Radar ${esc(label.toLowerCase())}" loading="lazy" width="250" height="250"><figcaption>${esc(label)}: ${esc(s.waktu ?? tgl(s.tanggal))}</figcaption></figure>`;
+  const ada = r.turun_kuat_ha_kotak + r.naik_kuat_ha_kotak > 0;
+  return `<h3>Radar Sentinel-1 (tembus awan)</h3>
+  <div class="citra-pasangan">${kartu("Sebelum", r.sebelum)}${kartu("Sesudah", r.sesudah)}</div>
+  <p class="tombol-citra">Tampilkan di peta:
+    <button type="button" data-citra="radar-sebelum">sebelum</button>
+    <button type="button" data-citra="radar-sesudah">sesudah</button>
+    <button type="button" data-citra="radar-ubah">tanda perubahan</button>
+    <button type="button" data-citra="tutup">sembunyikan</button></p>
+  <p>${esc(r.piksel_dinilai_persen_r500)}% area 500 m di sekitar titik bisa dinilai (sisanya bayangan lereng atau layover). ${ada
+    ? `Hamburan balik turun kuat ${ha(r.turun_kuat_ha_kotak)} (dugaan genangan atau permukaan halus baru, biru) dan naik kuat ${ha(r.naik_kuat_ha_kotak)} (dugaan puing atau tanah teraduk, oranye) di kotak 2,5 km.`
+    : "Tidak ada perubahan hamburan balik yang kuat (lebih dari 3 dB di VV dan VH). Amblasan selebar badan jalan biasanya terlalu kecil untuk radar 10 m, jadi ini <strong>bukan bukti jalan utuh</strong>."}</p>
+  ${r.catatan ? `<p class="kecil">${esc(r.catatan)}</p>` : ""}
+  <p class="kecil">Gambar abu-abu = kekuatan pantulan radar VV (terang = kasar/miring ke satelit). Lintasan ${esc(r.lintasan)}.</p>`;
 }
 
 // ---------- jaringan jalan (model) ----------
@@ -751,6 +876,8 @@ function renderLapisan() {
     ["putusModel", "Model jalan: ruas putus dicocokkan", ket("lapisJaringan", garisPutus.size)],
     ["kawasan", "Analisis: kawasan terisolasi per kecamatan", ket("areas", S.kawasan.length)],
     ["batas", "Analisis: batas desa menurut kategori", ket("batasDesa", S.data.batasDesa?.features?.length ?? 0)],
+    ["citra", "Citra Sentinel-2 sesudah hujan (gambar dimuat dari zoom 12)", ket("citra", citraAda().length)],
+    ["citraUbah", "Tanda perubahan dari citra (dugaan)", ket("citra", citraAda().filter((t) => t.perubahan).length)],
     ["pusat", "Ibu kota kabupaten", ket("lapisJaringan", (S.data.lapisJaringan?.features ?? []).filter((f) => f.properties?.lapis === "pusat").length)],
   ];
   $("lapisan").innerHTML = item.map(([k, l, n]) =>
@@ -771,6 +898,7 @@ function renderSumberData() {
     ["Bangunan publik", d.bangunan?.metadata?.diperbarui, "", "bangunan"],
     ["Penduduk", d.penduduk?.metadata?.diperbarui, "", "penduduk"],
     ["Laporan warga", d.laporan?.metadata?.diperbarui, "laporan belum diverifikasi ditandai garis putus-putus", "laporan"],
+    ["Citra Sentinel-2 titik rawan", d.citra?.metadata?.dibuat, "Contains modified Copernicus Sentinel data 2026; perubahan = dugaan, bukan konfirmasi", "citra"],
     ["Risiko InaRISK", d.risiko?.metadata?.snapshot, "potensi model BNPB, bukan dampak kejadian", "risiko"],
   ];
   $("sumber-data").innerHTML = baris.map(([n, t, k, f]) => {
@@ -840,6 +968,8 @@ function detailArea(r) {
        ${r.ruas_pembuka.length ? `<p>Kembali terjangkau bila ruas ini dibuka: ${r.ruas_pembuka.map((x) => `<button type="button" class="tautan" data-ke="${esc(x.id)}">${esc(x.nama)}</button>`).join(", ")}</p>` : ""}`
     : `<p class="kosong">${S.statusBerkas.jaringan === "ok" ? "Daerah ini tidak masuk analisis jaringan." : "Analisis jaringan jalan belum tersedia."}</p>`}
 
+  ${citraHtml(r)}
+
   ${r.laporan_warga.length ? `<h3>Laporan warga</h3>${r.laporan_warga.map(laporanHtml).join("")}` : ""}
 
   <h3>Sumber</h3>${sumberHtml(r.sumber)}`;
@@ -853,6 +983,8 @@ function pilih(id, terbang) {
   el.innerHTML = detailArea(r);
   el.querySelector("[data-kembali]")?.addEventListener("click", () => bukaTab("prioritas"));
   el.querySelectorAll("[data-ke]").forEach((b) => b.addEventListener("click", () => pilih(b.dataset.ke, true)));
+  grup.citraDipilih.clearLayers();
+  el.querySelectorAll("[data-citra]").forEach((b) => b.addEventListener("click", () => tampilkanCitra(id, b.dataset.citra)));
   document.querySelector('[data-tab="detail"]').disabled = false;
   bukaTab("detail");
   setPanel(true, true);
@@ -960,6 +1092,7 @@ async function mulai() {
   gambarKawasan();
   gambarKabupaten();
   gambarTambahan();
+  gambarCitra();
   renderSemua();
   setMode(modeAwal(), { simpan: false });
 
