@@ -217,18 +217,37 @@ function gambarTambahan() {
       .addTo(grup.bangunan);
   }
   grup.laporan.clearLayers();
+  // Laporan di titik yang sama (mis. empat video dari Kp. Bah) digabung menjadi satu tanda,
+  // supaya tidak saling menutupi dan semua videonya bisa diputar dari satu jendela.
+  const perTitik = new Map();
   for (const f of S.data.laporan?.features ?? []) {
     const c = f.geometry?.coordinates;
     if (!Array.isArray(c)) continue;
     const p = f.properties ?? {};
     if (p.status_verifikasi === "ditolak") continue;
-    const ok = p.status_verifikasi === "terverifikasi";
+    const k = `${c[1]},${c[0]}`;
+    if (!perTitik.has(k)) perTitik.set(k, { c, daftar: [] });
+    perTitik.get(k).daftar.push(p);
+  }
+  for (const { c, daftar } of perTitik.values()) {
+    const ok = daftar.every((p) => p.status_verifikasi === "terverifikasi");
+    const nVideo = daftar.reduce((n, p) => n + daftarVideo(p).length, 0);
+    const judul = daftar.length > 1
+      ? `${daftar.length} laporan warga${nVideo ? `, ${nVideo} video` : ""}`
+      : `Laporan warga: ${KATEGORI_LAPORAN[daftar[0].kategori] ?? daftar[0].kategori ?? ""}${nVideo ? ", ada video" : ""}`;
     L.marker([c[1], c[0]], {
-      icon: L.divIcon({ className: "tanda tanda-laporan", html: svgLaporan(ok), iconSize: [26, 26], iconAnchor: [8, 24] }),
-      title: `Laporan warga: ${KATEGORI_LAPORAN[p.kategori] ?? p.kategori ?? ""}`,
+      icon: L.divIcon({ className: `tanda tanda-laporan${nVideo ? " ada-video" : ""}`, html: svgLaporan(ok, 1, { video: nVideo > 0, jumlah: daftar.length }), iconSize: [26, 26], iconAnchor: [8, 24] }),
+      title: judul,
+      alt: judul,
       zIndexOffset: 500,
     })
-      .bindPopup(laporanHtml(p))
+      // Isi berupa elemen (bukan teks HTML) agar pemutar yang sudah dibuka tidak dibuat ulang saat jendela menyesuaikan ukuran.
+      .bindPopup(Object.assign(document.createElement("div"), { innerHTML: laporanTitikHtml(daftar) }), {
+        maxWidth: 320, minWidth: 240, className: "popup-laporan",
+        maxHeight: window.innerWidth < 800 ? Math.max(220, window.innerHeight - 540) : Math.round(window.innerHeight * 0.6),
+        // Jangan sampai tertutup kepala halaman dan tombol mode di ponsel.
+        autoPanPaddingTopLeft: [12, window.innerWidth < 800 ? 230 : 90], autoPanPaddingBottomRight: [12, window.innerWidth < 800 ? 270 : 20],
+      })
       .addTo(grup.laporan);
   }
   grup.dugaan.clearLayers();
@@ -674,17 +693,81 @@ function tunjukkanPutus(id) {
   } else if (penanda.has(id)) pilih(id, true);
 }
 
-function laporanHtml(p) {
+/** Daftar video sah dari satu laporan, beserta durasinya (detik) bila diketahui. */
+function daftarVideo(p) {
+  const durasi = Array.isArray(p.video_durasi) ? p.video_durasi : [];
+  return (p.video ?? []).map((u, i) => ({ url: amanUrl(u), durasi: Number.isFinite(durasi[i]) && durasi[i] > 0 ? durasi[i] : null })).filter((v) => v.url);
+}
+const formatDurasi = (d) => `${Math.floor(d / 60)}:${String(Math.round(d % 60)).padStart(2, "0")}`;
+const durasiLisan = (d) => (d < 60 ? `${Math.round(d)} detik` : `${Math.floor(d / 60)} menit${Math.round(d % 60) ? ` ${Math.round(d % 60)} detik` : ""}`);
+const HEMAT = "Video baru dimuat saat diputar dan memakai kuota internet.";
+const IKON_PUTAR = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>`;
+
+/**
+ * Tombol video: layar gelap dengan tombol putar besar. Video belum dimuat sampai diketuk,
+ * supaya kuota warga dan petugas lapangan tidak terpakai tanpa sengaja.
+ */
+function videoHtml(v, i, n, judul) {
+  const nama = n > 1 ? `Putar video ${i + 1}` : "Putar video";
+  return `<div class="video-warga">
+    <button type="button" class="video-layar" data-video="${esc(v.url)}" data-judul="${esc(judul)}" aria-label="${esc(`${nama}: ${judul}${v.durasi ? `, ${durasiLisan(v.durasi)}` : ""}`)}">
+      <span class="video-tombol">${IKON_PUTAR}</span>
+      <span class="video-label"><strong>${esc(nama)}</strong><span>${v.durasi ? `${esc(durasiLisan(v.durasi))}, rekaman warga` : "Rekaman warga"}</span></span>
+      ${v.durasi ? `<span class="video-durasi" aria-hidden="true">${esc(formatDurasi(v.durasi))}</span>` : ""}
+    </button>
+  </div>`;
+}
+
+function laporanHtml(p, { catatanHemat = true } = {}) {
   const foto = (p.foto ?? []).map(amanUrl).filter(Boolean);
-  const video = (p.video ?? []).map(amanUrl).filter(Boolean);
-  return `<div class="laporan"><strong>${esc(KATEGORI_LAPORAN[p.kategori] ?? p.kategori)}</strong>
+  const video = daftarVideo(p);
+  const judul = KATEGORI_LAPORAN[p.kategori] ?? p.kategori;
+  return `<div class="laporan${video.length ? " laporan-video" : ""}"><strong>${esc(judul)}</strong>
     <span class="lencana ${p.status_verifikasi === "terverifikasi" ? "ok" : "belum"}">${esc(VERIFIKASI[p.status_verifikasi] ?? "Belum diverifikasi")}</span>
+    ${video.length ? `<div class="video-daftar">${video.map((v, i) => videoHtml(v, i, video.length, judul)).join("")}
+      ${catatanHemat ? `<p class="video-hemat">${HEMAT}</p>` : ""}</div>` : ""}
     <p>${esc(p.uraian)}</p>
     <div class="kecil">Kejadian ${esc(tglJam(p.waktu_kejadian))} · dilaporkan ${esc(tglJam(p.waktu_lapor))} · ${esc(p.sumber?.nama ?? "")}</div>
-    ${foto.length || video.length ? `<div class="kecil">${[
-      ...foto.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">Foto ${i + 1}</a>`),
-      ...video.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">Tonton video${video.length > 1 ? ` ${i + 1}` : ""} (pakai data)</a>`),
-    ].join(" · ")}</div>` : ""}</div>`;
+    ${foto.length ? `<div class="kecil">${foto.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">Foto ${i + 1}</a>`).join(" · ")}</div>` : ""}</div>`;
+}
+
+/** Isi jendela untuk satu titik di peta: satu laporan, atau beberapa laporan di titik yang sama. */
+function laporanTitikHtml(daftar) {
+  if (daftar.length === 1) return laporanHtml(daftar[0]);
+  const nVideo = daftar.reduce((n, p) => n + daftarVideo(p).length, 0);
+  return `<div class="laporan-titik"><p class="laporan-titik-judul">${daftar.length} laporan warga di titik ini${nVideo ? `, ${nVideo} video` : ""}</p>
+    ${nVideo ? `<p class="video-hemat">${HEMAT}</p>` : ""}
+    ${daftar.map((p) => laporanHtml(p, { catatanHemat: false })).join("")}</div>`;
+}
+
+/** Ganti tombol putar dengan pemutar video. Dipakai di jendela peta dan di panel detail. */
+function putarVideo(tombol) {
+  const wadah = tombol.closest(".video-warga");
+  const url = amanUrl(tombol.dataset.video);
+  if (!wadah || !url) return;
+  // Hanya satu video berputar sekaligus.
+  document.querySelectorAll(".video-warga video").forEach((v) => v.pause());
+  const vid = document.createElement("video");
+  vid.controls = true;
+  vid.autoplay = true;
+  vid.playsInline = true;
+  vid.preload = "metadata";
+  vid.src = url;
+  vid.setAttribute("aria-label", tombol.dataset.judul || "Video warga");
+  const cadangan = document.createElement("p");
+  cadangan.className = "video-cadangan";
+  cadangan.innerHTML = `Video memuat. Bila tidak muncul, <a href="${esc(url)}" target="_blank" rel="noopener">buka video di halaman baru</a>.`;
+  vid.addEventListener("playing", () => { cadangan.innerHTML = `<a href="${esc(url)}" target="_blank" rel="noopener">Buka di halaman baru</a>`; }, { once: true });
+  vid.addEventListener("error", () => {
+    cadangan.classList.add("galat");
+    cadangan.innerHTML = `Video tidak bisa diputar di sini (sinyal lemah atau tautan kedaluwarsa). <a href="${esc(url)}" target="_blank" rel="noopener">Coba buka di halaman baru</a>.`;
+  });
+  wadah.classList.add("diputar");
+  wadah.replaceChildren(vid, cadangan);
+  vid.play?.().catch(() => {});
+  // Jendela peta perlu menyesuaikan ukuran setelah isinya berubah.
+  vid.addEventListener("loadedmetadata", () => S.popupAktif?.update(), { once: true });
+  S.popupAktif?.update();
 }
 
 function terapkanTerlihat() {
@@ -830,6 +913,7 @@ function renderLegenda() {
       <li>${svgDaerah({ jenis: "jembatan", ...netral })}<span><strong>Jalan atau jembatan</strong> yang rusak</span></li>
       <li>${svgFasilitas("sekolah", 0.8)}${svgFasilitas("masjid", 0.8)}${svgFasilitas("puskesmas", 0.8)}<span><strong>Sekolah, masjid, puskesmas</strong>${jmlBangunan ? ` <span class="kecil">(perbesar peta)</span>` : ""}</span></li>
       ${S.data.laporan?.features?.length ? `<li>${svgLaporan(true, 0.75)}<span><strong>Laporan warga</strong></span></li>` : ""}
+      ${(S.data.laporan?.features ?? []).some((f) => f.properties?.video?.length) ? `<li>${svgLaporan(true, 0.75, { video: true })}<span><strong>Laporan dengan video</strong> <span class="kecil">ketuk untuk memutar</span></span></li>` : ""}
     </ul>
     <h2>${cuaca ? "Warna = peringatan hujan" : "Warna = keadaan jalan"}</h2>
     <ul class="arti-warna">
@@ -970,7 +1054,7 @@ function detailArea(r) {
 
   ${citraHtml(r)}
 
-  ${r.laporan_warga.length ? `<h3>Laporan warga</h3>${r.laporan_warga.map(laporanHtml).join("")}` : ""}
+  ${r.laporan_warga.length ? `<h3>Laporan warga</h3>${r.laporan_warga.some((p) => daftarVideo(p).length) ? `<p class="video-hemat">${HEMAT}</p>` : ""}${r.laporan_warga.map((p) => laporanHtml(p, { catatanHemat: false })).join("")}` : ""}
 
   <h3>Sumber</h3>${sumberHtml(r.sumber)}`;
 }
@@ -1127,6 +1211,18 @@ document.querySelectorAll(".tab [role=tab]").forEach((b) => b.addEventListener("
 document.querySelectorAll("#mode [data-mode]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
 $("pegangan").addEventListener("click", () => setPanel($("panel").classList.contains("ciut")));
 peta.on("click", () => { if (window.innerWidth < 800) setPanel(false); });
+peta.on("popupopen", (e) => { S.popupAktif = e.popup; });
+peta.on("popupclose", (e) => {
+  if (S.popupAktif === e.popup) S.popupAktif = null;
+  e.popup.getElement()?.querySelectorAll("video").forEach((v) => v.pause());
+});
+// Tombol putar video ada di jendela peta dan di panel detail; tangkap kliknya di satu tempat.
+// Fase tangkap (true) dan stopPropagation: tombolnya diganti pemutar, sehingga Leaflet
+// tidak lagi mengenali klik itu berasal dari jendela peta dan akan menutupnya.
+document.addEventListener("click", (e) => {
+  const t = e.target.closest?.("[data-video]");
+  if (t) { e.preventDefault(); e.stopPropagation(); putarVideo(t); }
+}, true);
 ["f-kab", "f-akses"].forEach((id) => $(id).addEventListener("change", () => { renderKabupaten(); renderDaftar(); }));
 $("f-cari").addEventListener("input", renderDaftar);
 document.querySelectorAll('input[name="warna"]').forEach((i) => i.addEventListener("change", () => {

@@ -113,3 +113,16 @@ test("saringLaporanWarga: yang sah disimpan, yang melanggar dan id ganda dibuang
   assert.deepEqual(dibuang.map((d) => d.id), ["b", "a"]);
   assert.equal(saringLaporanWarga({}).sah.length, 0);
 });
+
+test("validasiLaporanWarga: video_durasi harus sepanjang daftar video", () => {
+  const dasar = {
+    id: "tdm-video-1", kategori: "akses", uraian: "Jembatan hanyut lagi.", waktu_kejadian: "2026-12-08T00:00:00Z",
+    waktu_lapor: "2026-12-09T00:00:00Z", status_verifikasi: "belum_diverifikasi", sumber: { nama: "The Drying Memories" },
+    video: ["https://thedryingmemories.id/api/kiriman/x/video"],
+  };
+  const fc = (p) => ({ type: "FeatureCollection", features: [{ type: "Feature", geometry: { type: "Point", coordinates: [96.683, 4.641] }, properties: p }] });
+  assert.deepEqual(validasiLaporanWarga(fc({ ...dasar, video_durasi: [42] })), []);
+  assert.deepEqual(validasiLaporanWarga(fc({ ...dasar, video_durasi: [null] })), []);
+  assert.equal(validasiLaporanWarga(fc({ ...dasar, video_durasi: [42, 10] })).length, 1);
+  assert.equal(validasiLaporanWarga(fc({ ...dasar, video_durasi: [-3] })).length, 1);
+});
