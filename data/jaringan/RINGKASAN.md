@@ -1,6 +1,6 @@
 # Analisis jaringan jalan: daerah terisolasi
 
-Dibuat 2026-12-09T11:19:57.391Z dari data jalan OpenStreetMap (diambil 2026-12-09T10:50:38.582Z) dan `data/daerah-terisolasi.geojson`.
+Dibuat 2026-12-09T11:20:45.169Z dari data jalan OpenStreetMap (diambil 2026-12-09T10:50:38.582Z) dan `data/daerah-terisolasi.geojson`.
 Ini model bantu, bukan laporan lapangan. Status resmi tetap mengikuti BPBD. Metode ada di `docs/metodologi-jaringan.md`.
 
 ## Ringkasan
