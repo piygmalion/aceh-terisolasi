@@ -5,7 +5,7 @@
 // - Ubin peta: simpanan dulu, dibatasi 400 ubin. Ubin diminta dengan CORS (crossOrigin di app.js)
 //   agar tidak "opaque": respons opaque dihitung jauh lebih besar untuk kuota dan cepat memenuhi
 //   simpanan ponsel murah. Bila simpanan penuh, ubin tetap ditampilkan, hanya tidak disimpan.
-const VERSI = "operasi-v13"; // naikkan setiap kali kerangka (index.html, operasi/, lib/) berubah
+const VERSI = "operasi-v14"; // naikkan setiap kali kerangka (index.html, operasi/, lib/) berubah
 const KERANGKA = `${VERSI}-kerangka`;
 const DATA = `${VERSI}-data`;
 const UBIN = `${VERSI}-ubin`;
@@ -32,7 +32,11 @@ const DAFTAR_KERANGKA = [
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(KERANGKA).then((c) => c.addAll(DAFTAR_KERANGKA)).then(() => self.skipWaiting()));
+  // cache: "reload" melewati simpanan HTTP peramban (GitHub Pages: max-age 10 menit), agar
+  // simpanan versi baru tidak berisi berkas versi lama yang tercampur.
+  e.waitUntil(caches.open(KERANGKA)
+    .then((c) => c.addAll(DAFTAR_KERANGKA.map((u) => new Request(u, { cache: "reload" }))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
