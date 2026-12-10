@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { gabungkanArea, bandingkanPrioritas, alasanPrioritas, ringkas, validasiLaporanWarga, saringLaporanWarga } from "../lib/operasi.mjs";
+import { gabungkanArea, bandingkanPrioritas, alasanPrioritas, ringkas, validasiLaporanWarga, saringLaporanWarga, rapatkanAngka, bolehTimpaLaporan } from "../lib/operasi.mjs";
 import { bacaJson } from "../lib/berkas.mjs";
 
 const titik = (id, props = {}, c = [96.9, 4.6]) => ({
@@ -125,4 +125,37 @@ test("validasiLaporanWarga: video_durasi harus sepanjang daftar video", () => {
   assert.deepEqual(validasiLaporanWarga(fc({ ...dasar, video_durasi: [null] })), []);
   assert.equal(validasiLaporanWarga(fc({ ...dasar, video_durasi: [42, 10] })).length, 1);
   assert.equal(validasiLaporanWarga(fc({ ...dasar, video_durasi: [-3] })).length, 1);
+});
+
+test("laporan warga: nomor telepon dan NIK berspasi, bertitik, atau berstrip tetap ditolak", () => {
+  const contoh = [
+    "Hubungi 0812 3456 7890",
+    "Hubungi 0812-3456-7890",
+    "WA +62 812 3456 7890",
+    "Telp 0812.3456.7890",
+    "NIK 1104 0123 4567 8901",
+  ];
+  for (const uraian of contoh) {
+    const g = validasiLaporanWarga(fc([lapor({ uraian })]));
+    assert.ok(g.some((x) => x.includes("nomor telepon") || x.includes("16 digit")), `lolos: "${uraian}"`);
+  }
+});
+
+test("laporan warga: angka biasa tidak dikira nomor telepon", () => {
+  for (const uraian of [
+    "Jalan putus 3 km dari desa, 120 KK terjebak sejak 7 Desember 2026",
+    "Sekitar 2.500 jiwa, jembatan 22 m hanyut pukul 08.30",
+    "Longsor di km 08 arah Blangkejeren, 1.200 meter",
+  ]) {
+    assert.deepEqual(validasiLaporanWarga(fc([lapor({ uraian })])), [], uraian);
+  }
+  assert.equal(rapatkanAngka("0812 3456-7890"), "081234567890");
+});
+
+test("bolehTimpaLaporan: tarikan kosong tidak menghapus laporan yang ada", () => {
+  assert.equal(bolehTimpaLaporan(11, 0).boleh, false);
+  assert.match(bolehTimpaLaporan(11, 0).alasan, /11 laporan/);
+  assert.equal(bolehTimpaLaporan(11, 0, { izinkanKosong: true }).boleh, true);
+  assert.equal(bolehTimpaLaporan(0, 0).boleh, true);
+  assert.equal(bolehTimpaLaporan(11, 3).boleh, true);
 });
