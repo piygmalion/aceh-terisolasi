@@ -96,8 +96,8 @@ peta.createPane("kawasan").style.zIndex = 350;
 peta.createPane("citra").style.zIndex = 300;
 const rendererKawasan = L.canvas({ padding: 0.3, pane: "kawasan" });
 const DASAR = {
-  osm: () => L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }),
-  satelit: () => L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, attribution: "Citra © Esri, Maxar, Earthstar Geographics" }),
+  osm: () => L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, crossOrigin: true, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }),
+  satelit: () => L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, crossOrigin: true, attribution: "Citra © Esri, Maxar, Earthstar Geographics" }),
   tanpa: () => null,
 };
 let lapisDasar = null;

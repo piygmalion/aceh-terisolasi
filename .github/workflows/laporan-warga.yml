@@ -13,6 +13,11 @@ on:
   repository_dispatch:
     types: [laporan-warga]
   workflow_dispatch:
+    inputs:
+      izinkan_kosong:
+        description: "Izinkan peta tanpa laporan warga (hanya bila tim memang menurunkan semua laporan)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -37,6 +42,8 @@ jobs:
       - name: Ambil laporan
         if: steps.gerbang.outputs.jalan == 'true'
         run: npm run ambil:laporan
+        env:
+          IZINKAN_KOSONG: ${{ inputs.izinkan_kosong || 'false' }}
       - name: Periksa data
         if: steps.gerbang.outputs.jalan == 'true'
         run: npm run cek-data
