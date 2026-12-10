@@ -6,25 +6,27 @@
 //   - Laporan warga   : gelembung percakapan ungu
 // Status akses juga punya lambang kecil (✕ ! ? ✓) agar tetap terbaca oleh yang sulit membedakan warna.
 
+import { WARNA, ISI } from "./token.mjs";
+
 export const AKSES = {
-  terputus: { label: "Terputus", arti: "tidak bisa dijangkau lewat darat", warna: "#c8102e", isi: "#fff", lambang: "x" },
-  terbatas: { label: "Terbatas", arti: "masih bisa dilalui sebagian", warna: "#f2a900", isi: "#1a2230", lambang: "!" },
-  belum_diketahui: { label: "Belum ada kabar", arti: "status jalan belum dilaporkan", warna: "#6b7280", isi: "#fff", lambang: "?" },
-  pulih: { label: "Sudah pulih", arti: "jalan sudah bisa dilalui lagi", warna: "#0f8a5f", isi: "#fff", lambang: "v" },
+  terputus: { label: "Terputus", arti: "tidak bisa dijangkau lewat darat", warna: WARNA.aksesTerputus, isi: ISI.aksesTerputus, lambang: "x" },
+  terbatas: { label: "Terbatas", arti: "masih bisa dilalui sebagian", warna: WARNA.aksesTerbatas, isi: ISI.aksesTerbatas, lambang: "!" },
+  belum_diketahui: { label: "Belum ada kabar", arti: "status jalan belum dilaporkan", warna: WARNA.aksesBelum, isi: ISI.aksesBelum, lambang: "?" },
+  pulih: { label: "Sudah pulih", arti: "jalan sudah bisa dilalui lagi", warna: WARNA.aksesPulih, isi: ISI.aksesPulih, lambang: "v" },
 };
 
 export const TINGKAT = {
-  awas: { label: "Awas", arti: "hujan sangat lebat, bersiap mengungsi", warna: "#7f1d1d", isi: "#fff" },
-  siaga: { label: "Siaga", arti: "hujan lebat, waspadai longsor dan banjir", warna: "#c2410c", isi: "#fff" },
-  waspada: { label: "Waspada", arti: "hujan sedang, pantau terus", warna: "#f2a900", isi: "#1a2230" },
-  normal: { label: "Normal", arti: "tidak ada tanda hujan lebat", warna: "#0f8a5f", isi: "#fff" },
-  tidak_tersedia: { label: "Prakiraan belum ada", arti: "data BMKG belum masuk", warna: "#9ca3af", isi: "#1a2230" },
+  awas: { label: "Awas", arti: "hujan sangat lebat, bersiap mengungsi", warna: WARNA.hujanAwas, isi: ISI.hujanAwas },
+  siaga: { label: "Siaga", arti: "hujan lebat, waspadai longsor dan banjir", warna: WARNA.hujanSiaga, isi: ISI.hujanSiaga },
+  waspada: { label: "Waspada", arti: "hujan sedang, pantau terus", warna: WARNA.hujanWaspada, isi: ISI.hujanWaspada },
+  normal: { label: "Normal", arti: "tidak ada tanda hujan lebat", warna: WARNA.hujanNormal, isi: ISI.hujanNormal },
+  tidak_tersedia: { label: "Prakiraan belum ada", arti: "data BMKG belum masuk", warna: WARNA.hujanBelum, isi: ISI.hujanBelum },
 };
 
-export const BIRU_FASILITAS = "#1d4e9e";
-export const UNGU_LAPORAN = "#6d28d9";
+export const BIRU_FASILITAS = WARNA.fasilitas;
+export const UNGU_LAPORAN = WARNA.laporan;
 /** Warna layar video: ungu tua yang gelap, agar tombol putar putih terlihat jelas. */
-export const LAYAR_VIDEO = "#1f1235";
+export const LAYAR_VIDEO = WARNA.layarVideo;
 
 const LAMBANG = {
   x: '<path d="M-2.6-2.6 2.6 2.6M2.6-2.6-2.6 2.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',

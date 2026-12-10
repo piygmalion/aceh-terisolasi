@@ -38,7 +38,7 @@ test("gabungkanArea: menempelkan peringatan, kebutuhan, penduduk, bangunan, jari
   assert.deepEqual(r.ruas_pembuka.map((x) => x.id), ["ruas/1"]);
   assert.equal(r.laporan_warga.length, 1);
   assert.equal(r.kabupaten_slug, "aceh-tengah");
-  assert.ok(alasanPrioritas(r).includes("peringatan siaga"));
+  assert.ok(alasanPrioritas(r).includes("hujan siaga"));
 });
 
 test("urutan prioritas: peringatan, lalu akses, lalu kebutuhan mendesak, lalu jiwa", () => {

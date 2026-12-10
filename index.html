@@ -24,14 +24,14 @@
 
 <aside id="panel" class="ciut" aria-label="Panel operasi">
   <button id="pegangan" type="button" aria-expanded="false" aria-controls="panel-isi">
-    <span class="garis" aria-hidden="true"></span><span id="pegangan-teks">Lihat daftar desa</span>
+    <span class="garis" aria-hidden="true"></span><span id="pegangan-teks">Daftar lengkap</span>
   </button>
   <ul id="angka" class="angka" aria-label="Ringkasan"></ul>
   <nav class="tab" role="tablist">
     <button role="tab" type="button" data-tab="prioritas" aria-selected="true">Prioritas</button>
     <button role="tab" type="button" data-tab="jalan" aria-selected="false">Jalan</button>
     <button role="tab" type="button" data-tab="lapisan" aria-selected="false">Lapisan</button>
-    <button role="tab" type="button" data-tab="detail" aria-selected="false" disabled>Detail</button>
+    <button role="tab" type="button" data-tab="detail" aria-selected="false">Detail</button>
   </nav>
   <div id="panel-isi">
     <section id="tab-prioritas" role="tabpanel">
@@ -47,7 +47,7 @@
         <input id="f-cari" type="search" placeholder="Cari desa, ruas, kecamatan" aria-label="Cari">
       </div>
       <div id="kabupaten"></div>
-      <p class="catatan">Urutan: tingkat peringatan, lalu status akses, kebutuhan mendesak, jumlah jiwa, bangunan publik. <a href="https://github.com/piygmalion/aceh-terisolasi/blob/main/docs/peta-operasi.md" target="_blank" rel="noopener">Cara membaca</a></p>
+      <p class="catatan">Urutan: tingkat hujan, lalu keadaan jalan, kebutuhan mendesak, jumlah jiwa, bangunan publik. <a href="https://github.com/piygmalion/aceh-terisolasi/blob/main/docs/peta-operasi.md" target="_blank" rel="noopener">Cara membaca</a></p>
       <p id="catatan-jiwa" class="catatan" hidden></p>
       <ol id="daftar" class="daftar"></ol>
     </section>
@@ -56,7 +56,7 @@
       <h2>Warnai tanda menurut</h2>
       <div class="pilih" role="radiogroup">
         <label><input type="radio" name="warna" value="akses" checked> Keadaan jalan</label>
-        <label><input type="radio" name="warna" value="peringatan"> Peringatan hujan (BMKG)</label>
+        <label><input type="radio" name="warna" value="peringatan"> Tingkat hujan (BMKG)</label>
       </div>
       <h2>Lapisan</h2>
       <ul id="lapisan" class="lapisan"></ul>
@@ -68,13 +68,13 @@
       </div>
       <h2>Sumber dan tanggal data</h2>
       <ul id="sumber-data" class="sumber-data"></ul>
-      <p class="catatan">Bukan situs resmi pemerintah. Tingkat peringatan adalah turunan internal; untuk evakuasi ikuti BMKG dan BPBD setempat.</p>
+      <p class="catatan">Bukan situs resmi pemerintah. Tingkat hujan adalah turunan internal dari prakiraan BMKG; untuk evakuasi ikuti BMKG dan BPBD setempat.</p>
       <p class="catatan">Halaman lain: <a href="./peringatan/">peringatan dan kebutuhan</a></p>
     </section>
     <section id="tab-detail" role="tabpanel" hidden aria-live="polite"></section>
   </div>
   <footer>
-    Bukan situs resmi pemerintah. Tingkat peringatan adalah turunan internal dari prakiraan BMKG dan status akses; untuk evakuasi ikuti BMKG dan BPBD setempat. Titik desa adalah perkiraan pusat desa.
+    Bukan situs resmi pemerintah. Tingkat hujan adalah turunan internal dari prakiraan BMKG; untuk evakuasi ikuti BMKG dan BPBD setempat. Titik desa adalah perkiraan pusat desa.
   </footer>
 </aside>
 </div>

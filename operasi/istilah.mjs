@@ -1,0 +1,24 @@
+// Kosakata peta operasi: satu daftar istilah dan kalimat tetap, dipakai daftar, peta, legenda,
+// dan rincian. Bahasa awam; satu konsep = satu kata (mis. selalu "Hujan", bukan "Cuaca" atau
+// "peringatan hujan"). Lihat docs/sistem-desain.md.
+
+export const ISTILAH = {
+  /** Satu kata untuk tingkat hujan turunan prakiraan BMKG. */
+  hujan: "Hujan",
+  jalan: "Jalan",
+  lencanaHujan: (label) => `Hujan ${label.toLowerCase()}`,
+  lencanaJalan: (label) => `Jalan ${label.toLowerCase()}`,
+  /** Label nama kabupaten di peta; tingkat hujan hanya disebut bila tidak normal. */
+  labelKabupaten: (nama, labelTingkat, penting) => (penting ? { nama, tambahan: `hujan ${labelTingkat.toLowerCase()}` } : { nama, tambahan: "" }),
+  warnaMenurutAkses: "Warna = keadaan jalan",
+  warnaMenurutHujan: "Warna = tingkat hujan",
+  pilihWarnaHujan: "Tingkat hujan (BMKG)",
+  gantiKeHujan: "Ganti ke tingkat hujan",
+  gantiKeJalan: "Ganti ke keadaan jalan",
+  /** Judul lembar bawah ponsel: menyebut isinya, bukan hanya "desa". */
+  bukaDaftar: (nDesa, nRuas) => `Daftar lengkap: ${nDesa} desa${nRuas ? `, ${nRuas} jalan/jembatan` : ""}`,
+  tutupDaftar: "Tutup daftar",
+  detailKosong: "Pilih desa, jalan, atau jembatan di peta atau di tab Prioritas untuk melihat rinciannya di sini.",
+  teratas: "Paling perlu didatangi",
+  urutan: "Urutan: tingkat hujan, lalu keadaan jalan, kebutuhan mendesak, jumlah jiwa, bangunan publik.",
+};

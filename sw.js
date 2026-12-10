@@ -15,6 +15,8 @@ const DAFTAR_KERANGKA = [
   "./operasi/app.js",
   "./operasi/gaya.css",
   "./operasi/tanda.mjs",
+  "./operasi/token.mjs",
+  "./operasi/istilah.mjs",
   "./lib/peringatan.mjs",
   "./lib/bmkg.mjs",
   "./lib/wilayah.mjs",

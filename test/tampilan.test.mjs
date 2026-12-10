@@ -57,3 +57,24 @@ test("data: Karang Ampar memakai angka BPBD 550 jiwa, bukan estimasi 715", async
   assert.equal(pd.metadata.jumlah_desa_angka_bpbd, pd.area.filter((a) => a.terisolasi).length);
   assert.equal(pd.metadata.total_jiwa_terisolasi_bpbd, pd.area.reduce((s, a) => s + (a.terisolasi?.jiwa ?? 0), 0));
 });
+
+import { perluLencanaHujan, nadaAngka, kartuAngka } from "../lib/tampilan.mjs";
+
+test("lencana hujan hanya untuk waspada, siaga, awas", () => {
+  assert.deepEqual(["normal", "tidak_tersedia", "waspada", "siaga", "awas"].map(perluLencanaHujan), [false, false, true, true, true]);
+});
+
+test("kartu angka: desa dan jalan dipisah, nol selalu netral", () => {
+  const r = { desa_terputus: 35, ruas_putus: 0, terbatas: 11, peringatan_tersedia: 60, awas_siaga: 0, mendesak: 3, jiwa: 15004, jiwa_dari_area: 35, jiwa_perkiraan: 23 };
+  const k = Object.fromEntries(kartuAngka(r).map((x) => [x.kunci, x]));
+  assert.equal(k.desa.label, "desa terputus");
+  assert.equal(k.desa.nada, "bahaya");
+  assert.equal(k.ruas.nada, "netral", "0 jalan putus tidak merah");
+  assert.equal(k.ruas.tambahan, "+11 terbatas");
+  assert.equal(k.hujan.nada, "netral");
+  assert.equal(k.warga.nilai, "±15.004");
+  assert.equal(nadaAngka(null, "bahaya"), "netral");
+  const tanpa = Object.fromEntries(kartuAngka({ ...r, peringatan_tersedia: 0, jiwa: null }).map((x) => [x.kunci, x]));
+  assert.equal(tanpa.hujan.nilai, "—");
+  assert.equal(tanpa.warga.label, "warga: belum ada data");
+});
