@@ -95,15 +95,23 @@ FeatureCollection titik. `properties`:
       "jiwa": 0,
       "kk": null,
       "tahun_data": 2024,
-      "metode": "laporan BPBD",
+      "metode": "estimasi dari profil desa",
       "keterangan": "opsional",
-      "sumber": [{ "nama": "...", "url": "https://...", "tanggal_terbit": "2026-12-09" }]
+      "sumber": [{ "nama": "...", "url": "https://...", "tanggal_terbit": "2026-12-09" }],
+      "terisolasi": {
+        "jiwa": 522,
+        "kk": 165,
+        "waktu": "2026-12-09T16:30:00+07:00",
+        "sumber": [{ "nama": "BPBD ...", "url": "https://...", "tanggal_terbit": "2026-12-09" }]
+      }
     }
   ]
 }
 ```
 
 `jiwa` hanya diisi dari sumber yang menyebut angka atau dari estimasi yang metodenya tertulis di `metode`. Daerah tanpa data cukup tidak dicantumkan.
+
+`terisolasi` (opsional) adalah jumlah warga terisolasi untuk kejadian ini menurut BPBD atau pemerintah. Bila ada, peta memakainya sebagai **satu angka utama** di daftar, ringkasan, urutan prioritas, dan rincian; `jiwa` tampil sebagai pembanding. Tanpa `terisolasi`, peta memakai `jiwa` dan menandainya "±…*" bila `metode` diawali "estimasi". Aturannya ada di `lib/tampilan.mjs` (`pilihJiwa`). Skrip `bangun-bangunan-penduduk.mjs` mempertahankan `terisolasi` saat data dibangun ulang.
 
 ## Menjalankan di komputer
 

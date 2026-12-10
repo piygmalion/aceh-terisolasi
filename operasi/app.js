@@ -6,6 +6,7 @@ import { KATEGORI, STATUS as STATUS_KEBUTUHAN } from "../lib/kebutuhan.mjs";
 import { AKSES, TINGKAT, svgDaerah, svgFasilitas, svgLaporan } from "./tanda.mjs";
 import { KATEGORI_ANALISIS, kategoriDesa, kelompokKawasan } from "../lib/kawasan.mjs";
 import { gabungkanArea, bandingkanPrioritas, URUT_TINGKAT, alasanPrioritas, ringkas, KATEGORI_LAPORAN, VERIFIKASI } from "../lib/operasi.mjs";
+import { teksJiwa, CATATAN_PERKIRAAN } from "../lib/tampilan.mjs";
 
 // ---------- konstanta tampilan ----------
 // Warna, arti, dan simbol ada di tanda.mjs agar peta, daftar, dan legenda memakai bahasa yang sama.
@@ -495,7 +496,7 @@ function gambarKawasan() {
   const desa = S.baris.filter((r) => r.jenis === "desa");
   for (const r of desa) r.kategori_analisis = kategoriDesa(r.id, S.data.jaringan?.desa?.find((d) => d.id === r.id), desaKritis);
   S.kawasan = kelompokKawasan(
-    desa.map((r) => ({ id: r.id, nama: r.nama, kecamatan: r.kecamatan, kabupaten: r.kabupaten, koordinat: r.koordinat, kategori: r.kategori_analisis, jiwa: r.penduduk?.jiwa })),
+    desa.map((r) => ({ id: r.id, nama: r.nama, kecamatan: r.kecamatan, kabupaten: r.kabupaten, koordinat: r.koordinat, kategori: r.kategori_analisis, jiwa: r.warga?.jiwa })),
     batas,
   );
   // 1. selubung kawasan per kecamatan
@@ -518,7 +519,7 @@ function gambarKawasan() {
     const g = batas.get(r.id);
     const pj = r.jaringan?.penjelasan;
     const sebab = pj?.penyebab?.length ? `<br>Penyebab: ${esc(pj.penyebab.map((x) => x.nama).join(", "))}` : pj && pj.jenis === "belum_terjelaskan" ? "<br>Penyebab belum terpetakan" : "";
-    const tip = `<strong>${esc(r.nama)}</strong><br>${esc(c.label)}${sebab}${r.penduduk?.jiwa != null ? `<br>± ${angka.format(r.penduduk.jiwa)} warga terdaftar` : ""}`;
+    const tip = `<strong>${esc(r.nama)}</strong><br>${esc(c.label)}${sebab}${r.warga ? `<br>${esc(teksJiwa(r.warga))}` : ""}`;
     if (g) {
       const lay = L.geoJSON(g, { pane: "kawasan", style: { renderer: rendererKawasan, color: c.warna, weight: 1.4, fillColor: c.warna, fillOpacity: 0.38 } })
         .bindTooltip(tip, { sticky: true })
@@ -610,7 +611,7 @@ function renderJalan() {
   <p class="kecil">Warna kotak = kategori desa di dalam kawasan. Klik untuk mendekat di peta.</p>
   <ul class="daftar-jalan daftar-kawasan">${S.kawasan.map((k) => `<li><button type="button" data-kawasan="${esc(k.kunci)}">
     <strong>${esc(k.kecamatan)}</strong> <span class="kecil">${esc(k.kabupaten)}</span>
-    <span class="kecil" style="display:block">${k.desa.length} desa${k.jiwa != null ? `, ${k.jiwa_lengkap ? "±" : "≥"} ${angka.format(k.jiwa)} warga terdaftar` : ""}</span>
+    <span class="kecil" style="display:block">${k.desa.length} desa${k.jiwa != null ? `, ${k.jiwa_lengkap ? "±" : "≥"} ${angka.format(k.jiwa)} warga` : ""}</span>
     <span class="batang-kategori" aria-label="${esc(Object.entries(k.kategori).map(([c, n]) => `${n} ${KATEGORI_ANALISIS[c].label.toLowerCase()}`).join(", "))}">${Object.entries(k.kategori).sort((x, y) => Object.keys(KATEGORI_ANALISIS).indexOf(x[0]) - Object.keys(KATEGORI_ANALISIS).indexOf(y[0])).map(([c, n]) => `<span style="flex:${n};background:${KATEGORI_ANALISIS[c].warna}" title="${n} ${esc(KATEGORI_ANALISIS[c].label.toLowerCase())}"></span>`).join("")}</span>
   </button></li>`).join("")}</ul>` : ""}
 
@@ -879,6 +880,9 @@ function renderKabupaten() {
 
 function renderDaftar() {
   const baris = tersaring();
+  const adaPerkiraan = baris.some((r) => r.warga?.perkiraan);
+  $("catatan-jiwa").hidden = !adaPerkiraan;
+  $("catatan-jiwa").textContent = adaPerkiraan ? CATATAN_PERKIRAAN : "";
   $("daftar").innerHTML = baris.length
     ? baris.map((r, i) => {
         const why = alasanPrioritas(r);
@@ -1011,6 +1015,22 @@ function penyebabHtml(r) {
   }).join("")}</ul>`;
 }
 
+/**
+ * Bagian "Warga" di rincian: satu angka utama (BPBD bila ada) di atas, penduduk terdaftar
+ * sebagai pembanding di bawahnya. Urutan sumber ada di lib/tampilan.mjs pilihJiwa.
+ */
+function wargaHtml(w, pd) {
+  if (!w) return `<p class="kosong">Belum ada data jumlah penduduk untuk daerah ini.</p>`;
+  const kk = w.kk != null ? `, ${angka.format(w.kk)} KK` : "";
+  if (w.asal === "terisolasi") {
+    return `<p><strong>${angka.format(w.jiwa)} jiwa terisolasi</strong>${kk} <span class="kecil">(BPBD, ${esc(tglJam(w.waktu))})</span></p>${sumberHtml(w.sumber)}
+    ${typeof pd?.jiwa === "number" ? `<p class="kecil">Pembanding: penduduk terdaftar ±${angka.format(pd.jiwa)} jiwa${pd.kk != null ? `, ${angka.format(pd.kk)} KK` : ""} (${esc(pd.metode ?? "")}${pd.tahun_data ? `, data ${esc(pd.tahun_data)}` : ""}).</p>` : ""}`;
+  }
+  const rentang = w.rentang ? ` <span class="kecil">rentang ${angka.format(w.rentang.min)}–${angka.format(w.rentang.max)} jiwa</span>` : "";
+  return `<p><strong>${w.perkiraan ? "±" : ""}${angka.format(w.jiwa)} jiwa</strong>${kk}${rentang} <span class="kecil">(${esc(pd?.metode ?? "")}${pd?.tahun_data ? `, data ${esc(pd.tahun_data)}` : ""})</span></p>
+  ${w.perkiraan ? `<p class="kecil">BPBD belum menyebut jumlah warga terisolasi untuk desa ini.</p>` : ""}${pd?.keterangan ? `<p class="kecil">${esc(pd.keterangan)}</p>` : ""}${sumberHtml(w.sumber)}`;
+}
+
 function detailArea(r) {
   const w = r.peringatan;
   const kb = r.kebutuhan;
@@ -1028,9 +1048,7 @@ function detailArea(r) {
   ${w.prakiraan_dari === "kabupaten" ? `<p class="kecil">Prakiraan memakai desa perwakilan kabupaten.</p>` : ""}
 
   <h3>Warga</h3>
-  ${pd && typeof pd.jiwa === "number"
-    ? `<p><strong>${angka.format(pd.jiwa)} jiwa</strong>${pd.kk != null ? `, ${angka.format(pd.kk)} KK` : ""} <span class="kecil">(${esc(pd.metode ?? "")}${pd.tahun_data ? `, data ${esc(pd.tahun_data)}` : ""})</span></p>${pd.keterangan ? `<p class="kecil">${esc(pd.keterangan)}</p>` : ""}${sumberHtml(pd.sumber)}`
-    : `<p class="kosong">Belum ada data jumlah penduduk untuk daerah ini.</p>`}
+  ${wargaHtml(r.warga, pd)}
 
   <h3>Bangunan publik</h3>
   ${r.bangunan_publik.length

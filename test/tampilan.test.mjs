@@ -1,0 +1,59 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { pilihJiwa, jiwaBaris, teksJiwa } from "../lib/tampilan.mjs";
+import { gabungkanArea, alasanPrioritas, ringkas, bandingkanPrioritas } from "../lib/operasi.mjs";
+import { bacaJson } from "../lib/berkas.mjs";
+
+const SRC = [{ nama: "BPBD", url: "https://contoh.id", tanggal_terbit: "2026-12-09" }];
+const estimasi = { area_id: "a/b/c", jiwa: 715, kk: 176, metode: "estimasi dari profil desa", rentang_jiwa: { min: 504, max: 715 }, sumber: SRC };
+
+test("pilihJiwa: angka BPBD menang atas estimasi, estimasi ditandai perkiraan", () => {
+  const w = pilihJiwa({ ...estimasi, terisolasi: { jiwa: 550, kk: 181, waktu: "2026-12-09T16:30:00+07:00", sumber: SRC } });
+  assert.equal(w.jiwa, 550);
+  assert.equal(w.kk, 181);
+  assert.equal(w.asal, "terisolasi");
+  assert.equal(w.perkiraan, false);
+  const e = pilihJiwa(estimasi);
+  assert.equal(e.jiwa, 715);
+  assert.equal(e.perkiraan, true);
+  assert.deepEqual(e.rentang, { min: 504, max: 715 });
+});
+
+test("pilihJiwa: metode laporan/data resmi bukan perkiraan; tanpa angka = null", () => {
+  assert.equal(pilihJiwa({ jiwa: 10, metode: "laporan BPBD" }).perkiraan, false);
+  assert.equal(pilihJiwa({ jiwa: 10, metode: "data resmi Dukcapil" }).asal, "resmi");
+  assert.equal(pilihJiwa({ jiwa: null, metode: "estimasi" }), null);
+  assert.equal(pilihJiwa(null), null);
+  assert.equal(pilihJiwa({ jiwa: 5, metode: "estimasi", terisolasi: { jiwa: "banyak" } }).jiwa, 5, "terisolasi rusak diabaikan");
+});
+
+test("teksJiwa: perkiraan diberi ± dan bintang, BPBD diberi sumber dan tanggal", () => {
+  assert.equal(teksJiwa(pilihJiwa(estimasi)), "±715 jiwa*");
+  assert.equal(teksJiwa(pilihJiwa({ ...estimasi, terisolasi: { jiwa: 550, waktu: "2026-12-09T16:30:00+07:00", sumber: SRC } })), "550 jiwa terisolasi (BPBD 9 Des)");
+  assert.equal(teksJiwa(null), null);
+});
+
+test("ringkas, urutan, dan alasan memakai satu angka jiwa yang sama", () => {
+  const titik = (id) => ({ type: "Feature", geometry: { type: "Point", coordinates: [96.9, 4.6] }, properties: { id, nama: id, jenis: "desa", status_akses: "terputus", sumber: [] } });
+  const baris = gabungkanArea({
+    areas: { features: [titik("x/y/bpbd"), titik("x/y/est")] },
+    penduduk: { area: [
+      { ...estimasi, area_id: "x/y/bpbd", jiwa: 900, terisolasi: { jiwa: 100, waktu: "2026-12-09T16:30:00+07:00", sumber: SRC } },
+      { ...estimasi, area_id: "x/y/est", jiwa: 300 },
+    ] },
+  }).sort(bandingkanPrioritas);
+  assert.deepEqual(baris.map((r) => r.id), ["x/y/est", "x/y/bpbd"], "300 (estimasi) di atas 100 (BPBD), bukan 900");
+  const r = ringkas(baris);
+  assert.equal(r.jiwa, 400);
+  assert.equal(r.jiwa_perkiraan, 1);
+  assert.ok(alasanPrioritas(baris[1]).includes("100 jiwa terisolasi (BPBD 9 Des)"));
+  assert.equal(jiwaBaris({ penduduk: { jiwa: 7, metode: "estimasi" } }), 7, "tanpa r.warga tetap dihitung dari penduduk");
+});
+
+test("data: Karang Ampar memakai angka BPBD 550 jiwa, bukan estimasi 715", async () => {
+  const pd = await bacaJson("data/penduduk-terisolasi.json");
+  const ka = pd.area.find((a) => a.area_id === "aceh-tengah/ketol/karang-ampar");
+  assert.equal(pilihJiwa(ka).jiwa, 550);
+  assert.equal(pd.metadata.jumlah_desa_angka_bpbd, pd.area.filter((a) => a.terisolasi).length);
+  assert.equal(pd.metadata.total_jiwa_terisolasi_bpbd, pd.area.reduce((s, a) => s + (a.terisolasi?.jiwa ?? 0), 0));
+});
