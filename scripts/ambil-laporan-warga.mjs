@@ -2,7 +2,7 @@
 // Dijalankan workflow "Laporan warga" (tiap 7 jam, dan langsung saat tim menekan "Tampilkan").
 // Rancangan: docs/rancangan-unggah-laporan-warga.md
 import { bacaJson, tulisJson } from "../lib/berkas.mjs";
-import { saringLaporanWarga } from "../lib/operasi.mjs";
+import { bolehTimpaLaporan, saringLaporanWarga } from "../lib/operasi.mjs";
 
 const URL_EKSPOR = process.env.LAPORAN_URL || "https://thedryingmemories.id/api/laporan/publik";
 const BERKAS = "data/laporan-warga.geojson";
@@ -35,6 +35,12 @@ const [areas, lama] = await Promise.all([bacaJson("data/daerah-terisolasi.geojso
 const idArea = new Set(areas.features.map((f) => f.properties.id));
 const { sah, dibuang } = saringLaporanWarga(ekspor, { idArea });
 for (const d of dibuang) console.warn(`Dibuang ${d.id ?? "(tanpa id)"}: ${d.galat.join("; ")}`);
+
+const izin = bolehTimpaLaporan(lama?.features?.length ?? 0, sah.length, { izinkanKosong: process.env.IZINKAN_KOSONG === "true" });
+if (!izin.boleh) {
+  console.log(`::warning::${izin.alasan}`);
+  process.exit(0);
+}
 
 // Urutkan agar berkas tidak berubah bila isi sama.
 sah.sort((a, b) => String(b.properties.waktu_kejadian).localeCompare(String(a.properties.waktu_kejadian)) || String(a.properties.id).localeCompare(String(b.properties.id)));

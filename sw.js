@@ -2,8 +2,10 @@
 // - Kerangka halaman (HTML, CSS, JS, Leaflet): simpan dulu, segarkan di belakang.
 // - Data (./data/): ambil dari jaringan dulu; bila gagal atau lebih dari 12 detik, pakai simpanan
 //   dan beri tanda header x-dari-simpanan agar halaman menulis "Luring".
-// - Ubin peta: simpanan dulu, dibatasi 400 ubin.
-const VERSI = "operasi-v12"; // naikkan setiap kali kerangka (index.html, operasi/, lib/) berubah
+// - Ubin peta: simpanan dulu, dibatasi 400 ubin. Ubin diminta dengan CORS (crossOrigin di app.js)
+//   agar tidak "opaque": respons opaque dihitung jauh lebih besar untuk kuota dan cepat memenuhi
+//   simpanan ponsel murah. Bila simpanan penuh, ubin tetap ditampilkan, hanya tidak disimpan.
+const VERSI = "operasi-v13"; // naikkan setiap kali kerangka (index.html, operasi/, lib/) berubah
 const KERANGKA = `${VERSI}-kerangka`;
 const DATA = `${VERSI}-data`;
 const UBIN = `${VERSI}-ubin`;
@@ -76,10 +78,14 @@ async function ubin(req) {
   const ada = await cache.match(req);
   if (ada) return ada;
   const res = await fetch(req);
-  if (res.ok || res.type === "opaque") {
-    await cache.put(req, res.clone());
-    const kunci = await cache.keys();
-    if (kunci.length > BATAS_UBIN) await Promise.all(kunci.slice(0, kunci.length - BATAS_UBIN).map((k) => cache.delete(k)));
+  if (res.ok) {
+    try {
+      await cache.put(req, res.clone());
+      const kunci = await cache.keys();
+      if (kunci.length > BATAS_UBIN) await Promise.all(kunci.slice(0, kunci.length - BATAS_UBIN).map((k) => cache.delete(k)));
+    } catch {
+      // Kuota penuh atau simpanan tidak tersedia: tetap tampilkan ubin.
+    }
   }
   return res;
 }
