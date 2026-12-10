@@ -101,3 +101,16 @@ export function svgLaporan(terverifikasi, ukuran = 1, { video = false, jumlah = 
       fill="${isi}" stroke="${garis}" stroke-width="1.8" ${terverifikasi ? "" : 'stroke-dasharray="3 2"'}/>
     <path d="M7 9h12M7 13h8" stroke="${garis}" stroke-width="1.8" stroke-linecap="round"/>${putar}${angka}</svg>`;
 }
+
+/**
+ * SVG gelembung kelompok: beberapa tanda yang berdekatan saat peta diperkecil.
+ * Cincin = keadaan jalan terparah di dalamnya; angka = jumlah tempat. Ketuk untuk memperbesar.
+ */
+export function svgKelompok(jumlah, akses) {
+  const a = AKSES[akses] ?? AKSES.belum_diketahui;
+  const teks = jumlah > 99 ? "99+" : String(jumlah);
+  return `<svg class="tanda-svg" width="34" height="34" viewBox="0 0 38 38" aria-hidden="true">
+    <circle cx="19" cy="19" r="16" fill="#fff" stroke="${a.warna}" stroke-width="5"/>
+    <circle cx="19" cy="19" r="18.2" fill="none" stroke="#fff" stroke-width="1.4"/>
+    <text x="19" y="23.6" text-anchor="middle" font-size="${teks.length > 2 ? 11 : 13.5}" font-weight="800" font-family="system-ui,sans-serif" fill="${WARNA.tinta}">${teks}</text></svg>`;
+}

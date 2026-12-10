@@ -33,7 +33,7 @@ test("gaya.css tidak menulis kode warna di luar :root", () => {
 test("variabel CSS yang dipakai semuanya didefinisikan", () => {
   const ada = new Set([...gaya.matchAll(/(--[a-z0-9-]+):/g)].map((m) => m[1]));
   const dipakai = new Set([...gaya.matchAll(/var\((--[a-z0-9-]+)/g)].map((m) => m[1]));
-  const lokal = new Set(["--w"]); // diisi lewat atribut style di app.js
+  const lokal = new Set(["--w", "--tinggi-panel"]); // diisi dari app.js (atribut style / ResizeObserver)
   for (const v of dipakai) assert.ok(ada.has(v) || lokal.has(v), `${v} dipakai tetapi tidak didefinisikan`);
 });
 

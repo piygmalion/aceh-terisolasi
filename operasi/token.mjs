@@ -65,8 +65,9 @@ export const UKURAN = {
   tandaDesaLebar: 30,
   tandaDesaTinggi: 40,
   tandaRuas: 32,
-  tandaKelompok: 38,
-  radiusKelompok: 36, // jarak piksel penanda yang digabung di bawah zoom rinci
+  tandaKelompok: 34,
+  radiusKelompok: 30, // sedikit di bawah lebar tanda: hanya tanda yang benar-benar bertumpuk yang digabung
+  radiusKelompokPonsel: 40, // ponsel: jari lebih besar dari kursor, gelembung tidak boleh bersinggungan
   zoomRinci: 11, // dari zoom ini nama tempat dan fasilitas umum tampil, dan penanda tidak digabung
   lebarLayarLebar: 800, // batas ponsel / layar lebar
 };

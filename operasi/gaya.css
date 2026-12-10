@@ -80,10 +80,26 @@ h3 { font-size: 14px; margin: 16px 0 4px; color: var(--tinta); }
   transition: height .2s ease;
   padding-bottom: env(safe-area-inset-bottom);
 }
-#panel.ciut { height: 172px; }
+#panel.ciut { height: auto; }
 #panel.setengah { height: 58vh; }
 #panel.setengah footer { display: none; }
 #panel.ciut .tab, #panel.ciut #panel-isi, #panel.ciut footer { display: none; }
+#panel:not(.ciut) .teratas { display: none; }
+
+/* Tiga tempat teratas di lembar bawah ponsel yang tertutup */
+.teratas { padding: 0 10px 8px; }
+.teratas h2 { font-size: 12px; font-weight: 600; color: var(--abu); margin: 0 2px 2px; }
+.teratas ol { list-style: none; margin: 0; padding: 0; }
+.teratas li > button {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: var(--sentuh); text-align: left;
+  font: inherit; color: inherit; background: none; border: 0; border-top: 1px solid var(--garis); padding: 4px 2px; cursor: pointer;
+}
+.teratas li > button:hover, .teratas li > button:focus-visible { background: var(--sorot); }
+.teratas .ikon { flex: 0 0 22px; display: flex; justify-content: center; }
+.teratas .isi { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.teratas .nama { font-weight: 700; }
+.teratas .no { color: var(--abu); font-variant-numeric: tabular-nums; }
+.teratas .kecil { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #pegangan {
   border: 0; background: none; font: inherit; font-size: 13px; color: var(--abu); padding: 6px 12px 2px;
   display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; min-height: 36px;
@@ -198,6 +214,10 @@ ul.sumber { font-size: 12px; color: var(--abu); padding-left: 18px; margin: 2px 
    Bentuk = jenis tempat, warna = keadaan. Nama tempat dan fasilitas umum muncul saat peta diperbesar
    agar peta tidak penuh saat dilihat seluruhnya. */
 .tanda { background: none; border: 0; }
+/* Area sentuh minimal 44×44 px tanpa memperbesar gambar tanda (Hukum Fitts). */
+.tanda::after { content: ""; position: absolute; left: 50%; top: 50%; width: var(--sentuh); height: var(--sentuh); transform: translate(-50%, -50%); }
+.tanda-desa::after { top: 45%; }
+.tanda-kelompok .tanda-svg { transform-origin: 50% 50%; }
 .tanda .tanda-svg { display: block; overflow: visible; filter: drop-shadow(0 1px 1.5px rgba(26, 34, 48, .45)); transition: transform .12s ease; }
 .tanda-desa .tanda-svg { transform-origin: 50% 100%; }
 .tanda-ruas .tanda-svg, .tanda-fasilitas .tanda-svg { transform-origin: 50% 50%; }
@@ -272,6 +292,7 @@ ul.sumber { font-size: 12px; color: var(--abu); padding-left: 18px; margin: 2px 
   #panel.ciut .tab { display: flex; }
   #panel.ciut #panel-isi, #panel.ciut footer, #panel.setengah footer { display: block; }
   #pegangan { display: none; }
+  .teratas { display: none; }
   .leaflet-control-zoom { margin-top: 12px !important; }
 }
 
@@ -292,7 +313,7 @@ ul.sumber { font-size: 12px; color: var(--abu); padding-left: 18px; margin: 2px 
 
 /* ---------- pilihan tampilan: Lapangan / Analisis ---------- */
 #mode {
-  position: fixed; z-index: 1001; left: 50%; transform: translateX(-50%); bottom: 184px;
+  position: fixed; z-index: 1001; left: 50%; transform: translateX(-50%); bottom: calc(var(--tinggi-panel, 300px) + 10px);
   display: flex; padding: 3px; gap: 3px; background: var(--tinta); border-radius: 12px; box-shadow: var(--bayang);
 }
 #mode button {

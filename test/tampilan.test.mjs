@@ -78,3 +78,30 @@ test("kartu angka: desa dan jalan dipisah, nol selalu netral", () => {
   assert.equal(tanpa.hujan.nilai, "—");
   assert.equal(tanpa.warga.label, "warga: belum ada data");
 });
+
+import { kelompokkanTanda, aksesTerparah } from "../lib/tampilan.mjs";
+
+test("kelompokkanTanda: titik berdekatan digabung, pemimpin = titik pertama (prioritas)", () => {
+  const k = kelompokkanTanda([
+    { id: "utama", x: 100, y: 100 }, { id: "jauh", x: 300, y: 100 }, { id: "dekat", x: 110, y: 105 },
+  ], { radius: 30 });
+  assert.deepEqual(k.map((g) => g.anggota), [["utama", "dekat"], ["jauh"]]);
+  assert.deepEqual([k[0].x, k[0].y], [100, 100]);
+});
+
+test("kelompokkanTanda: tidak ada dua gelembung yang pemimpinnya lebih dekat dari radius", () => {
+  // b membentuk kelompok sendiri (40 px dari a), lalu c (25 px dari b) ikut b; pemimpin a–b 40 > 30.
+  // d (25 px dari a, 20 dari b): ikut a. Hasil akhirnya tetap tidak boleh ada pemimpin yang berdekatan.
+  const titik = Array.from({ length: 40 }, (_, i) => ({ id: `t${i}`, x: (i * 37) % 200, y: (i * 53) % 120 }));
+  const k = kelompokkanTanda(titik, { radius: 30 });
+  for (let i = 0; i < k.length; i++) for (let j = i + 1; j < k.length; j++) {
+    assert.ok((k[i].x - k[j].x) ** 2 + (k[i].y - k[j].y) ** 2 > 900, `kelompok ${i} dan ${j} menumpuk`);
+  }
+  assert.equal(k.reduce((n, g) => n + g.anggota.length, 0), 40, "tidak ada titik yang hilang");
+});
+
+test("aksesTerparah", () => {
+  assert.equal(aksesTerparah(["pulih", "terbatas"]), "terbatas");
+  assert.equal(aksesTerparah(["pulih", "terputus", "belum_diketahui"]), "terputus");
+  assert.equal(aksesTerparah([]), "belum_diketahui");
+});
