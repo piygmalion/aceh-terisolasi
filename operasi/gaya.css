@@ -106,9 +106,9 @@ h3 { font-size: 14px; margin: 16px 0 4px; color: var(--tinta); }
 }
 #pegangan .garis { width: 40px; height: 4px; border-radius: 2px; background: var(--tepi); }
 
-.angka { list-style: none; margin: 0; padding: 4px 10px 8px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.angka { list-style: none; margin: 0; padding: 4px 10px 8px; display: grid; grid-template-columns: repeat(4, 1fr) 1.25fr; gap: 4px; }
 .angka li { background: var(--latar); border-radius: 8px; padding: 6px 4px; text-align: center; min-width: 0; }
-.angka strong { display: block; font-size: 18px; line-height: 1.1; color: var(--nada-netral); }
+.angka strong { display: block; font-size: clamp(15px, 4.3vw, 18px); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 1.1; color: var(--nada-netral); }
 .angka .nada-bahaya strong { color: var(--nada-bahaya); }
 .angka .nada-siaga strong { color: var(--nada-siaga); }
 .angka .nada-info strong { color: var(--nada-info); }

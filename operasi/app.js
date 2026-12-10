@@ -192,6 +192,9 @@ function gambarArea() {
  * kelompok dan menentukan letaknya. Tempat yang sedang dipilih tidak pernah digabung.
  * Aturannya ada di lib/tampilan.mjs (kelompokkanTanda).
  */
+/** Awalan angka warga kawasan: "≥" bila ada desa tanpa angka, "±" bila ada angka perkiraan. */
+const awalanJiwaKawasan = (k) => (!k.jiwa_lengkap ? "≥ " : k.jiwa_perkiraan ? "±" : "");
+
 function aturKelompok() {
   grup.kelompok.clearLayers();
   if (!penanda.size) return;
@@ -228,9 +231,10 @@ function aturKelompok() {
       .on("click", () => {
         const lebar = window.innerWidth >= UKURAN.lebarLayarLebar;
         const bawah = lebar ? 40 : tinggiPanel() + 20;
-        peta.fitBounds(batas, { maxZoom: UKURAN.zoomRinci + 1, paddingTopLeft: lebar ? [440, 60] : [30, 100], paddingBottomRight: [lebar ? 300 : 30, bawah] });
         // Kelompok yang anggotanya hampir berimpit: pastikan sampai zoom rinci agar terpecah.
-        if (peta.getZoom() < UKURAN.zoomRinci) peta.setZoom(UKURAN.zoomRinci);
+        // Dicek setelah animasi fitBounds selesai; getZoom() langsung sesudahnya masih zoom lama.
+        peta.once("moveend", () => { if (peta.getZoom() < UKURAN.zoomRinci) peta.setZoom(UKURAN.zoomRinci); });
+        peta.fitBounds(batas, { maxZoom: UKURAN.zoomRinci + 1, paddingTopLeft: lebar ? [440, 60] : [30, 100], paddingBottomRight: [lebar ? 300 : 30, bawah] });
       })
       .addTo(grup.kelompok);
   }
@@ -587,7 +591,7 @@ function gambarKawasan() {
   const desa = S.baris.filter((r) => r.jenis === "desa");
   for (const r of desa) r.kategori_analisis = kategoriDesa(r.id, S.data.jaringan?.desa?.find((d) => d.id === r.id), desaKritis);
   S.kawasan = kelompokKawasan(
-    desa.map((r) => ({ id: r.id, nama: r.nama, kecamatan: r.kecamatan, kabupaten: r.kabupaten, koordinat: r.koordinat, kategori: r.kategori_analisis, jiwa: r.warga?.jiwa })),
+    desa.map((r) => ({ id: r.id, nama: r.nama, kecamatan: r.kecamatan, kabupaten: r.kabupaten, koordinat: r.koordinat, kategori: r.kategori_analisis, jiwa: r.warga?.jiwa, perkiraan: r.warga?.perkiraan })),
     batas,
   );
   // 1. selubung kawasan per kecamatan
@@ -597,7 +601,7 @@ function gambarKawasan() {
       L.polygon(k.selubung.map(([x, y]) => [y, x]), { renderer: rendererKawasan, pane: "kawasan", color: "#0f172a", weight: 1.6, dashArray: "6 5", fillColor: w, fillOpacity: 0.07, interactive: false })
         .addTo(grup.kawasan);
     }
-    const jiwa = k.jiwa == null ? "" : `, ${k.jiwa_lengkap ? "" : "≥ "}${angka.format(k.jiwa)} warga`;
+    const jiwa = k.jiwa == null ? "" : `, ${awalanJiwaKawasan(k)}${angka.format(k.jiwa)} warga`;
     const lbl = L.marker([k.pusat[1], k.pusat[0]], {
       icon: L.divIcon({ className: "label-kawasan", html: `<span style="--w:${w}"><strong>${esc(k.kecamatan)}</strong> ${k.desa.length} desa${esc(jiwa)}</span>`, iconSize: null }),
       keyboard: false, zIndexOffset: 2500 + k.desa.length,
@@ -702,7 +706,7 @@ function renderJalan() {
   <p class="kecil">Warna kotak = kategori desa di dalam kawasan. Klik untuk mendekat di peta.</p>
   <ul class="daftar-jalan daftar-kawasan">${S.kawasan.map((k) => `<li><button type="button" data-kawasan="${esc(k.kunci)}">
     <strong>${esc(k.kecamatan)}</strong> <span class="kecil">${esc(k.kabupaten)}</span>
-    <span class="kecil" style="display:block">${k.desa.length} desa${k.jiwa != null ? `, ${k.jiwa_lengkap ? "±" : "≥"} ${angka.format(k.jiwa)} warga` : ""}</span>
+    <span class="kecil" style="display:block">${k.desa.length} desa${k.jiwa != null ? `, ${awalanJiwaKawasan(k)}${angka.format(k.jiwa)} warga` : ""}</span>
     <span class="batang-kategori" aria-label="${esc(Object.entries(k.kategori).map(([c, n]) => `${n} ${KATEGORI_ANALISIS[c].label.toLowerCase()}`).join(", "))}">${Object.entries(k.kategori).sort((x, y) => Object.keys(KATEGORI_ANALISIS).indexOf(x[0]) - Object.keys(KATEGORI_ANALISIS).indexOf(y[0])).map(([c, n]) => `<span style="flex:${n};background:${KATEGORI_ANALISIS[c].warna}" title="${n} ${esc(KATEGORI_ANALISIS[c].label.toLowerCase())}"></span>`).join("")}</span>
   </button></li>`).join("")}</ul>` : ""}
 

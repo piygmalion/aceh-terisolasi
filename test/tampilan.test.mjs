@@ -65,7 +65,7 @@ test("lencana hujan hanya untuk waspada, siaga, awas", () => {
 });
 
 test("kartu angka: desa dan jalan dipisah, nol selalu netral", () => {
-  const r = { desa_terputus: 35, ruas_putus: 0, terbatas: 11, peringatan_tersedia: 60, awas_siaga: 0, mendesak: 3, jiwa: 15004, jiwa_dari_area: 35, jiwa_perkiraan: 23 };
+  const r = { desa_terputus: 35, ruas_putus: 0, terbatas: 14, ruas_terbatas: 11, peringatan_tersedia: 60, awas_siaga: 0, mendesak: 3, jiwa: 15004, jiwa_dari_area: 35, jiwa_perkiraan: 23 };
   const k = Object.fromEntries(kartuAngka(r).map((x) => [x.kunci, x]));
   assert.equal(k.desa.label, "desa terputus");
   assert.equal(k.desa.nada, "bahaya");

@@ -22,7 +22,7 @@ test("selubung cembung membuang titik di dalam", () => {
 test("kelompokKawasan menjumlah desa, warga, dan kategori terparah per kecamatan", () => {
   const batas = new Map([["a", { type: "Polygon", coordinates: [[[0, 0], [1, 0], [1, 1], [0, 0]]] }]]);
   const k = kelompokKawasan([
-    { id: "a", kecamatan: "K1", kabupaten: "B", koordinat: [0.5, 0.5], kategori: "belum_terpetakan", jiwa: 100 },
+    { id: "a", kecamatan: "K1", kabupaten: "B", koordinat: [0.5, 0.5], kategori: "belum_terpetakan", jiwa: 100, perkiraan: true },
     { id: "b", kecamatan: "K1", kabupaten: "B", koordinat: [3, 3], kategori: "satu_jalur", jiwa: null },
     { id: "c", kecamatan: "K2", kabupaten: "B", koordinat: [9, 9], kategori: "jauh", jiwa: 50 },
   ], batas);
@@ -34,6 +34,8 @@ test("kelompokKawasan menjumlah desa, warga, dan kategori terparah per kecamatan
   assert.equal(k1.terparah, "satu_jalur");
   assert.ok(k1.selubung.length >= 3);
   const k2 = k.find((x) => x.kecamatan === "K2");
+  assert.equal(k1.jiwa_perkiraan, true);
+  assert.equal(k2.jiwa_perkiraan, false);
   assert.equal(k2.selubung.length, 1);
   assert.deepEqual(k2.pusat, [9, 9]);
 });
