@@ -12,6 +12,15 @@
 </head>
 <body>
 <div id="peta" role="region" aria-label="Peta operasi"></div>
+<!-- Pola isian untuk kawasan di mode Analisis (dirujuk lewat fill="url(#…)"). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="arsir-belum_terpetakan" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#e11d48" fill-opacity=".14"/>
+      <rect width="2.6" height="7" fill="#e11d48" fill-opacity=".7"/>
+    </pattern>
+  </defs>
+</svg>
 
 <div id="sisi">
 <header id="kepala">
@@ -21,6 +30,11 @@
   </div>
   <p id="status-data" role="status">Memuat data…</p>
 </header>
+
+<div id="mode" role="group" aria-label="Tampilan peta">
+  <button type="button" data-mode="lapangan" aria-pressed="true"><strong>Lapangan</strong><span>desa, sekolah, masjid</span></button>
+  <button type="button" data-mode="analisis" aria-pressed="false"><strong>Analisis</strong><span>rute jalan dan kawasan</span></button>
+</div>
 
 <aside id="panel" class="ciut" aria-label="Panel operasi">
   <button id="pegangan" type="button" aria-expanded="false" aria-controls="panel-isi">
@@ -83,10 +97,7 @@
 </aside>
 </div>
 
-<div id="mode" role="group" aria-label="Tampilan peta">
-  <button type="button" data-mode="lapangan" aria-pressed="true"><strong>Lapangan</strong><span>desa, sekolah, masjid</span></button>
-  <button type="button" data-mode="analisis" aria-pressed="false"><strong>Analisis</strong><span>rute jalan dan kawasan</span></button>
-</div>
+
 
 <section id="arti" aria-labelledby="arti-tombol">
   <button id="arti-tombol" type="button" aria-expanded="true" aria-controls="arti-isi">

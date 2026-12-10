@@ -4,6 +4,8 @@
 
 Halaman ini **bukan situs resmi pemerintah**. Tingkat peringatan adalah turunan internal (lihat [metodologi-peringatan.md](metodologi-peringatan.md)). Untuk evakuasi, ikuti BMKG dan BPBD setempat.
 
+Warna, istilah, dan aturan tampilan (angka jiwa, gelembung kelompok, label) dijelaskan di [sistem-desain.md](sistem-desain.md).
+
 ## Isi layar
 
 - **Peta.** Bentuk tanda menjawab *apa ini*, warna menjawab *seberapa parah*:
