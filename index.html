@@ -12,6 +12,15 @@
 </head>
 <body>
 <div id="peta" role="region" aria-label="Peta operasi"></div>
+<!-- Pola isian untuk kawasan di mode Analisis (dirujuk lewat fill="url(#…)"). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="arsir-belum_terpetakan" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#e11d48" fill-opacity=".14"/>
+      <rect width="2.6" height="7" fill="#e11d48" fill-opacity=".7"/>
+    </pattern>
+  </defs>
+</svg>
 
 <div id="sisi">
 <header id="kepala">
@@ -22,16 +31,25 @@
   <p id="status-data" role="status">Memuat data…</p>
 </header>
 
+<div id="mode" role="group" aria-label="Tampilan peta">
+  <button type="button" data-mode="lapangan" aria-pressed="true"><strong>Lapangan</strong><span>desa, sekolah, masjid</span></button>
+  <button type="button" data-mode="analisis" aria-pressed="false"><strong>Analisis</strong><span>rute jalan dan kawasan</span></button>
+</div>
+
 <aside id="panel" class="ciut" aria-label="Panel operasi">
   <button id="pegangan" type="button" aria-expanded="false" aria-controls="panel-isi">
-    <span class="garis" aria-hidden="true"></span><span id="pegangan-teks">Lihat daftar desa</span>
+    <span class="garis" aria-hidden="true"></span><span id="pegangan-teks">Daftar lengkap</span>
   </button>
   <ul id="angka" class="angka" aria-label="Ringkasan"></ul>
+  <section id="teratas" class="teratas" aria-labelledby="teratas-judul" hidden>
+    <h2 id="teratas-judul">Paling perlu didatangi</h2>
+    <ol id="teratas-daftar"></ol>
+  </section>
   <nav class="tab" role="tablist">
     <button role="tab" type="button" data-tab="prioritas" aria-selected="true">Prioritas</button>
     <button role="tab" type="button" data-tab="jalan" aria-selected="false">Jalan</button>
     <button role="tab" type="button" data-tab="lapisan" aria-selected="false">Lapisan</button>
-    <button role="tab" type="button" data-tab="detail" aria-selected="false" disabled>Detail</button>
+    <button role="tab" type="button" data-tab="detail" aria-selected="false">Detail</button>
   </nav>
   <div id="panel-isi">
     <section id="tab-prioritas" role="tabpanel">
@@ -47,7 +65,8 @@
         <input id="f-cari" type="search" placeholder="Cari desa, ruas, kecamatan" aria-label="Cari">
       </div>
       <div id="kabupaten"></div>
-      <p class="catatan">Urutan: tingkat peringatan, lalu status akses, kebutuhan mendesak, jumlah jiwa, bangunan publik. <a href="https://github.com/piygmalion/aceh-terisolasi/blob/main/docs/peta-operasi.md" target="_blank" rel="noopener">Cara membaca</a></p>
+      <p class="catatan">Urutan: tingkat hujan, lalu keadaan jalan, kebutuhan mendesak, jumlah jiwa, bangunan publik. <a href="https://github.com/piygmalion/aceh-terisolasi/blob/main/docs/peta-operasi.md" target="_blank" rel="noopener">Cara membaca</a></p>
+      <p id="catatan-jiwa" class="catatan" hidden></p>
       <ol id="daftar" class="daftar"></ol>
     </section>
     <section id="tab-jalan" role="tabpanel" hidden aria-live="polite"></section>
@@ -55,7 +74,7 @@
       <h2>Warnai tanda menurut</h2>
       <div class="pilih" role="radiogroup">
         <label><input type="radio" name="warna" value="akses" checked> Keadaan jalan</label>
-        <label><input type="radio" name="warna" value="peringatan"> Peringatan hujan (BMKG)</label>
+        <label><input type="radio" name="warna" value="peringatan"> Tingkat hujan (BMKG)</label>
       </div>
       <h2>Lapisan</h2>
       <ul id="lapisan" class="lapisan"></ul>
@@ -67,21 +86,18 @@
       </div>
       <h2>Sumber dan tanggal data</h2>
       <ul id="sumber-data" class="sumber-data"></ul>
-      <p class="catatan">Bukan situs resmi pemerintah. Tingkat peringatan adalah turunan internal; untuk evakuasi ikuti BMKG dan BPBD setempat.</p>
+      <p class="catatan">Bukan situs resmi pemerintah. Tingkat hujan adalah turunan internal dari prakiraan BMKG; untuk evakuasi ikuti BMKG dan BPBD setempat.</p>
       <p class="catatan">Halaman lain: <a href="./peringatan/">peringatan dan kebutuhan</a></p>
     </section>
     <section id="tab-detail" role="tabpanel" hidden aria-live="polite"></section>
   </div>
   <footer>
-    Bukan situs resmi pemerintah. Tingkat peringatan adalah turunan internal dari prakiraan BMKG dan status akses; untuk evakuasi ikuti BMKG dan BPBD setempat. Titik desa adalah perkiraan pusat desa.
+    Bukan situs resmi pemerintah. Tingkat hujan adalah turunan internal dari prakiraan BMKG; untuk evakuasi ikuti BMKG dan BPBD setempat. Titik desa adalah perkiraan pusat desa.
   </footer>
 </aside>
 </div>
 
-<div id="mode" role="group" aria-label="Tampilan peta">
-  <button type="button" data-mode="lapangan" aria-pressed="true"><strong>Lapangan</strong><span>desa, sekolah, masjid</span></button>
-  <button type="button" data-mode="analisis" aria-pressed="false"><strong>Analisis</strong><span>rute jalan dan kawasan</span></button>
-</div>
+
 
 <section id="arti" aria-labelledby="arti-tombol">
   <button id="arti-tombol" type="button" aria-expanded="true" aria-controls="arti-isi">

@@ -20,7 +20,7 @@ Dibangun ulang dengan `node scripts/bangun-bangunan-penduduk.mjs <folder-unduhan
 
 ## Estimasi warga
 
-**Semua angka adalah penduduk terdaftar, bukan jumlah orang yang saat ini terjebak.** Sebagian warga mungkin sudah mengungsi atau sedang di luar desa. Belum ada angka jiwa/KK terisolasi per desa dari BPBD untuk kejadian 7–8 Desember 2026. Begitu ada, ganti `jiwa` dengan angka itu dan isi `metode` dengan `laporan BPBD`.
+**Semua angka adalah penduduk terdaftar, bukan jumlah orang yang saat ini terjebak.** Sebagian warga mungkin sudah mengungsi atau sedang di luar desa. Untuk 12 desa di Aceh Tengah, BPBD Aceh Tengah (Data Kerusakan & Daerah Terdampak, 9 Des 2026 16.30 WIB, salinan di `data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf`) menyebut jumlah KK/jiwa terisolasi. Angka itu diisi di kolom `terisolasi` dan dipakai peta sebagai angka utama; `jiwa` tetap estimasi penduduk terdaftar sebagai pembanding. Untuk desa lain, begitu BPBD merilis angkanya, isi `terisolasi` (jiwa, kk, waktu, sumber).
 
 - `jiwa`, `kk`, `kelompok_rentan`: profil desa/kelurahan pascabencana Aceh (Google Spreadsheet, [tautan](https://docs.google.com/spreadsheets/d/13oDQIIpuoJbK39M_x_WPXFqfbhLyUe2myuZB1kdMlio/edit?gid=0)), dihimpun di repo `data-bencana-aceh`, pembaruan 23 Agustus 2026. Asal angka demografinya tidak dicantumkan di spreadsheet. Total seluruh Aceh di sumber ini 7,33 juta jiwa, lebih tinggi dari proyeksi BPS 2025 (sekitar 5,5 juta), jadi angka per desa mungkin terlalu tinggi.
 - `jiwa_p3ke`, `penduduk_desil_1_2_p3ke`: layer `Titik_Desa` Geoportal Aceh (data P3KE), diunduh 25 Agustus 2026. P3KE hanya mencakup keluarga yang terdata di basis data kesejahteraan, jadi biasanya lebih rendah.

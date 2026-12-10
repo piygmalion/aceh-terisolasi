@@ -45,6 +45,8 @@ test("validasi penduduk mewajibkan metode dan bilangan bulat", () => {
   assert.deepEqual(validasiPenduduk(ok, new Set(["kab/kec/desa"])), []);
   const salah = { area: [{ area_id: "kab/kec/desa", jiwa: 10.5, metode: "tebakan", sumber: src }] };
   assert.equal(validasiPenduduk(salah, new Set(["kab/kec/desa"])).length, 2);
+  const bpbdRusak = { area: [{ area_id: "kab/kec/desa", jiwa: 10, metode: "estimasi", sumber: src, terisolasi: { jiwa: -1, waktu: "kemarin", sumber: [] } }] };
+  assert.equal(validasiPenduduk(bpbdRusak, new Set(["kab/kec/desa"])).length, 3);
 });
 
 test("berkas data bangunan dan penduduk sah dan merujuk desa yang ada", async () => {

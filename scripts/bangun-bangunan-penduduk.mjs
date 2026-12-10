@@ -146,6 +146,8 @@ export async function bangun(dir) {
   const P3 = new Map(p3ke.data.map((d) => [d.kode_wilayah, d]));
   const PR = new Map(profil.data.map((d) => [d.kode_desa_kelurahan, d]));
   const area = [];
+  // Angka warga terisolasi dari BPBD diisi tangan (bukan dari unduhan mentah); jangan hilang saat dibangun ulang.
+  const lama = new Map(((await bacaJson("data/penduduk-terisolasi.json", null))?.area ?? []).filter((a) => a.terisolasi).map((a) => [a.area_id, a.terisolasi]));
   for (const f of areas.features) {
     const p = f.properties;
     if (p.jenis !== "desa") continue;
@@ -171,6 +173,7 @@ export async function bangun(dir) {
       kabupaten: p.kabupaten,
       jiwa: d.jumlah_populasi,
       kk: d.jumlah_kk ?? null,
+      ...(lama.has(p.id) ? { terisolasi: lama.get(p.id) } : {}),
       rentang_jiwa: rentang.length > 1 ? { min: Math.min(...rentang), max: Math.max(...rentang) } : null,
       kelompok_rentan: {
         bayi_0_1: d.bayi_0_1 ?? null,
@@ -199,7 +202,9 @@ export async function bangun(dir) {
       total_jiwa: jumlah("jiwa"),
       total_kk: jumlah("kk"),
       total_jiwa_p3ke: jumlah("jiwa_p3ke"),
-      catatan: "SEMUA ANGKA ADALAH ESTIMASI penduduk terdaftar, bukan hitungan warga yang terjebak. Belum ada angka jiwa/KK terisolasi per desa dari BPBD untuk kejadian 7–8 Desember 2026. Ganti dengan angka BPBD (metode: \"laporan BPBD\") begitu tersedia.",
+      jumlah_desa_angka_bpbd: area.filter((a) => a.terisolasi).length,
+      total_jiwa_terisolasi_bpbd: area.reduce((s, a) => s + (a.terisolasi?.jiwa ?? 0), 0),
+      catatan: "Kolom `jiwa` adalah ESTIMASI penduduk terdaftar (profil desa), bukan hitungan warga yang terjebak. Bila BPBD menyebut jumlah KK/jiwa terisolasi untuk satu desa, angka itu diisi di `terisolasi` dan dipakai peta sebagai angka utama, dengan `jiwa` sebagai pembanding.",
     },
     area,
   };

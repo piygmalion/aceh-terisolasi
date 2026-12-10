@@ -6,25 +6,27 @@
 //   - Laporan warga   : gelembung percakapan ungu
 // Status akses juga punya lambang kecil (✕ ! ? ✓) agar tetap terbaca oleh yang sulit membedakan warna.
 
+import { WARNA, ISI } from "./token.mjs";
+
 export const AKSES = {
-  terputus: { label: "Terputus", arti: "tidak bisa dijangkau lewat darat", warna: "#c8102e", isi: "#fff", lambang: "x" },
-  terbatas: { label: "Terbatas", arti: "masih bisa dilalui sebagian", warna: "#f2a900", isi: "#1a2230", lambang: "!" },
-  belum_diketahui: { label: "Belum ada kabar", arti: "status jalan belum dilaporkan", warna: "#6b7280", isi: "#fff", lambang: "?" },
-  pulih: { label: "Sudah pulih", arti: "jalan sudah bisa dilalui lagi", warna: "#0f8a5f", isi: "#fff", lambang: "v" },
+  terputus: { label: "Terputus", arti: "tidak bisa dijangkau lewat darat", warna: WARNA.aksesTerputus, isi: ISI.aksesTerputus, lambang: "x" },
+  terbatas: { label: "Terbatas", arti: "masih bisa dilalui sebagian", warna: WARNA.aksesTerbatas, isi: ISI.aksesTerbatas, lambang: "!" },
+  belum_diketahui: { label: "Belum ada kabar", arti: "status jalan belum dilaporkan", warna: WARNA.aksesBelum, isi: ISI.aksesBelum, lambang: "?" },
+  pulih: { label: "Sudah pulih", arti: "jalan sudah bisa dilalui lagi", warna: WARNA.aksesPulih, isi: ISI.aksesPulih, lambang: "v" },
 };
 
 export const TINGKAT = {
-  awas: { label: "Awas", arti: "hujan sangat lebat, bersiap mengungsi", warna: "#7f1d1d", isi: "#fff" },
-  siaga: { label: "Siaga", arti: "hujan lebat, waspadai longsor dan banjir", warna: "#c2410c", isi: "#fff" },
-  waspada: { label: "Waspada", arti: "hujan sedang, pantau terus", warna: "#f2a900", isi: "#1a2230" },
-  normal: { label: "Normal", arti: "tidak ada tanda hujan lebat", warna: "#0f8a5f", isi: "#fff" },
-  tidak_tersedia: { label: "Prakiraan belum ada", arti: "data BMKG belum masuk", warna: "#9ca3af", isi: "#1a2230" },
+  awas: { label: "Awas", arti: "hujan sangat lebat, bersiap mengungsi", warna: WARNA.hujanAwas, isi: ISI.hujanAwas },
+  siaga: { label: "Siaga", arti: "hujan lebat, waspadai longsor dan banjir", warna: WARNA.hujanSiaga, isi: ISI.hujanSiaga },
+  waspada: { label: "Waspada", arti: "hujan sedang, pantau terus", warna: WARNA.hujanWaspada, isi: ISI.hujanWaspada },
+  normal: { label: "Normal", arti: "tidak ada tanda hujan lebat", warna: WARNA.hujanNormal, isi: ISI.hujanNormal },
+  tidak_tersedia: { label: "Prakiraan belum ada", arti: "data BMKG belum masuk", warna: WARNA.hujanBelum, isi: ISI.hujanBelum },
 };
 
-export const BIRU_FASILITAS = "#1d4e9e";
-export const UNGU_LAPORAN = "#6d28d9";
+export const BIRU_FASILITAS = WARNA.fasilitas;
+export const UNGU_LAPORAN = WARNA.laporan;
 /** Warna layar video: ungu tua yang gelap, agar tombol putar putih terlihat jelas. */
-export const LAYAR_VIDEO = "#1f1235";
+export const LAYAR_VIDEO = WARNA.layarVideo;
 
 const LAMBANG = {
   x: '<path d="M-2.6-2.6 2.6 2.6M2.6-2.6-2.6 2.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
@@ -98,4 +100,17 @@ export function svgLaporan(terverifikasi, ukuran = 1, { video = false, jumlah = 
     <path d="M4 3.5h18a2.5 2.5 0 0 1 2.5 2.5v10a2.5 2.5 0 0 1-2.5 2.5h-9l-5.5 5v-5H4A2.5 2.5 0 0 1 1.5 16V6A2.5 2.5 0 0 1 4 3.5z"
       fill="${isi}" stroke="${garis}" stroke-width="1.8" ${terverifikasi ? "" : 'stroke-dasharray="3 2"'}/>
     <path d="M7 9h12M7 13h8" stroke="${garis}" stroke-width="1.8" stroke-linecap="round"/>${putar}${angka}</svg>`;
+}
+
+/**
+ * SVG gelembung kelompok: beberapa tanda yang berdekatan saat peta diperkecil.
+ * Cincin = keadaan jalan terparah di dalamnya; angka = jumlah tempat. Ketuk untuk memperbesar.
+ */
+export function svgKelompok(jumlah, akses) {
+  const a = AKSES[akses] ?? AKSES.belum_diketahui;
+  const teks = jumlah > 99 ? "99+" : String(jumlah);
+  return `<svg class="tanda-svg" width="34" height="34" viewBox="0 0 38 38" aria-hidden="true">
+    <circle cx="19" cy="19" r="16" fill="#fff" stroke="${a.warna}" stroke-width="5"/>
+    <circle cx="19" cy="19" r="18.2" fill="none" stroke="#fff" stroke-width="1.4"/>
+    <text x="19" y="23.6" text-anchor="middle" font-size="${teks.length > 2 ? 11 : 13.5}" font-weight="800" font-family="system-ui,sans-serif" fill="${WARNA.tinta}">${teks}</text></svg>`;
 }

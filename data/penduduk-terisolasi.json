@@ -1,12 +1,14 @@
 {
   "metadata": {
     "judul": "Estimasi warga di desa terisolasi, Aceh Tengah–Tenggara, Desember 2026",
-    "diperbarui": "2026-12-09T17:45:00+07:00",
+    "diperbarui": "2026-12-10T10:30:00+07:00",
     "jumlah_desa": 35,
     "total_jiwa": 15004,
     "total_kk": 3517,
     "total_jiwa_p3ke": 10881,
-    "catatan": "SEMUA ANGKA ADALAH ESTIMASI penduduk terdaftar, bukan hitungan warga yang terjebak. Belum ada angka jiwa/KK terisolasi per desa dari BPBD untuk kejadian 7–8 Desember 2026. Ganti dengan angka BPBD (metode: \"laporan BPBD\") begitu tersedia."
+    "jumlah_desa_angka_bpbd": 12,
+    "total_jiwa_terisolasi_bpbd": 5034,
+    "catatan": "Kolom `jiwa` adalah ESTIMASI penduduk terdaftar (profil desa), bukan hitungan warga yang terjebak. Untuk 12 desa di Aceh Tengah, BPBD (data 9 Des 2026 16.30 WIB) menyebut jumlah KK/jiwa terisolasi; angka itu ada di `terisolasi` dan dipakai peta sebagai angka utama, dengan `jiwa` sebagai pembanding. Desa lain tetap memakai estimasi sampai BPBD merilis angkanya."
   },
   "area": [
     {
@@ -15,6 +17,18 @@
       "kabupaten": "Aceh Tengah",
       "jiwa": 499,
       "kk": 113,
+      "terisolasi": {
+        "jiwa": 406,
+        "kk": 123,
+        "waktu": "2026-12-09T16:30:00+07:00",
+        "sumber": [
+          {
+            "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
+            "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ]
+      },
       "rentang_jiwa": {
         "min": 370,
         "max": 499
@@ -50,6 +64,18 @@
       "kabupaten": "Aceh Tengah",
       "jiwa": 377,
       "kk": 88,
+      "terisolasi": {
+        "jiwa": 285,
+        "kk": 88,
+        "waktu": "2026-12-09T16:30:00+07:00",
+        "sumber": [
+          {
+            "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
+            "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ]
+      },
       "rentang_jiwa": {
         "min": 286,
         "max": 377
@@ -85,6 +111,18 @@
       "kabupaten": "Aceh Tengah",
       "jiwa": 698,
       "kk": 169,
+      "terisolasi": {
+        "jiwa": 552,
+        "kk": 175,
+        "waktu": "2026-12-09T16:30:00+07:00",
+        "sumber": [
+          {
+            "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
+            "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ]
+      },
       "rentang_jiwa": {
         "min": 524,
         "max": 698
@@ -120,6 +158,18 @@
       "kabupaten": "Aceh Tengah",
       "jiwa": 302,
       "kk": 73,
+      "terisolasi": {
+        "jiwa": 225,
+        "kk": 69,
+        "waktu": "2026-12-09T16:30:00+07:00",
+        "sumber": [
+          {
+            "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
+            "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ]
+      },
       "rentang_jiwa": {
         "min": 216,
         "max": 302
@@ -155,6 +205,18 @@
       "kabupaten": "Aceh Tengah",
       "jiwa": 409,
       "kk": 96,
+      "terisolasi": {
+        "jiwa": 313,
+        "kk": 95,
+        "waktu": "2026-12-09T16:30:00+07:00",
+        "sumber": [
+          {
+            "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
+            "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ]
+      },
       "rentang_jiwa": {
         "min": 288,
         "max": 409
@@ -190,6 +252,18 @@
       "kabupaten": "Aceh Tengah",
       "jiwa": 840,
       "kk": 196,
+      "terisolasi": {
+        "jiwa": 650,
+        "kk": 199,
+        "waktu": "2026-12-09T16:30:00+07:00",
+        "sumber": [
+          {
+            "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
+            "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ]
+      },
       "rentang_jiwa": {
         "min": 642,
         "max": 840
@@ -225,6 +299,18 @@
       "kabupaten": "Aceh Tengah",
       "jiwa": 659,
       "kk": 160,
+      "terisolasi": {
+        "jiwa": 522,
+        "kk": 165,
+        "waktu": "2026-12-09T16:30:00+07:00",
+        "sumber": [
+          {
+            "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
+            "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ]
+      },
       "rentang_jiwa": {
         "min": 505,
         "max": 659
@@ -260,6 +346,18 @@
       "kabupaten": "Aceh Tengah",
       "jiwa": 715,
       "kk": 176,
+      "terisolasi": {
+        "jiwa": 550,
+        "kk": 181,
+        "waktu": "2026-12-09T16:30:00+07:00",
+        "sumber": [
+          {
+            "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
+            "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ]
+      },
       "rentang_jiwa": {
         "min": 504,
         "max": 715
@@ -295,6 +393,18 @@
       "kabupaten": "Aceh Tengah",
       "jiwa": 590,
       "kk": 164,
+      "terisolasi": {
+        "jiwa": 423,
+        "kk": 160,
+        "waktu": "2026-12-09T16:30:00+07:00",
+        "sumber": [
+          {
+            "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
+            "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ]
+      },
       "rentang_jiwa": {
         "min": 426,
         "max": 590
@@ -400,6 +510,18 @@
       "kabupaten": "Aceh Tengah",
       "jiwa": 905,
       "kk": 206,
+      "terisolasi": {
+        "jiwa": 699,
+        "kk": 213,
+        "waktu": "2026-12-09T16:30:00+07:00",
+        "sumber": [
+          {
+            "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
+            "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ]
+      },
       "rentang_jiwa": {
         "min": 679,
         "max": 905
@@ -435,6 +557,18 @@
       "kabupaten": "Aceh Tengah",
       "jiwa": 275,
       "kk": 64,
+      "terisolasi": {
+        "jiwa": 209,
+        "kk": 63,
+        "waktu": "2026-12-09T16:30:00+07:00",
+        "sumber": [
+          {
+            "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
+            "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ]
+      },
       "rentang_jiwa": {
         "min": 196,
         "max": 275
@@ -470,6 +604,18 @@
       "kabupaten": "Aceh Tengah",
       "jiwa": 789,
       "kk": 186,
+      "terisolasi": {
+        "jiwa": 200,
+        "kk": 50,
+        "waktu": "2026-12-09T16:30:00+07:00",
+        "sumber": [
+          {
+            "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
+            "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
+            "tanggal_terbit": "2026-12-09"
+          }
+        ]
+      },
       "rentang_jiwa": {
         "min": 586,
         "max": 789
