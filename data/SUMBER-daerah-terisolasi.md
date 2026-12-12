@@ -96,3 +96,12 @@ Titik adalah rata-rata simpul poligon batas desa (kode Kemendagri) dari fixture 
 - Tribun Gayo, 9 Des 2026: https://gayo.tribunnews.com/bener-meriah/55488/tim-sar-dikerahkan-evakuasi-delapan-warga-terjebak-banjir-bandang-di-tembolan-bener-meriah
 - Kodim 0119/Bener Meriah (Instagram), 7 Des 2026: https://www.instagram.com/p/Dgor2iNkSC5/
 - Kanal Aceh, 8 Des 2026: https://www.kanalaceh.com/2026/12/08/20-desa-di-bener-meriah-dilaporkan-terisolir/
+
+## Pembaruan 12 Des 2026 malam: angka BPBD 10–11 Des dan perubahan status
+
+- **Bener Meriah (BPBD, data 10 Des 22.00 WIB):** 17 kampung masih terisolasi, 3 lainnya sudah ditangani. Jalan rusak 35 ruas menurut AJNN (37 titik menurut Bisnis.com), 9 tertangani; jembatan rusak 27 titik menurut AJNN (39 rusak berat menurut BNPB 11 Des), 2 tertangani; 23 sarana air bersih rusak. Sumber: [AJNN di Instagram](https://www.instagram.com/p/Dgy8FFLBMAR/), [Metro TV](https://www.metrotvnews.com/play/kqYC0oBq-17-desa-di-bener-meriah-masih-terisolasi-imbas-banjir-bandang-dan-longsor). Nama ke-17 kampung belum dirilis, jadi peta masih menandai 18 desa dari rilis 9 Des. Satu di antaranya sudah terbuka, tetapi belum diketahui yang mana.
+- **Aceh Tengah (BPBD lewat Kominfo, 11 Des 16.30 WIB):** 9 desa tertutup untuk roda dua, 12 desa tertutup untuk roda empat, 1.581 KK / 5.034 jiwa terisolir, 11 ruas jalan dan 18 jembatan rusak ([Kominfo Aceh Tengah](https://www.instagram.com/p/DgztZ6TuJIe/)). Nama desa tidak dirinci. Angka KK/jiwa sama persis dengan rilis BPBD 9 Des 16.30 untuk 12 desa, jadi kemungkinan belum dihitung ulang.
+- **Gewat (Linge): pulih.** Kominfo Aceh Tengah 12 Des: jalan Mungkur–Gewat sudah dapat dilalui ([reel](https://www.instagram.com/reel/Dg2c4U0s-kb/)).
+- **Bergang, Karang Ampar, Pantan Reduk (Ketol): tetap terputus.** 12 Des Bupati dan Wakil Bupati menyeberang dengan sling dan rakit untuk menyalurkan 7,4 ton beras; jembatan Bailey Dusun Ayun belum diganti ([reel](https://www.instagram.com/reel/Dg2IO7sNKv0/)).
+- Peta kini menandai 13 desa Aceh Tengah terputus, sementara BPBD menyebut 9 (roda dua) atau 12 (roda empat). Status desa lain diubah hanya bila ada sumber yang menyebut nama desanya.
+- Ekspor chat WhatsApp Humansight terbaru (12 Des) belum terbaca karena berisi media (169 MB); laporan lapangan dari sana menyusul.

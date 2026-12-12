@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "dibuat": "2026-12-09T17:57:42.759Z",
+    "dibuat": "2026-12-12T17:45:25.684Z",
     "osm_diambil": "2026-12-09T10:50:38.582Z",
     "sumber_jalan": "OpenStreetMap lewat Overpass API",
     "lisensi_jalan": "© kontributor OpenStreetMap, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
@@ -17,19 +17,19 @@
       "terputus_menurut_model": 8
     },
     "penjelasan": {
-      "belum_terjelaskan": 5,
+      "belum_terjelaskan": 4,
+      "sudah_pulih": 4,
       "dijelaskan_sumber": 4,
       "memutar_lewat_jalan_lain": 3,
       "sumber_tidak_cocok_model": 6,
-      "terputus_dijelaskan": 14,
-      "sudah_pulih": 3
+      "terputus_dijelaskan": 14
     },
     "potongan_dipakai": 11,
     "potongan_tidak_cocok": 3,
     "potongan_keyakinan_rendah": 6,
     "desa_osm_dugaan_terputus": 4,
     "ruas_kritis": 17,
-    "dugaan_titik_putus": 7,
+    "dugaan_titik_putus": 6,
     "celah_osm_disambung": [
       {
         "id": "sambung:n652729996-n6360245811",
@@ -440,7 +440,7 @@
       "nama": "Gewat",
       "kabupaten": "Aceh Tengah",
       "kecamatan": "Linge",
-      "status_laporan": "terputus",
+      "status_laporan": "pulih",
       "titik_dari": "permukiman OSM 13352299739",
       "jarak_ke_jalan_m": 34,
       "normal": {
@@ -600,14 +600,9 @@
       ],
       "rute_setelah_putus": "sama",
       "penjelasan": {
-        "jenis": "belum_terjelaskan",
-        "teks": "Dilaporkan terisolasi, tetapi ruas atau jembatan penyebabnya belum ada di data. Dugaan model: titik putusnya di ruas jalan kecil, 7 km, OSM w667762647:1. Cek di lapangan.",
-        "penyebab": [],
-        "dugaan": {
-          "ruas": "w667762647:1",
-          "desa_sekelompok": [],
-          "desa_osm_lain": 0
-        }
+        "jenis": "sudah_pulih",
+        "teks": "Akses dilaporkan sudah pulih.",
+        "penyebab": []
       }
     },
     {
@@ -6706,26 +6701,6 @@
       "untuk_desa": [
         "bener-meriah/syiah-utama/tembolon",
         "bener-meriah/syiah-utama/rusip"
-      ]
-    },
-    {
-      "ruas": "w667762647:1",
-      "nama_jalan_osm": null,
-      "kelas": "unclassified",
-      "jembatan": false,
-      "m": 7045,
-      "titik": [
-        96.98911,
-        4.41544
-      ],
-      "desa_laporan": [
-        "aceh-tengah/linge/gewat"
-      ],
-      "desa_laporan_pulih": [],
-      "desa_osm_lain": [],
-      "laporan_terdekat": [],
-      "untuk_desa": [
-        "aceh-tengah/linge/gewat"
       ]
     },
     {
