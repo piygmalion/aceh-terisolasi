@@ -35,7 +35,7 @@
         "https://www.cnnindonesia.com/nasional/20261208151430-20-1436352/20-desa-terisolasi-akibat-banjir-bandang-longsor-bener-meriah-aceh",
         "https://bnpb.go.id/berita/perkembangan-situasi-dan-penanganan-bencana-di-tanah-air-7-desember-2026"
       ],
-      "daftar_desa_terisolasi": "20 nama lengkap di desa_terisolasi.csv (BPBD via CNN Indonesia, 8 Des 2026)",
+      "daftar_desa_terisolasi": "17 kampung per 10 Des (nama belum dirilis). Daftar 20 nama di desa_terisolasi.csv berasal dari BPBD via CNN Indonesia, 8 Des 2026.",
       "celah_data": "Kecamatan Pilar Jaya berbeda antarlaporan (Timang Gajah 7 Des vs Bukit 8 Des); dipakai Bukit",
       "pembaruan_terakhir": {
         "per": "2026-12-10T22:00:00+07:00",
@@ -87,7 +87,7 @@
         "desa_terisolasi": 9,
         "tertutup_roda_dua": 9,
         "tertutup_roda_empat": 12,
-        "terdampak": "1.581 KK / 5.034 jiwa di 12 desa, 6 kecamatan",
+        "warga_terisolasi": "1.581 KK / 5.034 jiwa di 12 desa, 6 kecamatan (11 Des; angka sama persis dengan rilis BPBD 9 Des 16.30, kemungkinan belum diperbarui)",
         "jalan": "11 ruas (6 kabupaten, 3 provinsi, 2 nasional)",
         "jembatan": "18 (12 kabupaten, 6 provinsi)",
         "rumah_rusak_berat": 3,

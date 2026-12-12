@@ -178,7 +178,7 @@
     "desa_rujukan": "Gewat",
     "kode_wilayah": "1104012006",
     "status_akses": "pulih",
-    "keterangan": "Jembatan di Desa Gewat hanyut; terisolasi. Tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026. BPBD 9 Des 16.30: 69 KK / 225 jiwa terisolir, akses roda 2 dan 4 belum terbuka. Jembatan Gewat di ruas Mungkur–Gewat putus; alat berat sedang dimobilisasi untuk jembatan darurat. 12 Des: Kominfo Aceh Tengah menyebut jalan Mungkur–Gewat sudah dapat dilalui dan Gewat tidak terisolir lagi.",
+    "keterangan": "12 Des: Kominfo Aceh Tengah menyebut jalan Mungkur–Gewat sudah dapat dilalui dan Gewat tidak terisolir lagi. Sebelumnya: Jembatan di Desa Gewat hanyut; terisolasi. Tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026. BPBD 9 Des 16.30: 69 KK / 225 jiwa terisolir, akses roda 2 dan 4 belum terbuka. Jembatan Gewat di ruas Mungkur–Gewat putus; alat berat sedang dimobilisasi untuk jembatan darurat.",
     "presisi_lokasi": "desa",
     "tanggal_kejadian": "2026-12-08",
     "diperbarui": "2026-12-12T23:30:00+07:00",
@@ -594,11 +594,6 @@
      {
       "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
       "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
-      "tanggal_terbit": "2026-12-09"
-     },
-     {
-      "nama": "Laporan lapangan Mahlizar Safdi via WhatsApp, daftar desa terisolir Ketol 9 Des 21.39",
-      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/SUMBER-humansight-2026-12-09.md",
       "tanggal_terbit": "2026-12-09"
      }
     ]
@@ -2033,11 +2028,6 @@
      },
      {
       "nama": "Video lapangan grup Humansight (lihat data/SUMBER-humansight-2026-12-09.md)",
-      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/SUMBER-humansight-2026-12-09.md",
-      "tanggal_terbit": "2026-12-09"
-     },
-     {
-      "nama": "Laporan lapangan Mahlizar Safdi via WhatsApp, video berstempel GPS 9 Des 16.02 dan foto gotong royong",
       "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/SUMBER-humansight-2026-12-09.md",
       "tanggal_terbit": "2026-12-09"
      },
