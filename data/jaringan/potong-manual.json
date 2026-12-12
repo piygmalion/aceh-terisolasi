@@ -126,6 +126,15 @@
         "w233744605:3"
       ],
       "catatan": "Laporan lapangan 9 Des 20.11 (GPS Map Camera 4,606299 N 96,779602 E): longsor di jalan kawasan Pucuk Deku, Bies. Ruas OSM terdekat (8 m dari titik video)."
+    },
+    "ruas/gayo-lues/jalan-nasional-blangkejeren-kutacane-palok-km15": {
+      "antara": [
+        "Blangkejeren",
+        "Kutacane"
+      ],
+      "dekat": "Palok",
+      "keyakinan": "sedang",
+      "catatan": "TribunGayo 10 Des 2026: longsor 9 Des di Panglima Belas (Km 15), Desa Palok, menutup total jalan nasional Blangkejeren–Kutacane. Titik potong di bagian terdekat ke permukiman Palok; lokasi tepat Km 15 belum dicek."
     }
   }
 }
