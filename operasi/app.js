@@ -4,7 +4,7 @@
 import { bangunPeringatan } from "../lib/peringatan.mjs";
 import { KATEGORI, STATUS as STATUS_KEBUTUHAN } from "../lib/kebutuhan.mjs";
 import { AKSES, TINGKAT, svgDaerah, svgFasilitas, svgLaporan, svgKelompok } from "./tanda.mjs";
-import { UKURAN } from "./token.mjs";
+import { UKURAN, WARNA } from "./token.mjs";
 import { KATEGORI_ANALISIS, kategoriDesa, kelompokKawasan } from "../lib/kawasan.mjs";
 import { gabungkanArea, bandingkanPrioritas, URUT_TINGKAT, alasanPrioritas, ringkas, KATEGORI_LAPORAN, VERIFIKASI } from "../lib/operasi.mjs";
 import { teksJiwa, CATATAN_PERKIRAAN, kartuAngka, perluLencanaHujan, kelompokkanTanda, aksesTerparah, pilihLabel } from "../lib/tampilan.mjs";
@@ -253,7 +253,7 @@ function tandaiDipilih() {
     m.getElement()?.classList.toggle("dipilih", dipilih);
     m.setZIndexOffset(dipilih ? 2000 : 0);
   }
-  for (const [id, lay] of garisBatas) lay.setStyle({ weight: id === S.dipilih ? 4 : 1.4, color: id === S.dipilih ? "#0f172a" : KATEGORI_ANALISIS[kategoriBaris(S.baris.find((r) => r.id === id) ?? {})].warna });
+  for (const [id, lay] of garisBatas) lay.setStyle({ weight: id === S.dipilih ? 4 : 1.4, color: id === S.dipilih ? WARNA.tinta : KATEGORI_ANALISIS[kategoriBaris(S.baris.find((r) => r.id === id) ?? {})].warna });
 }
 
 function gambarKabupaten() {
@@ -323,7 +323,7 @@ function gambarTambahan() {
   grup.dugaan.clearLayers();
   for (const d of S.data.jaringan?.desa_osm_dugaan_terputus ?? []) {
     if (d.lat == null || d.lng == null) continue;
-    L.circleMarker([d.lat, d.lng], { renderer, radius: 5, color: "#c8102e", weight: 1.5, dashArray: "2 2", fillOpacity: 0 })
+    L.circleMarker([d.lat, d.lng], { renderer, radius: 5, color: WARNA.aksesTerputus, weight: 1.5, dashArray: "2 2", fillOpacity: 0 })
       .bindTooltip(`${esc(d.nama)}: dugaan terputus menurut model, perlu dicek`)
       .addTo(grup.dugaan);
   }
@@ -352,7 +352,7 @@ function gambarCitra() {
   for (const t of citraAda()) {
     const s = t.sesudah ?? t.sebelum;
     const b = L.latLngBounds(s.batas);
-    L.rectangle(b, { renderer, color: "#0f766e", weight: 1, dashArray: "3 3", fill: false })
+    L.rectangle(b, { renderer, color: WARNA.citra, weight: 1, dashArray: "3 3", fill: false })
       .bindTooltip(`${esc(t.nama)}: citra ${esc(tgl(s.tanggal))}`)
       .on("click", () => pilih(t.id, true))
       .addTo(grup.citra);
@@ -450,11 +450,11 @@ function radarHtml(t) {
 
 // ---------- jaringan jalan (model) ----------
 const KEYAKINAN = {
-  tinggi: { label: "Keyakinan tinggi", warna: "#c8102e", dash: null, ket: "dicocokkan lewat dua tempat yang disebut sumber" },
-  sedang: { label: "Keyakinan sedang", warna: "#ea580c", dash: null, ket: "jalan nasional atau jembatan OSM terdekat" },
-  rendah: { label: "Keyakinan rendah", warna: "#6b7280", dash: "6 6", ket: "sekadar jalan terdekat; tidak dipakai di model" },
+  tinggi: { label: "Keyakinan tinggi", warna: WARNA.aksesTerputus, dash: null, ket: "dicocokkan lewat dua tempat yang disebut sumber" },
+  sedang: { label: "Keyakinan sedang", warna: WARNA.yakinSedang, dash: null, ket: "jalan nasional atau jembatan OSM terdekat" },
+  rendah: { label: "Keyakinan rendah", warna: WARNA.aksesBelum, dash: "6 6", ket: "sekadar jalan terdekat; tidak dipakai di model" },
 };
-const WARNA_KORIDOR = "#2563eb", WARNA_KRITIS = "#7c3aed", WARNA_DUGAAN = "#b45309";
+const WARNA_KORIDOR = WARNA.koridor, WARNA_KRITIS = WARNA.kritis, WARNA_DUGAAN = WARNA.dugaan;
 const geomRuas = new Map(); // id ruas -> [[lat,lng],...]
 const garisKritis = new Map(); // id ruas -> polyline
 const garisDugaan = new Map(); // id ruas dugaan -> polyline
@@ -480,7 +480,7 @@ function gambarJaringan() {
       .addTo(grup.koridor);
   }
   for (const f of ruas.filter((x) => x.properties.sambungan)) {
-    L.polyline(geomRuas.get(f.properties.id), { renderer, color: "#0f172a", weight: 3, dashArray: "2 4" })
+    L.polyline(geomRuas.get(f.properties.id), { renderer, color: WARNA.tinta, weight: 3, dashArray: "2 4" })
       .bindTooltip(`Celah data OSM yang disambung model (${esc(f.properties.m)} m)`, { sticky: true }).addTo(grup.koridor);
   }
   for (const k of S.data.jaringan?.ruas_kritis ?? []) {
@@ -524,13 +524,13 @@ function sorotRute(id) {
   if (!j) return null;
   const garis = (ids) => (ids ?? []).map((x) => geomRuas.get(x)).filter(Boolean);
   const normal = garis(j.rute_normal);
-  for (const g of normal) L.polyline(g, { renderer, color: "#facc15", weight: 9, opacity: 0.85, interactive: false }).addTo(grup.sorot);
+  for (const g of normal) L.polyline(g, { renderer, color: WARNA.ruteDesa, weight: 9, opacity: 0.85, interactive: false }).addTo(grup.sorot);
   if (Array.isArray(j.rute_setelah_putus)) {
-    for (const g of garis(j.rute_setelah_putus)) L.polyline(g, { renderer, color: "#f97316", weight: 5, opacity: 0.95, dashArray: "8 6", interactive: false }).addTo(grup.sorot);
+    for (const g of garis(j.rute_setelah_putus)) L.polyline(g, { renderer, color: WARNA.ruteMemutar, weight: 5, opacity: 0.95, dashArray: "8 6", interactive: false }).addTo(grup.sorot);
   }
   const tempel = (S.data.lapisJaringan?.features ?? []).find((f) => f.properties?.lapis === "tempel" && f.properties.desa_id === id);
   if (tempel && tempel.properties.jarak_m > 50) {
-    L.polyline(ll(tempel.geometry.coordinates), { renderer, color: "#334155", weight: 2, dashArray: "3 4", interactive: false }).addTo(grup.sorot);
+    L.polyline(ll(tempel.geometry.coordinates), { renderer, color: WARNA.teksBaris, weight: 2, dashArray: "3 4", interactive: false }).addTo(grup.sorot);
   }
   return normal.length ? L.latLngBounds(normal.flat()) : null;
 }
@@ -598,7 +598,7 @@ function gambarKawasan() {
   for (const k of S.kawasan) {
     const w = KATEGORI_ANALISIS[k.terparah].warna;
     if (k.selubung.length >= 3) {
-      L.polygon(k.selubung.map(([x, y]) => [y, x]), { renderer: rendererKawasan, pane: "kawasan", color: "#0f172a", weight: 1.6, dashArray: "6 5", fillColor: w, fillOpacity: 0.07, interactive: false })
+      L.polygon(k.selubung.map(([x, y]) => [y, x]), { renderer: rendererKawasan, pane: "kawasan", color: WARNA.tinta, weight: 1.6, dashArray: "6 5", fillColor: w, fillOpacity: 0.07, interactive: false })
         .addTo(grup.kawasan);
     }
     const jiwa = k.jiwa == null ? "" : `, ${awalanJiwaKawasan(k)}${angka.format(k.jiwa)} warga`;
@@ -623,7 +623,7 @@ function gambarKawasan() {
       garisBatas.set(r.id, lay);
     }
     const [lng, lat] = r.koordinat;
-    L.circleMarker([lat, lng], { renderer, radius: 4.5, color: "#fff", weight: 1.5, fillColor: c.warna, fillOpacity: 1, bubblingMouseEvents: false })
+    L.circleMarker([lat, lng], { renderer, radius: 4.5, color: WARNA.kertas, weight: 1.5, fillColor: c.warna, fillOpacity: 1, bubblingMouseEvents: false })
       .bindTooltip(tip, { direction: "top" })
       .on("click", () => pilih(r.id, false))
       .addTo(grup.batas);
@@ -737,8 +737,8 @@ function renderJalan() {
     <li><span class="garis-legenda" style="border-top-color:${WARNA_KORIDOR}"></span>Rute ke desa (tebal = dilalui banyak desa)</li>
     <li><span class="garis-legenda" style="border-top-color:${WARNA_KRITIS};border-top-width:7px"></span>Ruas kritis</li>
     ${Object.values(KEYAKINAN).map((y) => `<li><span class="garis-legenda" style="border-top-color:${y.warna};border-top-width:7px;border-top-style:${y.dash ? "dashed" : "solid"}"></span>Putus, ${esc(y.label.toLowerCase())}</li>`).join("")}
-    <li><span class="garis-legenda" style="border-top-color:#facc15;border-top-width:7px"></span>Rute desa terpilih</li>
-    <li><span class="garis-legenda" style="border-top-color:#f97316;border-top-style:dashed"></span>Rute memutar setelah putus</li>
+    <li><span class="garis-legenda" style="border-top-color:var(--rute-desa);border-top-width:7px"></span>Rute desa terpilih</li>
+    <li><span class="garis-legenda" style="border-top-color:var(--rute-memutar);border-top-style:dashed"></span>Rute memutar setelah putus</li>
   </ul>
   <p class="catatan">Geometri jalan © kontributor OpenStreetMap (ODbL). Desa tanpa jalan OSM dekat atau jalan yang belum dipetakan tidak terhitung.</p>`;
   el.querySelectorAll("[data-kritis]").forEach((b) => b.addEventListener("click", () => tunjukkanKritis(b.dataset.kritis)));
@@ -1014,7 +1014,7 @@ function renderLegenda() {
     const x = daftar[kunci];
     return svgDaerah({ jenis, akses: cuaca ? null : kunci, warna: x.warna, isi: x.isi, ukuran: 0.72 });
   };
-  const netral = { warna: "#3f4a5c", isi: "#fff", akses: null, ukuran: 0.72 };
+  const netral = { warna: WARNA.tandaNetral, isi: WARNA.kertas, akses: null, ukuran: 0.72 };
   const jmlBangunan = S.data.bangunan?.features?.length ?? 0;
   $("arti-isi").innerHTML = `
     <h2>Bentuk tanda</h2>

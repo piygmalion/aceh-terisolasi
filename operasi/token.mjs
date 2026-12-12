@@ -42,6 +42,21 @@ export const WARNA = {
   layarVideo: "#1f1235",
   kritis: "#7c3aed",
   yakinSedang: "#ea580c",
+  tandaNetral: "#3f4a5c", // contoh bentuk di legenda, tanpa keadaan
+  // garis di peta (rute, koridor, citra)
+  ruteDesa: "#facc15",
+  ruteMemutar: "#f97316",
+  koridor: "#2563eb",
+  dugaan: "#b45309",
+  citra: "#0f766e",
+  // kategori mode Analisis (isian batas desa); lib/kawasan.mjs
+  analisisPutus: "#c8102e",
+  analisisSatuJalur: "#7c3aed",
+  analisisJauh: "#9a3412",
+  analisisCelah: "#64748b",
+  analisisMemutar: "#ea580c",
+  analisisDilaporkan: "#e11d48",
+  analisisTanpaModel: "#94a3b8",
   // nada angka ringkas (nol selalu netral)
   nadaBahaya: "#c8102e",
   nadaSiaga: "#9a3412",
@@ -57,6 +72,21 @@ export const WARNA = {
   tepiOranye: "#c2410c",
   tepiKuning: "#a16207",
   tepiHijau: "#15803d",
+};
+
+/**
+ * Warna tembus pandang (bayangan, lapisan gelap/terang). Hanya dipakai gaya.css; kunci camelCase =
+ * variabel CSS kebab-case seperti WARNA. Diuji sama persis dengan :root.
+ */
+export const TEMBUS = {
+  bayang: "0 4px 18px rgba(15, 23, 42, .18)",
+  bayangTanda: "drop-shadow(0 1px 1.5px rgba(26, 34, 48, .45))",
+  bayangLabel: "0 1px 4px rgba(26, 34, 48, .3)",
+  bayangLabelKawasan: "0 1px 4px rgba(15, 23, 42, .3)",
+  cahayaVideo: "rgba(167, 139, 250, .35)",
+  lingkarVideo: "0 0 0 5px rgba(255, 255, 255, .18)",
+  lingkarVideoSorot: "0 0 0 7px rgba(255, 255, 255, .24)",
+  latarDurasi: "rgba(0, 0, 0, .55)",
 };
 
 /** Ukuran dalam piksel. */
