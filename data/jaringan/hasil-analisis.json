@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "dibuat": "2026-12-12T18:07:01.258Z",
+    "dibuat": "2026-12-12T23:23:57.389Z",
     "osm_diambil": "2026-12-09T10:50:38.582Z",
     "sumber_jalan": "OpenStreetMap lewat Overpass API",
     "lisensi_jalan": "© kontributor OpenStreetMap, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
@@ -24,7 +24,7 @@
       "sumber_tidak_cocok_model": 6,
       "terputus_dijelaskan": 14
     },
-    "potongan_dipakai": 11,
+    "potongan_dipakai": 12,
     "potongan_tidak_cocok": 3,
     "potongan_keyakinan_rendah": 6,
     "desa_osm_dugaan_terputus": 4,
@@ -87,8 +87,8 @@
         "median": 41.6,
         "maks": 41.6
       },
-      "ruas_putus_dilaporkan": 2,
-      "ruas_putus_dipakai": 1
+      "ruas_putus_dilaporkan": 3,
+      "ruas_putus_dipakai": 2
     }
   },
   "desa": [
@@ -5971,6 +5971,14 @@
             "model": true,
             "sumber": false,
             "dasar": "model"
+          },
+          {
+            "id": "ruas/gayo-lues/jalan-nasional-blangkejeren-kutacane-palok-km15",
+            "nama": "Jalan nasional Blangkejeren–Kutacane (Panglima Belas, Km 15, Palok)",
+            "status_laporan": "terputus",
+            "model": true,
+            "sumber": false,
+            "dasar": "model"
           }
         ]
       }
@@ -6187,6 +6195,22 @@
       ],
       "jarak_cocok_m": 226,
       "catatan": "portalsatu 5 Des 2026, Metro TV 7 Des 2026: jalan nasional Gayo Lues–Aceh Tenggara di Dusun Jabo, Gumpang Lempuh amblas sekitar 5 m.",
+      "dipakai_di_skenario_utama": true,
+      "desa_pulih_bila_dibuka": []
+    },
+    {
+      "id": "ruas/gayo-lues/jalan-nasional-blangkejeren-kutacane-palok-km15",
+      "nama": "Jalan nasional Blangkejeren–Kutacane (Panglima Belas, Km 15, Palok)",
+      "jenis": "ruas_jalan",
+      "status_laporan": "terputus",
+      "dipotong": true,
+      "cara": "antara Blangkejeren–Kutacane dekat Palok (lokasi dugaan)",
+      "keyakinan": "sedang",
+      "ruas_osm": [
+        "w1554435043:1"
+      ],
+      "jarak_cocok_m": 1018,
+      "catatan": "TribunGayo 10 Des 2026: longsor 9 Des di Panglima Belas (Km 15), Desa Palok, menutup total jalan nasional Blangkejeren–Kutacane. Titik potong di bagian terdekat ke permukiman Palok; lokasi tepat Km 15 belum dicek.",
       "dipakai_di_skenario_utama": true,
       "desa_pulih_bila_dibuka": []
     },

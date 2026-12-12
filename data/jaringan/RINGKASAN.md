@@ -1,6 +1,6 @@
 # Analisis jaringan jalan: daerah terisolasi
 
-Dibuat 2026-12-12T18:07:01.258Z dari data jalan OpenStreetMap (diambil 2026-12-09T10:50:38.582Z) dan `data/daerah-terisolasi.geojson`.
+Dibuat 2026-12-12T23:23:57.389Z dari data jalan OpenStreetMap (diambil 2026-12-09T10:50:38.582Z) dan `data/daerah-terisolasi.geojson`.
 Ini model bantu, bukan laporan lapangan. Status resmi tetap mengikuti BPBD. Metode ada di `docs/metodologi-jaringan.md`.
 
 ## Ringkasan
@@ -11,7 +11,7 @@ Ini model bantu, bukan laporan lapangan. Status resmi tetap mengikuti BPBD. Meto
 - Lebih dari 3 km dari jalan OSM terdekat: 7
 - Tidak terhubung bahkan di kondisi normal (celah data OSM): 2
 - Terputus menurut model: 8
-- Ruas/jembatan putus yang berhasil dicocokkan ke jalan OSM: 11
+- Ruas/jembatan putus yang berhasil dicocokkan ke jalan OSM: 12
 - Ruas/jembatan yang belum bisa dicocokkan: 3
 - Pencocokan berkeyakinan rendah (tidak dipakai di skenario utama): 6
 - Desa OSM lain yang ikut terputus menurut model (perlu verifikasi): 4
@@ -34,6 +34,7 @@ Ini model bantu, bukan laporan lapangan. Status resmi tetap mengikuti BPBD. Meto
 | Jembatan Umah Besi | terbatas | w228604228:0 (jembatan OSM terdekat, 1035 m) | sedang | 0 |
 | Jalan Pantan Sinaku–Pantan Keriko | terputus | belum: Tempat tidak ada di OSM: Pantan Keriko | rendah | 0 |
 | Jalan nasional Blangkejeren–Kutacane (Dusun Jabo, Gumpang Lempuh) | terputus | w566522244:5 (antara Blangkejeren–Kutacane dekat Gumpanglempuh, 226 m) | tinggi | 0 |
+| Jalan nasional Blangkejeren–Kutacane (Panglima Belas, Km 15, Palok) | terputus | w1554435043:1 (antara Blangkejeren–Kutacane dekat Palok (lokasi dugaan), 1018 m) | sedang | 0 |
 | Jalan Kuning–Remukut | terbatas | w679722118:0 (antara Kuning–Remukut, 1058 m) | tinggi | 0 |
 | Jalan Nagan Raya–Aceh Tengah (Leter S, arah Celala) | terputus | w43703564:3 (jalan terdekat, 3 m) | rendah | 0 |
 | Jembatan menuju Terang Engon (Jl. Angkup, Mulie Jadi) | terputus | w228569320:0 (jembatan OSM terdekat, 2 m) | sedang | 0 |
@@ -133,7 +134,7 @@ Mengapa tiap desa terisolasi. "Model" berarti terbukti di graf jalan OSM; "sumbe
 | Perumpaken Benjadi | Mesidah | Sumber menyebut penyebab, tetapi model masih menemukan jalan lain | Jembatan penghubung Simpur–Perumpaken Benjadi–Hakim Peteri Pintu (sumber) |
 | Simpur | Mesidah | Terputus: penyebabnya ada di peta | Jembatan penghubung Simpur–Perumpaken Benjadi–Hakim Peteri Pintu (model dan sumber) |
 | Hakim Peteri Pintu | Mesidah | Terputus: penyebabnya ada di peta | Jembatan penghubung Simpur–Perumpaken Benjadi–Hakim Peteri Pintu (model dan sumber) |
-| Gumpang Pekan | Putri Betung | Akses sudah pulih | Jalan nasional Blangkejeren–Kutacane (Dusun Jabo, Gumpang Lempuh) (model) |
+| Gumpang Pekan | Putri Betung | Akses sudah pulih | Jalan nasional Blangkejeren–Kutacane (Dusun Jabo, Gumpang Lempuh) (model); Jalan nasional Blangkejeren–Kutacane (Panglima Belas, Km 15, Palok) (model) |
 
 ## Per desa
 

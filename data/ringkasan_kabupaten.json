@@ -38,20 +38,26 @@
       "daftar_desa_terisolasi": "17 kampung per 10 Des (nama belum dirilis). Daftar 20 nama di desa_terisolasi.csv berasal dari BPBD via CNN Indonesia, 8 Des 2026.",
       "celah_data": "Kecamatan Pilar Jaya berbeda antarlaporan (Timang Gajah 7 Des vs Bukit 8 Des); dipakai Bukit",
       "pembaruan_terakhir": {
-        "per": "2026-12-10T22:00:00+07:00",
+        "per": "2026-12-11T22:00:00+07:00",
         "desa_terisolasi": 17,
-        "desa_terdampak": "60 sampai 65 (beda antarsumber)",
-        "terdampak": "8.475 KK / 28.460 jiwa (AJNN, data 9 Des malam); 15.427 KK / 51.625 jiwa (BPBD/BNPB, data 10 Des)",
-        "jalan": "35 sampai 37 ruas/titik jalan rusak, 9 tertangani",
-        "jembatan": "27 sampai 39 jembatan rusak (39 rusak berat menurut BNPB 11 Des), 2 tertangani",
-        "air_bersih": "23 sarana air bersih rusak, 4 IKK PDAM rusak (1 pulih)",
+        "desa_terdampak": "67 (Bisnis.com, BPBD 12 Des); sebelumnya 60 sampai 65",
+        "terdampak": "54.454 jiwa (Pusdalops BPBD, data 11 Des 22.00); BNPB 11 Des: 51.000 jiwa",
+        "jalan": "37 titik jalan nasional dan daerah rusak, 10 tertangani",
+        "jembatan": "39 jembatan rusak, 2 tertangani",
+        "air_bersih": "Saluran air bersih dan PDAM masih belum berfungsi (12 Des); 10 Des: 23 sarana air bersih rusak, 4 IKK PDAM rusak (1 pulih)",
         "rumah_rusak": {
+          "total": 338,
           "berat": 24,
           "sedang": 75,
-          "ringan": 212
+          "ringan": 212,
+          "catatan": "Rincian berat/sedang/ringan dari data 10 Des (311 unit)"
         },
+        "pengungsi": "67 KK mengungsi mandiri di Kecamatan Timang Gajah (BNPB 11 Des)",
+        "kendala": "BBM terbatas, kurang kendaraan pengangkut alat berat, tidak ada geotekstil, hujan masih tinggi (Kalak BPBD Ilham Abdi, 12 Des)",
         "catatan": "Nama 17 kampung belum dirilis. Peta masih menandai 18 desa terputus dari rilis sebelumnya sampai daftar baru tersedia.",
         "sumber": [
+          "https://sumatra.bisnis.com/read/20261212/533/2029119/penanganan-bencana-di-bener-meriah-terkendala-bbm-hingga-alat-pendukung",
+          "https://www.antaranews.com/berita/5915631/bnpb-lakukan-penanganan-serius-dampak-bencana-di-bener-meriah",
           "https://www.instagram.com/p/Dgy8FFLBMAR/",
           "https://www.metrotvnews.com/play/kqYC0oBq-17-desa-di-bener-meriah-masih-terisolasi-imbas-banjir-bandang-dan-longsor"
         ]
