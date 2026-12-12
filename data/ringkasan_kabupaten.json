@@ -12,7 +12,7 @@
       "nama": "Bener Meriah",
       "kejadian": "Banjir bandang & longsor sejak 5-6 Des 2026",
       "status": "Tanggap darurat 6-19 Des 2026 (Kep. Bupati 360/603/SK/2026)",
-      "desa_terisolasi": 20,
+      "desa_terisolasi": 17,
       "desa_terdampak": 38,
       "kecamatan_terdampak": 10,
       "terdampak": "8.475 KK / 28.460 jiwa (BPBD, 7 Des); BNPB 7 Des pagi: 2.131 KK / 4.489 jiwa",
@@ -36,13 +36,32 @@
         "https://bnpb.go.id/berita/perkembangan-situasi-dan-penanganan-bencana-di-tanah-air-7-desember-2026"
       ],
       "daftar_desa_terisolasi": "20 nama lengkap di desa_terisolasi.csv (BPBD via CNN Indonesia, 8 Des 2026)",
-      "celah_data": "Kecamatan Pilar Jaya berbeda antarlaporan (Timang Gajah 7 Des vs Bukit 8 Des); dipakai Bukit"
+      "celah_data": "Kecamatan Pilar Jaya berbeda antarlaporan (Timang Gajah 7 Des vs Bukit 8 Des); dipakai Bukit",
+      "pembaruan_terakhir": {
+        "per": "2026-12-10T22:00:00+07:00",
+        "desa_terisolasi": 17,
+        "desa_terdampak": "60 sampai 65 (beda antarsumber)",
+        "terdampak": "8.475 KK / 28.460 jiwa (AJNN, data 9 Des malam); 15.427 KK / 51.625 jiwa (BPBD/BNPB, data 10 Des)",
+        "jalan": "35 sampai 37 ruas/titik jalan rusak, 9 tertangani",
+        "jembatan": "27 sampai 39 jembatan rusak (39 rusak berat menurut BNPB 11 Des), 2 tertangani",
+        "air_bersih": "23 sarana air bersih rusak, 4 IKK PDAM rusak (1 pulih)",
+        "rumah_rusak": {
+          "berat": 24,
+          "sedang": 75,
+          "ringan": 212
+        },
+        "catatan": "Nama 17 kampung belum dirilis. Peta masih menandai 18 desa terputus dari rilis sebelumnya sampai daftar baru tersedia.",
+        "sumber": [
+          "https://www.instagram.com/p/Dgy8FFLBMAR/",
+          "https://www.metrotvnews.com/play/kqYC0oBq-17-desa-di-bener-meriah-masih-terisolasi-imbas-banjir-bandang-dan-longsor"
+        ]
+      }
     },
     {
       "nama": "Aceh Tengah",
       "kejadian": "Banjir bandang & longsor 8 Des 2026 malam (hujan lebat)",
       "status": "Tanggap darurat 8-21 Des 2026 (Kep. Bupati Aceh Tengah 360/766/BPBD/2026, ditetapkan 8 Des; lampiran 14 desa di 6 kecamatan; dapat diperpanjang berdasarkan kajian BPBD)",
-      "desa_terisolasi": "12 desa, 1.581 KK / 5.034 jiwa, akses roda 2 dan 4 tertutup (BPBD 9 Des 16.30)",
+      "desa_terisolasi": 9,
       "terdampak": "5.100 KK / 16.465 jiwa di 27 desa, 8 kecamatan (BPBD 9 Des 16.30)",
       "pengungsi": "0 titik pengungsian (BPBD 9 Des 16.30)",
       "korban": "0 meninggal, 0 hilang, 0 luka (BPBD 9 Des 16.30)",
@@ -62,7 +81,23 @@
         "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/sk-bupati-aceh-tengah-360-766-bpbd-2026.pdf",
         "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf"
       ],
-      "celah_data": "Serempah, Bergang, Karang Ampar, Pantan Reduk, Bintang Pepara, Arul Pertik, Mekar Maju terisolasi setelah SK terbit dan belum tercantum di lampiran SK 360/766/BPBD/2026; Serempah dan Bintang Pepara tidak ada di daftar 12 kampung terisolir BPBD 9 Des 16.30"
+      "celah_data": "Serempah, Bergang, Karang Ampar, Pantan Reduk, Bintang Pepara, Arul Pertik, Mekar Maju terisolasi setelah SK terbit dan belum tercantum di lampiran SK 360/766/BPBD/2026; Serempah dan Bintang Pepara tidak ada di daftar 12 kampung terisolir BPBD 9 Des 16.30",
+      "pembaruan_terakhir": {
+        "per": "2026-12-11T16:30:00+07:00",
+        "desa_terisolasi": 9,
+        "tertutup_roda_dua": 9,
+        "tertutup_roda_empat": 12,
+        "terdampak": "1.581 KK / 5.034 jiwa di 12 desa, 6 kecamatan",
+        "jalan": "11 ruas (6 kabupaten, 3 provinsi, 2 nasional)",
+        "jembatan": "18 (12 kabupaten, 6 provinsi)",
+        "rumah_rusak_berat": 3,
+        "catatan": "Nama 9 desa belum dirilis. Gewat dibuka 12 Des (Mungkur–Gewat). Bergang, Karang Ampar, Pantan Reduk masih lewat sling dan rakit 12 Des. Peta masih menandai desa lain dari rilis 9 Des.",
+        "sumber": [
+          "https://www.instagram.com/p/DgztZ6TuJIe/",
+          "https://www.instagram.com/reel/Dg2c4U0s-kb/",
+          "https://www.instagram.com/reel/Dg2IO7sNKv0/"
+        ]
+      }
     },
     {
       "nama": "Gayo Lues",
@@ -101,5 +136,6 @@
         "https://www.ajnn.net/news/sebagian-badan-jalan-aceh-tengah-gayo-lues-aceh-tenggara-tertimbun-tanah-longsor/index.html"
       ]
     }
-  ]
+  ],
+  "diperbarui": "2026-12-12"
 }
