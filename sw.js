@@ -5,7 +5,7 @@
 // - Ubin peta: simpanan dulu, dibatasi 400 ubin. Ubin diminta dengan CORS (crossOrigin di app.js)
 //   agar tidak "opaque": respons opaque dihitung jauh lebih besar untuk kuota dan cepat memenuhi
 //   simpanan ponsel murah. Bila simpanan penuh, ubin tetap ditampilkan, hanya tidak disimpan.
-const VERSI = "operasi-v14"; // naikkan setiap kali kerangka (index.html, operasi/, lib/) berubah
+const VERSI = "operasi-v15"; // naikkan setiap kali kerangka (index.html, operasi/, lib/) berubah
 const KERANGKA = `${VERSI}-kerangka`;
 const DATA = `${VERSI}-data`;
 const UBIN = `${VERSI}-ubin`;
