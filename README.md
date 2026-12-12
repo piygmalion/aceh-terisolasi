@@ -14,6 +14,10 @@ npm run serve   # buka http://localhost:8080/
 
 Cara membaca, urutan prioritas, dan bentuk berkas data: [`docs/peta-operasi.md`](docs/peta-operasi.md). Skema laporan warga untuk fase The Drying Memories: [`docs/skema-laporan-warga.md`](docs/skema-laporan-warga.md).
 
+## Proses dan model analisis
+
+Alur data dari sumber sampai peta, semua model (jaringan jalan, kategori analisis, peringatan dini, estimasi warga, bangunan publik, citra satelit, prioritas), cara membaca hasilnya, dan batasannya: [`docs/proses-dan-model-analisis.md`](docs/proses-dan-model-analisis.md).
+
 ## Isi
 
 - `index.html`, `operasi/`, `sw.js`: peta operasi.
