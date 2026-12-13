@@ -34,7 +34,7 @@ try {
     <ul class="tempat">${daftar.map((l) => `<li>
       <div class="tempat-kepala">
         <strong>${esc(l.nama)}</strong>
-        ${l.di_peta && l.id_peta ? `<a class="lencana-peta ada" href="../#${encodeURIComponent(l.id_peta)}">Lihat di peta</a>` : `<span class="lencana-peta belum">Belum ada di peta</span>`}
+        ${l.di_peta && l.id_peta ? `<a class="lencana-peta ada" href="../#${encodeURIComponent(l.id_peta)}">Lihat di peta</a>` : l.id_medsos && l.lat != null ? `<a class="lencana-peta medsos" href="../#${encodeURIComponent(l.id_medsos)}">Di peta sebagai kabar medsos</a>` : `<span class="lencana-peta belum">Belum ada di peta</span>`}
       </div>
       ${l.kecamatan ? `<p class="kecil">Kecamatan ${esc(l.kecamatan)}${l.tanggal_terakhir ? ` · kabar terakhir ${esc(tgl(l.tanggal_terakhir))}` : ""}</p>` : l.tanggal_terakhir ? `<p class="kecil">Kabar terakhir ${esc(tgl(l.tanggal_terakhir))}</p>` : ""}
       <p>${esc(l.kabar_warganet)}</p>

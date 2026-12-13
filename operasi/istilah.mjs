@@ -21,5 +21,8 @@ export const ISTILAH = {
   tutupDaftar: "Tutup daftar",
   detailKosong: "Pilih desa, jalan, atau jembatan di peta atau di tab Prioritas untuk melihat rinciannya di sini.",
   teratas: "Paling perlu didatangi",
+  /** Kabar dari unggahan media sosial: selalu disebut belum dicek, terpisah dari data BPBD. */
+  kabarMedsos: "Kabar media sosial",
+  medsosBelumDicek: "Sumber: media sosial. Belum dicek di lapangan dan tidak dihitung di angka BPBD.",
   urutan: "Urutan: tingkat hujan, lalu keadaan jalan, kebutuhan mendesak, jumlah jiwa, bangunan publik.",
 };

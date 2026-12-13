@@ -34,6 +34,7 @@
   --fasilitas: #1d4e9e;
   --laporan: #6d28d9;
   --laporan-muda: #ddd6fe;
+  --medsos: #0e7490;
   --layar-video: #1f1235;
   --kritis: #7c3aed;
   --yakin-sedang: #ea580c;
@@ -200,6 +201,9 @@ footer { font-size: 11px; color: var(--teks-lemah); padding: 8px 12px; border-to
 ul.sumber { font-size: 12px; color: var(--teks-lemah); padding-left: 18px; margin: 2px 0; }
 .laporan { border-left: 3px solid var(--laporan); padding-left: 8px; margin: 6px 0; }
 .laporan p { margin: 4px 0; }
+.medsos { border-left: 3px dashed var(--medsos); padding-left: 8px; margin: 6px 0; }
+.medsos p { margin: 4px 0; }
+.medsos .medsos-cek { font-weight: 600; color: var(--teks); }
 
 /* ---------- video warga ----------
    Layar gelap dengan tombol putar besar: orang awam langsung mengenali ada video.

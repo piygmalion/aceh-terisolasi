@@ -4,6 +4,7 @@
 //   - Jalan / jembatan: belah ketupat seperti rambu peringatan jalan
 //   - Fasilitas umum  : kotak biru seperti papan petunjuk fasilitas (sekolah, masjid, puskesmas)
 //   - Laporan warga   : gelembung percakapan ungu
+//   - Kabar medsos    : kotak putih bergaris putus-putus sian dengan tanda # (belum diverifikasi)
 // Status akses juga punya lambang kecil (✕ ! ? ✓) agar tetap terbaca oleh yang sulit membedakan warna.
 
 import { WARNA, ISI } from "./token.mjs";
@@ -25,6 +26,7 @@ export const TINGKAT = {
 
 export const BIRU_FASILITAS = WARNA.fasilitas;
 export const UNGU_LAPORAN = WARNA.laporan;
+export const SIAN_MEDSOS = WARNA.medsos;
 /** Warna layar video: ungu tua yang gelap, agar tombol putar putih terlihat jelas. */
 export const LAYAR_VIDEO = WARNA.layarVideo;
 
@@ -114,4 +116,15 @@ export function svgKelompok(jumlah, akses) {
     <circle cx="19" cy="19" r="16" fill="${WARNA.kertas}" stroke="${a.warna}" stroke-width="5"/>
     <circle cx="19" cy="19" r="18.2" fill="none" stroke="${WARNA.kertas}" stroke-width="1.4"/>
     <text x="19" y="23.6" text-anchor="middle" font-size="${teks.length > 2 ? 11 : 13.5}" font-weight="800" font-family="system-ui,sans-serif" fill="${WARNA.tinta}">${teks}</text></svg>`;
+}
+
+/**
+ * SVG tanda kabar media sosial: kotak putih dengan garis putus-putus dan tanda #.
+ * Selalu putus-putus karena kabar warganet belum diverifikasi; tanpa warna keadaan jalan.
+ */
+export function svgMedsos(ukuran = 1) {
+  const s = 24 * ukuran;
+  return `<svg class="tanda-svg" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="1.6" y="1.6" width="20.8" height="20.8" rx="5" fill="${WARNA.kertas}" stroke="${SIAN_MEDSOS}" stroke-width="2" stroke-dasharray="3.2 2"/>
+    <path d="M9.6 6.5 8.4 17.5M15.6 6.5l-1.2 11M6.6 10h11M6 14h11" stroke="${SIAN_MEDSOS}" stroke-width="1.9" stroke-linecap="round"/></svg>`;
 }

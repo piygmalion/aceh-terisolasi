@@ -47,6 +47,7 @@ export const WARNA = {
   laporan: "#6d28d9",
   laporanMuda: "#ddd6fe",
   layarVideo: "#1f1235",
+  medsos: "#0e7490", // kabar media sosial (belum diverifikasi): sian, beda dari ungu laporan warga dan warna keadaan jalan
   kritis: "#7c3aed",
   yakinSedang: "#ea580c",
   tandaNetral: "#3f4a5c", // contoh bentuk di legenda, tanpa keadaan
