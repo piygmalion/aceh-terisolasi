@@ -118,6 +118,10 @@ Kebiasaan tim:
 
 Entri teratas selalu sama dengan `VERSI` di `sw.js` (diuji).
 
+### operasi-v20
+
+13 Des 2026. Garis model jalan dan batas desa dimuat setelah peta tampil (lapisan susulan), agar data utama sampai lebih dulu di sinyal lemah. Hitungan lapisan menulis "memuat…" selama berkasnya belum tiba. Tampilan tidak berubah.
+
 ### operasi-v19
 
 13 Des 2026. Palet Sunset–Adventure dengan dua warna dominan (lihat Palet Sunset–Adventure).

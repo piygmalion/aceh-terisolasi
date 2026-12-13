@@ -30,11 +30,11 @@ const BERKAS = {
   risiko: { url: "./data/rujukan/risiko-inarisk.json", wajib: true },
   prakiraan: { url: "./data/peringatan/prakiraan-bmkg.json" },
   jaringan: { url: "./data/jaringan/hasil-analisis.json" },
-  lapisJaringan: { url: "./data/jaringan/lapisan-peta.geojson" },
+  lapisJaringan: { url: "./data/jaringan/lapisan-peta.geojson", susulan: true },
   bangunan: { url: "./data/bangunan-publik.geojson" },
   penduduk: { url: "./data/penduduk-terisolasi.json" },
   laporan: { url: "./data/laporan-warga.geojson" },
-  batasDesa: { url: "./data/rujukan/batas-desa-terisolasi.geojson" },
+  batasDesa: { url: "./data/rujukan/batas-desa-terisolasi.geojson", susulan: true },
   citra: { url: "./data/citra/sentinel2-titik-rawan.json" },
 };
 
@@ -1101,7 +1101,7 @@ function setPengaturan(buka) {
 
 function renderLapisan() {
   const sb = S.statusBerkas;
-  const ket = (nama, n) => (sb[nama] === "belum_ada" ? "belum tersedia" : sb[nama] === "gagal" ? "gagal dimuat" : `${angka.format(n)}`);
+  const ket = (nama, n) => (sb[nama] == null ? "memuat…" : sb[nama] === "belum_ada" ? "belum tersedia" : sb[nama] === "gagal" ? "gagal dimuat" : `${angka.format(n)}`);
   const item = [
     ["desa", "Desa terisolasi", ket("areas", S.baris.filter((r) => r.jenis === "desa").length)],
     ["ruas", "Ruas jalan dan jembatan putus", ket("areas", S.baris.filter((r) => r.jenis !== "desa").length)],
@@ -1294,7 +1294,9 @@ async function mulai() {
   setTema(temaAwal(), { simpan: false });
   terapkanTerlihat();
 
-  const nama = Object.keys(BERKAS);
+  // Garis model jalan dan batas desa (±60% byte data) dimuat setelah peta tampil, agar data utama
+  // tidak berebut sinyal lemah dengan lapisan yang hanya dipakai mode Analisis dan sorot rute.
+  const nama = Object.keys(BERKAS).filter((n) => !BERKAS[n].susulan);
   let hasil;
   try {
     hasil = await Promise.all(nama.map(ambil));
@@ -1335,10 +1337,7 @@ async function mulai() {
   for (const k of S.kabupaten) $("f-kab").add(new Option(k.nama, k.id));
   $("tab-detail").innerHTML = `<p class="kosong detail-kosong">${esc(ISTILAH.detailKosong)}</p>`;
 
-  const luring = Object.values(S.statusBerkas).includes("simpanan");
-  const diperbarui = S.data.areas?.metadata?.diperbarui;
-  const bmkg = S.data.prakiraan?.metadata?.diambil_pada;
-  $("status-data").innerHTML = `${luring ? '<strong class="luring">Luring: menampilkan data tersimpan.</strong> ' : ""}Data daerah ${esc(tglJam(diperbarui))} · BMKG ${esc(bmkg ? tglJam(bmkg) : "belum diambil")}`;
+  tulisStatus();
 
   gambarJaringan();
   gambarArea();
@@ -1360,6 +1359,32 @@ async function mulai() {
 
   const hash = decodeURIComponent(location.hash.slice(1));
   if (hash) pilih(hash, true);
+  await muatSusulan();
+}
+
+function tulisStatus() {
+  const luring = Object.values(S.statusBerkas).includes("simpanan");
+  const diperbarui = S.data.areas?.metadata?.diperbarui;
+  const bmkg = S.data.prakiraan?.metadata?.diambil_pada;
+  $("status-data").innerHTML = `${luring ? '<strong class="luring">Luring: menampilkan data tersimpan.</strong> ' : ""}Data daerah ${esc(tglJam(diperbarui))} · BMKG ${esc(bmkg ? tglJam(bmkg) : "belum diambil")}`;
+}
+
+/** Lapisan susulan: ambil, lalu gambar ulang hanya yang memakainya. */
+async function muatSusulan() {
+  const nama = Object.keys(BERKAS).filter((n) => BERKAS[n].susulan);
+  const hasil = await Promise.all(nama.map(ambil)); // berkas tidak wajib: gagal jadi status, tidak melempar
+  nama.forEach((n, i) => {
+    S.data[n] = hasil[i].data;
+    S.statusBerkas[n] = hasil[i].status;
+  });
+  gambarJaringan();
+  gambarKawasan();
+  if (S.dipilih) sorotRute(S.dipilih);
+  tandaiDipilih();
+  renderLegenda();
+  renderJalan();
+  tulisStatus();
+  requestAnimationFrame(aturSemuaLabel);
 }
 
 // ---------- kejadian ----------
