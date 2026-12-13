@@ -42,7 +42,12 @@ jobs:
       - name: Susun berkas situs
         run: |
           mkdir _site
-          cp -r index.html sw.js manifest.webmanifest operasi lib vendor data peta peringatan docs _site/
+          cp -r index.html sw.js manifest.webmanifest operasi lib vendor warganet data peta peringatan docs _site/
+          # VERSI service worker = sidik isi kerangka halaman: berubah sendiri bila kerangka berubah,
+          # tetap bila hanya data yang berubah (simpanan ubin dan data ponsel tidak terhapus sia-sia).
+          SIDIK=$(find index.html sw.js manifest.webmanifest operasi lib vendor warganet -type f | sort | xargs sha256sum | sha256sum | cut -c1-10)
+          sed -i "s/^const VERSI = \"[^\"]*\"/const VERSI = \"operasi-$SIDIK\"/" _site/sw.js
+          grep -q "^const VERSI = \"operasi-$SIDIK\"" _site/sw.js
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
