@@ -34,23 +34,32 @@ Komponen dasar: **tombol** (pil 44 px; `.tombol-utama` jingga Sunset dengan teks
 
 ## Palet Sunset–Adventure
 
-Dipilih pemilik 13 Des 2026 dari dua warna: **Sunset** `#FE7F2D` (jingga) dan **Adventure** `#233D4D` (navy).
+Dipilih pemilik 13 Des 2026 dari dua warna, **Sunset** `#FE7F2D` (jingga) dan **Adventure** `#233D4D` (navy), lalu dikembangkan dengan dua papan warna kiriman pemilik: Signal Orange `#FF7F11` + Noir Slate `#262626`, dan krem `#FEDF9F`, cokelat `#593C2A`, amber `#FABA00`, jingga `#E6771E`.
 
 | Peran | Token | Terang | Gelap |
 | --- | --- | --- | --- |
 | Bingkai merek: kepala, bilah Lapangan/Analisis | `adventure` | `#233D4D` | `#233D4D` (= `malamSorot`) |
-| Aksi utama dan pilihan aktif: tombol utama, mode terpilih, garis tab aktif | `sunset` (arah: `sunsetMuda` `#FF9A52`) | sama | sama |
-| Teks di atas jingga | `adventureTua` `#182B37` (6,9:1; navy biasa hanya 4,49:1, putih 2,5:1) | sama | sama |
-| Segmen terpilih (tema, peta dasar) | `--pilih-latar` | navy + teks putih | putih + teks navy |
+| Judul di kepala | `krem` | `#FEDF9F` di atas navy (8,8:1) | sama |
+| Aksi utama dan pilihan aktif: tombol utama, mode terpilih, garis tab aktif | `sunset`; arah kursor `sunsetTua` `#E6771E` | sama | sama |
+| Teks di atas jingga | `noir` `#262626` (6,0:1 di Sunset, 5,1:1 di jingga tua; putih hanya 2,5:1) | sama | sama |
+| Segmen terpilih (tema, peta dasar) | `--pilih-latar` / `--pilih-teks` | navy + teks putih | `krem` + teks `cokelat` (7,7:1) |
 | Cincin fokus | `fokus` | navy `#233D4D` | jingga (`--fokus` ditukar) |
 | Netral (teks, garis, latar) | `tinta` … `latar` | abu kebiruan turunan Adventure (`#14242E` → `#F4F7F8`) | `malam*` turunan Adventure (`#0E1B23`, `#172A35`, `#345262`) |
 | Tautan | `tautan` / `malamTautan` | `#1D5A86` | `#8FCBF0` |
 
-Aturan jingga, agar tidak tertukar dengan tingkat hujan **Siaga** (`hujanSiaga` `#C2410C`) atau Waspada/Terbatas (`#F2A900`):
+Bagaimana warna kiriman dipakai:
 
-- Jingga Sunset **hanya isi kontrol yang bisa ditekan** (tombol, mode, tab aktif), selalu dengan teks navy. Lencana Siaga selalu berteks putih dan bertuliskan "Hujan siaga".
-- Jingga Sunset **tidak pernah dipakai di peta**, sebagai garis tepi kiri kartu, titik, atau warna teks. Garis tepi kiri dan lencana tetap milik warna status.
-- Warna status (keadaan jalan, tingkat hujan, kategori Analisis) **tidak diubah**: urutan kuning–jingga–merah mengikuti kebiasaan BMKG/BPBD yang sudah dikenal petugas, dan bentuk + lambang ✕ ! ? ✓ tetap membedakannya.
+- **Signal Orange** `#FF7F11` hampir sama dengan Sunset (beda tak terlihat di layar ponsel), jadi digabung ke `sunset`, bukan token baru.
+- **Noir Slate** `#262626` menjadi warna teks di atas jingga (pasangan aslinya di papan warna).
+- **Krem** dan **cokelat** memberi kehangatan: judul kepala, dan segmen terpilih di tema Gelap.
+- **Jingga** `#E6771E` menjadi warna tombol utama saat disentuh/diarahkan.
+- **Amber** `#FABA00` tidak menjadi warna merek. Amber sudah berarti peringatan, jadi ia menggantikan `#F2A900` sebagai warna **Waspada** dan **Terbatas** (lebih cerah, teks tinta di atasnya 9,2:1). Dengan begitu tidak ada kuning di tampilan yang bukan status.
+
+Aturan jingga, agar tidak tertukar dengan tingkat hujan **Siaga** (`hujanSiaga` `#C2410C`) atau Waspada/Terbatas (`#FABA00`):
+
+- Jingga Sunset **hanya isi kontrol yang bisa ditekan** (tombol, mode, tab aktif), selalu dengan teks Noir. Lencana Siaga selalu berteks putih dan bertuliskan "Hujan siaga".
+- Jingga Sunset, krem, dan cokelat **tidak pernah dipakai di peta**, sebagai garis tepi kiri kartu, titik, atau lencana. Garis tepi kiri dan lencana tetap milik warna status.
+- Warna status lain (terputus, pulih, Siaga, Awas, kategori Analisis) **tidak diubah**: urutan kuning–jingga–merah mengikuti kebiasaan BMKG/BPBD yang sudah dikenal petugas, dan bentuk + lambang ✕ ! ? ✓ tetap membedakannya.
 - Merah `--merah` tidak lagi dipakai untuk garis tab aktif: merah hanya berarti "terputus" atau galat.
 - Tanda merek `.merek` (setengah lingkaran matahari terbenam) di depan judul peta dan judul `warganet/`.
 
@@ -111,10 +120,10 @@ Entri teratas selalu sama dengan `VERSI` di `sw.js` (diuji).
 
 13 Des 2026. Palet Sunset–Adventure (lihat Palet Sunset–Adventure).
 
-- Token baru `sunset`, `sunsetMuda`, `adventure`, `adventureTua`; netral terang dan `malam*` digeser ke abu kebiruan turunan Adventure; `tautan`, `fokus`, `fokusGelap` diganti.
-- Kepala jadi navy di kedua tema; bilah mode navy dengan pilihan jingga; tombol Unggah video dan "Lihat peta" jingga (sebelumnya ungu); garis tab aktif jingga (sebelumnya merah); segmen terpilih navy (terang) / putih (gelap).
-- `theme-color` dan manifest memakai `adventure`; uji kontras menambah delapan pasangan merek.
-- Warna keadaan jalan, tingkat hujan, tanda peta, dan kategori Analisis tidak berubah.
+- Token baru `sunset`, `sunsetTua`, `adventure`, `noir`, `krem`, `cokelat`; netral terang dan `malam*` digeser ke abu kebiruan turunan Adventure; `tautan`, `fokus`, `fokusGelap` diganti.
+- `aksesTerbatas` dan `hujanWaspada` dari `#F2A900` ke amber `#FABA00` (papan warna pemilik); warna status lain tetap.
+- Kepala jadi navy di kedua tema; bilah mode navy dengan pilihan jingga; tombol Unggah video dan "Lihat peta" jingga dengan teks Noir (sebelumnya ungu); judul kepala krem; garis tab aktif jingga (sebelumnya merah); segmen terpilih navy (terang) / krem-cokelat (gelap).
+- `theme-color` dan manifest memakai `adventure`; uji kontras menambah sepuluh pasangan merek.
 
 ### operasi-v18
 

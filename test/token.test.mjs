@@ -47,7 +47,7 @@ test("kontras teks memenuhi 4,5:1 (WCAG AA)", () => {
     ["malamBahaya", "malamLatar"], ["malamSiaga", "malamLatar"], ["malamTautan", "malamLatar"], ["malamLuring", "malamPermukaan"],
     ["malamTeks", "malamSorot"], ["tinta", "kertas"],
     // merek: teks di atas tombol/pilihan jingga, teks dan status di kepala navy, teks putih di pilihan navy
-    ["adventureTua", "sunset"], ["adventureTua", "sunsetMuda"], ["kertas", "adventure"], ["malamTeks", "adventure"],
+    ["noir", "sunset"], ["noir", "sunsetTua"], ["kertas", "adventure"], ["malamTeks", "adventure"], ["krem", "adventure"], ["cokelat", "krem"],
     ["malamTeksLemah", "adventure"], ["malamBahaya", "adventure"], ["malamLuring", "adventure"], ["tepi", "adventure"],
   ];
   for (const [t, b] of pasang) assert.ok(kontras(WARNA[t], WARNA[b]) >= 4.5, `${t} di atas ${b}: ${kontras(WARNA[t], WARNA[b]).toFixed(2)}`);

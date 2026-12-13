@@ -8,10 +8,13 @@
 export const WARNA = {
   // merek "Sunset–Adventure": navy untuk bingkai (kepala, bilah mode), jingga hanya untuk isi tombol/pilihan.
   // Jingga tidak pernah dipakai di peta, garis tepi, atau teks agar tidak terbaca sebagai tingkat hujan Siaga.
+  // Amber #faba00 dari papan warna pemilik sengaja tidak jadi warna merek: ia dipakai untuk Waspada/Terbatas.
   sunset: "#fe7f2d",
-  sunsetMuda: "#ff9a52",
+  sunsetTua: "#e6771e",
   adventure: "#233d4d",
-  adventureTua: "#182b37",
+  noir: "#262626",
+  krem: "#fedf9f",
+  cokelat: "#593c2a",
   // netral (abu kebiruan, turunan Adventure)
   tinta: "#14242e",
   tintaTanda: "#1a2230",
@@ -32,13 +35,13 @@ export const WARNA = {
   luring: "#92400e",
   // keadaan jalan (status akses)
   aksesTerputus: "#c8102e",
-  aksesTerbatas: "#f2a900",
+  aksesTerbatas: "#faba00",
   aksesBelum: "#6b7280",
   aksesPulih: "#0f7a55",
   // tingkat hujan (turunan prakiraan BMKG)
   hujanAwas: "#7f1d1d",
   hujanSiaga: "#c2410c",
-  hujanWaspada: "#f2a900",
+  hujanWaspada: "#faba00",
   hujanNormal: "#0f7a55",
   hujanBelum: "#9ca3af",
   // jenis tanda
