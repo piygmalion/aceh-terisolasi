@@ -108,7 +108,7 @@ async function gerak(mode) {
   await p.goto(`${URL_SITUS}?mode=${mode}`);
   await tandaMuncul(p);
   await p.waitForLoadState("networkidle").catch(() => {});
-  await p.waitForTimeout(1500);
+  await p.waitForTimeout(4000); // berkas Analisis menyusul paling lambat 3 detik sesudah peta tampil
   await atur(cdp, "4g", 6);
   await p.evaluate(() => {
     window.__bingkai = [];

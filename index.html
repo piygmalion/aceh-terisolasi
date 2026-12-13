@@ -9,6 +9,27 @@
 <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="./operasi/gaya.css">
 <link rel="manifest" href="./manifest.webmanifest">
+<!-- Unduh modul dan data sejak awal, bukan menunggu app.js selesai (uji sistem-desain menjaga daftarnya). -->
+<link rel="modulepreload" href="./operasi/token.mjs">
+<link rel="modulepreload" href="./operasi/tanda.mjs">
+<link rel="modulepreload" href="./operasi/istilah.mjs">
+<link rel="modulepreload" href="./lib/peringatan.mjs">
+<link rel="modulepreload" href="./lib/kebutuhan.mjs">
+<link rel="modulepreload" href="./lib/kawasan.mjs">
+<link rel="modulepreload" href="./lib/operasi.mjs">
+<link rel="modulepreload" href="./lib/tampilan.mjs">
+<link rel="modulepreload" href="./lib/bmkg.mjs">
+<link rel="modulepreload" href="./lib/wilayah.mjs">
+<link rel="preload" as="fetch" crossorigin href="./data/daerah-terisolasi.geojson">
+<link rel="preload" as="fetch" crossorigin href="./data/kebutuhan-bantuan.json">
+<link rel="preload" as="fetch" crossorigin href="./data/rujukan/kabupaten.json">
+<link rel="preload" as="fetch" crossorigin href="./data/rujukan/risiko-inarisk.json">
+<link rel="preload" as="fetch" crossorigin href="./data/peringatan/prakiraan-bmkg.json">
+<link rel="preload" as="fetch" crossorigin href="./data/jaringan/hasil-analisis.json">
+<link rel="preload" as="fetch" crossorigin href="./data/bangunan-publik.geojson">
+<link rel="preload" as="fetch" crossorigin href="./data/penduduk-terisolasi.json">
+<link rel="preload" as="fetch" crossorigin href="./data/laporan-warga.geojson">
+<link rel="preload" as="fetch" crossorigin href="./data/citra/sentinel2-titik-rawan.json">
 </head>
 <body>
 <div id="peta" role="region" aria-label="Peta operasi"></div>

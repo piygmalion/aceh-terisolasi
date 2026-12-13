@@ -30,11 +30,12 @@ const BERKAS = {
   risiko: { url: "./data/rujukan/risiko-inarisk.json", wajib: true },
   prakiraan: { url: "./data/peringatan/prakiraan-bmkg.json" },
   jaringan: { url: "./data/jaringan/hasil-analisis.json" },
-  lapisJaringan: { url: "./data/jaringan/lapisan-peta.geojson" },
+  // analisis: berkas terberat (garis jalan, batas desa), diambil sesudah peta tampil.
+  lapisJaringan: { url: "./data/jaringan/lapisan-peta.geojson", analisis: true },
   bangunan: { url: "./data/bangunan-publik.geojson" },
   penduduk: { url: "./data/penduduk-terisolasi.json" },
   laporan: { url: "./data/laporan-warga.geojson" },
-  batasDesa: { url: "./data/rujukan/batas-desa-terisolasi.geojson" },
+  batasDesa: { url: "./data/rujukan/batas-desa-terisolasi.geojson", analisis: true },
   citra: { url: "./data/citra/sentinel2-titik-rawan.json" },
 };
 
@@ -84,6 +85,8 @@ const S = {
   kawasan: [],
   terlihat: { kelompok: true, sorot: true, desa: true, ruas: true, kabupaten: true, bangunan: true, laporan: true, dugaan: false, koridor: false, kritis: false, putusModel: false, pusat: false, batas: false, kawasan: false, citra: false, citraUbah: false, citraDipilih: true },
   dipilih: null,
+  luring: new Set(), // berkas yang gagal disegarkan service worker (data tersimpan dipakai)
+  dataBaru: false,
 };
 
 // ---------- peta ----------
@@ -102,7 +105,9 @@ const rendererKawasan = L.canvas({ padding: 0.3, pane: "kawasan" });
 // merujuk <pattern> di index.html. Jumlah desa puluhan, jadi SVG tetap ringan.
 const rendererBatas = L.svg({ padding: 0.3, pane: "kawasan" });
 const DASAR = {
-  osm: () => L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, crossOrigin: true, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }),
+  // Peta jalan dari data OSM lewat CDN CARTO (Voyager): jauh lebih cepat dari server sukarelawan
+  // tile.openstreetmap.org yang tidak menjanjikan kecepatan dan membatasi pemakaian berat.
+  osm: () => L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png", { maxZoom: 18, subdomains: "abcd", crossOrigin: true, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>' }),
   satelit: () => L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, crossOrigin: true, attribution: "Citra © Esri, Maxar, Earthstar Geographics" }),
   // Peta dasar gelap untuk tema Gelap: ubin raster CARTO (gratis untuk penggunaan non-komersial).
   gelap: () => L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png", { maxZoom: 18, subdomains: "abcd", crossOrigin: true, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>' }),
@@ -571,11 +576,11 @@ const layar = () => ({ width: window.innerWidth, height: window.innerHeight });
  * kelas "bertumpuk" (tersembunyi) dan muncul lagi saat peta diperbesar. Aturannya: lib/tampilan.mjs pilihLabel.
  */
 function aturLabel(elemen, { rintangan = rintanganLayar(), tambahan = [] } = {}) {
-  const kotak = [];
-  elemen.forEach((el, i) => {
-    el.classList.remove("bertumpuk");
+  // Tulis semua dulu, baru baca semua: selang-seling memaksa peramban menghitung tata letak per label.
+  for (const el of elemen) el.classList.remove("bertumpuk");
+  const kotak = elemen.map((el, i) => {
     const k = el.getBoundingClientRect();
-    kotak.push({ id: String(i), left: k.left, top: k.top, right: k.right, bottom: k.bottom });
+    return { id: String(i), left: k.left, top: k.top, right: k.right, bottom: k.bottom };
   });
   const tampil = pilihLabel(kotak, { rintangan: [...rintangan, ...tambahan], layar: layar() });
   elemen.forEach((el, i) => el.classList.toggle("bertumpuk", !tampil.has(String(i))));
@@ -675,6 +680,7 @@ function setMode(mode, { simpan = true } = {}) {
   } catch {}
   renderLegenda();
   requestAnimationFrame(aturSemuaLabel);
+  if (mode === "analisis" && S.baris.length) muatAnalisis();
 }
 function modeAwal() {
   const q = new URLSearchParams(location.search).get("mode");
@@ -917,7 +923,6 @@ function aturNama() {
 }
 peta.on("zoomend", kelasZoom);
 peta.on("zoomend", aturKelompok);
-peta.on("zoomend", aturNama);
 // Label diatur ulang setelah peta bergerak dan setelah gelembung kelompok dibentuk ulang.
 const aturSemuaLabel = () => { aturLabelKawasan(); aturLabelKabupaten(); aturNama(); };
 peta.on("moveend", aturSemuaLabel);
@@ -1101,7 +1106,7 @@ function setPengaturan(buka) {
 
 function renderLapisan() {
   const sb = S.statusBerkas;
-  const ket = (nama, n) => (sb[nama] === "belum_ada" ? "belum tersedia" : sb[nama] === "gagal" ? "gagal dimuat" : `${angka.format(n)}`);
+  const ket = (nama, n) => (sb[nama] === "memuat" ? "memuat…" : sb[nama] === "belum_ada" ? "belum tersedia" : sb[nama] === "gagal" ? "gagal dimuat" : `${angka.format(n)}`);
   const item = [
     ["desa", "Desa terisolasi", ket("areas", S.baris.filter((r) => r.jenis === "desa").length)],
     ["ruas", "Ruas jalan dan jembatan putus", ket("areas", S.baris.filter((r) => r.jenis !== "desa").length)],
@@ -1288,13 +1293,22 @@ function renderSemua() {
   renderJalan();
 }
 
+function tulisStatus() {
+  const luring = Object.values(S.statusBerkas).includes("simpanan");
+  const diperbarui = S.data.areas?.metadata?.diperbarui;
+  const bmkg = S.data.prakiraan?.metadata?.diambil_pada;
+  $("status-data").innerHTML = `${luring ? '<strong class="luring">Luring: menampilkan data tersimpan.</strong> ' : ""}Data daerah ${esc(tglJam(diperbarui))} · BMKG ${esc(bmkg ? tglJam(bmkg) : "belum diambil")}${S.dataBaru ? ' · <button type="button" class="tautan" data-muat-ulang>Data baru tersedia, ketuk untuk memuat</button>' : ""}`;
+}
+$("status-data").addEventListener("click", (e) => { if (e.target.closest("[data-muat-ulang]")) location.reload(); });
+
 // ---------- mulai ----------
 async function mulai() {
   setDasar(dasarAwal());
   setTema(temaAwal(), { simpan: false });
   terapkanTerlihat();
 
-  const nama = Object.keys(BERKAS);
+  const nama = Object.keys(BERKAS).filter((n) => !BERKAS[n].analisis);
+  for (const n of Object.keys(BERKAS)) if (BERKAS[n].analisis) S.statusBerkas[n] = "memuat";
   let hasil;
   try {
     hasil = await Promise.all(nama.map(ambil));
@@ -1305,7 +1319,7 @@ async function mulai() {
   }
   nama.forEach((n, i) => {
     S.data[n] = hasil[i].data;
-    S.statusBerkas[n] = hasil[i].status;
+    S.statusBerkas[n] = S.luring.has(n) ? "simpanan" : hasil[i].status;
   });
 
   const { perArea, perKabupaten } = bangunPeringatan({
@@ -1335,10 +1349,7 @@ async function mulai() {
   for (const k of S.kabupaten) $("f-kab").add(new Option(k.nama, k.id));
   $("tab-detail").innerHTML = `<p class="kosong detail-kosong">${esc(ISTILAH.detailKosong)}</p>`;
 
-  const luring = Object.values(S.statusBerkas).includes("simpanan");
-  const diperbarui = S.data.areas?.metadata?.diperbarui;
-  const bmkg = S.data.prakiraan?.metadata?.diambil_pada;
-  $("status-data").innerHTML = `${luring ? '<strong class="luring">Luring: menampilkan data tersimpan.</strong> ' : ""}Data daerah ${esc(tglJam(diperbarui))} · BMKG ${esc(bmkg ? tglJam(bmkg) : "belum diambil")}`;
+  tulisStatus();
 
   gambarJaringan();
   gambarArea();
@@ -1360,6 +1371,28 @@ async function mulai() {
 
   const hash = decodeURIComponent(location.hash.slice(1));
   if (hash) pilih(hash, true);
+
+  // Berkas Analisis menyusul: segera bila mode Analisis, selain itu sesudah ubin peta dasar
+  // pertama selesai (atau 3 detik) agar tidak berebut sinyal dengan peta.
+  lapisDasar?.once("load", muatAnalisis);
+  setTimeout(muatAnalisis, 3000);
+}
+
+let janjiAnalisis = null;
+function muatAnalisis() {
+  const nama = Object.keys(BERKAS).filter((n) => BERKAS[n].analisis);
+  janjiAnalisis ??= Promise.all(nama.map(ambil)).then((hasil) => {
+    nama.forEach((n, i) => {
+      S.data[n] = hasil[i].data;
+      S.statusBerkas[n] = S.luring.has(n) ? "simpanan" : hasil[i].status;
+    });
+    gambarJaringan();
+    gambarKawasan();
+    renderSemua();
+    if (S.dipilih) sorotRute(S.dipilih);
+    requestAnimationFrame(aturSemuaLabel);
+  });
+  return janjiAnalisis;
 }
 
 // ---------- kejadian ----------
@@ -1439,6 +1472,17 @@ peta.on("click", () => setPengaturan(false));
 
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   navigator.serviceWorker.register("./sw.js").catch(() => {});
+  // Data tampil dari simpanan dulu; service worker mengabari hasil penyegaran di belakang.
+  navigator.serviceWorker.addEventListener("message", ({ data: m }) => {
+    const nama = Object.keys(BERKAS).find((n) => new URL(BERKAS[n].url, location.href).pathname === new URL(m?.url ?? "", location.href).pathname);
+    if (!nama) return;
+    if (m.jenis === "data-baru") S.dataBaru = true;
+    if (m.jenis === "luring") {
+      S.luring.add(nama);
+      if (S.statusBerkas[nama]) S.statusBerkas[nama] = "simpanan";
+    }
+    if (S.data.areas) { tulisStatus(); renderSumberData(); }
+  });
   // Setelah situs diperbarui, service worker baru mengambil alih; muat ulang sekali agar
   // halaman tidak terus memakai kode lama dari simpanan (mis. tautan video yang belum muncul).
   const adaPengendali = Boolean(navigator.serviceWorker.controller);

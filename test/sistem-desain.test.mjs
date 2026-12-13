@@ -88,9 +88,19 @@ test("sw.js menyimpan semua berkas kerangka yang dimuat halaman, dan hanya berka
   const daftar = [...sw.slice(sw.indexOf("DAFTAR_KERANGKA")).split("];")[0].matchAll(/"\.\/([^"]*)"/g)].map((m) => m[1]).filter(Boolean);
   const html = isi["index.html"];
   // Berkas yang dimuat (skrip, gaya, manifest), bukan tautan ke halaman lain.
-  const dariHtml = [...html.matchAll(/<(?:script[^>]*\ssrc|link[^>]*\shref)="\.\/([^"]+)"/g)].map((m) => m[1]);
+  const dariHtml = [...html.matchAll(/<(?:script[^>]*\ssrc|link[^>]*\shref)="\.\/([^"]+)"/g)].map((m) => m[1]).filter((p) => !p.startsWith("data/"));
   for (const p of [...(await modulHalaman()), ...dariHtml]) assert.ok(daftar.includes(p), `${p} dimuat halaman tetapi tidak ada di DAFTAR_KERANGKA (sw.js)`);
   for (const p of daftar) await access(new URL(p, akar));
+});
+
+test("index.html memuat lebih dulu semua modul halaman dan berkas data yang ditunggu peta", async () => {
+  const html = isi["index.html"];
+  const muatDulu = (rel) => [...html.matchAll(new RegExp(`<link rel="${rel}"[^>]*href="\\./([^"]+)"`, "g"))].map((m) => m[1]).sort();
+  assert.deepEqual(muatDulu("modulepreload"), [...(await modulHalaman())].filter((p) => p !== "operasi/app.js").sort());
+  const app = isi["operasi/app.js"];
+  const berkas = app.slice(app.indexOf("const BERKAS = {"), app.indexOf("};", app.indexOf("const BERKAS = {")));
+  const ditunggu = [...berkas.matchAll(/url: "\.\/([^"]+)"(?!, analisis)/g)].map((m) => m[1]).sort();
+  assert.deepEqual(muatDulu("preload"), ditunggu);
 });
 
 test("docs/sistem-desain.md menyebut setiap aturan tampilan dan setiap token baru", async () => {
