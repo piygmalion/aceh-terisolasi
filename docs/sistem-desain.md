@@ -66,13 +66,17 @@ Kebiasaan tim:
 
 Entri teratas selalu sama dengan `VERSI` di `sw.js` (diuji).
 
-### operasi-v15
+### operasi-v17
 
-12 Des 2026. Sistem desain dijaga mesin.
+13 Des 2026. Sistem desain dijaga mesin (PR #32). Sistem desain dijaga mesin.
 
 - Semua kode warna yang tersisa di `app.js` (19), `tanda.mjs`, `lib/kawasan.mjs`, `index.html`, dan bayangan `rgba()` di `gaya.css` dipindah ke token. Token baru: `tandaNetral`, `ruteDesa`, `ruteMemutar`, `koridor`, `dugaan`, `citra`, tujuh warna kategori Analisis, dan kelompok `TEMBUS`. Tampilan tidak berubah: nilainya sama.
 - `ISTILAH.hujan` dan `ISTILAH.jalan` kini benar-benar dipakai oleh lencana.
 - Uji `test/sistem-desain.test.mjs` dan gerbang CI `scripts/cek-versi-kerangka.mjs` ditambahkan (lihat Menjaga sistem tetap terbarui).
+
+### operasi-v16
+
+13 Des 2026. PR #34: dua celah laporan warga di `lib/operasi.mjs` diperbaiki (tanpa perubahan token atau komponen).
 
 ### operasi-v14
 
