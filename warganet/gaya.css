@@ -1,0 +1,29 @@
+/* Halaman Kata warganet: memakai token dan peran permukaan dari ../operasi/gaya.css (tanpa warna baru). */
+html, body.halaman { height: auto; }
+body.halaman { overflow: auto; background: var(--permukaan-2); color: var(--teks); }
+#isi { max-width: 720px; margin: 0 auto; padding: 16px 16px 40px; }
+.kembali-peta { display: inline-flex; align-items: center; min-height: var(--sentuh); font-weight: 600; color: var(--tautan-ui); }
+.kembali-peta::before { content: "‹"; font-size: 22px; line-height: 1; margin-right: 6px; }
+#isi h1 { font-size: clamp(26px, 7vw, 34px); letter-spacing: -0.02em; margin: 4px 0 8px; }
+.pembuka { font-size: 16px; color: var(--teks-2); margin: 0 0 12px; max-width: 62ch; }
+.peringatan-cek { border-left: 4px solid var(--tepi-oranye); background: var(--tint-oranye); padding: 10px 12px; border-radius: 6px; font-weight: 600; margin: 0 0 8px; }
+#isi h2 { font-size: 20px; margin: 28px 0 6px; }
+#isi h3 { font-size: 15px; margin: 18px 0 6px; color: var(--teks); }
+#isi h3 .hitung { font-weight: 500; color: var(--teks-lemah); font-size: 13px; }
+.tempat, .tema, .angka-beredar { list-style: none; margin: 0; padding: 0; }
+.tempat li { background: var(--permukaan); border: 1px solid var(--garis-ui); border-left: 4px solid var(--laporan); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+.tempat p { margin: 4px 0; }
+.tempat-kepala { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px; }
+.tempat-kepala strong { font-size: 15px; }
+.lencana-peta { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; white-space: nowrap; }
+.lencana-peta.ada { background: var(--teks); color: var(--permukaan); text-decoration: none; }
+.lencana-peta.belum { border: 1px dashed var(--teks-lemah); color: var(--teks-lemah); }
+.sumber-medsos { font-size: 12.5px; color: var(--teks-lemah); }
+.sumber-medsos a { color: var(--tautan-ui); }
+.tema li { padding: 10px 0; border-bottom: 1px solid var(--garis-ui); }
+.tema p { margin: 2px 0 0; color: var(--teks-2); }
+.angka-beredar li { display: flex; flex-direction: column; padding: 8px 0; border-bottom: 1px solid var(--garis-ui); }
+.angka-beredar .sumber-medsos { margin: 2px 0 0; }
+.cakupan { margin-top: 28px; font-size: 13px; color: var(--teks-lemah); }
+.cakupan p { margin: 4px 0; }
+a:focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; }

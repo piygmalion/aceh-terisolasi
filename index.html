@@ -31,26 +31,16 @@
   <p id="status-data" role="status">Memuat data…</p>
 </header>
 
-<div id="mode" role="group" aria-label="Tampilan peta">
-  <button type="button" data-mode="lapangan" aria-pressed="true"><strong>Lapangan</strong><span>desa, sekolah, masjid</span></button>
-  <button type="button" data-mode="analisis" aria-pressed="false"><strong>Analisis</strong><span>rute jalan dan kawasan</span></button>
-</div>
-
 <aside id="panel" class="ciut" aria-label="Panel operasi">
   <button id="pegangan" type="button" aria-expanded="false" aria-controls="panel-isi">
     <span class="garis" aria-hidden="true"></span><span id="pegangan-teks">Daftar lengkap</span>
   </button>
   <ul id="angka" class="angka" aria-label="Ringkasan"></ul>
+  <h2 id="pantauan-judul" class="pantauan-judul">Pantauan prioritas</h2>
   <section id="teratas" class="teratas" aria-labelledby="teratas-judul" hidden>
     <h2 id="teratas-judul">Paling perlu didatangi</h2>
     <ol id="teratas-daftar"></ol>
   </section>
-  <nav class="tab" role="tablist">
-    <button role="tab" type="button" data-tab="prioritas" aria-selected="true">Prioritas</button>
-    <button role="tab" type="button" data-tab="jalan" aria-selected="false">Jalan</button>
-    <button role="tab" type="button" data-tab="lapisan" aria-selected="false">Lapisan</button>
-    <button role="tab" type="button" data-tab="detail" aria-selected="false">Detail</button>
-  </nav>
   <div id="panel-isi">
     <section id="tab-prioritas" role="tabpanel">
       <div class="saring">
@@ -64,40 +54,67 @@
         </select>
         <input id="f-cari" type="search" placeholder="Cari desa, ruas, kecamatan" aria-label="Cari">
       </div>
-      <div id="kabupaten"></div>
+      <ol id="daftar" class="daftar"></ol>
       <p class="catatan">Urutan: tingkat hujan, lalu keadaan jalan, kebutuhan mendesak, jumlah jiwa, bangunan publik. <a href="https://github.com/piygmalion/aceh-terisolasi/blob/main/docs/peta-operasi.md" target="_blank" rel="noopener">Cara membaca</a></p>
       <p id="catatan-jiwa" class="catatan" hidden></p>
-      <ol id="daftar" class="daftar"></ol>
     </section>
     <section id="tab-jalan" role="tabpanel" hidden aria-live="polite"></section>
-    <section id="tab-lapisan" role="tabpanel" hidden>
-      <h2>Warnai tanda menurut</h2>
-      <div class="pilih" role="radiogroup">
-        <label><input type="radio" name="warna" value="akses" checked> Keadaan jalan</label>
-        <label><input type="radio" name="warna" value="peringatan"> Tingkat hujan (BMKG)</label>
-      </div>
-      <h2>Lapisan</h2>
-      <ul id="lapisan" class="lapisan"></ul>
-      <h2>Peta dasar</h2>
-      <div class="pilih" role="radiogroup">
-        <label><input type="radio" name="dasar" value="osm"> Jalan (OpenStreetMap)</label>
-        <label><input type="radio" name="dasar" value="satelit"> Citra satelit (Esri)</label>
-        <label><input type="radio" name="dasar" value="tanpa"> Tanpa peta dasar (hemat data)</label>
-      </div>
-      <h2>Sumber dan tanggal data</h2>
-      <ul id="sumber-data" class="sumber-data"></ul>
-      <p class="catatan">Bukan situs resmi pemerintah. Tingkat hujan adalah turunan internal dari prakiraan BMKG; untuk evakuasi ikuti BMKG dan BPBD setempat.</p>
-      <p class="catatan">Halaman lain: <a href="./peringatan/">peringatan dan kebutuhan</a></p>
-    </section>
     <section id="tab-detail" role="tabpanel" hidden aria-live="polite"></section>
   </div>
+  <nav class="tab" role="tablist" aria-labelledby="pantauan-judul">
+    <button role="tab" type="button" data-tab="prioritas" aria-selected="true">Prioritas</button>
+    <button role="tab" type="button" data-tab="jalan" aria-selected="false">Jalan</button>
+    <button role="tab" type="button" data-tab="detail" aria-selected="false">Detail</button>
+  </nav>
   <footer>
     Bukan situs resmi pemerintah. Tingkat hujan adalah turunan internal dari prakiraan BMKG; untuk evakuasi ikuti BMKG dan BPBD setempat. Titik desa adalah perkiraan pusat desa.
   </footer>
 </aside>
+
+<section id="dini" aria-labelledby="dini-judul">
+  <h2 id="dini-judul">Peringatan dini</h2>
+  <ul id="dini-kartu" class="dini-kartu"></ul>
+</section>
+
+<section id="pengaturan" class="tutup" aria-labelledby="pengaturan-tombol">
+  <button id="pengaturan-tombol" type="button" aria-expanded="false" aria-controls="pengaturan-isi">Tampilan peta</button>
+  <div id="pengaturan-isi">
+    <div class="pengaturan-kepala">
+      <h2 class="pengaturan-judul">Tampilan peta</h2>
+      <fieldset class="segmen segmen-tema">
+      <legend>Tema</legend>
+      <div class="segmen-isi">
+      <label><input type="radio" name="tema" value="terang" checked><span>Terang</span></label>
+      <label><input type="radio" name="tema" value="gelap"><span>Gelap</span></label></div>
+    </fieldset>
+    </div>
+    <fieldset class="segmen">
+      <legend>Peta dasar</legend>
+      <div class="segmen-isi">
+      <label><input type="radio" name="dasar" value="osm"><span>Jalan</span></label>
+      <label><input type="radio" name="dasar" value="gelap"><span>Gelap</span></label>
+      <label><input type="radio" name="dasar" value="satelit"><span>Satelit</span></label>
+      <label><input type="radio" name="dasar" value="tanpa"><span>Hemat data</span></label></div>
+    </fieldset>
+  </div>
+</section>
 </div>
 
+<nav id="aksi" aria-label="Kirim dan baca kabar warga">
+  <a class="tombol tombol-utama" href="https://thedryingmemories.id/lapor" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7.5A1.5 1.5 0 0 1 5.5 6h8A1.5 1.5 0 0 1 15 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 4 16.5zM15 10.5l5-3v9l-5-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    Unggah video
+  </a>
+  <a class="tombol tombol-kedua" href="./warganet/">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5h14v10H10l-4 4v-4H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    Sosial media
+  </a>
+</nav>
 
+<div id="mode" role="group" aria-label="Lapangan atau Analisis">
+  <button type="button" data-mode="lapangan" aria-pressed="true"><strong>Lapangan</strong><span>desa, sekolah, masjid</span></button>
+  <button type="button" data-mode="analisis" aria-pressed="false"><strong>Analisis</strong><span>rute jalan dan kawasan</span></button>
+</div>
 
 <section id="arti" aria-labelledby="arti-tombol">
   <button id="arti-tombol" type="button" aria-expanded="true" aria-controls="arti-isi">
@@ -105,6 +122,14 @@
   </button>
   <div id="arti-isi"></div>
 </section>
+
+<dialog id="pengantar" aria-labelledby="pengantar-teks">
+  <div id="pengantar-teks">
+    <p class="pengantar-utama">Kembali terisolir dialami warga Aceh yang setahun lalu diterpa bencana ekologis.</p>
+    <p class="pengantar-isi">Analisis jaringan jalan, keluhan di sosial media dan rekaman situasi oleh warga</p>
+  </div>
+  <form method="dialog"><button class="tombol tombol-utama" value="tutup" autofocus>Lihat peta</button></form>
+</dialog>
 
 <script src="./vendor/leaflet/leaflet.js"></script>
 <script type="module" src="./operasi/app.js"></script>

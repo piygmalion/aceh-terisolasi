@@ -33,7 +33,7 @@ test("gaya.css tidak menulis kode warna di luar :root", () => {
 test("variabel CSS yang dipakai semuanya didefinisikan", () => {
   const ada = new Set([...gaya.matchAll(/(--[a-z0-9-]+):/g)].map((m) => m[1]));
   const dipakai = new Set([...gaya.matchAll(/var\((--[a-z0-9-]+)/g)].map((m) => m[1]));
-  const lokal = new Set(["--w", "--tinggi-panel"]); // diisi dari app.js (atribut style / ResizeObserver)
+  const lokal = new Set(["--w", "--tinggi-panel", "--tinggi-lembar"]); // diisi dari app.js (atribut style / ResizeObserver)
   for (const v of dipakai) assert.ok(ada.has(v) || lokal.has(v), `${v} dipakai tetapi tidak didefinisikan`);
 });
 
@@ -42,6 +42,10 @@ test("kontras teks memenuhi 4,5:1 (WCAG AA)", () => {
     ["tinta", "kertas"], ["abu", "kertas"], ["abu", "latar"], ["teksBaris", "sorot"], ["tautan", "kertas"],
     ["nadaBahaya", "latar"], ["nadaSiaga", "latar"], ["nadaInfo", "latar"], ["nadaNetral", "latar"],
     ["luring", "kertas"], ["laporan", "kertas"],
+    // tema Gelap (body.tema-gelap): teks dan angka di atas permukaan malam
+    ["malamTeks", "malamPermukaan"], ["malamTeksLemah", "malamPermukaan"], ["malamTeksLemah", "malamLatar"], ["malamTautan", "malamPermukaan"],
+    ["malamBahaya", "malamLatar"], ["malamSiaga", "malamLatar"], ["malamTautan", "malamLatar"], ["malamLuring", "malamPermukaan"],
+    ["malamTeks", "malamSorot"], ["tinta", "kertas"],
   ];
   for (const [t, b] of pasang) assert.ok(kontras(WARNA[t], WARNA[b]) >= 4.5, `${t} di atas ${b}: ${kontras(WARNA[t], WARNA[b]).toFixed(2)}`);
   // Teks di lencana status (warna isi di atas warna status)

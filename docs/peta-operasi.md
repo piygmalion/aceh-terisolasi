@@ -14,11 +14,15 @@ Warna, istilah, dan aturan tampilan (angka jiwa, gelembung kelompok, label) dije
   - kotak biru seperti papan petunjuk = sekolah, masjid/meunasah, puskesmas/posyandu, kantor desa (muncul dari zoom 11);
   - gelembung ungu = laporan warga (garis putus-putus = belum diverifikasi).
 
-  Warna bawaan = keadaan jalan (merah terputus, kuning terbatas, abu belum ada kabar, hijau sudah pulih); di tab *Lapisan* bisa diganti ke peringatan hujan. Dari zoom 11 setiap tanda diberi lambang kecil (✕ ! ? ✓) agar terbaca juga oleh yang sulit membedakan warna, dan nama tempat tampil di bawah tanda (nama yang bertumpuk disembunyikan, yang prioritasnya lebih tinggi didahulukan). Kotak *Arti tanda di peta* menjelaskan semuanya; terbuka di layar lebar, bisa dibuka dengan satu ketukan di ponsel. Simbol dibuat di `operasi/tanda.mjs`.
+  Warna bawaan = keadaan jalan (merah terputus, kuning terbatas, abu belum ada kabar, hijau sudah pulih); tombol di bawah arti warna pada legenda menggantinya ke peringatan hujan. Dari zoom 11 setiap tanda diberi lambang kecil (✕ ! ? ✓) agar terbaca juga oleh yang sulit membedakan warna, dan nama tempat tampil di bawah tanda (nama yang bertumpuk disembunyikan, yang prioritasnya lebih tinggi didahulukan). Kotak *Arti tanda di peta* menjelaskan semuanya; terbuka di layar lebar, bisa dibuka dengan satu ketukan di ponsel. Simbol dibuat di `operasi/tanda.mjs`.
 - **Angka ringkas.** Jumlah titik terputus dan terbatas, daerah berperingatan awas/siaga, daerah dengan kebutuhan mendesak, dan jumlah jiwa. Jiwa hanya dijumlah dari daerah yang punya data penduduk; bila belum ada, tertulis "belum ada data", bukan nol.
-- **Tab Prioritas.** Kartu kabupaten (tingkat peringatan, jumlah daerah, kebutuhan tingkat kabupaten), lalu daftar semua daerah urut prioritas.
+- **Pop-up pembuka.** Muncul sekali pada kunjungan pertama.
+- **Peringatan dini.** Satu kartu per kabupaten fokus: tingkat hujan, cuaca dan suhu saat ini dari BMKG. Mengetuk kartu membuka rincian kabupaten (alasan peringatan, kebutuhan tingkat kabupaten, risiko InaRISK).
+- **Tampilan peta.** Tema Terang/Gelap dan peta dasar (Jalan, Gelap, Satelit, Hemat data).
+- **Unggah video dan Sosial media.** Unggah video membuka formulir laporan warga di thedryingmemories.id/lapor. Sosial media membuka halaman *Kata warganet* (`warganet/`): tempat yang disebut di media sosial, tema yang ramai, dan angka yang beredar, semuanya ditandai belum dicek.
+- **Pantauan prioritas, tab Prioritas.** Daftar semua daerah urut prioritas, dengan saringan kabupaten, keadaan jalan, dan pencarian.
 - **Tab Jalan.** Analisis jaringan jalan: temuan utama, tabel per kabupaten, ruas kritis yang perlu dipantau, dan ruas/jembatan putus beserta tingkat keyakinan pencocokannya. Mengklik baris memperbesar peta ke ruas itu. Di peta: garis biru = rute dari ibu kota ke desa laporan (makin tebal makin banyak desa yang lewat), ungu = ruas kritis, merah/oranye/abu = ruas putus menurut keyakinan tinggi/sedang/rendah, ★ = ibu kota kabupaten. Memilih desa menyorot rutenya (kuning) dan rute memutar bila ada (oranye putus-putus).
-- **Tab Lapisan.** Nyalakan atau matikan lapisan, pilih peta dasar, dan lihat sumber serta tanggal setiap data.
+- **Lapisan** (di legenda, terlipat). Nyalakan atau matikan lapisan dan lihat sumber serta tanggal setiap data.
 - **Tab Detail.** Semua yang diketahui tentang satu daerah: status akses, alasan peringatan, warga, bangunan publik, kebutuhan, hasil model jalan, laporan warga, dan sumber.
 
 Alamat halaman menyimpan daerah yang dipilih (`/#aceh-tengah/ketol/bergang`), jadi tautan bisa dibagikan ke petugas lain.
@@ -67,6 +71,7 @@ Kode: `bandingkanPrioritas` di `lib/operasi.mjs`, diuji di `test/operasi.test.mj
 | `data/bangunan-publik.geojson` | tidak | titik bangunan publik di daerah terisolasi | lihat bentuk di bawah |
 | `data/penduduk-terisolasi.json` | tidak | jumlah warga per daerah | lihat bentuk di bawah |
 | `data/laporan-warga.geojson` | tidak | laporan kondisi dari warga | fase berikutnya, lihat [skema-laporan-warga.md](skema-laporan-warga.md) |
+| `data/percakapan-warganet.json` | tidak (hanya halaman `warganet/`) | kabar media sosial: `lokasi[]` (nama, kabupaten, kecamatan, `id_peta` atau null, `di_peta`, `kabar_warganet`, `tanggal_terakhir`, `sumber[]` tautan unggahan publik), `tema[]`, `angka_beredar[]`; tanpa nama akun pribadi, nomor telepon, atau alamat | riset media sosial (thread laporan warganet) |
 | `data/citra/sentinel2-titik-rawan.json` | tidak | citra Sentinel-2 sebelum/sesudah dan tanda perubahan (dugaan) per ruas/jembatan putus | `scripts/citra/`, lihat [citra-sentinel2.md](citra-sentinel2.md) |
 
 Berkas yang tidak wajib boleh belum ada. Lapisannya ditampilkan "belum tersedia" dan halaman tetap jalan. Semua berkas digabung lewat `id` daerah dari `daerah-terisolasi.geojson` (format `kabupaten/kecamatan/desa`).

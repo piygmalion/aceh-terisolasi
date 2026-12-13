@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { pilihJiwa, jiwaBaris, teksJiwa } from "../lib/tampilan.mjs";
+import { pilihJiwa, jiwaBaris, teksJiwa, cuacaKini } from "../lib/tampilan.mjs";
 import { gabungkanArea, alasanPrioritas, ringkas, bandingkanPrioritas } from "../lib/operasi.mjs";
 import { bacaJson } from "../lib/berkas.mjs";
 
@@ -115,4 +115,17 @@ test("aksesTerparah", () => {
   assert.equal(aksesTerparah(["pulih", "terbatas"]), "terbatas");
   assert.equal(aksesTerparah(["pulih", "terputus", "belum_diketahui"]), "terputus");
   assert.equal(aksesTerparah([]), "belum_diketahui");
+});
+
+test("cuacaKini: slot terdekat per kabupaten, teks terbanyak, suhu rata-rata, null bila basi", () => {
+  const t0 = Date.parse("2026-12-13T02:00:00Z");
+  const desa = (kotkab, deskripsi, suhu_c, jam = 0) => ({ status: "ok", lokasi: { kotkab }, slot: [
+    { waktu_utc: new Date(t0 + jam * 3600_000).toISOString(), waktu_lokal: "2026-12-13 09:00:00", deskripsi, suhu_c },
+    { waktu_utc: new Date(t0 + (jam + 3) * 3600_000).toISOString(), deskripsi: "Hujan Lebat", suhu_c: 10 },
+  ] });
+  const hasil = { a: desa("Aceh Tengah", "Berawan", 20), b: desa("Aceh Tengah", "Berawan", 23), c: desa("Aceh Tengah", "Cerah", 25), d: desa("Gayo Lues", "Hujan Ringan", null), e: { status: "gagal", lokasi: { kotkab: "Aceh Tengah" } } };
+  assert.deepEqual(cuacaKini(hasil, "Aceh Tengah", t0 + 3600_000), { deskripsi: "Berawan", suhu: 23, waktu_lokal: "2026-12-13 09:00:00", jumlah_desa: 3 });
+  assert.equal(cuacaKini(hasil, "Gayo Lues", t0).suhu, null);
+  assert.equal(cuacaKini(hasil, "Aceh Tenggara", t0), null);
+  assert.equal(cuacaKini(hasil, "Aceh Tengah", t0 + 10 * 3600_000), null);
 });

@@ -12,9 +12,29 @@ Asal-usul: kritik desain 9 Des 2026 (12 temuan) dan rancangan sistem desain 10 D
 | 2. Kosakata | `operasi/istilah.mjs` | `ISTILAH`: satu kata per konsep ("Hujan", "Jalan …"), judul lembar bawah, teks kosong | `test/sistem-desain.test.mjs`: setiap istilah dipakai lewat kode, atau tertulis sama persis di `index.html` |
 | 3. Aturan tampilan | `lib/tampilan.mjs` | `pilihJiwa`, `jiwaBaris` (angka jiwa satu baris daftar), `teksJiwa`, `kartuAngka`, `nadaAngka`, `perluLencanaHujan`, `kelompokkanTanda`, `aksesTerparah`, `pilihLabel` | `test/tampilan.test.mjs`; setiap fungsi yang diekspor wajib disebut di dokumen ini |
 | 4. Tanda dan komponen | `operasi/tanda.mjs`, `operasi/app.js` | penanda SVG (desa, jalan, fasilitas, laporan, gelembung kelompok), kartu, lencana, legenda | tangkapan layar |
-| 5. Tata letak | `index.html`, `operasi/gaya.css` | ponsel: lembar bawah + 3 tempat teratas; layar lebar: kolom kiri dengan tombol mode | tangkapan layar 390 px dan 1440 px |
+| 5. Tata letak | `index.html`, `operasi/gaya.css` | lihat **Tata letak** di bawah | tangkapan layar 390 px dan 1440 px |
 
 Data tidak pernah dibaca komponen secara langsung untuk keputusan tampilan: angka jiwa, nada warna angka, lencana yang muncul, dan label yang tampil diputuskan di lapisan 3.
+
+## Tata letak
+
+Mengikuti sketsa pemilik 13 Des 2026.
+
+| Tempat | Layar lebar (≥ 800 px) | Ponsel |
+| --- | --- | --- |
+| Pop-up pembuka | `<dialog id="pengantar">`, hanya kunjungan pertama (`operasi.pengantar`) | sama |
+| Kiri atas | judul + waktu data, lalu kartu angka dan **Pantauan prioritas** (tab Prioritas/Jalan/Detail di bawah daftar) | lembar bawah: angka + 3 tempat teratas; ditarik = daftar lengkap |
+| Kiri tengah | **Peringatan dini**: satu kartu per kabupaten fokus (tingkat hujan, cuaca, suhu); ketuk = rincian kabupaten | kartu digeser ke samping, menempel di atas lembar bawah |
+| Kiri bawah | **Tampilan peta**: tema Terang/Gelap dan peta dasar | tombol "Tampilan peta" di kiri atas membuka panel yang sama |
+| Kanan atas | tombol **Unggah video** (utama, ungu laporan warga → thedryingmemories.id/lapor) dan **Sosial media** (kedua → `warganet/`) | bertumpuk di bawah tombol zoom |
+| Kanan bawah | legenda (**Cara membaca analisis** / Arti tanda di peta); **Lapisan** dan sumber data terlipat di bawah "Kawasan terisolasi" | legenda terlipat di kiri atas |
+| Tengah bawah | Lapangan/Analisis, di tengah antara kolom kiri dan legenda | di atas kartu Peringatan dini |
+
+Komponen dasar: **tombol** (pil 44 px; `.tombol-utama` ungu, `.tombol-kedua` permukaan bergaris), **segmen** (satu pilihan dari beberapa: tema, peta dasar; yang terpilih = `--pilih-latar`), **kartu** (radius 12 px untuk panel, 8 px untuk kartu di dalam panel).
+
+## Tema Gelap
+
+Token `malam*` di `WARNA`. `body.tema-gelap` hanya menukar **peran permukaan** (`--permukaan`, `--permukaan-2`, `--teks`, `--teks-2`, `--teks-lemah`, `--garis-ui`, `--tepi-ui`, `--sorot-ui`, `--tautan-ui`, `--pilih-*`) dan nada angka; warna keadaan jalan, hujan, dan tanda di peta tidak berubah. Komponen baru memakai peran permukaan, bukan `--kertas`/`--tinta` langsung, kecuali teks di atas warna status (tetap `--kertas`). Memilih tema Gelap mengganti peta dasar Jalan ke ubin gelap CARTO. Kontras pasangan malam diuji di `test/token.test.mjs`.
 
 ## Aturan yang paling sering dipakai
 
@@ -60,11 +80,20 @@ Kebiasaan tim:
 - Lebih dari sekitar 1.000 tanda (mis. laporan warga dengan foto): ganti kelompok rakus dan cek label berpasangan dengan pustaka kluster dan indeks ruang.
 - BPBD menerbitkan angka per desa secara terstruktur: isi `terisolasi` otomatis lewat alur kerja.
 - The Drying Memories memakai komponen yang sama: pindahkan `token.mjs` dan `istilah.mjs` ke paket bersama.
-- Mode gelap untuk kerja malam belum dirancang.
 
 ## Catatan perubahan
 
 Entri teratas selalu sama dengan `VERSI` di `sw.js` (diuji).
+
+### operasi-v17
+
+13 Des 2026. Tata letak baru dari sketsa pemilik (lihat Tata letak).
+
+- Pop-up pembuka pada kunjungan pertama; kartu Peringatan dini per kabupaten (`cuacaKini`; parser BMKG kini menyimpan `suhu_c`); panel Tampilan peta dengan tema Terang/Gelap dan peta dasar Gelap (CARTO); tombol Unggah video dan Sosial media; halaman baru `warganet/` dari `data/percakapan-warganet.json`.
+- Tab Lapisan dihapus: daftar lapisan dan sumber data pindah ke legenda; pilihan warna tanda menjadi tombol di bawah arti warna.
+- Kartu kabupaten di daftar Prioritas dihapus (diganti kartu Peringatan dini).
+- Peran permukaan (`--permukaan` dst.) menggantikan `--kertas`/`--tinta`/`--abu` di panel, agar tema Gelap cukup menukar sembilan variabel.
+- VERSI melompati v16 karena v16 dipakai PR #34.
 
 ### operasi-v15
 

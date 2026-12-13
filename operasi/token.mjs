@@ -72,6 +72,17 @@ export const WARNA = {
   tepiOranye: "#c2410c",
   tepiKuning: "#a16207",
   tepiHijau: "#15803d",
+  // tema Gelap (kerja malam): permukaan panel dan teks di atasnya; dipetakan di gaya.css body.tema-gelap
+  malamLatar: "#0b1324",
+  malamPermukaan: "#17223a",
+  malamSorot: "#243352",
+  malamGaris: "#33435f",
+  malamTeks: "#eef2f8",
+  malamTeksLemah: "#b8c4d6",
+  malamTautan: "#9cc2ff",
+  malamBahaya: "#ff9a9a",
+  malamSiaga: "#ffb877",
+  malamLuring: "#f8d06a",
 };
 
 /**

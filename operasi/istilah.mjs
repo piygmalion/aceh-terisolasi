@@ -14,7 +14,6 @@ export const ISTILAH = {
   labelKabupaten: (nama, labelTingkat, penting) => (penting ? { nama, tambahan: `hujan ${labelTingkat.toLowerCase()}` } : { nama, tambahan: "" }),
   warnaMenurutAkses: "Warna = keadaan jalan",
   warnaMenurutHujan: "Warna = tingkat hujan",
-  pilihWarnaHujan: "Tingkat hujan (BMKG)",
   gantiKeHujan: "Ganti ke tingkat hujan",
   gantiKeJalan: "Ganti ke keadaan jalan",
   /** Judul lembar bawah ponsel: menyebut isinya, bukan hanya "desa". */

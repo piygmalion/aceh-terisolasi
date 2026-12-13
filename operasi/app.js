@@ -1,13 +1,13 @@
 // Peta operasi: halaman pertama situs. Tanpa build; data dibaca dari ./data/.
 // Ringan untuk ponsel murah: Leaflet (tanpa WebGL), renderer canvas, peta dasar bisa dimatikan,
 // dan service worker menyimpan halaman serta data terakhir untuk sinyal lemah.
-import { bangunPeringatan } from "../lib/peringatan.mjs";
+import { bangunPeringatan, KABUPATEN_FOKUS } from "../lib/peringatan.mjs";
 import { KATEGORI, STATUS as STATUS_KEBUTUHAN } from "../lib/kebutuhan.mjs";
 import { AKSES, TINGKAT, svgDaerah, svgFasilitas, svgLaporan, svgKelompok } from "./tanda.mjs";
 import { UKURAN, WARNA } from "./token.mjs";
 import { KATEGORI_ANALISIS, kategoriDesa, kelompokKawasan } from "../lib/kawasan.mjs";
 import { gabungkanArea, bandingkanPrioritas, URUT_TINGKAT, alasanPrioritas, ringkas, KATEGORI_LAPORAN, VERIFIKASI } from "../lib/operasi.mjs";
-import { teksJiwa, CATATAN_PERKIRAAN, kartuAngka, perluLencanaHujan, kelompokkanTanda, aksesTerparah, pilihLabel } from "../lib/tampilan.mjs";
+import { teksJiwa, CATATAN_PERKIRAAN, kartuAngka, perluLencanaHujan, kelompokkanTanda, aksesTerparah, pilihLabel, cuacaKini } from "../lib/tampilan.mjs";
 import { ISTILAH } from "./istilah.mjs";
 
 // ---------- konstanta tampilan ----------
@@ -104,6 +104,8 @@ const rendererBatas = L.svg({ padding: 0.3, pane: "kawasan" });
 const DASAR = {
   osm: () => L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, crossOrigin: true, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }),
   satelit: () => L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, crossOrigin: true, attribution: "Citra © Esri, Maxar, Earthstar Geographics" }),
+  // Peta dasar gelap untuk tema Gelap: ubin raster CARTO (gratis untuk penggunaan non-komersial).
+  gelap: () => L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png", { maxZoom: 18, subdomains: "abcd", crossOrigin: true, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>' }),
   tanpa: () => null,
 };
 let lapisDasar = null;
@@ -116,6 +118,20 @@ function setDasar(nama) {
   if (lapisDasar) lapisDasar.addTo(peta);
   document.body.classList.toggle("tanpa-dasar", nama === "tanpa");
   document.querySelectorAll('input[name="dasar"]').forEach((i) => (i.checked = i.value === nama));
+}
+/** Tema Terang/Gelap hanya menukar permukaan panel; peta dasar ikut gelap bila masih peta jalan biasa. */
+function setTema(nama, { simpan = true } = {}) {
+  const gelap = nama === "gelap";
+  document.body.classList.toggle("tema-gelap", gelap);
+  document.querySelectorAll('input[name="tema"]').forEach((i) => (i.checked = i.value === (gelap ? "gelap" : "terang")));
+  if (simpan) {
+    try { localStorage.setItem("operasi.tema", gelap ? "gelap" : "terang"); } catch {}
+    if (gelap && S.dasar === "osm") setDasar("gelap");
+    if (!gelap && S.dasar === "gelap") setDasar("osm");
+  }
+}
+function temaAwal() {
+  try { return localStorage.getItem("operasi.tema") ?? "terang"; } catch { return "terang"; }
 }
 function dasarAwal() {
   try {
@@ -242,9 +258,10 @@ function aturKelompok() {
 }
 
 /** Tinggi lembar bawah yang menutupi peta di ponsel (0 di layar lebar). */
-function tinggiPanel() {
+function tinggiPanel({ denganDini = true } = {}) {
   if (window.innerWidth >= UKURAN.lebarLayarLebar) return 0;
-  return Math.round(window.innerHeight - $("panel").getBoundingClientRect().top);
+  const lembar = Math.round(window.innerHeight - $("panel").getBoundingClientRect().top);
+  return denganDini ? lembar + $("dini").offsetHeight : lembar; // offsetHeight 0 saat lembar terbuka (kartu disembunyikan)
 }
 
 function tandaiDipilih() {
@@ -543,7 +560,7 @@ const labelKawasan = []; // urut dari kawasan terbesar
  * tombol zoom). Label yang tertutup rintangan disembunyikan, bukan dibiarkan terpotong.
  */
 function rintanganLayar() {
-  const el = ["kepala", "panel", "mode", "arti"].map($).filter(Boolean);
+  const el = ["kepala", "panel", "mode", "arti", "aksi", "dini", "pengaturan"].map($).filter(Boolean);
   el.push(...document.querySelectorAll(".leaflet-control-zoom"));
   return el.map((e) => e.getBoundingClientRect()).filter((k) => k.width && k.height);
 }
@@ -657,7 +674,6 @@ function setMode(mode, { simpan = true } = {}) {
     history.replaceState(null, "", u);
   } catch {}
   renderLegenda();
-  renderLapisan();
   requestAnimationFrame(aturSemuaLabel);
 }
 function modeAwal() {
@@ -911,7 +927,7 @@ kelasZoom();
 function bukaTab(nama) {
   if (nama === "prioritas") grup.sorot.clearLayers(); // kembali ke daftar: tidak ada desa terpilih
   document.querySelectorAll(".tab [role=tab]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === nama)));
-  for (const t of ["prioritas", "jalan", "lapisan", "detail"]) $(`tab-${t}`).hidden = t !== nama;
+  for (const t of ["prioritas", "jalan", "detail"]) $(`tab-${t}`).hidden = t !== nama;
 }
 
 function setPanel(buka, setengah = false) {
@@ -969,21 +985,6 @@ function renderTeratas() {
   $("teratas-daftar").querySelectorAll("[data-id]").forEach((b) => b.addEventListener("click", () => pilih(b.dataset.id, true)));
 }
 
-function renderKabupaten() {
-  const kab = $("f-kab").value;
-  $("kabupaten").innerHTML = S.kabupaten
-    .filter((k) => !kab || k.id === kab)
-    .map((k) => {
-      const kb = S.kebutuhanKab.get(k.id) ?? [];
-      const md = kb.filter((x) => x.status === "mendesak").length;
-      return `<button type="button" class="kartu-kab" data-kab="${esc(k.id)}">
-        <span class="nama">${esc(k.nama)}</span> ${lencanaTingkat(k.tingkat)}
-        <span class="kecil">${k.jumlah_area} tempat tercatat, ${k.jumlah_area_terputus} terputus${kb.length ? ` · ${kb.length} kebutuhan tingkat kabupaten${md ? ` (${md} mendesak)` : ""}` : ""}</span>
-      </button>`;
-    }).join("");
-  $("kabupaten").querySelectorAll("[data-kab]").forEach((b) => b.addEventListener("click", () => pilihKabupaten(b.dataset.kab)));
-}
-
 function renderDaftar() {
   const baris = tersaring();
   const adaPerkiraan = baris.some((r) => r.warga?.perkiraan);
@@ -1029,8 +1030,10 @@ function renderLegenda() {
     <ul class="arti-warna">
       ${Object.entries(daftar).map(([k, x]) => `<li>${contoh("desa", k)}<span><strong>${esc(x.label)}</strong> <span class="kecil">${esc(x.arti)}</span></span></li>`).join("")}
     </ul>
-    <p class="kecil">${cuaca ? ISTILAH.gantiKeJalan : ISTILAH.gantiKeHujan} di tab <button type="button" class="tautan" data-ke-lapisan>Lapisan</button>.</p>`;
-  $("arti-isi").querySelector("[data-ke-lapisan]").addEventListener("click", () => { bukaTab("lapisan"); setPanel(true); });
+    <p class="kecil"><button type="button" class="tautan" data-ganti-warna>${cuaca ? ISTILAH.gantiKeJalan : ISTILAH.gantiKeHujan}</button></p>
+    ${htmlLapisan()}`;
+  $("arti-isi").querySelector("[data-ganti-warna]").addEventListener("click", () => setWarna(cuaca ? "akses" : "peringatan"));
+  pasangLapisan();
 }
 
 function renderLegendaAnalisis() {
@@ -1051,8 +1054,49 @@ function renderLegendaAnalisis() {
       <li><span class="kotak-kawasan" aria-hidden="true"></span><span><strong>Kawasan per kecamatan</strong> <span class="kecil">garis putus-putus; klik namanya untuk mendekat</span></span></li>
       ${Object.entries(KATEGORI_ANALISIS).filter(([k]) => ada.has(k)).map(([, c]) => `<li><span class="kotak-desa${c.pola === "arsir" ? " arsir" : ""}" style="--w:${c.warna}" aria-hidden="true"></span><span><strong>${esc(c.label)}</strong>${c.arti ? ` <span class="kecil">${esc(c.arti)}</span>` : ""}</span></li>`).join("")}
     </ul></details>
+    ${htmlLapisan()}
     <p class="kecil">Model bantu dari jalan OpenStreetMap, bukan laporan lapangan. Sekolah, masjid, dan tanda desa ada di tampilan <button type="button" class="tautan" data-ke-lapangan>Lapangan</button>.</p>`;
   $("arti-isi").querySelector("[data-ke-lapangan]").addEventListener("click", () => setMode("lapangan"));
+  pasangLapisan();
+}
+
+/**
+ * Lapisan dan sumber data tinggal di legenda (di bawah "Kawasan terisolasi" pada mode Analisis),
+ * terlipat secara bawaan; buka/tutupnya diingat selama halaman terbuka.
+ */
+function htmlLapisan() {
+  return `<details class="arti-kelompok" data-kelompok="lapisan"${S.lapisanBuka ? " open" : ""}><summary><h2>Lapisan</h2></summary>
+    <ul id="lapisan" class="lapisan"></ul>
+    <h2>Sumber dan tanggal data</h2>
+    <ul id="sumber-data" class="sumber-data"></ul>
+    <p class="kecil">Bukan situs resmi pemerintah. Tingkat hujan adalah turunan internal dari prakiraan BMKG; untuk evakuasi ikuti BMKG dan BPBD setempat.</p>
+    <p class="kecil">Halaman lain: <a href="./peringatan/">peringatan dan kebutuhan</a></p>
+  </details>`;
+}
+function pasangLapisan() {
+  const d = $("arti-isi").querySelector('[data-kelompok="lapisan"]');
+  d.addEventListener("toggle", () => { S.lapisanBuka = d.open; });
+  if (S.baris) { renderLapisan(); renderSumberData(); }
+}
+
+/** Kartu Peringatan dini: tingkat hujan per kabupaten fokus, ditambah cuaca dan suhu saat ini dari BMKG. */
+function renderDini() {
+  const hasil = S.data.prakiraan?.hasil ?? {};
+  const kab = S.kabupaten.filter((k) => KABUPATEN_FOKUS.includes(k.id));
+  $("dini-kartu").innerHTML = kab.map((k) => {
+    const kini = cuacaKini(hasil, k.nama);
+    const x = TINGKAT[k.tingkat] ?? TINGKAT.tidak_tersedia;
+    return `<li><button type="button" class="kartu-dini" data-kab="${esc(k.id)}" style="--w:${x.warna}">
+      <span class="baris1"><span class="nama">${esc(k.nama)}</span>${kini?.suhu != null ? `<span class="suhu">${esc(kini.suhu)}°</span>` : ""}</span>
+      <span class="baris2">${lencanaTingkat(k.tingkat, { selalu: true })} <span class="cuaca">${kini ? esc(kini.deskripsi) : "Cuaca belum ada data"}</span></span>
+    </button></li>`;
+  }).join("");
+  $("dini-kartu").querySelectorAll("[data-kab]").forEach((b) => b.addEventListener("click", () => pilihKabupaten(b.dataset.kab)));
+}
+
+function setPengaturan(buka) {
+  $("pengaturan").classList.toggle("tutup", !buka);
+  $("pengaturan-tombol").setAttribute("aria-expanded", String(buka));
 }
 
 function renderLapisan() {
@@ -1221,6 +1265,7 @@ function pilihKabupaten(slug) {
     <p>${lencanaTingkat(k.tingkat, { selalu: true })}</p>
     <p class="kecil">${area.length} daerah tercatat, ${area.filter((r) => r.status_akses === "terputus").length} terputus. Prakiraan dari desa perwakilan ${esc(k.adm4_prakiraan ?? "—")}.</p>
     <h3>Hujan (prakiraan BMKG)</h3>
+    ${(() => { const kini = cuacaKini(S.data.prakiraan?.hasil, k.nama); return kini ? `<p>Saat ini: ${esc(kini.deskripsi)}${kini.suhu != null ? `, ${esc(kini.suhu)}°C` : ""} <span class="kecil">(${esc(kini.jumlah_desa)} desa berprakiraan)</span></p>` : ""; })()}
     ${k.alasan?.length ? `<ul>${k.alasan.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>` : `<p class="kosong">Tidak ada tanda hujan sedang atau lebat dalam 72 jam prakiraan.</p>`}
     <h3>Kebutuhan tingkat kabupaten</h3>
     ${kb.length
@@ -1236,18 +1281,17 @@ function pilihKabupaten(slug) {
 
 function renderSemua() {
   renderAngka();
+  renderDini();
   renderTeratas();
-  renderKabupaten();
   renderDaftar();
   renderLegenda();
-  renderLapisan();
-  renderSumberData();
   renderJalan();
 }
 
 // ---------- mulai ----------
 async function mulai() {
   setDasar(dasarAwal());
+  setTema(temaAwal(), { simpan: false });
   terapkanTerlihat();
 
   const nama = Object.keys(BERKAS);
@@ -1294,7 +1338,7 @@ async function mulai() {
   const luring = Object.values(S.statusBerkas).includes("simpanan");
   const diperbarui = S.data.areas?.metadata?.diperbarui;
   const bmkg = S.data.prakiraan?.metadata?.diambil_pada;
-  $("status-data").innerHTML = `${luring ? '<strong class="luring">Luring: menampilkan data tersimpan.</strong> ' : ""}Daerah diperbarui ${esc(tglJam(diperbarui))} · BMKG ${esc(bmkg ? tglJam(bmkg) : "belum diambil")}`;
+  $("status-data").innerHTML = `${luring ? '<strong class="luring">Luring: menampilkan data tersimpan.</strong> ' : ""}Data daerah ${esc(tglJam(diperbarui))} · BMKG ${esc(bmkg ? tglJam(bmkg) : "belum diambil")}`;
 
   gambarJaringan();
   gambarArea();
@@ -1311,7 +1355,7 @@ async function mulai() {
     const lebar = window.innerWidth >= UKURAN.lebarLayarLebar;
     // Ponsel: peta diperbesar ke semua tanda yang tersisa di atas lembar bawah (yang kini
     // memuat tiga tempat teratas), bukan ke tengah Aceh.
-    peta.fitBounds(titik, { paddingTopLeft: lebar ? [430, 30] : [20, 90], paddingBottomRight: lebar ? [30, 30] : [20, tinggiPanel() + 16], maxZoom: 10 });
+    peta.fitBounds(titik, { paddingTopLeft: lebar ? [410, 70] : [20, 170], paddingBottomRight: lebar ? [310, 80] : [130, tinggiPanel() + 16], maxZoom: 10 });
   }
 
   const hash = decodeURIComponent(location.hash.slice(1));
@@ -1321,10 +1365,14 @@ async function mulai() {
 // ---------- kejadian ----------
 // Tombol mode di ponsel duduk tepat di atas lembar bawah, berapa pun tingginya.
 if ("ResizeObserver" in window) {
-  new ResizeObserver(() => {
+  const ro = new ResizeObserver(() => {
+    // Kartu Peringatan dini menempel di atas lembar; tombol mode di atas keduanya.
+    document.documentElement.style.setProperty("--tinggi-lembar", `${tinggiPanel({ denganDini: false })}px`);
     document.documentElement.style.setProperty("--tinggi-panel", `${tinggiPanel()}px`);
     requestAnimationFrame(aturSemuaLabel);
-  }).observe($("panel"));
+  });
+  ro.observe($("panel"));
+  ro.observe($("dini"));
 }
 function setArti(buka, { simpan = true } = {}) {
   $("arti").classList.toggle("tutup", !buka);
@@ -1365,14 +1413,29 @@ document.addEventListener("click", (e) => {
   const t = e.target.closest?.("[data-video]");
   if (t) { e.preventDefault(); e.stopPropagation(); putarVideo(t); }
 }, true);
-["f-kab", "f-akses"].forEach((id) => $(id).addEventListener("change", () => { renderKabupaten(); renderDaftar(); }));
+["f-kab", "f-akses"].forEach((id) => $(id).addEventListener("change", renderDaftar));
 $("f-cari").addEventListener("input", renderDaftar);
-document.querySelectorAll('input[name="warna"]').forEach((i) => i.addEventListener("change", () => {
-  S.warna = i.value;
+/** Warna tanda: keadaan jalan atau tingkat hujan; tombolnya ada di legenda, tepat di bawah arti warna. */
+function setWarna(nilai) {
+  S.warna = nilai;
   gambarArea();
   renderLegenda();
-}));
+  $("arti-isi").querySelector("[data-ganti-warna]")?.focus();
+}
 document.querySelectorAll('input[name="dasar"]').forEach((i) => i.addEventListener("change", () => setDasar(i.value)));
+document.querySelectorAll('input[name="tema"]').forEach((i) => i.addEventListener("change", () => setTema(i.value)));
+$("pengaturan-tombol").addEventListener("click", () => setPengaturan($("pengaturan").classList.contains("tutup")));
+peta.on("click", () => setPengaturan(false));
+
+// Pop-up pembuka hanya pada kunjungan pertama; sesudah ditutup tidak muncul lagi.
+(() => {
+  const d = $("pengantar");
+  let pernah = true;
+  try { pernah = localStorage.getItem("operasi.pengantar") === "1"; } catch {}
+  if (pernah || typeof d.showModal !== "function") return;
+  d.addEventListener("close", () => { try { localStorage.setItem("operasi.pengantar", "1"); } catch {} });
+  d.showModal();
+})();
 
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   navigator.serviceWorker.register("./sw.js").catch(() => {});

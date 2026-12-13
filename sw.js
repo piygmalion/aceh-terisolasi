@@ -5,7 +5,7 @@
 // - Ubin peta: simpanan dulu, dibatasi 400 ubin. Ubin diminta dengan CORS (crossOrigin di app.js)
 //   agar tidak "opaque": respons opaque dihitung jauh lebih besar untuk kuota dan cepat memenuhi
 //   simpanan ponsel murah. Bila simpanan penuh, ubin tetap ditampilkan, hanya tidak disimpan.
-const VERSI = "operasi-v15"; // naikkan setiap kali kerangka (index.html, operasi/, lib/) berubah
+const VERSI = "operasi-v17"; // naikkan setiap kali kerangka (index.html, operasi/, lib/) berubah
 const KERANGKA = `${VERSI}-kerangka`;
 const DATA = `${VERSI}-data`;
 const UBIN = `${VERSI}-ubin`;
@@ -29,6 +29,10 @@ const DAFTAR_KERANGKA = [
   "./vendor/leaflet/leaflet.js",
   "./vendor/leaflet/leaflet.css",
   "./manifest.webmanifest",
+  "./warganet/",
+  "./warganet/index.html",
+  "./warganet/warganet.js",
+  "./warganet/gaya.css",
 ];
 
 self.addEventListener("install", (e) => {
@@ -103,7 +107,7 @@ self.addEventListener("fetch", (e) => {
     else e.respondWith(simpananDulu(req, KERANGKA));
     return;
   }
-  if (url.hostname === "tile.openstreetmap.org" || url.hostname === "server.arcgisonline.com") {
+  if (url.hostname === "tile.openstreetmap.org" || url.hostname === "server.arcgisonline.com" || url.hostname.endsWith(".basemaps.cartocdn.com")) {
     e.respondWith(ubin(req));
   }
 });
