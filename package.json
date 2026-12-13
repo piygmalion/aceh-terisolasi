@@ -15,6 +15,7 @@
     "bangun:bangunan": "node scripts/bangun-bangunan-penduduk.mjs",
     "ambil:jalan": "node scripts/ambil-jaringan-osm.mjs",
     "analisis:jalan": "node scripts/analisis-jaringan.mjs",
-    "ambil:laporan": "node scripts/ambil-laporan-warga.mjs"
+    "ambil:laporan": "node scripts/ambil-laporan-warga.mjs",
+    "ukur": "node scripts/ukur-kecepatan.mjs"
   }
 }

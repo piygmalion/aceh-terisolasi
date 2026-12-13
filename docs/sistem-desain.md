@@ -11,7 +11,7 @@ Asal-usul: kritik desain 9 Des 2026 (12 temuan) dan rancangan sistem desain 10 D
 | 1. Token | `operasi/token.mjs` | `WARNA` (termasuk garis rute/koridor/citra dan kategori mode Analisis), `ISI` (warna teks di atas warna status), `TEMBUS` (bayangan dan lapisan tembus pandang), `UKURAN` (target sentuh 44 px, zoom rinci 11, radius kelompok) | `test/token.test.mjs`: `gaya.css :root` sama persis dengan token, kontras teks ≥ 4,5:1. `test/sistem-desain.test.mjs`: tidak ada kode warna (hex, rgb, hsl) di luar token di HTML, CSS, `operasi/`, dan `lib/`; setiap token dipakai |
 | 2. Kosakata | `operasi/istilah.mjs` | `ISTILAH`: satu kata per konsep ("Hujan", "Jalan …"), judul lembar bawah, teks kosong | `test/sistem-desain.test.mjs`: setiap istilah dipakai lewat kode, atau tertulis sama persis di `index.html` |
 | 3. Aturan tampilan | `lib/tampilan.mjs` | `pilihJiwa`, `jiwaBaris` (angka jiwa satu baris daftar), `teksJiwa`, `kartuAngka`, `nadaAngka`, `perluLencanaHujan`, `kelompokkanTanda`, `aksesTerparah`, `pilihLabel` | `test/tampilan.test.mjs`; setiap fungsi yang diekspor wajib disebut di dokumen ini |
-| 4. Tanda dan komponen | `operasi/tanda.mjs`, `operasi/app.js` | penanda SVG (desa, jalan, fasilitas, laporan, gelembung kelompok), kartu, lencana, legenda | tangkapan layar |
+| 4. Tanda dan komponen | `operasi/tanda.mjs`, `operasi/app.js` | penanda SVG (desa, jalan, fasilitas, laporan, kabar media sosial, gelembung kelompok), kartu, lencana, legenda | tangkapan layar |
 | 5. Tata letak | `index.html`, `operasi/gaya.css` | lihat **Tata letak** di bawah | tangkapan layar 390 px dan 1440 px |
 
 Data tidak pernah dibaca komponen secara langsung untuk keputusan tampilan: angka jiwa, nada warna angka, lencana yang muncul, dan label yang tampil diputuskan di lapisan 3.
@@ -118,14 +118,27 @@ Kebiasaan tim:
 
 Entri teratas selalu sama dengan `VERSI` di `sw.js` (diuji).
 
-### operasi-v21
+### operasi-v25
 
-13 Des 2026. Perbaikan dari review tata letak baru (v18). Nomor v20 dipakai PR pop-up pembuka baru.
+13 Des 2026. Perbaikan dari review tata letak baru (v18).
 
 - Ponsel: legenda, Tampilan peta, dan tombol aksi mulai tepat di bawah kepala (`--bawah-kepala` dari tinggi kepala sebenarnya), jadi tidak lagi menyelip di bawahnya saat status data dua baris; panel Tampilan peta yang terbuka berada di atas tombol Sosial media.
 - Tampilan peta bisa ditutup dengan Esc, dan fokus kembali ke tombolnya.
 - Tab Prioritas/Jalan/Detail ditulis sebelum isinya (urutan pembaca layar dan tombol Tab) dengan `aria-controls`; tampilannya tetap di bawah daftar lewat `order`.
 - Halaman Kata warganet: satu tautan sumber rusak dilewati, bukan menggagalkan seluruh halaman.
+
+### operasi-v24
+
+13 Des 2026. Peta lebih cepat terbuka dan lebih mulus digeser (ADR-001, Tahap 1). Data diambil dari simpanan dulu lalu disegarkan di belakang; bila ada data baru, baris status menawarkan "Data baru tersedia, ketuk untuk memuat". Garis jalan dan batas desa (berkas terberat) menyusul sesudah peta tampil. Modul dan data diunduh sejak awal lewat `modulepreload`/`preload`. Tanda tanpa `filter: drop-shadow` (tepi gelap kini di SVG pin desa; token `bayangTanda` dihapus) dan mode Analisis memudarkan peta dasar dengan opacity saja. Peta dasar Jalan memakai ubin CARTO Voyager (data OSM) lewat CDN. Pengatur label membaca semua kotak sekaligus (tidak lagi selang-seling tulis-baca) dan nama tempat tidak lagi diatur dua kali tiap zoom. Ukur ulang dengan `npm run ukur`.
+
+### operasi-v23
+
+13 Des 2026. Kabar media sosial masuk peta sebagai lapisan sendiri (`operasi-v20`–`v22` dipakai PR 38–40).
+
+- Token baru `medsos` (sian `#0E7490`) dan tanda `svgMedsos`: kotak putih, garis putus-putus, tanda #. Selalu putus-putus karena kabar warganet belum dicek; tidak memakai warna keadaan jalan.
+- Lapisan "Kabar media sosial" (mode Lapangan saja) dari titik di `data/percakapan-warganet.json` (`lib/medsos.mjs`). Tidak masuk daftar prioritas, angka ringkas, atau analisis jaringan. Jendelanya selalu memuat `ISTILAH.medsosBelumDicek` dan menyebut platform, bukan nama akun.
+- Rincian daerah BPBD menampilkan bagian "Kabar media sosial" bila warganet membicarakan tempat itu.
+- Halaman Kata warganet: garis kartu memakai `medsos` (sebelumnya ungu laporan warga); lokasi bertitik mendapat tautan "Di peta sebagai kabar medsos" (`#medsos/…`).
 
 ### operasi-v19
 

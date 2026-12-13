@@ -3,7 +3,8 @@
 // dan service worker menyimpan halaman serta data terakhir untuk sinyal lemah.
 import { bangunPeringatan, KABUPATEN_FOKUS } from "../lib/peringatan.mjs";
 import { KATEGORI, STATUS as STATUS_KEBUTUHAN } from "../lib/kebutuhan.mjs";
-import { AKSES, TINGKAT, svgDaerah, svgFasilitas, svgLaporan, svgKelompok } from "./tanda.mjs";
+import { AKSES, TINGKAT, svgDaerah, svgFasilitas, svgLaporan, svgKelompok, svgMedsos } from "./tanda.mjs";
+import { titikMedsos, kabarMedsosPerArea, namaPlatform } from "../lib/medsos.mjs";
 import { UKURAN, WARNA } from "./token.mjs";
 import { KATEGORI_ANALISIS, kategoriDesa, kelompokKawasan } from "../lib/kawasan.mjs";
 import { gabungkanArea, bandingkanPrioritas, URUT_TINGKAT, alasanPrioritas, ringkas, KATEGORI_LAPORAN, VERIFIKASI } from "../lib/operasi.mjs";
@@ -30,11 +31,13 @@ const BERKAS = {
   risiko: { url: "./data/rujukan/risiko-inarisk.json", wajib: true },
   prakiraan: { url: "./data/peringatan/prakiraan-bmkg.json" },
   jaringan: { url: "./data/jaringan/hasil-analisis.json" },
-  lapisJaringan: { url: "./data/jaringan/lapisan-peta.geojson" },
+  // analisis: berkas terberat (garis jalan, batas desa), diambil sesudah peta tampil.
+  lapisJaringan: { url: "./data/jaringan/lapisan-peta.geojson", analisis: true },
   bangunan: { url: "./data/bangunan-publik.geojson" },
   penduduk: { url: "./data/penduduk-terisolasi.json" },
   laporan: { url: "./data/laporan-warga.geojson" },
-  batasDesa: { url: "./data/rujukan/batas-desa-terisolasi.geojson" },
+  medsos: { url: "./data/percakapan-warganet.json" },
+  batasDesa: { url: "./data/rujukan/batas-desa-terisolasi.geojson", analisis: true },
   citra: { url: "./data/citra/sentinel2-titik-rawan.json" },
 };
 
@@ -82,8 +85,10 @@ const S = {
   dasar: null,
   mode: "lapangan",
   kawasan: [],
-  terlihat: { kelompok: true, sorot: true, desa: true, ruas: true, kabupaten: true, bangunan: true, laporan: true, dugaan: false, koridor: false, kritis: false, putusModel: false, pusat: false, batas: false, kawasan: false, citra: false, citraUbah: false, citraDipilih: true },
+  terlihat: { kelompok: true, sorot: true, desa: true, ruas: true, kabupaten: true, bangunan: true, laporan: true, medsos: true, dugaan: false, koridor: false, kritis: false, putusModel: false, pusat: false, batas: false, kawasan: false, citra: false, citraUbah: false, citraDipilih: true },
   dipilih: null,
+  luring: new Set(), // berkas yang gagal disegarkan service worker (data tersimpan dipakai)
+  dataBaru: false,
 };
 
 // ---------- peta ----------
@@ -102,7 +107,9 @@ const rendererKawasan = L.canvas({ padding: 0.3, pane: "kawasan" });
 // merujuk <pattern> di index.html. Jumlah desa puluhan, jadi SVG tetap ringan.
 const rendererBatas = L.svg({ padding: 0.3, pane: "kawasan" });
 const DASAR = {
-  osm: () => L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, crossOrigin: true, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }),
+  // Peta jalan dari data OSM lewat CDN CARTO (Voyager): jauh lebih cepat dari server sukarelawan
+  // tile.openstreetmap.org yang tidak menjanjikan kecepatan dan membatasi pemakaian berat.
+  osm: () => L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png", { maxZoom: 18, subdomains: "abcd", crossOrigin: true, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>' }),
   satelit: () => L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, crossOrigin: true, attribution: "Citra © Esri, Maxar, Earthstar Geographics" }),
   // Peta dasar gelap untuk tema Gelap: ubin raster CARTO (gratis untuk penggunaan non-komersial).
   gelap: () => L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png", { maxZoom: 18, subdomains: "abcd", crossOrigin: true, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>' }),
@@ -157,6 +164,7 @@ const grup = {
   ruas: L.layerGroup(),
   desa: L.layerGroup(),
   laporan: L.layerGroup(),
+  medsos: L.layerGroup(),
   citra: L.layerGroup(),
   citraUbah: L.layerGroup(),
   citraDipilih: L.layerGroup(),
@@ -172,6 +180,60 @@ function gayaBaris(r) {
 /** HTML tanda daerah: simbol + nama di bawahnya (nama muncul saat peta diperbesar). */
 function htmlTandaDaerah(r, ukuran = 1) {
   return svgDaerah({ jenis: r.jenis, akses: r.status_akses, ...gayaBaris(r), ukuran });
+}
+
+// ---------- kabar media sosial ----------
+// Tempat yang dibicarakan warganet tetapi belum ada di data BPBD. Lapisan sendiri, tidak masuk
+// daftar prioritas atau angka ringkas, dan setiap jendelanya menyebut bahwa sumbernya media sosial.
+const penandaMedsos = new Map(); // id medsos -> marker
+const unggahanHtml = (daftar) => (daftar.length
+  ? `<p class="kecil">Unggahan: ${daftar.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(namaPlatform(u))}</a>`).join(", ")}</p>`
+  : "");
+const tglPendek = (t) => (t ? new Date(`${t.slice(0, 10)}T12:00:00+07:00`).toLocaleDateString("id-ID", { day: "numeric", month: "short" }) : "");
+function medsosHtml(t) {
+  const tempat = [t.kecamatan && `Kec. ${t.kecamatan}`, t.kabupaten].filter(Boolean).join(", ");
+  return `<div class="medsos"><strong>${esc(t.nama)}</strong>
+    <br><span class="kecil">${esc(ISTILAH.kabarMedsos)}${tempat ? ` · ${esc(tempat)}` : ""}${t.tanggal ? ` · kabar terakhir ${esc(tglPendek(t.tanggal))}` : ""}</span>
+    <p>${esc(t.kabar)}</p>
+    <p class="medsos-cek">${esc(ISTILAH.medsosBelumDicek)}</p>
+    <p class="kecil">Titik perkiraan di pusat desa${t.desa_rujukan ? ` ${esc(t.desa_rujukan)}` : ""}, bukan lokasi pasti.${t.catatan ? ` ${esc(t.catatan)}` : ""}</p>
+    ${unggahanHtml(t.sumber)}
+    <p class="kecil"><a href="./warganet/">Semua kabar warganet</a></p></div>`;
+}
+function gambarMedsos() {
+  grup.medsos.clearLayers();
+  penandaMedsos.clear();
+  for (const t of titikMedsos(S.data.medsos)) {
+    const judul = `${ISTILAH.kabarMedsos}: ${t.nama}`;
+    const m = L.marker([t.lat, t.lng], {
+      icon: L.divIcon({ className: "tanda tanda-medsos", html: svgMedsos(), iconSize: [24, 24], iconAnchor: [12, 12] }),
+      title: judul,
+      alt: judul,
+      zIndexOffset: 400,
+    })
+      // Dipasang sebelum bindPopup agar jalan lebih dulu: ruang jendela dihitung saat dibuka, mengikuti tinggi lembar bawah ponsel.
+      .on("click", () => aturRuangMedsos(m))
+      .bindPopup(medsosHtml(t), { maxWidth: 300, minWidth: 220 })
+      .addTo(grup.medsos);
+    penandaMedsos.set(t.id, m);
+  }
+}
+/** Jendela kabar medsos tidak boleh tertutup kepala halaman, tombol mode, atau lembar bawah ponsel. */
+function aturRuangMedsos(m) {
+  const o = m.getPopup().options, ponsel = window.innerWidth < UKURAN.lebarLayarLebar;
+  const bawah = ponsel ? tinggiPanel() + 140 : 20, atas = ponsel ? 230 : 90;
+  Object.assign(o, { autoPanPaddingTopLeft: [12, atas], autoPanPaddingBottomRight: [12, bawah], maxHeight: Math.max(160, window.innerHeight - atas - bawah - 40) });
+}
+/** Buka kabar medsos dari tautan halaman Kata warganet (#medsos/…). */
+function bukaMedsos(id) {
+  const m = penandaMedsos.get(id);
+  if (!m) return false;
+  if (!S.terlihat.medsos) { S.terlihat.medsos = true; terapkanTerlihat(); }
+  // Tengahkan tanpa animasi, lalu biarkan jendela menggeser peta sendiri (autoPan) agar tidak tertutup kepala atau lembar bawah.
+  peta.setView(m.getLatLng(), Math.max(peta.getZoom(), 12), { animate: false });
+  aturRuangMedsos(m);
+  requestAnimationFrame(() => m.openPopup());
+  return true;
 }
 
 function gambarArea() {
@@ -571,11 +633,11 @@ const layar = () => ({ width: window.innerWidth, height: window.innerHeight });
  * kelas "bertumpuk" (tersembunyi) dan muncul lagi saat peta diperbesar. Aturannya: lib/tampilan.mjs pilihLabel.
  */
 function aturLabel(elemen, { rintangan = rintanganLayar(), tambahan = [] } = {}) {
-  const kotak = [];
-  elemen.forEach((el, i) => {
-    el.classList.remove("bertumpuk");
+  // Tulis semua dulu, baru baca semua: selang-seling memaksa peramban menghitung tata letak per label.
+  for (const el of elemen) el.classList.remove("bertumpuk");
+  const kotak = elemen.map((el, i) => {
     const k = el.getBoundingClientRect();
-    kotak.push({ id: String(i), left: k.left, top: k.top, right: k.right, bottom: k.bottom });
+    return { id: String(i), left: k.left, top: k.top, right: k.right, bottom: k.bottom };
   });
   const tampil = pilihLabel(kotak, { rintangan: [...rintangan, ...tambahan], layar: layar() });
   elemen.forEach((el, i) => el.classList.toggle("bertumpuk", !tampil.has(String(i))));
@@ -657,8 +719,8 @@ function tunjukkanKawasan(kunci) {
 
 /** Lapangan: tanda tiap tempat dan fasilitas. Analisis: rute jalan, ruas kritis, dan kawasan terisolasi. */
 const MODE_LAPIS = {
-  lapangan: { desa: true, ruas: true, bangunan: true, laporan: true, kabupaten: true, koridor: false, kritis: false, putusModel: false, pusat: false, batas: false, kawasan: false },
-  analisis: { desa: false, ruas: true, bangunan: false, laporan: false, kabupaten: false, koridor: true, kritis: true, putusModel: true, pusat: true, batas: true, kawasan: true },
+  lapangan: { desa: true, ruas: true, bangunan: true, laporan: true, medsos: true, kabupaten: true, koridor: false, kritis: false, putusModel: false, pusat: false, batas: false, kawasan: false },
+  analisis: { desa: false, ruas: true, bangunan: false, laporan: false, medsos: false, kabupaten: false, koridor: true, kritis: true, putusModel: true, pusat: true, batas: true, kawasan: true },
 };
 function setMode(mode, { simpan = true } = {}) {
   if (!MODE_LAPIS[mode]) mode = "lapangan";
@@ -675,6 +737,7 @@ function setMode(mode, { simpan = true } = {}) {
   } catch {}
   renderLegenda();
   requestAnimationFrame(aturSemuaLabel);
+  if (mode === "analisis" && S.baris.length) muatAnalisis();
 }
 function modeAwal() {
   const q = new URLSearchParams(location.search).get("mode");
@@ -917,7 +980,6 @@ function aturNama() {
 }
 peta.on("zoomend", kelasZoom);
 peta.on("zoomend", aturKelompok);
-peta.on("zoomend", aturNama);
 // Label diatur ulang setelah peta bergerak dan setelah gelembung kelompok dibentuk ulang.
 const aturSemuaLabel = () => { aturLabelKawasan(); aturLabelKabupaten(); aturNama(); };
 peta.on("moveend", aturSemuaLabel);
@@ -1025,6 +1087,7 @@ function renderLegenda() {
       <li>${svgFasilitas("sekolah", 0.8)}${svgFasilitas("masjid", 0.8)}${svgFasilitas("puskesmas", 0.8)}<span><strong>Sekolah, masjid, puskesmas</strong>${jmlBangunan ? ` <span class="kecil">(perbesar peta)</span>` : ""}</span></li>
       ${S.data.laporan?.features?.length ? `<li>${svgLaporan(true, 0.75)}<span><strong>Laporan warga</strong></span></li>` : ""}
       ${(S.data.laporan?.features ?? []).some((f) => f.properties?.video?.length) ? `<li>${svgLaporan(true, 0.75, { video: true })}<span><strong>Laporan dengan video</strong> <span class="kecil">ketuk untuk memutar</span></span></li>` : ""}
+      ${penandaMedsos.size ? `<li>${svgMedsos(0.8)}<span><strong>${esc(ISTILAH.kabarMedsos)}</strong> <span class="kecil">belum dicek, bukan data BPBD</span></span></li>` : ""}
     </ul>
     <h2>${cuaca ? ISTILAH.warnaMenurutHujan : ISTILAH.warnaMenurutAkses}</h2>
     <ul class="arti-warna">
@@ -1102,13 +1165,14 @@ function setPengaturan(buka, { fokus = false } = {}) {
 
 function renderLapisan() {
   const sb = S.statusBerkas;
-  const ket = (nama, n) => (sb[nama] === "belum_ada" ? "belum tersedia" : sb[nama] === "gagal" ? "gagal dimuat" : `${angka.format(n)}`);
+  const ket = (nama, n) => (sb[nama] === "memuat" ? "memuat…" : sb[nama] === "belum_ada" ? "belum tersedia" : sb[nama] === "gagal" ? "gagal dimuat" : `${angka.format(n)}`);
   const item = [
     ["desa", "Desa terisolasi", ket("areas", S.baris.filter((r) => r.jenis === "desa").length)],
     ["ruas", "Ruas jalan dan jembatan putus", ket("areas", S.baris.filter((r) => r.jenis !== "desa").length)],
     ["kabupaten", "Tingkat hujan per kabupaten", ket("prakiraan", S.kabupaten.length)],
     ["bangunan", "Bangunan publik", ket("bangunan", S.data.bangunan?.features?.length ?? 0)],
     ["laporan", "Laporan warga (The Drying Memories)", ket("laporan", S.data.laporan?.features?.length ?? 0)],
+    ["medsos", `${ISTILAH.kabarMedsos} (belum dicek)`, ket("medsos", penandaMedsos.size)],
     ["dugaan", "Desa dugaan terputus menurut model jalan", ket("jaringan", S.data.jaringan?.desa_osm_dugaan_terputus?.length ?? 0)],
     ["koridor", "Model jalan: rute ke desa", ket("lapisJaringan", (S.data.lapisJaringan?.features ?? []).filter((f) => f.properties?.dilalui_desa).length)],
     ["kritis", "Model jalan: ruas kritis", ket("jaringan", S.data.jaringan?.ruas_kritis?.length ?? 0)],
@@ -1137,6 +1201,7 @@ function renderSumberData() {
     ["Bangunan publik", d.bangunan?.metadata?.diperbarui, "", "bangunan"],
     ["Penduduk", d.penduduk?.metadata?.diperbarui, "", "penduduk"],
     ["Laporan warga", d.laporan?.metadata?.diperbarui, "laporan belum diverifikasi ditandai garis putus-putus", "laporan"],
+    [ISTILAH.kabarMedsos, d.medsos?.metadata?.diperbarui, "unggahan warganet, belum dicek; tidak dihitung di angka BPBD", "medsos"],
     ["Citra Sentinel-2 titik rawan", d.citra?.metadata?.dibuat, "Contains modified Copernicus Sentinel data 2026; perubahan = dugaan, bukan konfirmasi", "citra"],
     ["Risiko InaRISK", d.risiko?.metadata?.snapshot, "potensi model BNPB, bukan dampak kejadian", "risiko"],
   ];
@@ -1225,7 +1290,18 @@ function detailArea(r) {
 
   ${r.laporan_warga.length ? `<h3>Laporan warga</h3>${r.laporan_warga.some((p) => daftarVideo(p).length) ? `<p class="video-hemat">${HEMAT}</p>` : ""}${r.laporan_warga.map((p) => laporanHtml(p, { catatanHemat: false })).join("")}` : ""}
 
+  ${kabarMedsosHtml(r.id)}
+
   <h3>Sumber</h3>${sumberHtml(r.sumber)}`;
+}
+
+/** Kabar warganet tentang daerah BPBD ini; selalu ditulis sebagai kabar media sosial yang belum dicek. */
+function kabarMedsosHtml(id) {
+  const daftar = kabarMedsosPerArea(S.data.medsos).get(id) ?? [];
+  if (!daftar.length) return "";
+  return `<h3>${esc(ISTILAH.kabarMedsos)}</h3>
+    ${daftar.map((k) => `<div class="medsos"><p>${esc(k.kabar)}${k.tanggal ? ` <span class="kecil">(kabar terakhir ${esc(tglPendek(k.tanggal))})</span>` : ""}</p>${unggahanHtml(k.sumber)}</div>`).join("")}
+    <p class="kecil">${esc(ISTILAH.medsosBelumDicek)}</p>`;
 }
 
 function pilih(id, terbang) {
@@ -1289,13 +1365,22 @@ function renderSemua() {
   renderJalan();
 }
 
+function tulisStatus() {
+  const luring = Object.values(S.statusBerkas).includes("simpanan");
+  const diperbarui = S.data.areas?.metadata?.diperbarui;
+  const bmkg = S.data.prakiraan?.metadata?.diambil_pada;
+  $("status-data").innerHTML = `${luring ? '<strong class="luring">Luring: menampilkan data tersimpan.</strong> ' : ""}Data daerah ${esc(tglJam(diperbarui))} · BMKG ${esc(bmkg ? tglJam(bmkg) : "belum diambil")}${S.dataBaru ? ' · <button type="button" class="tautan" data-muat-ulang>Data baru tersedia, ketuk untuk memuat</button>' : ""}`;
+}
+$("status-data").addEventListener("click", (e) => { if (e.target.closest("[data-muat-ulang]")) location.reload(); });
+
 // ---------- mulai ----------
 async function mulai() {
   setDasar(dasarAwal());
   setTema(temaAwal(), { simpan: false });
   terapkanTerlihat();
 
-  const nama = Object.keys(BERKAS);
+  const nama = Object.keys(BERKAS).filter((n) => !BERKAS[n].analisis);
+  for (const n of Object.keys(BERKAS)) if (BERKAS[n].analisis) S.statusBerkas[n] = "memuat";
   let hasil;
   try {
     hasil = await Promise.all(nama.map(ambil));
@@ -1306,7 +1391,7 @@ async function mulai() {
   }
   nama.forEach((n, i) => {
     S.data[n] = hasil[i].data;
-    S.statusBerkas[n] = hasil[i].status;
+    S.statusBerkas[n] = S.luring.has(n) ? "simpanan" : hasil[i].status;
   });
 
   const { perArea, perKabupaten } = bangunPeringatan({
@@ -1336,13 +1421,11 @@ async function mulai() {
   for (const k of S.kabupaten) $("f-kab").add(new Option(k.nama, k.id));
   $("tab-detail").innerHTML = `<p class="kosong detail-kosong">${esc(ISTILAH.detailKosong)}</p>`;
 
-  const luring = Object.values(S.statusBerkas).includes("simpanan");
-  const diperbarui = S.data.areas?.metadata?.diperbarui;
-  const bmkg = S.data.prakiraan?.metadata?.diambil_pada;
-  $("status-data").innerHTML = `${luring ? '<strong class="luring">Luring: menampilkan data tersimpan.</strong> ' : ""}Data daerah ${esc(tglJam(diperbarui))} · BMKG ${esc(bmkg ? tglJam(bmkg) : "belum diambil")}`;
+  tulisStatus();
 
   gambarJaringan();
   gambarArea();
+  gambarMedsos();
   gambarKawasan();
   gambarKabupaten();
   gambarTambahan();
@@ -1360,7 +1443,29 @@ async function mulai() {
   }
 
   const hash = decodeURIComponent(location.hash.slice(1));
-  if (hash) pilih(hash, true);
+  if (hash && !bukaMedsos(hash)) pilih(hash, true);
+
+  // Berkas Analisis menyusul: segera bila mode Analisis, selain itu sesudah ubin peta dasar
+  // pertama selesai (atau 3 detik) agar tidak berebut sinyal dengan peta.
+  lapisDasar?.once("load", muatAnalisis);
+  setTimeout(muatAnalisis, 3000);
+}
+
+let janjiAnalisis = null;
+function muatAnalisis() {
+  const nama = Object.keys(BERKAS).filter((n) => BERKAS[n].analisis);
+  janjiAnalisis ??= Promise.all(nama.map(ambil)).then((hasil) => {
+    nama.forEach((n, i) => {
+      S.data[n] = hasil[i].data;
+      S.statusBerkas[n] = S.luring.has(n) ? "simpanan" : hasil[i].status;
+    });
+    gambarJaringan();
+    gambarKawasan();
+    renderSemua();
+    if (S.dipilih) sorotRute(S.dipilih);
+    requestAnimationFrame(aturSemuaLabel);
+  });
+  return janjiAnalisis;
 }
 
 // ---------- kejadian ----------
@@ -1449,6 +1554,17 @@ $("pengaturan").addEventListener("keydown", (e) => {
 
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   navigator.serviceWorker.register("./sw.js").catch(() => {});
+  // Data tampil dari simpanan dulu; service worker mengabari hasil penyegaran di belakang.
+  navigator.serviceWorker.addEventListener("message", ({ data: m }) => {
+    const nama = Object.keys(BERKAS).find((n) => new URL(BERKAS[n].url, location.href).pathname === new URL(m?.url ?? "", location.href).pathname);
+    if (!nama) return;
+    if (m.jenis === "data-baru") S.dataBaru = true;
+    if (m.jenis === "luring") {
+      S.luring.add(nama);
+      if (S.statusBerkas[nama]) S.statusBerkas[nama] = "simpanan";
+    }
+    if (S.data.areas) { tulisStatus(); renderSumberData(); }
+  });
   // Setelah situs diperbarui, service worker baru mengambil alih; muat ulang sekali agar
   // halaman tidak terus memakai kode lama dari simpanan (mis. tautan video yang belum muncul).
   const adaPengendali = Boolean(navigator.serviceWorker.controller);
@@ -1460,6 +1576,6 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
   });
 }
 
-window.addEventListener("hashchange", () => { const h = decodeURIComponent(location.hash.slice(1)); if (h && h !== S.dipilih) pilih(h, true); });
+window.addEventListener("hashchange", () => { const h = decodeURIComponent(location.hash.slice(1)); if (h && h !== S.dipilih && !bukaMedsos(h)) pilih(h, true); });
 
 mulai();

@@ -56,7 +56,9 @@ Kode: `bandingkanPrioritas` di `lib/operasi.mjs`, diuji di `test/operasi.test.mj
 - Peta memakai Leaflet yang disimpan di `vendor/leaflet/` (tanpa CDN, tanpa WebGL) dan menggambar titik di canvas.
 - Unduhan pertama tanpa ubin peta sekitar 80 KB (gzip).
 - *Tanpa peta dasar (hemat data)* mematikan ubin. Pilihan ini otomatis bila ponsel dalam mode hemat data atau koneksi 2G, dan diingat di perangkat.
-- `sw.js` menyimpan halaman, data terakhir, dan sampai 400 ubin peta. Bila sinyal putus atau data tidak datang dalam 12 detik, halaman memakai data tersimpan dan menulis **"Luring: menampilkan data tersimpan"**.
+- `sw.js` menyimpan halaman, data terakhir, dan sampai 400 ubin peta. Pada kunjungan berikutnya peta langsung tampil dari data tersimpan, lalu data disegarkan di belakang. Bila isinya berubah, baris status menawarkan **"Data baru tersedia, ketuk untuk memuat"**; bila sinyal putus, halaman menulis **"Luring: menampilkan data tersimpan"**.
+- Urutan muat: modul dan berkas data diminta sejak `index.html` (`modulepreload`/`preload`). Garis jalan (`data/jaringan/lapisan-peta.geojson`) dan batas desa menyusul sesudah peta tampil, segera bila mode Analisis.
+- Kecepatan diukur dengan `npm run ukur` (perlu Playwright; jaringan 3G/4G dan CPU ponsel murah disimulasikan). Patokan dan hasilnya ada di ADR-001.
 
 ## Berkas yang dibaca
 
@@ -71,6 +73,7 @@ Kode: `bandingkanPrioritas` di `lib/operasi.mjs`, diuji di `test/operasi.test.mj
 | `data/bangunan-publik.geojson` | tidak | titik bangunan publik di daerah terisolasi | lihat bentuk di bawah |
 | `data/penduduk-terisolasi.json` | tidak | jumlah warga per daerah | lihat bentuk di bawah |
 | `data/laporan-warga.geojson` | tidak | laporan kondisi dari warga | fase berikutnya, lihat [skema-laporan-warga.md](skema-laporan-warga.md) |
+| `data/percakapan-warganet.json` | tidak | kabar media sosial; lokasi dengan `lat`/`lng` dan `id_medsos` tampil sebagai lapisan "Kabar media sosial" (belum dicek, tidak dihitung di angka BPBD) | riset media sosial manual, lihat halaman `warganet/` |
 | `data/percakapan-warganet.json` | tidak (hanya halaman `warganet/`) | kabar media sosial: `lokasi[]` (nama, kabupaten, kecamatan, `id_peta` atau null, `di_peta`, `kabar_warganet`, `tanggal_terakhir`, `sumber[]` tautan unggahan publik), `tema[]`, `angka_beredar[]`; tanpa nama akun pribadi, nomor telepon, atau alamat | riset media sosial (thread laporan warganet) |
 | `data/citra/sentinel2-titik-rawan.json` | tidak | citra Sentinel-2 sebelum/sesudah dan tanda perubahan (dugaan) per ruas/jembatan putus | `scripts/citra/`, lihat [citra-sentinel2.md](citra-sentinel2.md) |
 

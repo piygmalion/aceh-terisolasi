@@ -34,6 +34,7 @@
   --fasilitas: #1d4e9e;
   --laporan: #6d28d9;
   --laporan-muda: #ddd6fe;
+  --medsos: #0e7490;
   --layar-video: #1f1235;
   --kritis: #7c3aed;
   --yakin-sedang: #ea580c;
@@ -73,7 +74,6 @@
   --analisis-memutar: #ea580c;
   --analisis-dilaporkan: #e11d48;
   --analisis-tanpa-model: #94a3b8;
-  --bayang-tanda: drop-shadow(0 1px 1.5px rgba(26, 34, 48, .45));
   --bayang-label: 0 1px 4px rgba(26, 34, 48, .3);
   --bayang-label-kawasan: 0 1px 4px rgba(15, 23, 42, .3);
   --cahaya-video: rgba(167, 139, 250, .35);
@@ -109,6 +109,7 @@ h3 { font-size: 14px; margin: 16px 0 4px; color: var(--teks); }
 #kepala .judul p { margin: 0; font-size: 12px; color: var(--teks-lemah); }
 #status-data { margin: 2px 0 0; font-size: 12px; color: var(--teks-lemah); }
 #status-data.galat { color: var(--merah); font-weight: 600; }
+#status-data .tautan { color: inherit; font-weight: 700; }
 .luring { color: var(--luring); }
 
 /* panel = lembar bawah di ponsel */
@@ -200,6 +201,9 @@ footer { font-size: 11px; color: var(--teks-lemah); padding: 8px 12px; border-to
 ul.sumber { font-size: 12px; color: var(--teks-lemah); padding-left: 18px; margin: 2px 0; }
 .laporan { border-left: 3px solid var(--laporan); padding-left: 8px; margin: 6px 0; }
 .laporan p { margin: 4px 0; }
+.medsos { border-left: 3px dashed var(--medsos); padding-left: 8px; margin: 6px 0; }
+.medsos p { margin: 4px 0; }
+.medsos .medsos-cek { font-weight: 600; color: var(--teks); }
 
 /* ---------- video warga ----------
    Layar gelap dengan tombol putar besar: orang awam langsung mengenali ada video.
@@ -250,7 +254,8 @@ ul.sumber { font-size: 12px; color: var(--teks-lemah); padding-left: 18px; margi
 .tanda::after { content: ""; position: absolute; left: 50%; top: 50%; width: var(--sentuh); height: var(--sentuh); transform: translate(-50%, -50%); }
 .tanda-desa::after { top: 45%; }
 .tanda-kelompok .tanda-svg { transform-origin: 50% 50%; }
-.tanda .tanda-svg { display: block; overflow: visible; filter: var(--bayang-tanda); transition: transform .12s ease; }
+/* Tanpa filter CSS: filter digambar ulang tiap bingkai saat peta digeser; tepi gelap ada di SVG. */
+.tanda .tanda-svg { display: block; overflow: visible; transition: transform .12s ease; }
 .tanda-desa .tanda-svg { transform-origin: 50% 100%; }
 .tanda-ruas .tanda-svg, .tanda-fasilitas .tanda-svg { transform-origin: 50% 50%; }
 .zoom-jauh .tanda-desa .tanda-svg, .zoom-jauh .tanda-ruas .tanda-svg { transform: scale(.6); }
@@ -355,8 +360,9 @@ ul.sumber { font-size: 12px; color: var(--teks-lemah); padding-left: 18px; margi
 #mode button:focus-visible { outline: 3px solid var(--fokus-gelap); outline-offset: 1px; }
 body.panel-buka #mode { display: none; }
 
-/* Mode analisis: peta dasar dipudarkan agar rute dan kawasan menonjol. */
-body.mode-analisis .leaflet-tile-pane { filter: grayscale(1) contrast(.9) brightness(1.06); opacity: .62; }
+/* Mode analisis: peta dasar dipudarkan agar rute dan kawasan menonjol. Hanya opacity: filter
+   abu-abu digambar ulang tiap bingkai dan membuat geser/zoom tersendat di ponsel murah. */
+body.mode-analisis .leaflet-tile-pane { opacity: .5; }
 .label-kawasan span {
   display: inline-block; transform: translate(-50%, -50%); white-space: nowrap; cursor: pointer;
   background: var(--kertas); color: var(--abu); font-size: 12px; padding: 3px 8px 3px 7px; border-radius: 6px;
