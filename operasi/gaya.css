@@ -5,8 +5,6 @@
   --sunset-tua: #e6771e;
   --adventure: #233d4d;
   --noir: #262626;
-  --krem: #fedf9f;
-  --cokelat: #593c2a;
   --tinta: #14242e;
   --tinta-tanda: #1a2230;
   --teks-baris: #2f4553;
@@ -107,7 +105,7 @@ h3 { font-size: 14px; margin: 16px 0 4px; color: var(--teks); }
 }
 /* Tanda merek: matahari terbenam setengah lingkaran. */
 .merek::before { content: ""; display: inline-block; width: 18px; height: 9px; margin-right: 8px; border-radius: 9px 9px 0 0; background: var(--sunset); vertical-align: 0.05em; }
-#kepala h1 { font-size: 15px; margin: 0; color: var(--krem); }
+#kepala h1 { font-size: 15px; margin: 0; color: var(--kertas); }
 #kepala .judul p { margin: 0; font-size: 12px; color: var(--teks-lemah); }
 #status-data { margin: 2px 0 0; font-size: 12px; color: var(--teks-lemah); }
 #status-data.galat { color: var(--merah); font-weight: 600; }
@@ -158,7 +156,7 @@ h3 { font-size: 14px; margin: 16px 0 4px; color: var(--teks); }
 
 .tab { display: flex; border-top: 1px solid var(--garis-ui); padding: 0 8px; }
 .tab button { flex: 1; border: 0; background: none; font: inherit; font-weight: 600; padding: 10px 4px; color: var(--teks-lemah); border-top: 3px solid transparent; cursor: pointer; min-height: 44px; }
-.tab button[aria-selected="true"] { color: var(--teks); border-top-color: var(--sunset); }
+.tab button[aria-selected="true"] { color: var(--teks); border-top-color: var(--teks); }
 
 #panel-isi { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 0 12px 12px; flex: 1; }
 footer { font-size: 11px; color: var(--teks-lemah); padding: 8px 12px; border-top: 1px solid var(--garis-ui); }
@@ -335,8 +333,8 @@ ul.sumber { font-size: 12px; color: var(--teks-lemah); padding-left: 18px; margi
 }
 #mode button strong { font-size: 14px; color: var(--kertas); }
 #mode button span { font-size: 11.5px; line-height: 1.2; }
-#mode button[aria-pressed="true"] { background: var(--sunset); color: var(--noir); }
-#mode button[aria-pressed="true"] strong { color: var(--noir); }
+#mode button[aria-pressed="true"] { background: var(--kertas); color: var(--abu); }
+#mode button[aria-pressed="true"] strong { color: var(--tinta); }
 #mode button[data-mode="analisis"][aria-pressed="true"] { box-shadow: inset 0 -3px 0 var(--kritis); }
 #mode button:focus-visible { outline: 3px solid var(--fokus-gelap); outline-offset: 1px; }
 body.panel-buka #mode { display: none; }
@@ -438,7 +436,7 @@ ul.penyebab { margin: 4px 0 8px; padding-left: 18px; }
 }
 #pengaturan-tombol::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 3px double var(--teks-lemah); }
 
-/* Tombol aksi: pil, agar terbedakan dari kartu. Utama = jingga Sunset dengan teks Noir (bukan putih: kontras putih di atas jingga hanya 2,5:1). */
+/* Tombol aksi: pil, agar terbedakan dari kartu. Utama = jingga Sunset, satu-satunya bidang jingga di layar, dengan teks Noir (bukan putih: kontras putih di atas jingga hanya 2,5:1). */
 .tombol {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--sentuh); padding: 0 16px;
   border-radius: 22px; font: inherit; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; box-shadow: var(--bayang);
@@ -524,7 +522,7 @@ ul.penyebab { margin: 4px 0 8px; padding-left: 18px; }
 body.tema-gelap {
   --permukaan: var(--malam-permukaan); --permukaan-2: var(--malam-latar); --teks: var(--malam-teks); --teks-2: var(--malam-teks-lemah);
   --teks-lemah: var(--malam-teks-lemah); --garis-ui: var(--malam-garis); --tepi-ui: var(--malam-garis); --sorot-ui: var(--malam-sorot);
-  --tautan-ui: var(--malam-tautan); --pilih-latar: var(--krem); --pilih-teks: var(--cokelat); --fokus: var(--sunset);
+  --tautan-ui: var(--malam-tautan); --pilih-latar: var(--kertas); --pilih-teks: var(--adventure); --fokus: var(--sunset);
   --nada-bahaya: var(--malam-bahaya); --nada-siaga: var(--malam-siaga); --nada-info: var(--malam-tautan); --nada-netral: var(--malam-teks-lemah);
   --merah: var(--malam-bahaya); --luring: var(--malam-luring);
   --tint-merah: var(--malam-latar); --tint-oranye: var(--malam-latar); --tint-kuning: var(--malam-latar); --tint-hijau: var(--malam-latar); --tint-ungu: var(--malam-latar);

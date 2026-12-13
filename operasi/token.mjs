@@ -6,15 +6,13 @@
 
 /** Warna. Kunci camelCase = variabel CSS kebab-case (aksesTerputus → --akses-terputus). */
 export const WARNA = {
-  // merek "Sunset–Adventure": navy untuk bingkai (kepala, bilah mode), jingga hanya untuk isi tombol/pilihan.
+  // merek "Sunset–Adventure", dua warna dominan: navy untuk bingkai (kepala, bilah mode, pilihan aktif), jingga hanya untuk satu aksi utama per layar.
   // Jingga tidak pernah dipakai di peta, garis tepi, atau teks agar tidak terbaca sebagai tingkat hujan Siaga.
   // Amber #faba00 dari papan warna pemilik sengaja tidak jadi warna merek: ia dipakai untuk Waspada/Terbatas.
   sunset: "#fe7f2d",
   sunsetTua: "#e6771e",
   adventure: "#233d4d",
   noir: "#262626",
-  krem: "#fedf9f",
-  cokelat: "#593c2a",
   // netral (abu kebiruan, turunan Adventure)
   tinta: "#14242e",
   tintaTanda: "#1a2230",
