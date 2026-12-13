@@ -2,10 +2,12 @@
 // Semua isi belum diverifikasi; data tidak memuat nama akun pribadi, nomor telepon, atau alamat.
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const aman = (u) => (typeof u === "string" && /^https:\/\//.test(u) ? u : null);
 const tgl = (t) => (t ? new Date(`${t.slice(0, 10)}T12:00:00+07:00`).toLocaleDateString("id-ID", { day: "numeric", month: "short" }) : "");
 const PLATFORM = [["tiktok.com", "TikTok"], ["x.com", "X"], ["twitter.com", "X"], ["facebook.com", "Facebook"], ["instagram.com", "Instagram"], ["youtube.com", "YouTube"], ["youtu.be", "YouTube"]];
-const platform = (u) => PLATFORM.find(([h]) => new URL(u).hostname.endsWith(h))?.[1] ?? new URL(u).hostname.replace(/^www\./, "");
+/** Satu tautan rusak tidak boleh menggagalkan seluruh halaman: tautan yang tak terbaca dilewati. */
+const host = (u) => { try { return new URL(u).hostname; } catch { return null; } };
+const aman = (u) => (typeof u === "string" && /^https:\/\//.test(u) && host(u) ? u : null);
+const platform = (u) => PLATFORM.find(([h]) => host(u).endsWith(h))?.[1] ?? host(u).replace(/^www\./, "");
 
 /** Tautan sumber ditulis dengan nama platformnya saja, bukan nama akun. */
 const sumberHtml = (daftar) => {

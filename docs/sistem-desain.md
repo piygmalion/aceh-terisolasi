@@ -118,6 +118,15 @@ Kebiasaan tim:
 
 Entri teratas selalu sama dengan `VERSI` di `sw.js` (diuji).
 
+### operasi-v21
+
+13 Des 2026. Perbaikan dari review tata letak baru (v18). Nomor v20 dipakai PR pop-up pembuka baru.
+
+- Ponsel: legenda, Tampilan peta, dan tombol aksi mulai tepat di bawah kepala (`--bawah-kepala` dari tinggi kepala sebenarnya), jadi tidak lagi menyelip di bawahnya saat status data dua baris; panel Tampilan peta yang terbuka berada di atas tombol Sosial media.
+- Tampilan peta bisa ditutup dengan Esc, dan fokus kembali ke tombolnya.
+- Tab Prioritas/Jalan/Detail ditulis sebelum isinya (urutan pembaca layar dan tombol Tab) dengan `aria-controls`; tampilannya tetap di bawah daftar lewat `order`.
+- Halaman Kata warganet: satu tautan sumber rusak dilewati, bukan menggagalkan seluruh halaman.
+
 ### operasi-v19
 
 13 Des 2026. Palet Sunset–Adventure dengan dua warna dominan (lihat Palet Sunset–Adventure).
