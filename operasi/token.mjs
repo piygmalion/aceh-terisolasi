@@ -99,7 +99,6 @@ export const WARNA = {
  */
 export const TEMBUS = {
   bayang: "0 4px 18px rgba(15, 23, 42, .18)",
-  bayangTanda: "drop-shadow(0 1px 1.5px rgba(26, 34, 48, .45))",
   bayangLabel: "0 1px 4px rgba(26, 34, 48, .3)",
   bayangLabelKawasan: "0 1px 4px rgba(15, 23, 42, .3)",
   cahayaVideo: "rgba(167, 139, 250, .35)",

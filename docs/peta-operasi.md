@@ -56,7 +56,9 @@ Kode: `bandingkanPrioritas` di `lib/operasi.mjs`, diuji di `test/operasi.test.mj
 - Peta memakai Leaflet yang disimpan di `vendor/leaflet/` (tanpa CDN, tanpa WebGL) dan menggambar titik di canvas.
 - Unduhan pertama tanpa ubin peta sekitar 80 KB (gzip).
 - *Tanpa peta dasar (hemat data)* mematikan ubin. Pilihan ini otomatis bila ponsel dalam mode hemat data atau koneksi 2G, dan diingat di perangkat.
-- `sw.js` menyimpan halaman, data terakhir, dan sampai 400 ubin peta. Bila sinyal putus atau data tidak datang dalam 12 detik, halaman memakai data tersimpan dan menulis **"Luring: menampilkan data tersimpan"**.
+- `sw.js` menyimpan halaman, data terakhir, dan sampai 400 ubin peta. Pada kunjungan berikutnya peta langsung tampil dari data tersimpan, lalu data disegarkan di belakang. Bila isinya berubah, baris status menawarkan **"Data baru tersedia, ketuk untuk memuat"**; bila sinyal putus, halaman menulis **"Luring: menampilkan data tersimpan"**.
+- Urutan muat: modul dan berkas data diminta sejak `index.html` (`modulepreload`/`preload`). Garis jalan (`data/jaringan/lapisan-peta.geojson`) dan batas desa menyusul sesudah peta tampil, segera bila mode Analisis.
+- Kecepatan diukur dengan `npm run ukur` (perlu Playwright; jaringan 3G/4G dan CPU ponsel murah disimulasikan). Patokan dan hasilnya ada di ADR-001.
 
 ## Berkas yang dibaca
 
