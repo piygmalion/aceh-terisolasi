@@ -50,6 +50,17 @@ test("ringkas, urutan, dan alasan memakai satu angka jiwa yang sama", () => {
   assert.equal(jiwaBaris({ penduduk: { jiwa: 7, metode: "estimasi" } }), 7, "tanpa r.warga tetap dihitung dari penduduk");
 });
 
+test("ringkas: desa yang sudah pulih tidak dihitung sebagai warga terisolasi", () => {
+  const titik = (id, status_akses) => ({ type: "Feature", geometry: { type: "Point", coordinates: [96.9, 4.6] }, properties: { id, nama: id, jenis: "desa", status_akses, sumber: [] } });
+  const baris = gabungkanArea({
+    areas: { features: [titik("x/y/putus", "terputus"), titik("x/y/pulih", "pulih")] },
+    penduduk: { area: [{ ...estimasi, area_id: "x/y/putus", jiwa: 300 }, { ...estimasi, area_id: "x/y/pulih", jiwa: 200 }] },
+  });
+  const r = ringkas(baris);
+  assert.equal(r.jiwa, 300);
+  assert.equal(r.jiwa_dari_area, 1);
+});
+
 test("data: Karang Ampar memakai angka BPBD 550 jiwa, bukan estimasi 715", async () => {
   const pd = await bacaJson("data/penduduk-terisolasi.json");
   const ka = pd.area.find((a) => a.area_id === "aceh-tengah/ketol/karang-ampar");

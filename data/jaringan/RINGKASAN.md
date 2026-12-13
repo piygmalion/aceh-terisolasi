@@ -1,6 +1,6 @@
 # Analisis jaringan jalan: daerah terisolasi
 
-Dibuat 2026-12-09T17:57:42.759Z dari data jalan OpenStreetMap (diambil 2026-12-09T10:50:38.582Z) dan `data/daerah-terisolasi.geojson`.
+Dibuat 2026-12-12T23:36:15.542Z dari data jalan OpenStreetMap (diambil 2026-12-09T10:50:38.582Z) dan `data/daerah-terisolasi.geojson`.
 Ini model bantu, bukan laporan lapangan. Status resmi tetap mengikuti BPBD. Metode ada di `docs/metodologi-jaringan.md`.
 
 ## Ringkasan
@@ -11,7 +11,7 @@ Ini model bantu, bukan laporan lapangan. Status resmi tetap mengikuti BPBD. Meto
 - Lebih dari 3 km dari jalan OSM terdekat: 7
 - Tidak terhubung bahkan di kondisi normal (celah data OSM): 2
 - Terputus menurut model: 8
-- Ruas/jembatan putus yang berhasil dicocokkan ke jalan OSM: 11
+- Ruas/jembatan putus yang berhasil dicocokkan ke jalan OSM: 12
 - Ruas/jembatan yang belum bisa dicocokkan: 3
 - Pencocokan berkeyakinan rendah (tidak dipakai di skenario utama): 6
 - Desa OSM lain yang ikut terputus menurut model (perlu verifikasi): 4
@@ -34,6 +34,7 @@ Ini model bantu, bukan laporan lapangan. Status resmi tetap mengikuti BPBD. Meto
 | Jembatan Umah Besi | terbatas | w228604228:0 (jembatan OSM terdekat, 1035 m) | sedang | 0 |
 | Jalan Pantan Sinaku–Pantan Keriko | terputus | belum: Tempat tidak ada di OSM: Pantan Keriko | rendah | 0 |
 | Jalan nasional Blangkejeren–Kutacane (Dusun Jabo, Gumpang Lempuh) | terputus | w566522244:5 (antara Blangkejeren–Kutacane dekat Gumpanglempuh, 226 m) | tinggi | 0 |
+| Jalan nasional Blangkejeren–Kutacane (Panglima Belas, Km 15, Palok) | terputus | w1554435043:1 (antara Blangkejeren–Kutacane dekat Palok (lokasi dugaan), 1018 m) | sedang | 0 |
 | Jalan Kuning–Remukut | terbatas | w679722118:0 (antara Kuning–Remukut, 1058 m) | tinggi | 0 |
 | Jalan Nagan Raya–Aceh Tengah (Leter S, arah Celala) | terputus | w43703564:3 (jalan terdekat, 3 m) | rendah | 0 |
 | Jembatan menuju Terang Engon (Jl. Angkup, Mulie Jadi) | terputus | w228569320:0 (jembatan OSM terdekat, 2 m) | sedang | 0 |
@@ -59,7 +60,6 @@ Desa yang dilaporkan terisolasi tetapi penyebabnya belum terpetakan, dikelompokk
 | --- | --- | --- | --- | --- |
 | w676361911:0 | jalan penghubung desa, 2979 m | Atu Payung, Serule | - | - |
 | w1306101717:0 | jalan penghubung desa, 5113 m | Tembolon, Rusip | - | Longsor jalan Syiah Utama–Pondok Baru di Tembolon (1.9 km, terbatas) |
-| w667762647:1 | jalan kecil, 7045 m | Gewat | - | - |
 | w228560118:0 (jembatan) | jalan permukiman, 22 m | Bergang, Karang Ampar, Bintang Pepara | - | - |
 | w235083297:0 (jembatan) | jalan nasional, 29 m | Arul Gading | - | Jalan Nagan Raya–Aceh Tengah (Leter S, arah Celala) (2.5 km, terputus) |
 | w1460816901:19 | jalan penghubung desa, 58 m | Pilar Jaya | - | Jembatan Pilar Jaya–Delung Tue (2 km, terputus) |
@@ -91,19 +91,19 @@ Ruas yang belum dilaporkan putus, tetapi bila putus akan memutus desa laporan ya
 
 Mengapa tiap desa terisolasi. "Model" berarti terbukti di graf jalan OSM; "sumber" berarti disebut berita/BPBD tetapi belum bisa diuji di OSM.
 
-- Penyebab belum terpetakan: 5 desa
+- Penyebab belum terpetakan: 4 desa
+- Akses sudah pulih: 4 desa
 - Penyebab disebut sumber, tetapi jalannya belum ada di OSM: 4 desa
 - Jalan utama putus; masih ada jalan lain yang jauh lebih panjang: 3 desa
 - Sumber menyebut penyebab, tetapi model masih menemukan jalan lain: 6 desa
 - Terputus: penyebabnya ada di peta: 14 desa
-- Akses sudah pulih: 3 desa
 
 | Desa | Kecamatan | Penjelasan | Penyebab (dasar) |
 | --- | --- | --- | --- |
 | Jamur Konyel | Bintang | Penyebab belum terpetakan | - |
 | Atu Payung | Bintang | Penyebab belum terpetakan | - |
 | Serule | Bintang | Penyebab belum terpetakan | - |
-| Gewat | Linge | Penyebab belum terpetakan | - |
+| Gewat | Linge | Akses sudah pulih | - |
 | Mekar Maju | Rusip Antara | Penyebab disebut sumber, tetapi jalannya belum ada di OSM | Jembatan Arul Pertik (sumber) |
 | Arul Pertik | Rusip Antara | Penyebab disebut sumber, tetapi jalannya belum ada di OSM | Jembatan Arul Pertik (sumber) |
 | Bergang | Ketol | Jalan utama putus; masih ada jalan lain yang jauh lebih panjang | Jembatan Bailey Dusun Ayun (Bergang) (model dan sumber) |
@@ -134,7 +134,7 @@ Mengapa tiap desa terisolasi. "Model" berarti terbukti di graf jalan OSM; "sumbe
 | Perumpaken Benjadi | Mesidah | Sumber menyebut penyebab, tetapi model masih menemukan jalan lain | Jembatan penghubung Simpur–Perumpaken Benjadi–Hakim Peteri Pintu (sumber) |
 | Simpur | Mesidah | Terputus: penyebabnya ada di peta | Jembatan penghubung Simpur–Perumpaken Benjadi–Hakim Peteri Pintu (model dan sumber) |
 | Hakim Peteri Pintu | Mesidah | Terputus: penyebabnya ada di peta | Jembatan penghubung Simpur–Perumpaken Benjadi–Hakim Peteri Pintu (model dan sumber) |
-| Gumpang Pekan | Putri Betung | Akses sudah pulih | Jalan nasional Blangkejeren–Kutacane (Dusun Jabo, Gumpang Lempuh) (model) |
+| Gumpang Pekan | Putri Betung | Akses sudah pulih | Jalan nasional Blangkejeren–Kutacane (Dusun Jabo, Gumpang Lempuh) (model); Jalan nasional Blangkejeren–Kutacane (Panglima Belas, Km 15, Palok) (model) |
 
 ## Per desa
 
@@ -143,7 +143,7 @@ Mengapa tiap desa terisolasi. "Model" berarti terbukti di graf jalan OSM; "sumbe
 | Jamur Konyel | Bintang | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 37.9 | 37.9 |
 | Atu Payung | Bintang | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 44.8 | 44.8 |
 | Serule | Bintang | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 63.7 | 63.7 |
-| Gewat | Linge | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 62.7 | 62.7 |
+| Gewat | Linge | pulih | Masih terhubung menurut model (penyebab putus belum terpetakan) | 62.7 | 62.7 |
 | Mekar Maju | Rusip Antara | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 32.5 | 32.5 |
 | Arul Pertik | Rusip Antara | terputus | Masih terhubung menurut model (penyebab putus belum terpetakan) | 51.8 | 51.8 |
 | Bergang | Ketol | terputus | Masih terjangkau lewat rute memutar | 35.7 | 54.9 |

@@ -2,9 +2,9 @@
  "type": "FeatureCollection",
  "metadata": {
   "judul": "Daerah terisolasi dan akses terputus, Aceh Tengah–Tenggara, hujan deras 4–8 Desember 2026",
-  "diperbarui": "2026-12-10T01:15:00+07:00",
+  "diperbarui": "2026-12-13T06:45:00+07:00",
   "catatan_koordinat": "Titik = pusat perkiraan poligon desa (kode Kemendagri), bukan lokasi pasti. Ruas jalan dan jembatan ditempatkan di desa yang disebut sumber (presisi_lokasi = perkiraan). Titik dengan presisi_lokasi = titik_sumber diambil dari stempel GPS foto/video lapangan.",
-  "jumlah": 64
+  "jumlah": 65
  },
  "features": [
   {
@@ -127,11 +127,16 @@
     "desa_rujukan": "Serule",
     "kode_wilayah": "1104082017",
     "status_akses": "terputus",
-    "keterangan": "Akses jalan atau jembatan putus akibat banjir bandang dan longsor; terisolasi per data sementara BPBD Aceh Tengah. Tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026. BPBD 9 Des 16.30: 175 KK / 552 jiwa terisolir, akses roda 2 dan 4 belum terbuka. Jalan Bintang–Sp. Kraft longsor dan 2 jembatan putus; perbaikan sedang dikerjakan.",
+    "keterangan": "Akses jalan atau jembatan putus akibat banjir bandang dan longsor; terisolasi per data sementara BPBD Aceh Tengah. Tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026. BPBD 9 Des 16.30: 175 KK / 552 jiwa terisolir, akses roda 2 dan 4 belum terbuka. Jalan Bintang–Sp. Kraft longsor dan 2 jembatan putus; perbaikan sedang dikerjakan. 10 Des: Diskominfo Aceh Tengah menyebut jembatan yang rusak di Kampung Serule selesai diperbaiki BPBD. Belum ada kabar apakah longsor di jalan Bintang–Sp. Kraft juga sudah dibuka, jadi status tetap terputus sampai dicek.",
     "presisi_lokasi": "desa",
     "tanggal_kejadian": "2026-12-08",
-    "diperbarui": "2026-12-10T01:00:00+07:00",
+    "diperbarui": "2026-12-13T06:45:00+07:00",
     "sumber": [
+     {
+      "nama": "Diskominfo Aceh Tengah (Facebook)",
+      "url": "https://www.facebook.com/diskominfo.at/posts/jembatan-yang-rusak-karena-terdampak-bencana-di-kampung-serule-telah-selesai-dil/29164896866514215/",
+      "tanggal_terbit": "2026-12-10"
+     },
      {
       "nama": "ANTARA (Kalak BPBD Aceh Tengah, Andalika)",
       "url": "https://www.antaranews.com/berita/5909331/bpbd-pastikan-bantuan-masuk-ke-12-kampung-terisolir-di-aceh-tengah",
@@ -177,12 +182,17 @@
     "kecamatan": "Linge",
     "desa_rujukan": "Gewat",
     "kode_wilayah": "1104012006",
-    "status_akses": "terputus",
-    "keterangan": "Jembatan di Desa Gewat hanyut; terisolasi. Tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026. BPBD 9 Des 16.30: 69 KK / 225 jiwa terisolir, akses roda 2 dan 4 belum terbuka. Jembatan Gewat di ruas Mungkur–Gewat putus; alat berat sedang dimobilisasi untuk jembatan darurat.",
+    "status_akses": "pulih",
+    "keterangan": "12 Des: Kominfo Aceh Tengah menyebut jalan Mungkur–Gewat sudah dapat dilalui dan Gewat tidak terisolir lagi. Sebelumnya: Jembatan di Desa Gewat hanyut; terisolasi. Tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026. BPBD 9 Des 16.30: 69 KK / 225 jiwa terisolir, akses roda 2 dan 4 belum terbuka. Jembatan Gewat di ruas Mungkur–Gewat putus; alat berat sedang dimobilisasi untuk jembatan darurat.",
     "presisi_lokasi": "desa",
     "tanggal_kejadian": "2026-12-08",
-    "diperbarui": "2026-12-10T01:00:00+07:00",
+    "diperbarui": "2026-12-12T23:30:00+07:00",
     "sumber": [
+     {
+      "nama": "Dinas Kominfo Aceh Tengah (Instagram): jalan Mungkur–Gewat sudah dapat dilalui",
+      "url": "https://www.instagram.com/reel/Dg2c4U0s-kb/",
+      "tanggal_terbit": "2026-12-12"
+     },
      {
       "nama": "ANTARA (Kalak BPBD Aceh Tengah, Andalika)",
       "url": "https://www.antaranews.com/berita/5909331/bpbd-pastikan-bantuan-masuk-ke-12-kampung-terisolir-di-aceh-tengah",
@@ -331,11 +341,26 @@
     "desa_rujukan": "Bergang",
     "kode_wilayah": "1104102018",
     "status_akses": "terputus",
-    "keterangan": "Jembatan bailey di Dusun Ayun hanyut lagi Selasa malam 8 Des; akses jalan lumpuh total. Belum tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026 (terisolasi setelah SK terbit 8 Des). BPBD 9 Des 16.30: 165 KK / 522 jiwa terisolir, akses roda 2 dan 4 belum terbuka. Jembatan Bailey Dusun Ayun hanyut; belum ditangani.",
+    "keterangan": "Jembatan bailey di Dusun Ayun hanyut lagi Selasa malam 8 Des; akses jalan lumpuh total. Belum tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026 (terisolasi setelah SK terbit 8 Des). BPBD 9 Des 16.30: 165 KK / 522 jiwa terisolir, akses roda 2 dan 4 belum terbuka. Jembatan Bailey Dusun Ayun hanyut; belum ditangani. 12 Des: masih terisolir; Bupati dan Wakil Bupati menyeberang sungai dengan sling dan rakit untuk menyalurkan 7,4 ton beras (Bergang 2,6 t, Karang Ampar 2,7 t, Pantan Reduk 2,1 t). Warga mencatat kebutuhan gas dan perlengkapan sling; pemkab menyiapkan jembatan darurat. 13 Des (Serambi/Humas Aceh Tengah, 12 Des): selain Jembatan Bailey Ayun, Jembatan Cot Ricat juga putus. TNI diminta membangun ulang bailey Ayun; besi untuk jembatan Pantan Reduk sudah tersedia tetapi akses dari seberang sungai rusak. Warga meminta satu truk LPG.",
     "presisi_lokasi": "desa",
     "tanggal_kejadian": "2026-12-08",
-    "diperbarui": "2026-12-10T01:00:00+07:00",
+    "diperbarui": "2026-12-13T06:45:00+07:00",
     "sumber": [
+     {
+      "nama": "Serambi Indonesia (Bupati Aceh Tengah)",
+      "url": "https://aceh.tribunnews.com/nanggroe/1059088/akses-tiga-kampung-di-ketol-terputus-bupati-dan-wabup-salurkan-bantuan-untuk-warga-terisolir",
+      "tanggal_terbit": "2026-12-12"
+     },
+     {
+      "nama": "RRI Takengon",
+      "url": "https://rri.co.id/takengon/berita-foto/61242/akses-tiga-desa-di-ketol-putus-bantuan-menjangkau-warga-terisolir",
+      "tanggal_terbit": "2026-12-12"
+     },
+     {
+      "nama": "Dinas Kominfo Aceh Tengah (Instagram): Bupati menyeberang dengan sling dan rakit ke 3 kampung terisolir di Ketol",
+      "url": "https://www.instagram.com/reel/Dg2IO7sNKv0/",
+      "tanggal_terbit": "2026-12-12"
+     },
      {
       "nama": "ANTARA (Kalak BPBD Aceh Tengah, Andalika)",
       "url": "https://www.antaranews.com/berita/5909331/bpbd-pastikan-bantuan-masuk-ke-12-kampung-terisolir-di-aceh-tengah",
@@ -377,11 +402,26 @@
     "desa_rujukan": "Karang Ampar",
     "kode_wilayah": "1104102010",
     "status_akses": "terputus",
-    "keterangan": "Warga tidak bisa keluar desa setelah jembatan bailey Bergang hanyut; stok sembako menipis. Belum tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026 (terisolasi setelah SK terbit 8 Des). BPBD 9 Des 16.30: 181 KK / 550 jiwa terisolir, akses roda 2 dan 4 belum terbuka. Jembatan Bailey hanyut; belum ditangani.",
+    "keterangan": "Warga tidak bisa keluar desa setelah jembatan bailey Bergang hanyut; stok sembako menipis. Belum tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026 (terisolasi setelah SK terbit 8 Des). BPBD 9 Des 16.30: 181 KK / 550 jiwa terisolir, akses roda 2 dan 4 belum terbuka. Jembatan Bailey hanyut; belum ditangani. 12 Des: masih terisolir; Bupati dan Wakil Bupati menyeberang sungai dengan sling dan rakit untuk menyalurkan 7,4 ton beras (Bergang 2,6 t, Karang Ampar 2,7 t, Pantan Reduk 2,1 t). Warga mencatat kebutuhan gas dan perlengkapan sling; pemkab menyiapkan jembatan darurat. 13 Des (Serambi/Humas Aceh Tengah, 12 Des): selain Jembatan Bailey Ayun, Jembatan Cot Ricat juga putus. TNI diminta membangun ulang bailey Ayun; besi untuk jembatan Pantan Reduk sudah tersedia tetapi akses dari seberang sungai rusak. Warga meminta satu truk LPG.",
     "presisi_lokasi": "desa",
     "tanggal_kejadian": "2026-12-08",
-    "diperbarui": "2026-12-10T01:00:00+07:00",
+    "diperbarui": "2026-12-13T06:45:00+07:00",
     "sumber": [
+     {
+      "nama": "Serambi Indonesia (Bupati Aceh Tengah)",
+      "url": "https://aceh.tribunnews.com/nanggroe/1059088/akses-tiga-kampung-di-ketol-terputus-bupati-dan-wabup-salurkan-bantuan-untuk-warga-terisolir",
+      "tanggal_terbit": "2026-12-12"
+     },
+     {
+      "nama": "RRI Takengon",
+      "url": "https://rri.co.id/takengon/berita-foto/61242/akses-tiga-desa-di-ketol-putus-bantuan-menjangkau-warga-terisolir",
+      "tanggal_terbit": "2026-12-12"
+     },
+     {
+      "nama": "Dinas Kominfo Aceh Tengah (Instagram): Bupati menyeberang dengan sling dan rakit ke 3 kampung terisolir di Ketol",
+      "url": "https://www.instagram.com/reel/Dg2IO7sNKv0/",
+      "tanggal_terbit": "2026-12-12"
+     },
      {
       "nama": "ANTARA (Kalak BPBD Aceh Tengah, Andalika)",
       "url": "https://www.antaranews.com/berita/5909331/bpbd-pastikan-bantuan-masuk-ke-12-kampung-terisolir-di-aceh-tengah",
@@ -423,11 +463,26 @@
     "desa_rujukan": "Pantan Reduk",
     "kode_wilayah": "1104102014",
     "status_akses": "terputus",
-    "keterangan": "Disebut 'Pateduk' di ANTARA dan IDN Times; Acehnow menyebut Pantan Reduk terisolasi setelah jembatan bailey Bergang hanyut. Belum tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026 (terisolasi setelah SK terbit 8 Des). BPBD 9 Des 16.30: 160 KK / 423 jiwa terisolir, akses roda 2 dan 4 belum terbuka. Jembatan Bailey hanyut; belum ditangani.",
+    "keterangan": "Disebut 'Pateduk' di ANTARA dan IDN Times; Acehnow menyebut Pantan Reduk terisolasi setelah jembatan bailey Bergang hanyut. Belum tercantum di lampiran SK tanggap darurat 360/766/BPBD/2026 (terisolasi setelah SK terbit 8 Des). BPBD 9 Des 16.30: 160 KK / 423 jiwa terisolir, akses roda 2 dan 4 belum terbuka. Jembatan Bailey hanyut; belum ditangani. 12 Des: masih terisolir; Bupati dan Wakil Bupati menyeberang sungai dengan sling dan rakit untuk menyalurkan 7,4 ton beras (Bergang 2,6 t, Karang Ampar 2,7 t, Pantan Reduk 2,1 t). Warga mencatat kebutuhan gas dan perlengkapan sling; pemkab menyiapkan jembatan darurat. 13 Des (Serambi/Humas Aceh Tengah, 12 Des): selain Jembatan Bailey Ayun, Jembatan Cot Ricat juga putus. TNI diminta membangun ulang bailey Ayun; besi untuk jembatan Pantan Reduk sudah tersedia tetapi akses dari seberang sungai rusak. Warga meminta satu truk LPG.",
     "presisi_lokasi": "desa",
     "tanggal_kejadian": "2026-12-08",
-    "diperbarui": "2026-12-10T01:00:00+07:00",
+    "diperbarui": "2026-12-13T06:45:00+07:00",
     "sumber": [
+     {
+      "nama": "Serambi Indonesia (Bupati Aceh Tengah)",
+      "url": "https://aceh.tribunnews.com/nanggroe/1059088/akses-tiga-kampung-di-ketol-terputus-bupati-dan-wabup-salurkan-bantuan-untuk-warga-terisolir",
+      "tanggal_terbit": "2026-12-12"
+     },
+     {
+      "nama": "RRI Takengon",
+      "url": "https://rri.co.id/takengon/berita-foto/61242/akses-tiga-desa-di-ketol-putus-bantuan-menjangkau-warga-terisolir",
+      "tanggal_terbit": "2026-12-12"
+     },
+     {
+      "nama": "Dinas Kominfo Aceh Tengah (Instagram): Bupati menyeberang dengan sling dan rakit ke 3 kampung terisolir di Ketol",
+      "url": "https://www.instagram.com/reel/Dg2IO7sNKv0/",
+      "tanggal_terbit": "2026-12-12"
+     },
      {
       "nama": "ANTARA (Kalak BPBD Aceh Tengah, Andalika)",
       "url": "https://www.antaranews.com/berita/5909331/bpbd-pastikan-bantuan-masuk-ke-12-kampung-terisolir-di-aceh-tengah",
@@ -574,11 +629,6 @@
      {
       "nama": "BPBD Aceh Tengah, Data Kerusakan & Daerah Terdampak, update 9 Des 2026 16.30 WIB",
       "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/rujukan/bpbd-aceh-tengah-data-2026-12-09-1630.pdf",
-      "tanggal_terbit": "2026-12-09"
-     },
-     {
-      "nama": "Laporan lapangan Mahlizar Safdi via WhatsApp, daftar desa terisolir Ketol 9 Des 21.39",
-      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/SUMBER-humansight-2026-12-09.md",
       "tanggal_terbit": "2026-12-09"
      }
     ]
@@ -1642,11 +1692,16 @@
     "desa_rujukan": "Umah Besi",
     "kode_wilayah": "1117102004",
     "status_akses": "terbatas",
-    "keterangan": "Jembatan Umah Besi dan jembatan darurat Gajah Putih tidak dapat dilalui bus dan truk.",
+    "keterangan": "Jembatan Umah Besi dan jembatan darurat Gajah Putih tidak dapat dilalui bus dan truk. 10 Des 12.44 WIB: longsor susulan (10 x 2 x 6 m) di jalan nasional Bireuen–Bener Meriah–Aceh Tengah STA 29+700, Kampung Umah Besi; dibuka lagi pukul 14.00 WIB. Kementerian PU meminta pengendara waspada longsor susulan.",
     "presisi_lokasi": "perkiraan",
     "tanggal_kejadian": "2026-12-05",
-    "diperbarui": "2026-12-09T10:30:00+07:00",
+    "diperbarui": "2026-12-13T06:45:00+07:00",
     "sumber": [
+     {
+      "nama": "Kompas.com (BPJN Aceh)",
+      "url": "https://www.kompas.com/properti/read/2026/12/12/194010021/jalan-bireuen-bener-meriah-kembali-dibuka-waspadai-longsor-susulan",
+      "tanggal_terbit": "2026-12-12"
+     },
      {
       "nama": "JournalArta (Pusdalops BPBD Bener Meriah)",
       "url": "https://journalarta.com/news/2026/12/07/bener-meriah-tanggap-darurat-banjir-longsor/",
@@ -1718,6 +1773,37 @@
       "nama": "Metro TV (Kalak BPBD Gayo Lues, Muhaimini)",
       "url": "https://www.metrotvnews.com/read/kELCyYMg-banjir-dan-longsor-di-gayo-lues-putus-akses-jalan-belasan-kk-mengungsi",
       "tanggal_terbit": "2026-12-07"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     97.3699,
+     3.94566
+    ]
+   },
+   "properties": {
+    "id": "ruas/gayo-lues/jalan-nasional-blangkejeren-kutacane-palok-km15",
+    "jenis": "ruas_jalan",
+    "nama": "Jalan nasional Blangkejeren–Kutacane (Panglima Belas, Km 15, Palok)",
+    "kabupaten": "Gayo Lues",
+    "kecamatan": "Blangkejeren",
+    "desa_rujukan": "Palok",
+    "kode_wilayah": "",
+    "status_akses": "terputus",
+    "keterangan": "Longsor susulan Rabu 9 Des sekitar 20.05 WIB di kawasan Panglima Belas (Km 15), Desa Palok, menutup jalan nasional Blangkejeren–Kutacane; lalu lintas lumpuh total dan kendaraan putar balik. Kondisi sesudah 10 Des belum ada di pemberitaan; perlu dicek. Titik = permukiman Palok di OSM (perkiraan).",
+    "presisi_lokasi": "perkiraan",
+    "tanggal_kejadian": "2026-12-09",
+    "diperbarui": "2026-12-13T06:45:00+07:00",
+    "sumber": [
+     {
+      "nama": "TribunGayo.com (warga Desa Palok)",
+      "url": "https://gayo.tribunnews.com/gayo-lues/55503/jalan-blangkejeren-kutacane-lumpuh-total-akibat-longsor-di-panglima-belas",
+      "tanggal_terbit": "2026-12-10"
      }
     ]
    }
@@ -1897,7 +1983,7 @@
     ]
    },
    "properties": {
-    "diperbarui": "2026-12-09T20:30:00+07:00",
+    "diperbarui": "2026-12-13T06:45:00+07:00",
     "id": "ruas/aceh-tengah/jembatan-bailey-dusun-ayun-bergang",
     "jenis": "jembatan",
     "nama": "Jembatan Bailey Dusun Ayun (Bergang)",
@@ -1906,7 +1992,7 @@
     "desa_rujukan": "Bergang",
     "kode_wilayah": "1104102018",
     "status_akses": "terputus",
-    "keterangan": "Jembatan Bailey di Dusun Ayun, Desa Bergang hanyut Selasa malam 8 Des; satu-satunya akses Bergang, Karang Ampar, dan Pantan Reduk (Reje Karang Ampar). BPBD menyebut Bergang, Bintang Pepara, dan Karang Ampar lumpuh total. Titik = jembatan OSM 59 m di jalur bersama ketiga desa (dugaan lokasi, perlu dicek lapangan).",
+    "keterangan": "Jembatan Bailey di Dusun Ayun, Desa Bergang hanyut Selasa malam 8 Des; satu-satunya akses Bergang, Karang Ampar, dan Pantan Reduk (Reje Karang Ampar). BPBD menyebut Bergang, Bintang Pepara, dan Karang Ampar lumpuh total. Titik = jembatan OSM 59 m di jalur bersama ketiga desa (dugaan lokasi, perlu dicek lapangan). 12 Des: jembatan belum diganti; penyeberangan masih dengan sling dan rakit (Kominfo Aceh Tengah). 12 Des: Bupati berkoordinasi dengan TNI untuk membangun ulang bailey sementara dan dengan Kementerian PU untuk jembatan permanen. Jembatan Cot Ricat (lokasi belum diketahui) juga putus.",
     "presisi_lokasi": "perkiraan",
     "tanggal_kejadian": "2026-12-08",
     "desa_terdampak": [
@@ -1916,6 +2002,16 @@
      "aceh-tengah/ketol/bintang-pepara"
     ],
     "sumber": [
+     {
+      "nama": "Serambi Indonesia (Bupati Aceh Tengah)",
+      "url": "https://aceh.tribunnews.com/nanggroe/1059088/akses-tiga-kampung-di-ketol-terputus-bupati-dan-wabup-salurkan-bantuan-untuk-warga-terisolir",
+      "tanggal_terbit": "2026-12-12"
+     },
+     {
+      "nama": "Dinas Kominfo Aceh Tengah (Instagram): Bupati menyeberang dengan sling dan rakit ke 3 kampung terisolir di Ketol",
+      "url": "https://www.instagram.com/reel/Dg2IO7sNKv0/",
+      "tanggal_terbit": "2026-12-12"
+     },
      {
       "nama": "Acehnow (Reje Karang Ampar, Syahrizal; Camat Ketol)",
       "url": "https://www.acehnow.com/banjir-bandang-putuskan-jembatan-bailey-dusun-ayun-tiga-desa-di-ketol-terisolasi-dan-terancam-kekurangan-sembako/",
@@ -2008,11 +2104,6 @@
      },
      {
       "nama": "Video lapangan grup Humansight (lihat data/SUMBER-humansight-2026-12-09.md)",
-      "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/SUMBER-humansight-2026-12-09.md",
-      "tanggal_terbit": "2026-12-09"
-     },
-     {
-      "nama": "Laporan lapangan Mahlizar Safdi via WhatsApp, video berstempel GPS 9 Des 16.02 dan foto gotong royong",
       "url": "https://github.com/piygmalion/aceh-terisolasi/blob/main/data/SUMBER-humansight-2026-12-09.md",
       "tanggal_terbit": "2026-12-09"
      },
