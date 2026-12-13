@@ -1086,9 +1086,14 @@ function renderDini() {
   $("dini-kartu").innerHTML = kab.map((k) => {
     const kini = cuacaKini(hasil, k.nama);
     const x = TINGKAT[k.tingkat] ?? TINGKAT.tidak_tersedia;
-    return `<li><button type="button" class="kartu-dini" data-kab="${esc(k.id)}" style="--w:${x.warna}">
-      <span class="baris1"><span class="nama">${esc(k.nama)}</span>${kini?.suhu != null ? `<span class="suhu">${esc(kini.suhu)}°</span>` : ""}</span>
-      <span class="baris2">${lencanaTingkat(k.tingkat, { selalu: true })} <span class="cuaca">${kini ? esc(kini.deskripsi) : "Cuaca belum ada data"}</span></span>
+    // Tingkat Waspada ke atas: kartu bergaris warna tingkat dan berlencana; Normal tetap tenang (titik + kata).
+    const penting = perluLencanaHujan(k.tingkat);
+    const tingkat = penting ? lencanaTingkat(k.tingkat) : `<span class="tingkat"><i aria-hidden="true"></i>${esc(k.tingkat === "tidak_tersedia" || !TINGKAT[k.tingkat] ? x.label : ISTILAH.lencanaHujan(x.label))}</span>`;
+    return `<li><button type="button" class="kartu-dini${penting ? " penting" : ""}" data-kab="${esc(k.id)}" style="--w:${x.warna}">
+      <span class="nama">${esc(k.nama)}</span>
+      ${kini?.suhu != null ? `<span class="suhu">${esc(kini.suhu)}°</span>` : ""}
+      ${tingkat}
+      <span class="cuaca">${kini ? esc(kini.deskripsi) : "Cuaca belum ada data"}</span>
     </button></li>`;
   }).join("");
   $("dini-kartu").querySelectorAll("[data-kab]").forEach((b) => b.addEventListener("click", () => pilihKabupaten(b.dataset.kab)));
@@ -1338,7 +1343,7 @@ async function mulai() {
   const luring = Object.values(S.statusBerkas).includes("simpanan");
   const diperbarui = S.data.areas?.metadata?.diperbarui;
   const bmkg = S.data.prakiraan?.metadata?.diambil_pada;
-  $("status-data").innerHTML = `${luring ? '<strong class="luring">Luring: menampilkan data tersimpan.</strong> ' : ""}Data daerah ${esc(tglJam(diperbarui))} · BMKG ${esc(bmkg ? tglJam(bmkg) : "belum diambil")}`;
+  $("status-data").innerHTML = `${luring ? '<strong class="luring">Luring: menampilkan data tersimpan.</strong> ' : ""}<span class="utuh">Data daerah <b>${esc(tglJam(diperbarui))}</b></span> · <span class="utuh">BMKG <b>${esc(bmkg ? tglJam(bmkg) : "belum diambil")}</b></span>`;
 
   gambarJaringan();
   gambarArea();

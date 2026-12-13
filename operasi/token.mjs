@@ -27,7 +27,7 @@ export const WARNA = {
   hitam: "#000000",
   latarPeta: "#dde5ea",
   latarTanpaDasar: "#e6ecef",
-  tautan: "#1d5a86",
+  tautan: "#233d4d",
   fokus: "#233d4d",
   fokusGelap: "#fe7f2d",
   luring: "#92400e",
@@ -67,7 +67,7 @@ export const WARNA = {
   // nada angka ringkas (nol selalu netral)
   nadaBahaya: "#c8102e",
   nadaSiaga: "#9a3412",
-  nadaInfo: "#1d4e9e",
+  nadaInfo: "#233d4d",
   nadaNetral: "#475569",
   // latar lembut kotak penjelasan
   tintMerah: "#fef2f2",
@@ -86,7 +86,7 @@ export const WARNA = {
   malamGaris: "#345262",
   malamTeks: "#eef3f6",
   malamTeksLemah: "#b3c4ce",
-  malamTautan: "#8fcbf0",
+  malamTautan: "#dbe5ec",
   malamBahaya: "#ff9a9a",
   malamSiaga: "#ffb877",
   malamLuring: "#f8d06a",
@@ -105,6 +105,8 @@ export const TEMBUS = {
   lingkarVideo: "0 0 0 5px rgba(255, 255, 255, .18)",
   lingkarVideoSorot: "0 0 0 7px rgba(255, 255, 255, .24)",
   latarDurasi: "rgba(0, 0, 0, .55)",
+  // pop-up pembuka: selubung navy di atas citra satelit, makin pekat ke bawah agar teks terbaca
+  selubungPembuka: "linear-gradient(180deg, rgba(14, 27, 35, .5) 0%, rgba(14, 27, 35, .74) 50%, rgba(14, 27, 35, .94) 100%)",
 };
 
 /** Ukuran dalam piksel. */
