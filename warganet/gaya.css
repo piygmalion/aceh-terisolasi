@@ -11,12 +11,13 @@ body.halaman { overflow: auto; background: var(--permukaan-2); color: var(--teks
 #isi h3 { font-size: 15px; margin: 18px 0 6px; color: var(--teks); }
 #isi h3 .hitung { font-weight: 500; color: var(--teks-lemah); font-size: 13px; }
 .tempat, .tema, .angka-beredar { list-style: none; margin: 0; padding: 0; }
-.tempat li { background: var(--permukaan); border: 1px solid var(--garis-ui); border-left: 4px solid var(--laporan); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+.tempat li { background: var(--permukaan); border: 1px solid var(--garis-ui); border-left: 4px solid var(--medsos); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
 .tempat p { margin: 4px 0; }
 .tempat-kepala { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px; }
 .tempat-kepala strong { font-size: 15px; }
 .lencana-peta { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; white-space: nowrap; }
 .lencana-peta.ada { background: var(--teks); color: var(--permukaan); text-decoration: none; }
+.lencana-peta.medsos { border: 1px dashed var(--medsos); color: var(--teks); text-decoration: none; }
 .lencana-peta.belum { border: 1px dashed var(--teks-lemah); color: var(--teks-lemah); }
 .sumber-medsos { font-size: 12.5px; color: var(--teks-lemah); }
 .sumber-medsos a { color: var(--tautan-ui); }
