@@ -1,22 +1,26 @@
 /* Peta operasi. Ponsel dulu: peta penuh, panel sebagai lembar bawah; layar lebar: panel kiri mengambang. */
 :root {
   /* Sama persis dengan WARNA di operasi/token.mjs (dicek test/token.test.mjs). */
-  --tinta: #0f172a;
+  --sunset: #fe7f2d;
+  --sunset-muda: #ff9a52;
+  --adventure: #233d4d;
+  --adventure-tua: #182b37;
+  --tinta: #14242e;
   --tinta-tanda: #1a2230;
-  --teks-baris: #334155;
-  --abu: #475569;
-  --tepi-abu: #94a3b8;
-  --tepi: #cbd5e1;
-  --garis: #e2e8f0;
-  --sorot: #f1f5f9;
-  --latar: #f8fafc;
+  --teks-baris: #2f4553;
+  --abu: #4b5f6b;
+  --tepi-abu: #8ea0aa;
+  --tepi: #c5d0d6;
+  --garis: #dfe6ea;
+  --sorot: #edf1f3;
+  --latar: #f4f7f8;
   --kertas: #ffffff;
   --hitam: #000000;
-  --latar-peta: #dfe7ef;
-  --latar-tanpa-dasar: #e8eef3;
-  --tautan: #1d4ed8;
-  --fokus: #f59e0b;
-  --fokus-gelap: #facc15;
+  --latar-peta: #dde5ea;
+  --latar-tanpa-dasar: #e6ecef;
+  --tautan: #1d5a86;
+  --fokus: #233d4d;
+  --fokus-gelap: #fe7f2d;
   --luring: #92400e;
   --akses-terputus: #c8102e;
   --akses-terbatas: #f2a900;
@@ -46,13 +50,13 @@
   --tepi-oranye: #c2410c;
   --tepi-kuning: #a16207;
   --tepi-hijau: #15803d;
-  --malam-latar: #0b1324;
-  --malam-permukaan: #17223a;
-  --malam-sorot: #243352;
-  --malam-garis: #33435f;
-  --malam-teks: #eef2f8;
-  --malam-teks-lemah: #b8c4d6;
-  --malam-tautan: #9cc2ff;
+  --malam-latar: #0e1b23;
+  --malam-permukaan: #172a35;
+  --malam-sorot: #233d4d;
+  --malam-garis: #345262;
+  --malam-teks: #eef3f6;
+  --malam-teks-lemah: #b3c4ce;
+  --malam-tautan: #8fcbf0;
   --malam-bahaya: #ff9a9a;
   --malam-siaga: #ffb877;
   --malam-luring: #f8d06a;
@@ -94,8 +98,13 @@ h3 { font-size: 14px; margin: 16px 0 4px; color: var(--teks); }
 /* kepala */
 #kepala {
   position: fixed; top: 8px; left: 8px; right: 56px; z-index: 1000;
-  background: var(--permukaan); border-radius: 12px; box-shadow: var(--bayang); padding: 8px 12px;
+  background: var(--adventure); border-radius: 12px; box-shadow: var(--bayang); padding: 8px 12px;
+  /* Kepala selalu navy (kedua tema): teks dan status memakai warna untuk latar gelap. */
+  --teks: var(--malam-teks); --teks-lemah: var(--malam-teks-lemah); --merah: var(--malam-bahaya); --luring: var(--malam-luring);
+  color: var(--teks);
 }
+/* Tanda merek: matahari terbenam setengah lingkaran. */
+.merek::before { content: ""; display: inline-block; width: 18px; height: 9px; margin-right: 8px; border-radius: 9px 9px 0 0; background: var(--sunset); vertical-align: 0.05em; }
 #kepala h1 { font-size: 15px; margin: 0; }
 #kepala .judul p { margin: 0; font-size: 12px; color: var(--teks-lemah); }
 #status-data { margin: 2px 0 0; font-size: 12px; color: var(--teks-lemah); }
@@ -147,7 +156,7 @@ h3 { font-size: 14px; margin: 16px 0 4px; color: var(--teks); }
 
 .tab { display: flex; border-top: 1px solid var(--garis-ui); padding: 0 8px; }
 .tab button { flex: 1; border: 0; background: none; font: inherit; font-weight: 600; padding: 10px 4px; color: var(--teks-lemah); border-top: 3px solid transparent; cursor: pointer; min-height: 44px; }
-.tab button[aria-selected="true"] { color: var(--teks); border-top-color: var(--merah); }
+.tab button[aria-selected="true"] { color: var(--teks); border-top-color: var(--sunset); }
 
 #panel-isi { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 0 12px 12px; flex: 1; }
 footer { font-size: 11px; color: var(--teks-lemah); padding: 8px 12px; border-top: 1px solid var(--garis-ui); }
@@ -315,7 +324,7 @@ ul.sumber { font-size: 12px; color: var(--teks-lemah); padding-left: 18px; margi
 /* ---------- pilihan tampilan: Lapangan / Analisis ---------- */
 #mode {
   position: fixed; z-index: 1001; left: 50%; transform: translateX(-50%); bottom: calc(var(--tinggi-panel, 300px) + 10px);
-  display: flex; padding: 3px; gap: 3px; background: var(--tinta); border-radius: 12px; box-shadow: var(--bayang);
+  display: flex; padding: 3px; gap: 3px; background: var(--adventure); border-radius: 12px; box-shadow: var(--bayang);
 }
 #mode button {
   display: flex; flex-direction: column; align-items: flex-start; gap: 0; min-height: 44px; min-width: 128px;
@@ -324,8 +333,8 @@ ul.sumber { font-size: 12px; color: var(--teks-lemah); padding-left: 18px; margi
 }
 #mode button strong { font-size: 14px; color: var(--kertas); }
 #mode button span { font-size: 11.5px; line-height: 1.2; }
-#mode button[aria-pressed="true"] { background: var(--kertas); color: var(--abu); }
-#mode button[aria-pressed="true"] strong { color: var(--tinta); }
+#mode button[aria-pressed="true"] { background: var(--sunset); color: var(--adventure-tua); }
+#mode button[aria-pressed="true"] strong { color: var(--adventure-tua); }
 #mode button[data-mode="analisis"][aria-pressed="true"] { box-shadow: inset 0 -3px 0 var(--kritis); }
 #mode button:focus-visible { outline: 3px solid var(--fokus-gelap); outline-offset: 1px; }
 body.panel-buka #mode { display: none; }
@@ -427,14 +436,14 @@ ul.penyebab { margin: 4px 0 8px; padding-left: 18px; }
 }
 #pengaturan-tombol::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 3px double var(--teks-lemah); }
 
-/* Tombol aksi: pil, agar terbedakan dari kartu. Utama = ungu "laporan warga", sama dengan tanda di peta. */
+/* Tombol aksi: pil, agar terbedakan dari kartu. Utama = jingga Sunset dengan teks navy (bukan putih: kontras putih di atas jingga hanya 2,5:1). */
 .tombol {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--sentuh); padding: 0 16px;
   border-radius: 22px; font: inherit; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; box-shadow: var(--bayang);
   white-space: nowrap;
 }
-.tombol-utama { background: var(--laporan); color: var(--kertas); border: 1px solid var(--laporan); }
-.tombol-utama:hover { background: var(--layar-video); border-color: var(--layar-video); }
+.tombol-utama { background: var(--sunset); color: var(--adventure-tua); border: 1px solid var(--sunset); }
+.tombol-utama:hover { background: var(--sunset-muda); border-color: var(--sunset-muda); }
 .tombol-kedua { background: var(--permukaan); color: var(--teks); border: 1px solid var(--tepi-ui); }
 .tombol-kedua:hover { background: var(--sorot-ui); }
 .tombol:focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; }
@@ -447,7 +456,7 @@ ul.penyebab { margin: 4px 0 8px; padding-left: 18px; }
 }
 #pengantar::backdrop { background: var(--latar-durasi); }
 .pengantar-utama { font-size: clamp(20px, 5.4vw, 26px); line-height: 1.3; font-weight: 750; letter-spacing: -0.015em; margin: 0 0 14px; }
-.pengantar-isi { font-size: 16px; line-height: 1.5; color: var(--teks-2); margin: 0 0 22px; padding-left: 12px; border-left: 4px solid var(--laporan); }
+.pengantar-isi { font-size: 16px; line-height: 1.5; color: var(--teks-2); margin: 0 0 22px; padding-left: 12px; border-left: 4px solid var(--sunset); }
 #pengantar form { margin: 0; display: flex; justify-content: flex-end; }
 
 @media (max-width: 799px) {
@@ -508,12 +517,12 @@ ul.penyebab { margin: 4px 0 8px; padding-left: 18px; }
   /* Peran permukaan (bukan warna baru): tema Terang memakai token terang, tema Gelap menukarnya di body.tema-gelap. */
   --permukaan: var(--kertas); --permukaan-2: var(--latar); --teks: var(--tinta); --teks-2: var(--teks-baris);
   --teks-lemah: var(--abu); --garis-ui: var(--garis); --tepi-ui: var(--tepi); --sorot-ui: var(--sorot); --tautan-ui: var(--tautan);
-  --pilih-latar: var(--tinta); --pilih-teks: var(--kertas);
+  --pilih-latar: var(--adventure); --pilih-teks: var(--kertas);
 }
 body.tema-gelap {
   --permukaan: var(--malam-permukaan); --permukaan-2: var(--malam-latar); --teks: var(--malam-teks); --teks-2: var(--malam-teks-lemah);
   --teks-lemah: var(--malam-teks-lemah); --garis-ui: var(--malam-garis); --tepi-ui: var(--malam-garis); --sorot-ui: var(--malam-sorot);
-  --tautan-ui: var(--malam-tautan); --pilih-latar: var(--kertas); --pilih-teks: var(--tinta);
+  --tautan-ui: var(--malam-tautan); --pilih-latar: var(--kertas); --pilih-teks: var(--adventure); --fokus: var(--sunset);
   --nada-bahaya: var(--malam-bahaya); --nada-siaga: var(--malam-siaga); --nada-info: var(--malam-tautan); --nada-netral: var(--malam-teks-lemah);
   --merah: var(--malam-bahaya); --luring: var(--malam-luring);
   --tint-merah: var(--malam-latar); --tint-oranye: var(--malam-latar); --tint-kuning: var(--malam-latar); --tint-hijau: var(--malam-latar); --tint-ungu: var(--malam-latar);

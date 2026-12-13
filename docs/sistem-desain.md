@@ -26,11 +26,33 @@ Mengikuti sketsa pemilik 13 Des 2026.
 | Kiri atas | judul + waktu data, lalu kartu angka dan **Pantauan prioritas** (tab Prioritas/Jalan/Detail di bawah daftar) | lembar bawah: angka + 3 tempat teratas; ditarik = daftar lengkap |
 | Kiri tengah | **Peringatan dini**: satu kartu per kabupaten fokus (tingkat hujan, cuaca, suhu); ketuk = rincian kabupaten | kartu digeser ke samping, menempel di atas lembar bawah |
 | Kiri bawah | **Tampilan peta**: tema Terang/Gelap dan peta dasar | tombol "Tampilan peta" di kiri atas membuka panel yang sama |
-| Kanan atas | tombol **Unggah video** (utama, ungu laporan warga → thedryingmemories.id/lapor) dan **Sosial media** (kedua → `warganet/`) | bertumpuk di bawah tombol zoom |
+| Kanan atas | tombol **Unggah video** (utama, jingga Sunset → thedryingmemories.id/lapor) dan **Sosial media** (kedua → `warganet/`) | bertumpuk di bawah tombol zoom |
 | Kanan bawah | legenda (**Cara membaca analisis** / Arti tanda di peta); **Lapisan** dan sumber data terlipat di bawah "Kawasan terisolasi" | legenda terlipat di kiri atas |
 | Tengah bawah | Lapangan/Analisis, di tengah antara kolom kiri dan legenda | di atas kartu Peringatan dini |
 
-Komponen dasar: **tombol** (pil 44 px; `.tombol-utama` ungu, `.tombol-kedua` permukaan bergaris), **segmen** (satu pilihan dari beberapa: tema, peta dasar; yang terpilih = `--pilih-latar`), **kartu** (radius 12 px untuk panel, 8 px untuk kartu di dalam panel).
+Komponen dasar: **tombol** (pil 44 px; `.tombol-utama` jingga Sunset dengan teks navy, `.tombol-kedua` permukaan bergaris), **segmen** (satu pilihan dari beberapa: tema, peta dasar; yang terpilih = `--pilih-latar`), **kartu** (radius 12 px untuk panel, 8 px untuk kartu di dalam panel).
+
+## Palet Sunset–Adventure
+
+Dipilih pemilik 13 Des 2026 dari dua warna: **Sunset** `#FE7F2D` (jingga) dan **Adventure** `#233D4D` (navy).
+
+| Peran | Token | Terang | Gelap |
+| --- | --- | --- | --- |
+| Bingkai merek: kepala, bilah Lapangan/Analisis | `adventure` | `#233D4D` | `#233D4D` (= `malamSorot`) |
+| Aksi utama dan pilihan aktif: tombol utama, mode terpilih, garis tab aktif | `sunset` (arah: `sunsetMuda` `#FF9A52`) | sama | sama |
+| Teks di atas jingga | `adventureTua` `#182B37` (6,9:1; navy biasa hanya 4,49:1, putih 2,5:1) | sama | sama |
+| Segmen terpilih (tema, peta dasar) | `--pilih-latar` | navy + teks putih | putih + teks navy |
+| Cincin fokus | `fokus` | navy `#233D4D` | jingga (`--fokus` ditukar) |
+| Netral (teks, garis, latar) | `tinta` … `latar` | abu kebiruan turunan Adventure (`#14242E` → `#F4F7F8`) | `malam*` turunan Adventure (`#0E1B23`, `#172A35`, `#345262`) |
+| Tautan | `tautan` / `malamTautan` | `#1D5A86` | `#8FCBF0` |
+
+Aturan jingga, agar tidak tertukar dengan tingkat hujan **Siaga** (`hujanSiaga` `#C2410C`) atau Waspada/Terbatas (`#F2A900`):
+
+- Jingga Sunset **hanya isi kontrol yang bisa ditekan** (tombol, mode, tab aktif), selalu dengan teks navy. Lencana Siaga selalu berteks putih dan bertuliskan "Hujan siaga".
+- Jingga Sunset **tidak pernah dipakai di peta**, sebagai garis tepi kiri kartu, titik, atau warna teks. Garis tepi kiri dan lencana tetap milik warna status.
+- Warna status (keadaan jalan, tingkat hujan, kategori Analisis) **tidak diubah**: urutan kuning–jingga–merah mengikuti kebiasaan BMKG/BPBD yang sudah dikenal petugas, dan bentuk + lambang ✕ ! ? ✓ tetap membedakannya.
+- Merah `--merah` tidak lagi dipakai untuk garis tab aktif: merah hanya berarti "terputus" atau galat.
+- Tanda merek `.merek` (setengah lingkaran matahari terbenam) di depan judul peta dan judul `warganet/`.
 
 ## Tema Gelap
 
@@ -84,6 +106,15 @@ Kebiasaan tim:
 ## Catatan perubahan
 
 Entri teratas selalu sama dengan `VERSI` di `sw.js` (diuji).
+
+### operasi-v19
+
+13 Des 2026. Palet Sunset–Adventure (lihat Palet Sunset–Adventure).
+
+- Token baru `sunset`, `sunsetMuda`, `adventure`, `adventureTua`; netral terang dan `malam*` digeser ke abu kebiruan turunan Adventure; `tautan`, `fokus`, `fokusGelap` diganti.
+- Kepala jadi navy di kedua tema; bilah mode navy dengan pilihan jingga; tombol Unggah video dan "Lihat peta" jingga (sebelumnya ungu); garis tab aktif jingga (sebelumnya merah); segmen terpilih navy (terang) / putih (gelap).
+- `theme-color` dan manifest memakai `adventure`; uji kontras menambah delapan pasangan merek.
+- Warna keadaan jalan, tingkat hujan, tanda peta, dan kategori Analisis tidak berubah.
 
 ### operasi-v18
 
