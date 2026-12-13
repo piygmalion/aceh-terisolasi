@@ -159,3 +159,14 @@ test("bolehTimpaLaporan: tarikan kosong tidak menghapus laporan yang ada", () =>
   assert.equal(bolehTimpaLaporan(0, 0).boleh, true);
   assert.equal(bolehTimpaLaporan(11, 3).boleh, true);
 });
+
+test("laporan ditolak tidak masuk panel desa", () => {
+  const lap = (id, status_verifikasi) => ({ type: "Feature", geometry: { type: "Point", coordinates: [96.9, 4.6] }, properties: { id, area_id: "x/y/a", status_verifikasi } });
+  const [r] = gabungkanArea({ areas: fc([titik("x/y/a")]), laporan: fc([lap("l1", "belum_diverifikasi"), lap("l2", "ditolak")]) });
+  assert.deepEqual(r.laporan_warga.map((p) => p.id), ["l1"]);
+});
+
+test("laporan warga: nomor telepon di sumber.nama ditolak", () => {
+  const g = validasiLaporanWarga(fc([lapor({ sumber: { nama: "Budi 0812 3456 7890" } })]));
+  assert.ok(g.some((x) => x.includes("sumber.nama memuat")), g.join("; "));
+});

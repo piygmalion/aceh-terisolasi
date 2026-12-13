@@ -85,7 +85,7 @@ Kebiasaan tim:
 
 Entri teratas selalu sama dengan `VERSI` di `sw.js` (diuji).
 
-### operasi-v17
+### operasi-v18
 
 13 Des 2026. Tata letak baru dari sketsa pemilik (lihat Tata letak).
 
@@ -93,7 +93,7 @@ Entri teratas selalu sama dengan `VERSI` di `sw.js` (diuji).
 - Tab Lapisan dihapus: daftar lapisan dan sumber data pindah ke legenda; pilihan warna tanda menjadi tombol di bawah arti warna.
 - Kartu kabupaten di daftar Prioritas dihapus (diganti kartu Peringatan dini).
 - Peran permukaan (`--permukaan` dst.) menggantikan `--kertas`/`--tinta`/`--abu` di panel, agar tema Gelap cukup menukar sembilan variabel.
-- VERSI melompati v16 karena v16 dipakai PR #34.
+- VERSI langsung ke v18: v16 dipakai PR #34 (sudah di main) dan v17 disiapkan untuk PR #32, agar CI lulus mana pun yang di-merge lebih dulu.
 
 ### operasi-v15
 
