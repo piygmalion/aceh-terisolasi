@@ -55,14 +55,16 @@ Di luar peta, perbandingannya kira-kira 60 netral : 30 navy : 10 jingga.
 | Segmen terpilih (`--pilih-*`) | navy, teks putih | putih, teks navy |
 | Cincin fokus | navy | jingga (`--fokus` ditukar) |
 | Netral | abu kebiruan turunan Adventure (`#14242E` → `#F4F7F8`) | `malam*` (`#0E1B23`, `#172A35`, `#345262`) |
-| Tautan | `#1D5A86` | `#8FCBF0` |
+| Tautan dan angka info (`tautan`, `nadaInfo`) | navy `#233D4D`, bergaris bawah | `#DBE5EC` |
+| Judul bagian (`--judul`) | navy | `malamTeks` |
+| Tombol kedua (Sosial media) | navy, teks putih | navy, garis malam |
 
 Warna dari papan kiriman pemilik yang bukan warna dominan: Signal Orange `#FF7F11` digabung ke Sunset (bedanya tak terlihat); Noir Slate `#262626` jadi teks di atas jingga; `#E6771E` jadi warna saat disentuh; amber `#FABA00` jadi warna status **Waspada** dan **Terbatas** (menggantikan `#F2A900`), karena amber sudah berarti peringatan. Krem `#FEDF9F` dan cokelat `#593C2A` tidak dipakai di peta agar tidak ada warna ketiga yang mencolok.
 
 Aturan jingga, agar tidak tertukar dengan **Hujan siaga** (`#C2410C`) atau Waspada/Terbatas:
 
 - Jingga Sunset **hanya untuk aksi yang memindahkan pengguna** (unggah, buka peta), satu per layar, selalu dengan teks Noir. Keadaan terpilih (tab, segmen, mode) memakai navy atau putih.
-- Jingga Sunset **tidak pernah dipakai di peta**, sebagai garis tepi kiri kartu, titik, lencana, atau warna teks.
+- Jingga Sunset **tidak pernah dipakai di peta**, sebagai garis tepi kiri kartu, titik, lencana, atau warna teks, kecuali judul besar pop-up pembuka (di atas selubung gelap, tanpa peta di belakangnya).
 - Warna status lain tidak diubah: urutan kuning–jingga–merah mengikuti kebiasaan BMKG/BPBD, dan bentuk + lambang ✕ ! ? ✓ tetap membedakannya. Merah hanya berarti "terputus" atau galat.
 
 ## Tema Gelap
@@ -118,13 +120,36 @@ Kebiasaan tim:
 
 Entri teratas selalu sama dengan `VERSI` di `sw.js` (diuji).
 
-### operasi-v24
+### operasi-v27
 
 13 Des 2026. Halaman Kata warganet disusun ulang jadi keluhan dan percakapan.
 
 - Dua tab memakai komponen `segmen` yang sudah ada (menempel di atas saat digulir): **Keluhan warga** dan **Percakapan**. Alamat `#keluhan`, `#percakapan`, atau `#<id tema>` langsung membuka tab dan pokoknya, jadi peta atau pesan WhatsApp bisa menautkan satu pokok.
 - Tiap pokok adalah `details`/`summary` bawaan peramban (tanpa pustaka, bisa dipakai papan ketik dan pembaca layar): di luar judul dan hitungan tempat, unggahan, kabupaten; di dalam ringkasan analisis dan kartu tempat yang menyebutnya. Angka yang beredar jadi satu pokok di tab Percakapan.
 - Data: `tema[].jenis` (`keluhan`/`percakapan`) dan `lokasi[].tema` (id tema). Pengelompokan di `kelompokPercakapan` (`lib/medsos.mjs`); tempat tanpa tema masuk pokok "Kabar tempat lainnya" agar tidak hilang. Nama platform memakai `namaPlatform` yang sama dengan peta.
+
+### operasi-v26
+
+13 Des 2026. Pop-up pembuka baru, kepala, Tampilan peta, Peringatan dini; warna lebih dekat ke konsep dua warna.
+
+- Pop-up pembuka: latar mosaik citra Sentinel-2 9 Des (`operasi/citra-pembuka.webp`, 39 KB) di bawah selubung navy (`TEMBUS.selubungPembuka`), satu baris huruf Instrument Serif (`vendor/instrument-serif`, OFL, 21 KB) lalu dua baris tebal jingga, subjudul, tombol "Merawat Ingatan" dengan bulatan panah, kredit Copernicus. Citra dan huruf hanya diunduh saat pop-up terbuka. Teks jingga dikecualikan hanya di judul pop-up ini.
+- Kepala: judul 16 px, tanda merek lebih kecil dan sejajar tengah, baris waktu sejajar huruf pertama judul, jamnya ditebalkan.
+- Tampilan peta: peta dasar jadi empat contoh gambar kecil dengan cincin pilihan; panel lebih pendek.
+- Peringatan dini: kartu tanpa garis kiri; Normal = titik + kata, Waspada ke atas = garis kartu warna tingkat + lencana; suhu besar di kanan.
+- Warna: `tautan` dan `nadaInfo` jadi navy (tidak ada lagi biru ketiga), `malamTautan` `#DBE5EC`, judul bagian navy (`--judul`), tombol Sosial media navy.
+
+### operasi-v25
+
+13 Des 2026. Perbaikan dari review tata letak baru (v18).
+
+- Ponsel: legenda, Tampilan peta, dan tombol aksi mulai tepat di bawah kepala (`--bawah-kepala` dari tinggi kepala sebenarnya), jadi tidak lagi menyelip di bawahnya saat status data dua baris; panel Tampilan peta yang terbuka berada di atas tombol Sosial media.
+- Tampilan peta bisa ditutup dengan Esc, dan fokus kembali ke tombolnya.
+- Tab Prioritas/Jalan/Detail ditulis sebelum isinya (urutan pembaca layar dan tombol Tab) dengan `aria-controls`; tampilannya tetap di bawah daftar lewat `order`.
+- Halaman Kata warganet: satu tautan sumber rusak dilewati, bukan menggagalkan seluruh halaman.
+
+### operasi-v24
+
+13 Des 2026. Peta lebih cepat terbuka dan lebih mulus digeser (ADR-001, Tahap 1). Data diambil dari simpanan dulu lalu disegarkan di belakang; bila ada data baru, baris status menawarkan "Data baru tersedia, ketuk untuk memuat". Garis jalan dan batas desa (berkas terberat) menyusul sesudah peta tampil. Modul dan data diunduh sejak awal lewat `modulepreload`/`preload`. Tanda tanpa `filter: drop-shadow` (tepi gelap kini di SVG pin desa; token `bayangTanda` dihapus) dan mode Analisis memudarkan peta dasar dengan opacity saja. Peta dasar Jalan memakai ubin CARTO Voyager (data OSM) lewat CDN. Pengatur label membaca semua kotak sekaligus (tidak lagi selang-seling tulis-baca) dan nama tempat tidak lagi diatur dua kali tiap zoom. Ukur ulang dengan `npm run ukur`.
 
 ### operasi-v23
 

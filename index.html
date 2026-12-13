@@ -9,6 +9,29 @@
 <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="./operasi/gaya.css">
 <link rel="manifest" href="./manifest.webmanifest">
+<!-- Unduh modul dan data sejak awal, bukan menunggu app.js selesai (uji sistem-desain menjaga daftarnya). -->
+<link rel="modulepreload" href="./operasi/token.mjs">
+<link rel="modulepreload" href="./operasi/tanda.mjs">
+<link rel="modulepreload" href="./operasi/istilah.mjs">
+<link rel="modulepreload" href="./lib/peringatan.mjs">
+<link rel="modulepreload" href="./lib/kebutuhan.mjs">
+<link rel="modulepreload" href="./lib/kawasan.mjs">
+<link rel="modulepreload" href="./lib/operasi.mjs">
+<link rel="modulepreload" href="./lib/tampilan.mjs">
+<link rel="modulepreload" href="./lib/bmkg.mjs">
+<link rel="modulepreload" href="./lib/wilayah.mjs">
+<link rel="modulepreload" href="./lib/medsos.mjs">
+<link rel="preload" as="fetch" crossorigin href="./data/daerah-terisolasi.geojson">
+<link rel="preload" as="fetch" crossorigin href="./data/kebutuhan-bantuan.json">
+<link rel="preload" as="fetch" crossorigin href="./data/rujukan/kabupaten.json">
+<link rel="preload" as="fetch" crossorigin href="./data/rujukan/risiko-inarisk.json">
+<link rel="preload" as="fetch" crossorigin href="./data/peringatan/prakiraan-bmkg.json">
+<link rel="preload" as="fetch" crossorigin href="./data/jaringan/hasil-analisis.json">
+<link rel="preload" as="fetch" crossorigin href="./data/bangunan-publik.geojson">
+<link rel="preload" as="fetch" crossorigin href="./data/penduduk-terisolasi.json">
+<link rel="preload" as="fetch" crossorigin href="./data/laporan-warga.geojson">
+<link rel="preload" as="fetch" crossorigin href="./data/percakapan-warganet.json">
+<link rel="preload" as="fetch" crossorigin href="./data/citra/sentinel2-titik-rawan.json">
 </head>
 <body>
 <div id="peta" role="region" aria-label="Peta operasi"></div>
@@ -41,6 +64,11 @@
     <h2 id="teratas-judul">Paling perlu didatangi</h2>
     <ol id="teratas-daftar"></ol>
   </section>
+  <nav class="tab" role="tablist" aria-labelledby="pantauan-judul">
+    <button role="tab" type="button" data-tab="prioritas" aria-controls="tab-prioritas" aria-selected="true">Prioritas</button>
+    <button role="tab" type="button" data-tab="jalan" aria-controls="tab-jalan" aria-selected="false">Jalan</button>
+    <button role="tab" type="button" data-tab="detail" aria-controls="tab-detail" aria-selected="false">Detail</button>
+  </nav>
   <div id="panel-isi">
     <section id="tab-prioritas" role="tabpanel">
       <div class="saring">
@@ -61,11 +89,6 @@
     <section id="tab-jalan" role="tabpanel" hidden aria-live="polite"></section>
     <section id="tab-detail" role="tabpanel" hidden aria-live="polite"></section>
   </div>
-  <nav class="tab" role="tablist" aria-labelledby="pantauan-judul">
-    <button role="tab" type="button" data-tab="prioritas" aria-selected="true">Prioritas</button>
-    <button role="tab" type="button" data-tab="jalan" aria-selected="false">Jalan</button>
-    <button role="tab" type="button" data-tab="detail" aria-selected="false">Detail</button>
-  </nav>
   <footer>
     Bukan situs resmi pemerintah. Tingkat hujan adalah turunan internal dari prakiraan BMKG; untuk evakuasi ikuti BMKG dan BPBD setempat. Titik desa adalah perkiraan pusat desa.
   </footer>
@@ -88,13 +111,13 @@
       <label><input type="radio" name="tema" value="gelap"><span>Gelap</span></label></div>
     </fieldset>
     </div>
-    <fieldset class="segmen">
+    <fieldset class="segmen segmen-dasar">
       <legend>Peta dasar</legend>
       <div class="segmen-isi">
-      <label><input type="radio" name="dasar" value="osm"><span>Jalan</span></label>
-      <label><input type="radio" name="dasar" value="gelap"><span>Gelap</span></label>
-      <label><input type="radio" name="dasar" value="satelit"><span>Satelit</span></label>
-      <label><input type="radio" name="dasar" value="tanpa"><span>Hemat data</span></label></div>
+      <label><input type="radio" name="dasar" value="osm"><span><i class="contoh-dasar dasar-osm" aria-hidden="true"></i>Jalan</span></label>
+      <label><input type="radio" name="dasar" value="gelap"><span><i class="contoh-dasar dasar-gelap" aria-hidden="true"></i>Gelap</span></label>
+      <label><input type="radio" name="dasar" value="satelit"><span><i class="contoh-dasar dasar-satelit" aria-hidden="true"></i>Satelit</span></label>
+      <label><input type="radio" name="dasar" value="tanpa"><span><i class="contoh-dasar dasar-tanpa" aria-hidden="true"></i>Hemat data</span></label></div>
     </fieldset>
   </div>
 </section>
@@ -123,12 +146,15 @@
   <div id="arti-isi"></div>
 </section>
 
-<dialog id="pengantar" aria-labelledby="pengantar-teks">
-  <div id="pengantar-teks">
-    <p class="pengantar-utama">Kembali terisolir dialami warga Aceh yang setahun lalu diterpa bencana ekologis.</p>
-    <p class="pengantar-isi">Analisis jaringan jalan, keluhan di sosial media dan rekaman situasi oleh warga</p>
-  </div>
-  <form method="dialog"><button class="tombol tombol-utama" value="tutup" autofocus>Lihat peta</button></form>
+<dialog id="pengantar" aria-labelledby="pengantar-judul" aria-describedby="pengantar-isi">
+  <h2 id="pengantar-judul" class="pengantar-judul">
+    <span class="pengantar-serif">Setahun berlalu, Aceh belum pulih.</span>
+    <span class="pengantar-tebal">Ada bagian yang terisolasi,</span>
+    <span class="pengantar-tebal">Akses kembali rusak sebelum sempat diperbaiki.</span>
+  </h2>
+  <p id="pengantar-isi" class="pengantar-isi">Peta analisis jaringan jalan untuk menggambarkan bobot prioritas. Keluhan warga di sosial media diinventarisasi, rekaman situasi oleh warga adalah arsip agar mereka tidak hanyut dibawa lupa.</p>
+  <form method="dialog"><button class="tombol tombol-utama tombol-panah" value="tutup" autofocus>Merawat Ingatan<span class="panah" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></form>
+  <p class="pengantar-kredit">Latar: citra Sentinel-2, 9 Des 2026, jalan dan jembatan di Aceh Tengah dan Bener Meriah. Contains modified Copernicus Sentinel data 2026.</p>
 </dialog>
 
 <script src="./vendor/leaflet/leaflet.js"></script>

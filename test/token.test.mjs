@@ -33,7 +33,7 @@ test("gaya.css tidak menulis kode warna di luar :root", () => {
 test("variabel CSS yang dipakai semuanya didefinisikan", () => {
   const ada = new Set([...gaya.matchAll(/(--[a-z0-9-]+):/g)].map((m) => m[1]));
   const dipakai = new Set([...gaya.matchAll(/var\((--[a-z0-9-]+)/g)].map((m) => m[1]));
-  const lokal = new Set(["--w", "--tinggi-panel", "--tinggi-lembar"]); // diisi dari app.js (atribut style / ResizeObserver)
+  const lokal = new Set(["--w", "--tinggi-panel", "--tinggi-lembar", "--bawah-kepala"]); // diisi dari app.js (atribut style / ResizeObserver)
   for (const v of dipakai) assert.ok(ada.has(v) || lokal.has(v), `${v} dipakai tetapi tidak didefinisikan`);
 });
 
@@ -48,6 +48,8 @@ test("kontras teks memenuhi 4,5:1 (WCAG AA)", () => {
     ["malamTeks", "malamSorot"], ["tinta", "kertas"],
     // merek: teks di atas tombol/pilihan jingga, teks dan status di kepala navy, teks putih di pilihan navy
     ["noir", "sunset"], ["noir", "sunsetTua"], ["kertas", "adventure"], ["malamTeks", "adventure"], ["adventure", "kertas"],
+    // pop-up pembuka di atas selubung navy
+    ["kertas", "malamLatar"], ["sunset", "malamLatar"], ["malamTeks", "malamLatar"],
     ["malamTeksLemah", "adventure"], ["malamBahaya", "adventure"], ["malamLuring", "adventure"], ["tepi", "adventure"],
   ];
   for (const [t, b] of pasang) assert.ok(kontras(WARNA[t], WARNA[b]) >= 4.5, `${t} di atas ${b}: ${kontras(WARNA[t], WARNA[b]).toFixed(2)}`);
