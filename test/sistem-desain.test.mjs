@@ -26,7 +26,7 @@ test("tidak ada kode warna di luar token (hex, rgb, hsl)", () => {
   const pola = /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b|\b(?:rgba?|hsla?)\(/g;
   for (const p of BERKAS_TAMPILAN) {
     let s = luarRoot(p);
-    if (p === "index.html") s = s.replace(`<meta name="theme-color" content="${WARNA.tinta}">`, "");
+    if (p === "index.html") s = s.replace(`<meta name="theme-color" content="${WARNA.adventure}">`, "");
     // Rujukan pola SVG (url(#…)) dan jangkar tautan bukan warna.
     s = s.replace(/url\(#[\w-]+\)/g, "").replace(/href="#[\w-]*"/g, "");
     assert.deepEqual(s.match(pola) ?? [], [], `${p} menulis warna langsung; pakai WARNA/TEMBUS di operasi/token.mjs atau var(--…)`);
@@ -34,9 +34,9 @@ test("tidak ada kode warna di luar token (hex, rgb, hsl)", () => {
 });
 
 test("warna tema di index.html dan manifest sama dengan token", async () => {
-  assert.ok(isi["index.html"].includes(`<meta name="theme-color" content="${WARNA.tinta}">`), "theme-color index.html ≠ WARNA.tinta");
+  assert.ok(isi["index.html"].includes(`<meta name="theme-color" content="${WARNA.adventure}">`), "theme-color index.html ≠ WARNA.adventure");
   const m = JSON.parse(await baca("manifest.webmanifest"));
-  assert.equal(m.theme_color.toLowerCase(), WARNA.tinta);
+  assert.equal(m.theme_color.toLowerCase(), WARNA.adventure);
   assert.equal(m.background_color.toLowerCase(), WARNA.latar);
 });
 

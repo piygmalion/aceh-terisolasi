@@ -26,11 +26,44 @@ Mengikuti sketsa pemilik 13 Des 2026.
 | Kiri atas | judul + waktu data, lalu kartu angka dan **Pantauan prioritas** (tab Prioritas/Jalan/Detail di bawah daftar) | lembar bawah: angka + 3 tempat teratas; ditarik = daftar lengkap |
 | Kiri tengah | **Peringatan dini**: satu kartu per kabupaten fokus (tingkat hujan, cuaca, suhu); ketuk = rincian kabupaten | kartu digeser ke samping, menempel di atas lembar bawah |
 | Kiri bawah | **Tampilan peta**: tema Terang/Gelap dan peta dasar | tombol "Tampilan peta" di kiri atas membuka panel yang sama |
-| Kanan atas | tombol **Unggah video** (utama, ungu laporan warga → thedryingmemories.id/lapor) dan **Sosial media** (kedua → `warganet/`) | bertumpuk di bawah tombol zoom |
+| Kanan atas | tombol **Unggah video** (utama, jingga Sunset → thedryingmemories.id/lapor) dan **Sosial media** (kedua → `warganet/`) | bertumpuk di bawah tombol zoom |
 | Kanan bawah | legenda (**Cara membaca analisis** / Arti tanda di peta); **Lapisan** dan sumber data terlipat di bawah "Kawasan terisolasi" | legenda terlipat di kiri atas |
 | Tengah bawah | Lapangan/Analisis, di tengah antara kolom kiri dan legenda | di atas kartu Peringatan dini |
 
-Komponen dasar: **tombol** (pil 44 px; `.tombol-utama` ungu, `.tombol-kedua` permukaan bergaris), **segmen** (satu pilihan dari beberapa: tema, peta dasar; yang terpilih = `--pilih-latar`), **kartu** (radius 12 px untuk panel, 8 px untuk kartu di dalam panel).
+Komponen dasar: **tombol** (pil 44 px; `.tombol-utama` jingga Sunset dengan teks navy, `.tombol-kedua` permukaan bergaris), **segmen** (satu pilihan dari beberapa: tema, peta dasar; yang terpilih = `--pilih-latar`), **kartu** (radius 12 px untuk panel, 8 px untuk kartu di dalam panel).
+
+## Palet Sunset–Adventure
+
+Dua warna dominan, dipilih pemilik 13 Des 2026: **navy Adventure** `#233D4D` untuk bingkai dan **jingga Sunset** `#FE7F2D` untuk satu aksi utama. Semua warna lain netral atau warna status. Konsep dan mockup: [tinjauan konsep dua warna](https://claude.ai/artifact/D6895swLyLwYSkzPd7k23R).
+
+### Hierarki visual
+
+1. **Data status di peta** paling menonjol: merah terputus, amber terbatas/waspada, hijau pulih, jingga tua siaga, merah tua awas. Hanya warna ini yang ada di peta.
+2. **Satu aksi utama** per layar: jingga Sunset (tombol Unggah video, atau "Lihat peta" di pop-up).
+3. **Bingkai merek**: navy di kepala dan bilah Lapangan/Analisis.
+4. **Isi panel**: putih dan abu kebiruan, teks tinta.
+
+Di luar peta, perbandingannya kira-kira 60 netral : 30 navy : 10 jingga.
+
+| Bagian layar | Tema Terang | Tema Gelap |
+| --- | --- | --- |
+| Kepala | navy `adventure`, judul putih | sama |
+| Tanda merek `.merek` | setengah lingkaran `sunset` | sama |
+| Tombol utama | `sunset`, teks `noir` `#262626` (6,0:1; putih hanya 2,5:1); disentuh `sunsetTua` `#E6771E` | sama |
+| Bilah Lapangan/Analisis | navy; terpilih putih, teks tinta | sama |
+| Tab aktif | garis atas warna teks | sama |
+| Segmen terpilih (`--pilih-*`) | navy, teks putih | putih, teks navy |
+| Cincin fokus | navy | jingga (`--fokus` ditukar) |
+| Netral | abu kebiruan turunan Adventure (`#14242E` → `#F4F7F8`) | `malam*` (`#0E1B23`, `#172A35`, `#345262`) |
+| Tautan | `#1D5A86` | `#8FCBF0` |
+
+Warna dari papan kiriman pemilik yang bukan warna dominan: Signal Orange `#FF7F11` digabung ke Sunset (bedanya tak terlihat); Noir Slate `#262626` jadi teks di atas jingga; `#E6771E` jadi warna saat disentuh; amber `#FABA00` jadi warna status **Waspada** dan **Terbatas** (menggantikan `#F2A900`), karena amber sudah berarti peringatan. Krem `#FEDF9F` dan cokelat `#593C2A` tidak dipakai di peta agar tidak ada warna ketiga yang mencolok.
+
+Aturan jingga, agar tidak tertukar dengan **Hujan siaga** (`#C2410C`) atau Waspada/Terbatas:
+
+- Jingga Sunset **hanya untuk aksi yang memindahkan pengguna** (unggah, buka peta), satu per layar, selalu dengan teks Noir. Keadaan terpilih (tab, segmen, mode) memakai navy atau putih.
+- Jingga Sunset **tidak pernah dipakai di peta**, sebagai garis tepi kiri kartu, titik, lencana, atau warna teks.
+- Warna status lain tidak diubah: urutan kuning–jingga–merah mengikuti kebiasaan BMKG/BPBD, dan bentuk + lambang ✕ ! ? ✓ tetap membedakannya. Merah hanya berarti "terputus" atau galat.
 
 ## Tema Gelap
 
@@ -84,6 +117,15 @@ Kebiasaan tim:
 ## Catatan perubahan
 
 Entri teratas selalu sama dengan `VERSI` di `sw.js` (diuji).
+
+### operasi-v19
+
+13 Des 2026. Palet Sunset–Adventure dengan dua warna dominan (lihat Palet Sunset–Adventure).
+
+- Token baru `sunset`, `sunsetTua`, `adventure`, `noir`; netral terang dan `malam*` digeser ke abu kebiruan turunan Adventure; `tautan`, `fokus`, `fokusGelap` diganti.
+- `aksesTerbatas` dan `hujanWaspada` dari `#F2A900` ke amber `#FABA00` (papan warna pemilik); warna status lain tetap.
+- Kepala dan bilah mode jadi navy di kedua tema; tombol Unggah video dan "Lihat peta" jingga dengan teks Noir (sebelumnya ungu), satu-satunya bidang jingga; garis tab aktif mengikuti warna teks (sebelumnya merah); segmen terpilih navy (terang) / putih (gelap).
+- `theme-color` dan manifest memakai `adventure`; uji kontras menambah sembilan pasangan merek.
 
 ### operasi-v18
 
