@@ -1433,7 +1433,8 @@ document.querySelectorAll('input[name="tema"]').forEach((i) => i.addEventListene
 $("pengaturan-tombol").addEventListener("click", () => setPengaturan($("pengaturan").classList.contains("tutup")));
 peta.on("click", () => setPengaturan(false));
 $("pengaturan").addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !$("pengaturan").classList.contains("tutup")) { e.stopPropagation(); setPengaturan(false, { fokus: true }); }
+  // Hanya di ponsel: di layar lebar panel ini selalu terbuka dan tombolnya tersembunyi.
+  if (e.key === "Escape" && window.innerWidth < UKURAN.lebarLayarLebar && !$("pengaturan").classList.contains("tutup")) { e.stopPropagation(); setPengaturan(false, { fokus: true }); }
 });
 
 // Pop-up pembuka hanya pada kunjungan pertama; sesudah ditutup tidak muncul lagi.
