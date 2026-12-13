@@ -2,10 +2,12 @@
 // Semua isi belum diverifikasi; data tidak memuat nama akun pribadi, nomor telepon, atau alamat.
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const aman = (u) => (typeof u === "string" && /^https:\/\//.test(u) ? u : null);
 const tgl = (t) => (t ? new Date(`${t.slice(0, 10)}T12:00:00+07:00`).toLocaleDateString("id-ID", { day: "numeric", month: "short" }) : "");
 const PLATFORM = [["tiktok.com", "TikTok"], ["x.com", "X"], ["twitter.com", "X"], ["facebook.com", "Facebook"], ["instagram.com", "Instagram"], ["youtube.com", "YouTube"], ["youtu.be", "YouTube"]];
-const platform = (u) => PLATFORM.find(([h]) => new URL(u).hostname.endsWith(h))?.[1] ?? new URL(u).hostname.replace(/^www\./, "");
+/** Satu tautan rusak tidak boleh menggagalkan seluruh halaman: tautan yang tak terbaca dilewati. */
+const host = (u) => { try { return new URL(u).hostname; } catch { return null; } };
+const aman = (u) => (typeof u === "string" && /^https:\/\//.test(u) && host(u) ? u : null);
+const platform = (u) => PLATFORM.find(([h]) => host(u).endsWith(h))?.[1] ?? host(u).replace(/^www\./, "");
 
 /** Tautan sumber ditulis dengan nama platformnya saja, bukan nama akun. */
 const sumberHtml = (daftar) => {
@@ -34,7 +36,7 @@ try {
     <ul class="tempat">${daftar.map((l) => `<li>
       <div class="tempat-kepala">
         <strong>${esc(l.nama)}</strong>
-        ${l.di_peta && l.id_peta ? `<a class="lencana-peta ada" href="../#${encodeURIComponent(l.id_peta)}">Lihat di peta</a>` : `<span class="lencana-peta belum">Belum ada di peta</span>`}
+        ${l.di_peta && l.id_peta ? `<a class="lencana-peta ada" href="../#${encodeURIComponent(l.id_peta)}">Lihat di peta</a>` : l.id_medsos && l.lat != null ? `<a class="lencana-peta medsos" href="../#${encodeURIComponent(l.id_medsos)}">Di peta sebagai kabar medsos</a>` : `<span class="lencana-peta belum">Belum ada di peta</span>`}
       </div>
       ${l.kecamatan ? `<p class="kecil">Kecamatan ${esc(l.kecamatan)}${l.tanggal_terakhir ? ` · kabar terakhir ${esc(tgl(l.tanggal_terakhir))}` : ""}</p>` : l.tanggal_terakhir ? `<p class="kecil">Kabar terakhir ${esc(tgl(l.tanggal_terakhir))}</p>` : ""}
       <p>${esc(l.kabar_warganet)}</p>

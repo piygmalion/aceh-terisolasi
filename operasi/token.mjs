@@ -47,6 +47,7 @@ export const WARNA = {
   laporan: "#6d28d9",
   laporanMuda: "#ddd6fe",
   layarVideo: "#1f1235",
+  medsos: "#0e7490", // kabar media sosial (belum diverifikasi): sian, beda dari ungu laporan warga dan warna keadaan jalan
   kritis: "#7c3aed",
   yakinSedang: "#ea580c",
   tandaNetral: "#3f4a5c", // contoh bentuk di legenda, tanpa keadaan
@@ -98,7 +99,6 @@ export const WARNA = {
  */
 export const TEMBUS = {
   bayang: "0 4px 18px rgba(15, 23, 42, .18)",
-  bayangTanda: "drop-shadow(0 1px 1.5px rgba(26, 34, 48, .45))",
   bayangLabel: "0 1px 4px rgba(26, 34, 48, .3)",
   bayangLabelKawasan: "0 1px 4px rgba(15, 23, 42, .3)",
   cahayaVideo: "rgba(167, 139, 250, .35)",

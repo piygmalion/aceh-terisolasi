@@ -1,11 +1,12 @@
 // Service worker peta operasi: agar halaman tetap terbuka saat sinyal lemah atau putus.
 // - Kerangka halaman (HTML, CSS, JS, Leaflet): simpan dulu, segarkan di belakang.
-// - Data (./data/): ambil dari jaringan dulu; bila gagal atau lebih dari 12 detik, pakai simpanan
-//   dan beri tanda header x-dari-simpanan agar halaman menulis "Luring".
+// - Data (./data/): simpanan dulu agar peta langsung tampil walau sinyal lemah, lalu segarkan di
+//   belakang. Halaman dikabari lewat pesan: "data-baru" bila isinya berubah (halaman menawarkan muat
+//   ulang), "luring" bila jaringan gagal (halaman menulis "Luring"). Tanpa simpanan: jaringan.
 // - Ubin peta: simpanan dulu, dibatasi 400 ubin. Ubin diminta dengan CORS (crossOrigin di app.js)
 //   agar tidak "opaque": respons opaque dihitung jauh lebih besar untuk kuota dan cepat memenuhi
 //   simpanan ponsel murah. Bila simpanan penuh, ubin tetap ditampilkan, hanya tidak disimpan.
-const VERSI = "operasi-v20"; // naikkan setiap kali kerangka (index.html, operasi/, lib/) berubah
+const VERSI = "operasi-v26"; // naikkan setiap kali kerangka (index.html, operasi/, lib/) berubah
 const KERANGKA = `${VERSI}-kerangka`;
 const DATA = `${VERSI}-data`;
 const UBIN = `${VERSI}-ubin`;
@@ -26,6 +27,7 @@ const DAFTAR_KERANGKA = [
   "./lib/operasi.mjs",
   "./lib/kawasan.mjs",
   "./lib/tampilan.mjs",
+  "./lib/medsos.mjs",
   "./vendor/leaflet/leaflet.js",
   "./vendor/leaflet/leaflet.css",
   "./manifest.webmanifest",
@@ -51,24 +53,34 @@ self.addEventListener("activate", (e) => {
   );
 });
 
-function batasWaktu(ms) {
-  return new Promise((_, tolak) => setTimeout(() => tolak(new Error("waktu habis")), ms));
+async function kabari(jenis, url) {
+  for (const c of await self.clients.matchAll({ type: "window" })) c.postMessage({ jenis, url });
 }
 
-async function dataJaringanDulu(req) {
-  const cache = await caches.open(DATA);
+async function segarkanData(req, cache, lama) {
   try {
-    const res = await Promise.race([fetch(req), batasWaktu(12000)]);
-    if (res.ok) cache.put(req, res.clone());
-    if (res.ok || res.status === 404) return res;
-    throw new Error(`HTTP ${res.status}`);
-  } catch (e) {
-    const lama = await cache.match(req, { ignoreSearch: true });
-    if (!lama) throw e;
-    const h = new Headers(lama.headers);
-    h.set("x-dari-simpanan", "1");
-    return new Response(await lama.blob(), { status: 200, headers: h });
+    const res = await fetch(req);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const baru = await res.clone().text();
+    if (baru === (await lama.text())) return;
+    await cache.put(req, res);
+    await kabari("data-baru", req.url);
+  } catch {
+    await kabari("luring", req.url);
   }
+}
+
+async function dataSimpananDulu(e) {
+  const req = e.request;
+  const cache = await caches.open(DATA);
+  const lama = await cache.match(req, { ignoreSearch: true });
+  if (lama) {
+    e.waitUntil(segarkanData(req, cache, lama.clone()));
+    return lama;
+  }
+  const res = await fetch(req);
+  if (res.ok) cache.put(req, res.clone());
+  return res;
 }
 
 async function simpananDulu(req, namaCache) {
@@ -103,7 +115,7 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin === location.origin) {
-    if (url.pathname.includes("/data/")) e.respondWith(dataJaringanDulu(req));
+    if (url.pathname.includes("/data/")) e.respondWith(dataSimpananDulu(e));
     else e.respondWith(simpananDulu(req, KERANGKA));
     return;
   }
