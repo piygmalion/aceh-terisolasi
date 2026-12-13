@@ -12,6 +12,7 @@ test("urai prakiraan BMKG menghasilkan slot terurut", () => {
   assert.equal(u.slot.length, 24);
   assert.equal(u.slot[0].waktu_utc, "2026-12-01T00:00:00.000Z");
   assert.equal(u.slot[3].kode, 63);
+  assert.equal(typeof u.slot[0].suhu_c, "number"); // suhu untuk kartu Peringatan dini
 });
 
 test("format berubah dilempar sebagai galat, bukan dianggap tanpa hujan", () => {

@@ -39,7 +39,7 @@ const LAMBANG = {
 function lencana(x, y, akses) {
   const a = AKSES[akses] ?? AKSES.belum_diketahui;
   if (akses === null) return "";
-  return `<g class="lencana-status" transform="translate(${x} ${y})" style="color:#1a2230"><circle r="5.6" fill="#fff" stroke="#1a2230" stroke-width="1.2"/>${LAMBANG[a.lambang]}</g>`;
+  return `<g class="lencana-status" transform="translate(${x} ${y})" style="color:${WARNA.tintaTanda}"><circle r="5.6" fill="${WARNA.kertas}" stroke="${WARNA.tintaTanda}" stroke-width="1.2"/>${LAMBANG[a.lambang]}</g>`;
 }
 
 const RUMAH = (c) => `<path d="M9 15.2 15 10l6 5.2V21h-4v-3.4h-4V21H9z" fill="${c}"/>`;
@@ -54,23 +54,23 @@ export function svgDaerah({ jenis, akses, warna, isi, ukuran = 1 }) {
   if (jenis === "desa") {
     const w = 30 * ukuran, h = 40 * ukuran;
     return `<svg class="tanda-svg" width="${w}" height="${h}" viewBox="0 0 30 40" aria-hidden="true">
-      <path d="M15 38.5S3.5 24.6 3.5 15a11.5 11.5 0 0 1 23 0c0 9.6-11.5 23.5-11.5 23.5z" fill="${warna}" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M15 38.5S3.5 24.6 3.5 15a11.5 11.5 0 0 1 23 0c0 9.6-11.5 23.5-11.5 23.5z" fill="${warna}" stroke="${WARNA.kertas}" stroke-width="2.4" stroke-linejoin="round"/>
       ${RUMAH(isi)}${lencana(25, 5.8, akses)}</svg>`;
   }
   const w = 32 * ukuran;
   return `<svg class="tanda-svg" width="${w}" height="${w}" viewBox="0 0 32 32" aria-hidden="true">
-    <rect x="6.1" y="6.1" width="19.8" height="19.8" rx="2.6" transform="rotate(45 16 16)" fill="#fff"/>
-    <rect x="7.9" y="7.9" width="16.2" height="16.2" rx="1.8" transform="rotate(45 16 16)" fill="${warna}" stroke="#1a2230" stroke-width="1.3"/>
+    <rect x="6.1" y="6.1" width="19.8" height="19.8" rx="2.6" transform="rotate(45 16 16)" fill="${WARNA.kertas}"/>
+    <rect x="7.9" y="7.9" width="16.2" height="16.2" rx="1.8" transform="rotate(45 16 16)" fill="${warna}" stroke="${WARNA.tintaTanda}" stroke-width="1.3"/>
     <g transform="translate(1 0.6)">${jenis === "jembatan" ? JEMBATAN(isi) : JALAN(isi)}</g>
     ${lencana(26.4, 5.6, akses)}</svg>`;
 }
 
 const PIKTO_FASILITAS = {
-  sekolah: '<path d="M4 6.2 10 7.8l6-1.6v7.6L10 15.4 4 13.8z" fill="#fff"/><path d="M10 7.8v7.6" stroke="#1d4e9e" stroke-width="1"/>',
-  masjid: '<path d="M4.5 15.5v-4.2c0-3 2.5-4.8 5.5-6 3 1.2 5.5 3 5.5 6v4.2z" fill="#fff"/><path d="M10 5.3V2.6" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>',
-  kesehatan: '<path d="M8.2 4h3.6v4.2H16v3.6h-4.2V16H8.2v-4.2H4V8.2h4.2z" fill="#fff"/>',
-  kantor_desa: '<path d="M4.5 16V9.2L10 6l5.5 3.2V16zM8.4 16v-3.4h3.2V16" fill="#fff"/><path d="M8.4 16v-3.4h3.2V16" fill="#1d4e9e"/>',
-  lainnya: '<circle cx="10" cy="10" r="3.6" fill="#fff"/>',
+  sekolah: `<path d="M4 6.2 10 7.8l6-1.6v7.6L10 15.4 4 13.8z" fill="${WARNA.kertas}"/><path d="M10 7.8v7.6" stroke="${WARNA.fasilitas}" stroke-width="1"/>`,
+  masjid: `<path d="M4.5 15.5v-4.2c0-3 2.5-4.8 5.5-6 3 1.2 5.5 3 5.5 6v4.2z" fill="${WARNA.kertas}"/><path d="M10 5.3V2.6" stroke="${WARNA.kertas}" stroke-width="1.3" stroke-linecap="round"/>`,
+  kesehatan: `<path d="M8.2 4h3.6v4.2H16v3.6h-4.2V16H8.2v-4.2H4V8.2h4.2z" fill="${WARNA.kertas}"/>`,
+  kantor_desa: `<path d="M4.5 16V9.2L10 6l5.5 3.2V16zM8.4 16v-3.4h3.2V16" fill="${WARNA.kertas}"/><path d="M8.4 16v-3.4h3.2V16" fill="${WARNA.fasilitas}"/>`,
+  lainnya: `<circle cx="10" cy="10" r="3.6" fill="${WARNA.kertas}"/>`,
 };
 const PETA_JENIS_FASILITAS = { sekolah: "sekolah", masjid: "masjid", meunasah: "masjid", puskesmas: "kesehatan", posyandu: "kesehatan", kantor_desa: "kantor_desa" };
 
@@ -79,7 +79,7 @@ export function svgFasilitas(jenis, ukuran = 1) {
   const p = PIKTO_FASILITAS[PETA_JENIS_FASILITAS[jenis] ?? "lainnya"];
   const s = 22 * ukuran;
   return `<svg class="tanda-svg" width="${s}" height="${s}" viewBox="-1 -1 22 22" aria-hidden="true">
-    <rect x="0" y="0" width="20" height="20" rx="4" fill="${BIRU_FASILITAS}" stroke="#fff" stroke-width="1.8"/>${p}</svg>`;
+    <rect x="0" y="0" width="20" height="20" rx="4" fill="${BIRU_FASILITAS}" stroke="${WARNA.kertas}" stroke-width="1.8"/>${p}</svg>`;
 }
 
 /**
@@ -89,12 +89,12 @@ export function svgFasilitas(jenis, ukuran = 1) {
  */
 export function svgLaporan(terverifikasi, ukuran = 1, { video = false, jumlah = 1 } = {}) {
   const s = 26 * ukuran;
-  const isi = terverifikasi ? UNGU_LAPORAN : "#fff", garis = terverifikasi ? "#fff" : UNGU_LAPORAN;
+  const isi = terverifikasi ? UNGU_LAPORAN : WARNA.kertas, garis = terverifikasi ? WARNA.kertas : UNGU_LAPORAN;
   const putar = video
-    ? `<circle cx="22" cy="21" r="6.6" fill="${LAYAR_VIDEO}" stroke="#fff" stroke-width="1.6"/><path d="M20.3 18.1v5.8l4.9-2.9z" fill="#fff"/>`
+    ? `<circle cx="22" cy="21" r="6.6" fill="${LAYAR_VIDEO}" stroke="${WARNA.kertas}" stroke-width="1.6"/><path d="M20.3 18.1v5.8l4.9-2.9z" fill="${WARNA.kertas}"/>`
     : "";
   const angka = jumlah > 1
-    ? `<circle cx="23" cy="3.5" r="5.4" fill="#fff" stroke="${UNGU_LAPORAN}" stroke-width="1.4"/><text x="23" y="6.4" text-anchor="middle" font-size="8" font-weight="700" font-family="system-ui,sans-serif" fill="${UNGU_LAPORAN}">${jumlah > 9 ? "9+" : jumlah}</text>`
+    ? `<circle cx="23" cy="3.5" r="5.4" fill="${WARNA.kertas}" stroke="${UNGU_LAPORAN}" stroke-width="1.4"/><text x="23" y="6.4" text-anchor="middle" font-size="8" font-weight="700" font-family="system-ui,sans-serif" fill="${UNGU_LAPORAN}">${jumlah > 9 ? "9+" : jumlah}</text>`
     : "";
   return `<svg class="tanda-svg" width="${s}" height="${s}" viewBox="0 0 26 26" aria-hidden="true">
     <path d="M4 3.5h18a2.5 2.5 0 0 1 2.5 2.5v10a2.5 2.5 0 0 1-2.5 2.5h-9l-5.5 5v-5H4A2.5 2.5 0 0 1 1.5 16V6A2.5 2.5 0 0 1 4 3.5z"
@@ -110,7 +110,7 @@ export function svgKelompok(jumlah, akses) {
   const a = AKSES[akses] ?? AKSES.belum_diketahui;
   const teks = jumlah > 99 ? "99+" : String(jumlah);
   return `<svg class="tanda-svg" width="34" height="34" viewBox="0 0 38 38" aria-hidden="true">
-    <circle cx="19" cy="19" r="16" fill="#fff" stroke="${a.warna}" stroke-width="5"/>
-    <circle cx="19" cy="19" r="18.2" fill="none" stroke="#fff" stroke-width="1.4"/>
+    <circle cx="19" cy="19" r="16" fill="${WARNA.kertas}" stroke="${a.warna}" stroke-width="5"/>
+    <circle cx="19" cy="19" r="18.2" fill="none" stroke="${WARNA.kertas}" stroke-width="1.4"/>
     <text x="19" y="23.6" text-anchor="middle" font-size="${teks.length > 2 ? 11 : 13.5}" font-weight="800" font-family="system-ui,sans-serif" fill="${WARNA.tinta}">${teks}</text></svg>`;
 }
