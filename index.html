@@ -64,6 +64,11 @@
     <h2 id="teratas-judul">Paling perlu didatangi</h2>
     <ol id="teratas-daftar"></ol>
   </section>
+  <nav class="tab" role="tablist" aria-labelledby="pantauan-judul">
+    <button role="tab" type="button" data-tab="prioritas" aria-controls="tab-prioritas" aria-selected="true">Prioritas</button>
+    <button role="tab" type="button" data-tab="jalan" aria-controls="tab-jalan" aria-selected="false">Jalan</button>
+    <button role="tab" type="button" data-tab="detail" aria-controls="tab-detail" aria-selected="false">Detail</button>
+  </nav>
   <div id="panel-isi">
     <section id="tab-prioritas" role="tabpanel">
       <div class="saring">
@@ -84,11 +89,6 @@
     <section id="tab-jalan" role="tabpanel" hidden aria-live="polite"></section>
     <section id="tab-detail" role="tabpanel" hidden aria-live="polite"></section>
   </div>
-  <nav class="tab" role="tablist" aria-labelledby="pantauan-judul">
-    <button role="tab" type="button" data-tab="prioritas" aria-selected="true">Prioritas</button>
-    <button role="tab" type="button" data-tab="jalan" aria-selected="false">Jalan</button>
-    <button role="tab" type="button" data-tab="detail" aria-selected="false">Detail</button>
-  </nav>
   <footer>
     Bukan situs resmi pemerintah. Tingkat hujan adalah turunan internal dari prakiraan BMKG; untuk evakuasi ikuti BMKG dan BPBD setempat. Titik desa adalah perkiraan pusat desa.
   </footer>

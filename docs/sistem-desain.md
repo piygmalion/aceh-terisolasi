@@ -118,6 +118,15 @@ Kebiasaan tim:
 
 Entri teratas selalu sama dengan `VERSI` di `sw.js` (diuji).
 
+### operasi-v25
+
+13 Des 2026. Perbaikan dari review tata letak baru (v18).
+
+- Ponsel: legenda, Tampilan peta, dan tombol aksi mulai tepat di bawah kepala (`--bawah-kepala` dari tinggi kepala sebenarnya), jadi tidak lagi menyelip di bawahnya saat status data dua baris; panel Tampilan peta yang terbuka berada di atas tombol Sosial media.
+- Tampilan peta bisa ditutup dengan Esc, dan fokus kembali ke tombolnya.
+- Tab Prioritas/Jalan/Detail ditulis sebelum isinya (urutan pembaca layar dan tombol Tab) dengan `aria-controls`; tampilannya tetap di bawah daftar lewat `order`.
+- Halaman Kata warganet: satu tautan sumber rusak dilewati, bukan menggagalkan seluruh halaman.
+
 ### operasi-v24
 
 13 Des 2026. Peta lebih cepat terbuka dan lebih mulus digeser (ADR-001, Tahap 1). Data diambil dari simpanan dulu lalu disegarkan di belakang; bila ada data baru, baris status menawarkan "Data baru tersedia, ketuk untuk memuat". Garis jalan dan batas desa (berkas terberat) menyusul sesudah peta tampil. Modul dan data diunduh sejak awal lewat `modulepreload`/`preload`. Tanda tanpa `filter: drop-shadow` (tepi gelap kini di SVG pin desa; token `bayangTanda` dihapus) dan mode Analisis memudarkan peta dasar dengan opacity saja. Peta dasar Jalan memakai ubin CARTO Voyager (data OSM) lewat CDN. Pengatur label membaca semua kotak sekaligus (tidak lagi selang-seling tulis-baca) dan nama tempat tidak lagi diatur dua kali tiap zoom. Ukur ulang dengan `npm run ukur`.

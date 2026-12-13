@@ -1157,9 +1157,10 @@ function renderDini() {
   $("dini-kartu").querySelectorAll("[data-kab]").forEach((b) => b.addEventListener("click", () => pilihKabupaten(b.dataset.kab)));
 }
 
-function setPengaturan(buka) {
+function setPengaturan(buka, { fokus = false } = {}) {
   $("pengaturan").classList.toggle("tutup", !buka);
   $("pengaturan-tombol").setAttribute("aria-expanded", String(buka));
+  if (fokus) $("pengaturan-tombol").focus(); // Esc: fokus kembali ke tombol pembukanya
 }
 
 function renderLapisan() {
@@ -1478,6 +1479,11 @@ if ("ResizeObserver" in window) {
   });
   ro.observe($("panel"));
   ro.observe($("dini"));
+  // Ponsel: legenda, Tampilan peta, dan tombol aksi mulai tepat di bawah kepala, berapa pun
+  // tingginya (status data bisa turun ke baris kedua), agar tidak menyelip di bawahnya.
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty("--bawah-kepala", `${Math.round($("kepala").getBoundingClientRect().bottom)}px`);
+  }).observe($("kepala"));
 }
 function setArti(buka, { simpan = true } = {}) {
   $("arti").classList.toggle("tutup", !buka);
@@ -1531,6 +1537,10 @@ document.querySelectorAll('input[name="dasar"]').forEach((i) => i.addEventListen
 document.querySelectorAll('input[name="tema"]').forEach((i) => i.addEventListener("change", () => setTema(i.value)));
 $("pengaturan-tombol").addEventListener("click", () => setPengaturan($("pengaturan").classList.contains("tutup")));
 peta.on("click", () => setPengaturan(false));
+$("pengaturan").addEventListener("keydown", (e) => {
+  // Hanya di ponsel: di layar lebar panel ini selalu terbuka dan tombolnya tersembunyi.
+  if (e.key === "Escape" && window.innerWidth < UKURAN.lebarLayarLebar && !$("pengaturan").classList.contains("tutup")) { e.stopPropagation(); setPengaturan(false, { fokus: true }); }
+});
 
 // Pop-up pembuka hanya pada kunjungan pertama; sesudah ditutup tidak muncul lagi.
 (() => {
