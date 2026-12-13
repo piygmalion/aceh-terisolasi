@@ -15,20 +15,26 @@
   <p id="pembuka" class="pembuka">Memuat kabar…</p>
   <p id="peringatan" class="peringatan-cek" role="note"></p>
 
-  <section aria-labelledby="judul-tempat">
-    <h2 id="judul-tempat">Tempat yang disebut warganet</h2>
-    <div id="tempat"></div>
+  <p id="ringkas" class="ringkas"></p>
+
+  <fieldset class="segmen segmen-warganet">
+    <legend>Tampilkan</legend>
+    <div class="segmen-isi">
+      <label><input type="radio" name="tab" value="keluhan" checked><span id="tab-keluhan">Keluhan warga</span></label>
+      <label><input type="radio" name="tab" value="percakapan"><span id="tab-percakapan">Percakapan</span></label>
+    </div>
+  </fieldset>
+
+  <section id="panel-keluhan" class="panel" aria-labelledby="judul-keluhan">
+    <h2 id="judul-keluhan">Keluhan warga</h2>
+    <p class="kecil">Yang dikeluhkan warga di wilayah terdampak, kami kelompokkan per pokok. Ketuk satu pokok untuk melihat tempat dan unggahannya.</p>
+    <div id="daftar-keluhan"></div>
   </section>
 
-  <section aria-labelledby="judul-tema">
-    <h2 id="judul-tema">Yang ramai dibicarakan</h2>
-    <ul id="tema" class="tema"></ul>
-  </section>
-
-  <section aria-labelledby="judul-angka">
-    <h2 id="judul-angka">Angka yang beredar</h2>
-    <p class="kecil">Angka dari unggahan media sosial. Bisa berbeda dengan angka BPBD di peta.</p>
-    <ul id="angka-beredar" class="angka-beredar"></ul>
+  <section id="panel-percakapan" class="panel" aria-labelledby="judul-percakapan" hidden>
+    <h2 id="judul-percakapan">Percakapan di media sosial</h2>
+    <p class="kecil">Arus obrolan yang lebih luas: yang ramai, yang menyesatkan, dan angka yang saling berbeda.</p>
+    <div id="daftar-percakapan"></div>
   </section>
 
   <footer id="cakupan" class="cakupan"></footer>
