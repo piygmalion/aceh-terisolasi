@@ -120,6 +120,14 @@ Kebiasaan tim:
 
 Entri teratas selalu sama dengan `VERSI` di `sw.js` (diuji).
 
+### operasi-v27
+
+13 Des 2026. Halaman Kata warganet disusun ulang jadi keluhan dan percakapan.
+
+- Dua tab memakai komponen `segmen` yang sudah ada (menempel di atas saat digulir): **Keluhan warga** dan **Percakapan**. Alamat `#keluhan`, `#percakapan`, atau `#<id tema>` langsung membuka tab dan pokoknya, jadi peta atau pesan WhatsApp bisa menautkan satu pokok.
+- Tiap pokok adalah `details`/`summary` bawaan peramban (tanpa pustaka, bisa dipakai papan ketik dan pembaca layar): di luar judul dan hitungan tempat, unggahan, kabupaten; di dalam ringkasan analisis dan kartu tempat yang menyebutnya. Angka yang beredar jadi satu pokok di tab Percakapan.
+- Data: `tema[].jenis` (`keluhan`/`percakapan`) dan `lokasi[].tema` (id tema). Pengelompokan di `kelompokPercakapan` (`lib/medsos.mjs`); tempat tanpa tema masuk pokok "Kabar tempat lainnya" agar tidak hilang. Nama platform memakai `namaPlatform` yang sama dengan peta.
+
 ### operasi-v26
 
 13 Des 2026. Pop-up pembuka baru, kepala, Tampilan peta, Peringatan dini; warna lebih dekat ke konsep dua warna.

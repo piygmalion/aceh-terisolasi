@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { titikMedsos, kabarMedsosPerArea, namaPlatform } from "../lib/medsos.mjs";
+import { titikMedsos, kabarMedsosPerArea, namaPlatform, kelompokPercakapan } from "../lib/medsos.mjs";
 
 const contoh = {
   lokasi: [
@@ -38,4 +38,20 @@ test("data/percakapan-warganet.json: setiap titik medsos punya id unik dan berad
   assert.ok(t.length >= 1);
   assert.equal(new Set(t.map((x) => x.id)).size, t.length);
   for (const l of d.lokasi) if (l.lat != null) assert.ok(t.some((x) => x.id === l.id_medsos), `${l.nama} punya koordinat tetapi tidak lolos titikMedsos`);
+});
+
+test("kelompokPercakapan memisah keluhan dan percakapan, dan tidak menghilangkan tempat tanpa tema", () => {
+  const g = kelompokPercakapan({
+    tema: [{ id: "jembatan", jenis: "keluhan" }, { id: "olok", jenis: "percakapan" }, { id: "lama" }],
+    lokasi: [{ nama: "A", tema: ["jembatan"] }, { nama: "B", tema: ["jembatan", "olok"] }, { nama: "C", tema: ["tidak-ada"] }, { nama: "D" }],
+  });
+  assert.deepEqual(g.keluhan.map((t) => [t.id, t.lokasi.map((l) => l.nama)]), [["jembatan", ["A", "B"]]]);
+  assert.deepEqual(g.percakapan.map((t) => t.id), ["olok", "lama"]);
+  assert.deepEqual(g.tanpaTema.map((l) => l.nama), ["C", "D"]);
+});
+
+test("data/percakapan-warganet.json: setiap tema punya jenis dan setiap tempat masuk tema yang ada", async () => {
+  const d = JSON.parse(await readFile(new URL("../data/percakapan-warganet.json", import.meta.url), "utf8"));
+  for (const t of d.tema) assert.ok(["keluhan", "percakapan"].includes(t.jenis), `jenis tema ${t.id}`);
+  assert.deepEqual(kelompokPercakapan(d).tanpaTema.map((l) => l.nama), []);
 });
