@@ -118,9 +118,9 @@ Kebiasaan tim:
 
 Entri teratas selalu sama dengan `VERSI` di `sw.js` (diuji).
 
-### operasi-v21
+### operasi-v23
 
-13 Des 2026. Kabar media sosial masuk peta sebagai lapisan sendiri (`operasi-v20` dipakai PR 38).
+13 Des 2026. Kabar media sosial masuk peta sebagai lapisan sendiri (`operasi-v20`–`v22` dipakai PR 38–40).
 
 - Token baru `medsos` (sian `#0E7490`) dan tanda `svgMedsos`: kotak putih, garis putus-putus, tanda #. Selalu putus-putus karena kabar warganet belum dicek; tidak memakai warna keadaan jalan.
 - Lapisan "Kabar media sosial" (mode Lapangan saja) dari titik di `data/percakapan-warganet.json` (`lib/medsos.mjs`). Tidak masuk daftar prioritas, angka ringkas, atau analisis jaringan. Jendelanya selalu memuat `ISTILAH.medsosBelumDicek` dan menyebut platform, bukan nama akun.
