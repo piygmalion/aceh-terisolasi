@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "dibuat": "2026-12-12T23:36:15.542Z",
-    "osm_diambil": "2026-12-09T10:50:38.582Z",
+    "dibuat": "2026-12-14T17:59:49.567Z",
+    "osm_diambil": "2026-12-14T17:59:27.586Z",
     "sumber_jalan": "OpenStreetMap lewat Overpass API",
     "lisensi_jalan": "© kontributor OpenStreetMap, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
     "sumber_laporan": "data/daerah-terisolasi.geojson",
