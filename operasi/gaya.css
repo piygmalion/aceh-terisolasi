@@ -170,6 +170,37 @@ footer { font-size: 11px; color: var(--teks-lemah); padding: 8px 12px; border-to
 .saring select, .saring input { font: inherit; color: var(--teks); font-size: 16px; padding: 7px 8px; border: 1px solid var(--tepi-ui); border-radius: 8px; background: var(--permukaan); flex: 1 1 45%; min-width: 0; min-height: 40px; }
 .saring input { flex-basis: 100%; }
 
+/* Batang sebanding + kartu keadaan jalan (desain warga v3): kartu juga saringan daftar. */
+.batang { display: flex; gap: 2px; height: 14px; margin-top: 12px; border-radius: 5px; overflow: hidden; background: var(--teks); border: 1px solid var(--teks); }
+.batang span { display: block; height: 100%; }
+#status-petunjuk { margin: 6px 0 4px; }
+.status-daftar { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.status-daftar button { width: 100%; height: 100%; display: block; text-align: left; font: inherit; color: var(--teks); background: var(--permukaan); border: 1.5px solid var(--tepi-ui); border-radius: 10px; padding: 7px 10px; cursor: pointer; min-height: 44px; }
+.status-daftar button:hover { background: var(--sorot-ui); }
+.status-daftar button[aria-pressed="true"] { border-color: var(--judul); background: var(--sorot-ui); box-shadow: inset 0 0 0 1px var(--judul); }
+.status-daftar .baris { display: flex; align-items: center; gap: 6px; }
+.status-daftar .jumlah { font-size: 19px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.status-daftar b { font-size: 13.5px; line-height: 1.2; }
+.status-daftar em { display: block; font-style: normal; font-size: 12px; line-height: 1.3; color: var(--teks-lemah); margin-top: 2px; }
+
+/* Kartu ringkas di atas rincian (desain warga v3). */
+.ringkas-tempat { border: 1px solid var(--tepi-ui); border-radius: 12px; overflow: hidden; margin: 4px 0 12px; background: var(--permukaan); }
+.ringkas-tempat .pita { margin: 0; padding: 8px 14px; font-weight: 700; }
+.ringkas-tempat .badan { padding: 4px 14px 10px; }
+#tab-detail .ringkas-tempat h2 { font-size: 22px; line-height: 1.15; margin: 6px 0 2px; }
+.angka-tempat { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.angka-tempat div { border: 1px solid var(--tepi-ui); border-radius: 10px; padding: 6px 10px; }
+.angka-tempat b { display: block; font-size: 20px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.angka-tempat span { font-size: 12.5px; color: var(--teks-lemah); }
+.butuh { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.butuh span { border: 1.5px solid var(--judul); color: var(--judul); border-radius: 999px; padding: 3px 10px; font-weight: 700; font-size: 13px; }
+.ringkas-tempat .kaki { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--garis-ui); padding: 8px 14px; }
+.ringkas-tempat .kaki .kecil { margin-right: auto; }
+.bagikan { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 14px; border: 1.5px solid var(--judul); border-radius: 999px; background: var(--permukaan); color: var(--judul); font: inherit; font-weight: 700; cursor: pointer; flex: none; }
+.bagikan:hover { background: var(--sorot-ui); }
+.kabar-bagikan { margin: 0; padding: 0 14px 8px; overflow-wrap: anywhere; }
+.kabar-bagikan:empty { padding: 0; }
+
 .daftar { list-style: none; margin: 0; padding: 0; }
 .daftar li > button {
   display: flex; gap: 10px; width: 100%; text-align: left; font: inherit; color: inherit; background: none;

@@ -120,6 +120,14 @@ Kebiasaan tim:
 
 Entri teratas selalu sama dengan `VERSI` di `sw.js` (diuji).
 
+### operasi-v28
+
+14 Des 2026. Bagian desain warga v3 (`.stitch/designs/pemetaan-v3-awam.html`) dibawa ke peta operasi, tanpa mengubah tata letak, warna, atau kecepatan muat.
+
+- Tab Prioritas: pilihan "Semua keadaan jalan" diganti **batang sebanding** dan **empat kartu keadaan jalan** untuk semua tempat di daftar, desa dan jalan/jembatan (jumlah, tanda, label, arti dari `AKSES`). Kartu adalah saringan daftar; ketuk lagi untuk kembali ke semua. Hitungan 0 tetap ditulis karena itu hitungan nyata.
+- Rincian: **kartu ringkas** di atas: pita keadaan jalan (warna `AKSES`, "sejak" tanggal kejadian bila terputus), nama, dua kotak angka (warga dari `pilihJiwa`; pengungsi per desa belum ada di data, jadi ditulis "pengungsi belum didata"), **Yang paling dibutuhkan** dari kebutuhan yang belum terpenuhi, lalu waktu data, sumber pertama, dan tombol **Bagikan** (lembar bagikan ponsel, atau salin tautan `#id`). Rincian lama tetap di bawahnya.
+- Tidak dibawa: peta SVG buatan sendiri (peta tetap Leaflet), huruf Lexend (perlu CDN atau berkas baru), baris Helikopter/Perahu dan "Perkiraan jalan dibuka" (belum ada datanya; tidak ditampilkan tanpa sumber), tombol English.
+
 ### operasi-v27
 
 13 Des 2026. Halaman Kata warganet disusun ulang jadi keluhan dan percakapan.

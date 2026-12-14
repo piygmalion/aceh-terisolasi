@@ -24,5 +24,14 @@ export const ISTILAH = {
   /** Kabar dari unggahan media sosial: selalu disebut belum dicek, terpisah dari data BPBD. */
   kabarMedsos: "Kabar media sosial",
   medsosBelumDicek: "Sumber: media sosial. Belum dicek di lapangan dan tidak dihitung di angka BPBD.",
+  /** Kartu ringkas di atas rincian (desain warga v3): status, warga, kebutuhan, bagikan. */
+  statusPetunjuk: (n) => `Keadaan jalan di ${n} tempat (desa, jalan, jembatan). Ketuk untuk menyaring daftar.`,
+  sejak: (tanggal) => `sejak ${tanggal}`,
+  wargaBelum: "warga belum didata",
+  pengungsiBelum: "pengungsi belum didata",
+  palingDibutuhkan: "Yang paling dibutuhkan",
+  bagikan: "Bagikan",
+  disalin: "Tautan sudah disalin",
+  gagalSalin: "Tautan belum bisa disalin. Salin alamat halaman ini.",
   urutan: "Urutan: tingkat hujan, lalu keadaan jalan, kebutuhan mendesak, jumlah jiwa, bangunan publik.",
 };
