@@ -1,7 +1,7 @@
 {
   "metadata": {
     "sumber": "BMKG, prakiraan cuaca publik per desa (api.bmkg.go.id/publik/prakiraan-cuaca)",
-    "diambil_pada": "2026-12-14T00:58:36.383Z",
+    "diambil_pada": "2026-12-14T12:36:53.552Z",
     "berhasil": 53,
     "total": 53
   },
@@ -15,38 +15,6 @@
         "kotkab": "Aceh Tenggara"
       },
       "slot": [
-        {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.3,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 27
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 1.1,
-          "kode": 61,
-          "deskripsi": "Hujan Ringan",
-          "suhu_c": 25
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.6,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
         {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
@@ -203,38 +171,6 @@
       },
       "slot": [
         {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 26
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.4,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
-        {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
           "tp_mm": 0,
@@ -389,38 +325,6 @@
         "kotkab": "Aceh Tengah"
       },
       "slot": [
-        {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 20
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.8,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 20
-        },
         {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
@@ -577,38 +481,6 @@
       },
       "slot": [
         {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 20
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.6,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.5,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 21
-        },
-        {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
           "tp_mm": 0,
@@ -763,38 +635,6 @@
         "kotkab": "Aceh Tengah"
       },
       "slot": [
-        {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 10,
-          "deskripsi": "Udara Kabur",
-          "suhu_c": 20
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.7,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.6,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 21
-        },
         {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
@@ -951,38 +791,6 @@
       },
       "slot": [
         {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.8,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 27
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.5,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.3,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
           "tp_mm": 0,
@@ -1137,38 +945,6 @@
         "kotkab": "Aceh Tengah"
       },
       "slot": [
-        {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.9,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 27
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.5,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.3,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
         {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
@@ -1325,38 +1101,6 @@
       },
       "slot": [
         {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 20
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.6,
-          "kode": 10,
-          "deskripsi": "Udara Kabur",
-          "suhu_c": 22
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.7,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 21
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.2,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 20
-        },
-        {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
           "tp_mm": 0,
@@ -1511,38 +1255,6 @@
         "kotkab": "Aceh Tengah"
       },
       "slot": [
-        {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.9,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 26
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.4,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.3,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
         {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
@@ -1699,38 +1411,6 @@
       },
       "slot": [
         {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 10,
-          "deskripsi": "Udara Kabur",
-          "suhu_c": 20
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.7,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.6,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 21
-        },
-        {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
           "tp_mm": 0,
@@ -1885,38 +1565,6 @@
         "kotkab": "Aceh Tengah"
       },
       "slot": [
-        {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 21
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.5,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.8,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.2,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
         {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
@@ -2073,38 +1721,6 @@
       },
       "slot": [
         {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 10,
-          "deskripsi": "Udara Kabur",
-          "suhu_c": 21
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.7,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.7,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.2,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 21
-        },
-        {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
           "tp_mm": 0,
@@ -2259,38 +1875,6 @@
         "kotkab": "Aceh Tengah"
       },
       "slot": [
-        {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.3,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.8,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.1,
-          "kode": 10,
-          "deskripsi": "Udara Kabur",
-          "suhu_c": 23
-        },
         {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
@@ -2447,38 +2031,6 @@
       },
       "slot": [
         {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 21
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.3,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.7,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.2,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
-        {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
           "tp_mm": 0,
@@ -2633,38 +2185,6 @@
         "kotkab": "Aceh Tengah"
       },
       "slot": [
-        {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 21
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.6,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.6,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 21
-        },
         {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
@@ -2821,38 +2341,6 @@
       },
       "slot": [
         {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.4,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.9,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.2,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
-        {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
           "tp_mm": 0,
@@ -3007,38 +2495,6 @@
         "kotkab": "Aceh Tengah"
       },
       "slot": [
-        {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 20
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.4,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.7,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.2,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 20
-        },
         {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
@@ -3195,38 +2651,6 @@
       },
       "slot": [
         {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 21
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.6,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.5,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 21
-        },
-        {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
           "tp_mm": 0,
@@ -3381,38 +2805,6 @@
         "kotkab": "Aceh Tengah"
       },
       "slot": [
-        {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 10,
-          "deskripsi": "Udara Kabur",
-          "suhu_c": 19
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.4,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.5,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.2,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 20
-        },
         {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
@@ -3569,38 +2961,6 @@
       },
       "slot": [
         {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 10,
-          "deskripsi": "Udara Kabur",
-          "suhu_c": 20
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.6,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.6,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 21
-        },
-        {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
           "tp_mm": 0,
@@ -3755,38 +3115,6 @@
         "kotkab": "Gayo Lues"
       },
       "slot": [
-        {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 10,
-          "deskripsi": "Udara Kabur",
-          "suhu_c": 21
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.4,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.2,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 21
-        },
         {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
@@ -3943,38 +3271,6 @@
       },
       "slot": [
         {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 10,
-          "deskripsi": "Udara Kabur",
-          "suhu_c": 20
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.4,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 1.5,
-          "kode": 61,
-          "deskripsi": "Hujan Ringan",
-          "suhu_c": 21
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.2,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 20
-        },
-        {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
           "tp_mm": 0,
@@ -4129,38 +3425,6 @@
         "kotkab": "Gayo Lues"
       },
       "slot": [
-        {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 19
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.6,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 21
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 19
-        },
         {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
@@ -4317,38 +3581,6 @@
       },
       "slot": [
         {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 18
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 21
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.7,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 20
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 17
-        },
-        {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
           "tp_mm": 0,
@@ -4503,38 +3735,6 @@
         "kotkab": "Bener Meriah"
       },
       "slot": [
-        {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0.2,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.8,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 1,
-          "kode": 61,
-          "deskripsi": "Hujan Ringan",
-          "suhu_c": 22
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.2,
-          "kode": 10,
-          "deskripsi": "Udara Kabur",
-          "suhu_c": 22
-        },
         {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
@@ -4691,38 +3891,6 @@
       },
       "slot": [
         {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0.1,
-          "kode": 10,
-          "deskripsi": "Udara Kabur",
-          "suhu_c": 21
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 1.5,
-          "kode": 61,
-          "deskripsi": "Hujan Ringan",
-          "suhu_c": 21
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 1.1,
-          "kode": 61,
-          "deskripsi": "Hujan Ringan",
-          "suhu_c": 21
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.2,
-          "kode": 10,
-          "deskripsi": "Udara Kabur",
-          "suhu_c": 20
-        },
-        {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
           "tp_mm": 0,
@@ -4877,38 +4045,6 @@
         "kotkab": "Bener Meriah"
       },
       "slot": [
-        {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 25
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.7,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 27
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.8,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 26
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.3,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
         {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
@@ -5065,38 +4201,6 @@
       },
       "slot": [
         {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 1,
-          "kode": 10,
-          "deskripsi": "Udara Kabur",
-          "suhu_c": 26
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 25
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.3,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
           "tp_mm": 0.2,
@@ -5251,38 +4355,6 @@
         "kotkab": "Bener Meriah"
       },
       "slot": [
-        {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 1.1,
-          "kode": 61,
-          "deskripsi": "Hujan Ringan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.6,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.3,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
         {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
@@ -5439,38 +4511,6 @@
       },
       "slot": [
         {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 1.1,
-          "kode": 61,
-          "deskripsi": "Hujan Ringan",
-          "suhu_c": 25
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.8,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.3,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
           "tp_mm": 0.2,
@@ -5625,38 +4665,6 @@
         "kotkab": "Bener Meriah"
       },
       "slot": [
-        {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 1.3,
-          "kode": 61,
-          "deskripsi": "Hujan Ringan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.5,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.2,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
         {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
@@ -5813,38 +4821,6 @@
       },
       "slot": [
         {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0.2,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 25
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.9,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 27
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.9,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 26
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.4,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
           "tp_mm": 0,
@@ -5999,38 +4975,6 @@
         "kotkab": "Bener Meriah"
       },
       "slot": [
-        {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 1.3,
-          "kode": 61,
-          "deskripsi": "Hujan Ringan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.5,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.3,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
         {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
@@ -6187,38 +5131,6 @@
       },
       "slot": [
         {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 25
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.5,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 27
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.8,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 25
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.3,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
           "tp_mm": 0,
@@ -6373,38 +5285,6 @@
         "kotkab": "Bener Meriah"
       },
       "slot": [
-        {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 21
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.4,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.5,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 21
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 20
-        },
         {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
@@ -6561,38 +5441,6 @@
       },
       "slot": [
         {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 1.1,
-          "kode": 61,
-          "deskripsi": "Hujan Ringan",
-          "suhu_c": 25
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.7,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.3,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
           "tp_mm": 0.1,
@@ -6747,38 +5595,6 @@
         "kotkab": "Bener Meriah"
       },
       "slot": [
-        {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.8,
-          "kode": 10,
-          "deskripsi": "Udara Kabur",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.5,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
         {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
@@ -6935,38 +5751,6 @@
       },
       "slot": [
         {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 1.1,
-          "kode": 61,
-          "deskripsi": "Hujan Ringan",
-          "suhu_c": 25
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.6,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.2,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
-        {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
           "tp_mm": 0.1,
@@ -7121,38 +5905,6 @@
         "kotkab": "Bener Meriah"
       },
       "slot": [
-        {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.9,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.6,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.3,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
         {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
@@ -7309,38 +6061,6 @@
       },
       "slot": [
         {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 1.1,
-          "kode": 61,
-          "deskripsi": "Hujan Ringan",
-          "suhu_c": 26
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 25
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.4,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
           "tp_mm": 0.1,
@@ -7495,38 +6215,6 @@
         "kotkab": "Bener Meriah"
       },
       "slot": [
-        {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 20
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.4,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.4,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 21
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 20
-        },
         {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
@@ -7683,38 +6371,6 @@
       },
       "slot": [
         {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 20
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.3,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.4,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 20
-        },
-        {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
           "tp_mm": 0,
@@ -7869,38 +6525,6 @@
         "kotkab": "Bener Meriah"
       },
       "slot": [
-        {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 20
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.2,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.2,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 21
-        },
         {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
@@ -8057,38 +6681,6 @@
       },
       "slot": [
         {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 20
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.3,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.4,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 20
-        },
-        {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
           "tp_mm": 0,
@@ -8243,38 +6835,6 @@
         "kotkab": "Bener Meriah"
       },
       "slot": [
-        {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 20
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.4,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.6,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 21
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 20
-        },
         {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
@@ -8431,38 +6991,6 @@
       },
       "slot": [
         {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 21
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.5,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.7,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.2,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 21
-        },
-        {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
           "tp_mm": 0,
@@ -8617,38 +7145,6 @@
         "kotkab": "Bener Meriah"
       },
       "slot": [
-        {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 20
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.6,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.8,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 21
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.2,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 20
-        },
         {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
@@ -8805,38 +7301,6 @@
       },
       "slot": [
         {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 20
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.5,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.7,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 20
-        },
-        {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
           "tp_mm": 0,
@@ -8991,38 +7455,6 @@
         "kotkab": "Bener Meriah"
       },
       "slot": [
-        {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 20
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.5,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.6,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 21
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 20
-        },
         {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
@@ -9179,38 +7611,6 @@
       },
       "slot": [
         {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.5,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.7,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.2,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 22
-        },
-        {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
           "tp_mm": 0,
@@ -9365,38 +7765,6 @@
         "kotkab": "Bener Meriah"
       },
       "slot": [
-        {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.9,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 26
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 1.1,
-          "kode": 61,
-          "deskripsi": "Hujan Ringan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.3,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
         {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
@@ -9553,38 +7921,6 @@
       },
       "slot": [
         {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0.1,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.6,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 26
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 0.9,
-          "kode": 10,
-          "deskripsi": "Udara Kabur",
-          "suhu_c": 24
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.3,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
           "tp_mm": 0,
@@ -9739,38 +8075,6 @@
         "kotkab": "Bener Meriah"
       },
       "slot": [
-        {
-          "waktu_utc": "2026-12-14T01:00:00.000Z",
-          "waktu_lokal": "2026-12-14 08:00:00",
-          "tp_mm": 0,
-          "kode": 10,
-          "deskripsi": "Udara Kabur",
-          "suhu_c": 21
-        },
-        {
-          "waktu_utc": "2026-12-14T04:00:00.000Z",
-          "waktu_lokal": "2026-12-14 11:00:00",
-          "tp_mm": 0.5,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 23
-        },
-        {
-          "waktu_utc": "2026-12-14T07:00:00.000Z",
-          "waktu_lokal": "2026-12-14 14:00:00",
-          "tp_mm": 1.1,
-          "kode": 61,
-          "deskripsi": "Hujan Ringan",
-          "suhu_c": 22
-        },
-        {
-          "waktu_utc": "2026-12-14T10:00:00.000Z",
-          "waktu_lokal": "2026-12-14 17:00:00",
-          "tp_mm": 0.3,
-          "kode": 3,
-          "deskripsi": "Berawan",
-          "suhu_c": 21
-        },
         {
           "waktu_utc": "2026-12-14T13:00:00.000Z",
           "waktu_lokal": "2026-12-14 20:00:00",
