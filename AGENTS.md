@@ -7,7 +7,7 @@ Berlaku untuk setiap agen AI (Claude Code, Codex, Cursor, dan lain-lain) yang me
 - Repo ini khusus peta operasi daerah terisolasi Aceh dan peringatan dini. Jangan pindahkan pekerjaan ini ke `aceh-tangguh`.
 - Tidak ada angka karangan. Data yang belum ada ditulis `null` dan tampil "belum ada data", bukan nol.
 - Semua data dikunci dengan `id` daerah (`kabupaten/kecamatan/desa`). Lapisan baru mengikuti bentuk di `docs/peta-operasi.md`.
-- Setiap perubahan berkas kerangka halaman (`index.html`, `operasi/`, `lib/` yang dimuat halaman): naikkan `VERSI` di `sw.js`. Tanpa itu ponsel petugas tetap memakai versi lama dari simpanan.
+- `VERSI` di `sw.js` diisi otomatis saat terbit (sidik isi kerangka, lihat `pages.yml`); jangan diubah tangan. Berkas baru yang dimuat halaman tetap wajib masuk `DAFTAR_KERANGKA` (diuji).
 - Halaman harus tetap ringan untuk ponsel murah dan sinyal lemah: tanpa CDN, tanpa pustaka baru untuk hal yang bisa dikerjakan beberapa baris.
 - `data/laporan-warga.geojson` publik: jangan pernah longgarkan saringan data pribadi di `lib/operasi.mjs`.
 - Judul dan deskripsi PR dalam Bahasa Indonesia. Sebelum PR: `npm test` dan `npm run cek-data`.
