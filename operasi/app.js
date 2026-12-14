@@ -87,6 +87,7 @@ const S = {
   kawasan: [],
   terlihat: { kelompok: true, sorot: true, desa: true, ruas: true, kabupaten: true, bangunan: true, laporan: true, medsos: true, dugaan: false, koridor: false, kritis: false, putusModel: false, pusat: false, batas: false, kawasan: false, citra: false, citraUbah: false, citraDipilih: true },
   dipilih: null,
+  saringAkses: "", // kartu keadaan jalan yang sedang ditekan ("" = semua)
   luring: new Set(), // berkas yang gagal disegarkan service worker (data tersimpan dipakai)
   dataBaru: false,
 };
@@ -1003,7 +1004,7 @@ function setPanel(buka, setengah = false) {
 }
 
 function tersaring() {
-  const kab = $("f-kab").value, akses = $("f-akses").value, q = $("f-cari").value.trim().toLowerCase();
+  const kab = $("f-kab").value, akses = S.saringAkses, q = $("f-cari").value.trim().toLowerCase();
   return S.baris.filter((r) =>
     (!kab || r.kabupaten_slug === kab) && (!akses || r.status_akses === akses) &&
     (!q || `${r.nama} ${r.kecamatan ?? ""} ${r.kabupaten ?? ""}`.toLowerCase().includes(q)));
@@ -1045,6 +1046,26 @@ function renderTeratas() {
     </button></li>`;
   }).join("");
   $("teratas-daftar").querySelectorAll("[data-id]").forEach((b) => b.addEventListener("click", () => pilih(b.dataset.id, true)));
+}
+
+/**
+ * Batang sebanding dan empat kartu keadaan jalan (desain warga v3). Kartu = saringan daftar;
+ * ketuk lagi untuk kembali ke semua. Hitungan 0 tetap ditulis karena itu hitungan nyata.
+ */
+function renderStatus() {
+  const n = Object.fromEntries(Object.keys(AKSES).map((k) => [k, S.baris.filter((r) => (AKSES[r.status_akses] ? r.status_akses : "belum_diketahui") === k).length]));
+  $("status-petunjuk").textContent = ISTILAH.statusPetunjuk(S.baris.length);
+  $("batang").setAttribute("aria-label", `Dari ${S.baris.length} tempat: ${Object.entries(AKSES).map(([k, a]) => `${n[k]} ${a.label.toLowerCase()}`).join(", ")}`);
+  $("batang").innerHTML = Object.entries(AKSES).filter(([k]) => n[k]).map(([k, a]) => `<span style="flex:${n[k]};background:${a.warna}"></span>`).join("");
+  $("status-daftar").innerHTML = Object.entries(AKSES).map(([k, a]) => `<li><button type="button" data-akses="${k}" aria-pressed="${S.saringAkses === k}">
+    <span class="baris"><strong class="jumlah">${angka.format(n[k])}</strong>${svgDaerah({ jenis: "desa", akses: k, warna: a.warna, isi: a.isi, ukuran: 0.5 })}<b>${esc(a.label)}</b></span>
+    <em>${esc(a.arti)}</em></button></li>`).join("");
+  $("status-daftar").querySelectorAll("[data-akses]").forEach((b) => b.addEventListener("click", () => {
+    S.saringAkses = S.saringAkses === b.dataset.akses ? "" : b.dataset.akses;
+    renderStatus();
+    renderDaftar();
+    $("status-daftar").querySelector(`[data-akses="${b.dataset.akses}"]`)?.focus();
+  }));
 }
 
 function renderDaftar() {
@@ -1252,17 +1273,57 @@ function wargaHtml(w, pd) {
   ${w.perkiraan ? `<p class="kecil">BPBD belum menyebut jumlah warga terisolasi untuk desa ini.</p>` : ""}${pd?.keterangan ? `<p class="kecil">${esc(pd.keterangan)}</p>` : ""}${sumberHtml(w.sumber)}`;
 }
 
+/**
+ * Kartu ringkas di atas rincian (desain warga v3): pita keadaan jalan, nama, dua angka warga,
+ * kebutuhan, lalu waktu data dan tombol Bagikan. Data yang belum ada ditulis "belum didata".
+ */
+function ringkasTempat(r) {
+  const a = AKSES[r.status_akses] ?? AKSES.belum_diketahui;
+  const w = r.warga;
+  const butuh = [...new Set(r.kebutuhan.filter((k) => k.status !== "terpenuhi").map((k) => KATEGORI[k.kategori] ?? k.kategori))];
+  const sumber = r.sumber?.[0]?.nama;
+  return `<div class="ringkas-tempat">
+  <p class="pita" style="background:${a.warna};color:${a.isi}">${esc(ISTILAH.lencanaJalan(a.label))}${r.status_akses === "terputus" && r.tanggal_kejadian ? ` ${esc(ISTILAH.sejak(tglPendek(r.tanggal_kejadian)))}` : ""}</p>
+  <div class="badan">
+  <h2>${esc(r.nama)}</h2>
+  <p class="kecil">${esc(JENIS[r.jenis] ?? r.jenis)} · Kec. ${esc(r.kecamatan ?? "—")}, ${esc(r.kabupaten ?? "—")}${r.presisi_lokasi === "perkiraan" ? " · lokasi perkiraan" : ""}</p>
+  ${lencanaTingkat(r.peringatan.tingkat, { selalu: true })}
+  <div class="angka-tempat">
+    <div>${w ? `<b>${w.perkiraan ? "±" : ""}${angka.format(w.jiwa)}</b><span>${w.asal === "terisolasi" ? "jiwa terisolasi (BPBD)" : `warga${w.perkiraan ? " (perkiraan)" : ""}`}</span>` : `<b>–</b><span>${esc(ISTILAH.wargaBelum)}</span>`}</div>
+    <div><b>–</b><span>${esc(ISTILAH.pengungsiBelum)}</span></div>
+  </div>
+  ${butuh.length ? `<h3>${esc(ISTILAH.palingDibutuhkan)}</h3><p class="butuh">${butuh.map((b) => `<span>${esc(b)}</span>`).join("")}</p>` : ""}
+  </div>
+  <div class="kaki"><span class="kecil">Diperbarui ${esc(tglJam(r.diperbarui))}${sumber ? `<br>Sumber: ${esc(sumber)}${r.sumber.length > 1 ? ` dan ${r.sumber.length - 1} lainnya` : ""}` : ""}</span>
+    <button type="button" class="bagikan" data-bagikan><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.4 13.3 7.2 4.4M15.6 6.3l-7.2 4.4"/></g></svg><span>${esc(ISTILAH.bagikan)}</span></button></div>
+  <p class="kecil kabar-bagikan" data-kabar aria-live="polite"></p>
+</div>`;
+}
+
+/** Bagikan satu tempat: lembar bagikan ponsel bila ada, kalau tidak salin tautan. */
+async function bagikan(r, tombol) {
+  const a = AKSES[r.status_akses] ?? AKSES.belum_diketahui;
+  const url = `${location.href.split("#")[0]}#${encodeURIComponent(r.id)}`;
+  const teks = `${r.nama} (${r.kabupaten ?? ""}): ${ISTILAH.lencanaJalan(a.label)}. Data ${tglJam(r.diperbarui)}.`;
+  const kabar = tombol.closest(".ringkas-tempat")?.querySelector("[data-kabar]");
+  try {
+    if (navigator.share) return await navigator.share({ title: r.nama, text: teks, url });
+    await navigator.clipboard.writeText(`${teks} ${url}`);
+    if (kabar) kabar.textContent = ISTILAH.disalin;
+  } catch (e) {
+    if (e?.name !== "AbortError" && kabar) kabar.textContent = `${ISTILAH.gagalSalin} ${url}`;
+  }
+}
+
 function detailArea(r) {
   const w = r.peringatan;
   const kb = r.kebutuhan;
   const j = r.jaringan;
   const pd = r.penduduk;
   return `<button type="button" class="kembali" data-kembali>← Kembali ke daftar</button>
-  <h2>${esc(r.nama)}</h2>
-  <p class="kecil">${esc(JENIS[r.jenis] ?? r.jenis)} · Kec. ${esc(r.kecamatan ?? "—")}, ${esc(r.kabupaten ?? "—")}${r.presisi_lokasi === "perkiraan" ? " · lokasi perkiraan" : ""}</p>
-  <p>${lencanaAkses(r.status_akses)} ${lencanaTingkat(w.tingkat, { selalu: true })}</p>
+  ${ringkasTempat(r)}
   ${r.keterangan ? `<p>${esc(r.keterangan)}</p>` : ""}
-  <p class="kecil">Kejadian ${esc(tgl(r.tanggal_kejadian))} · data diperbarui ${esc(tglJam(r.diperbarui))}</p>
+  <p class="kecil">Kejadian ${esc(tgl(r.tanggal_kejadian))}</p>
 
   <h3>Hujan (prakiraan BMKG)</h3>
   ${w.alasan.length ? `<ul>${w.alasan.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>` : `<p class="kosong">Tidak ada tanda hujan sedang atau lebat dalam 72 jam prakiraan.</p>`}
@@ -1316,6 +1377,7 @@ function pilih(id, terbang) {
   const el = $("tab-detail");
   el.innerHTML = detailArea(r);
   el.querySelector("[data-kembali]")?.addEventListener("click", () => bukaTab("prioritas"));
+  el.querySelector("[data-bagikan]")?.addEventListener("click", (e) => bagikan(r, e.currentTarget));
   el.querySelectorAll("[data-ke]").forEach((b) => b.addEventListener("click", () => pilih(b.dataset.ke, true)));
   grup.citraDipilih.clearLayers();
   el.querySelectorAll("[data-citra]").forEach((b) => b.addEventListener("click", () => tampilkanCitra(id, b.dataset.citra)));
@@ -1365,6 +1427,7 @@ function renderSemua() {
   renderAngka();
   renderDini();
   renderTeratas();
+  renderStatus();
   renderDaftar();
   renderLegenda();
   renderJalan();
@@ -1529,7 +1592,7 @@ document.addEventListener("click", (e) => {
   const t = e.target.closest?.("[data-video]");
   if (t) { e.preventDefault(); e.stopPropagation(); putarVideo(t); }
 }, true);
-["f-kab", "f-akses"].forEach((id) => $(id).addEventListener("change", renderDaftar));
+$("f-kab").addEventListener("change", renderDaftar);
 $("f-cari").addEventListener("input", renderDaftar);
 /** Warna tanda: keadaan jalan atau tingkat hujan; tombolnya ada di legenda, tepat di bawah arti warna. */
 function setWarna(nilai) {

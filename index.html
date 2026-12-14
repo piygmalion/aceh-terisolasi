@@ -71,15 +71,11 @@
   </nav>
   <div id="panel-isi">
     <section id="tab-prioritas" role="tabpanel">
+      <div id="batang" class="batang" role="img"></div>
+      <p id="status-petunjuk" class="catatan"></p>
+      <ul id="status-daftar" class="status-daftar" aria-describedby="status-petunjuk"></ul>
       <div class="saring">
         <select id="f-kab" aria-label="Kabupaten"><option value="">Semua kabupaten</option></select>
-        <select id="f-akses" aria-label="Keadaan jalan">
-          <option value="">Semua keadaan jalan</option>
-          <option value="terputus">Terputus</option>
-          <option value="terbatas">Terbatas</option>
-          <option value="belum_diketahui">Belum ada kabar</option>
-          <option value="pulih">Sudah pulih</option>
-        </select>
         <input id="f-cari" type="search" placeholder="Cari desa, ruas, kecamatan" aria-label="Cari">
       </div>
       <ol id="daftar" class="daftar"></ol>
