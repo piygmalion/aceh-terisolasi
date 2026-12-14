@@ -112,10 +112,3 @@ test("docs/sistem-desain.md menyebut setiap aturan tampilan dan setiap token bar
   for (const k of ["WARNA", "ISI", "TEMBUS", "UKURAN"]) assert.ok(doc.includes(`\`${k}\``), `${k} belum dijelaskan di dokumen`);
 });
 
-test("catatan perubahan sistem desain memuat VERSI sw.js yang berlaku", () => {
-  const versi = sw.match(/const VERSI = "([^"]+)"/)[1];
-  const catatan = doc.slice(doc.indexOf("## Catatan perubahan"));
-  assert.ok(doc.includes("## Catatan perubahan"), "docs/sistem-desain.md belum punya bagian Catatan perubahan");
-  const pertama = catatan.match(/^### (\S+)/m)?.[1];
-  assert.equal(pertama, versi, `entri teratas Catatan perubahan (${pertama}) harus VERSI sw.js (${versi})`);
-});

@@ -89,7 +89,7 @@ Token `malam*` di `WARNA`. `body.tema-gelap` hanya menukar **peran permukaan** (
 1. Warna baru: tambahkan ke `WARNA` di `token.mjs` **dan** ke `:root` di `gaya.css` (uji akan gagal bila lupa). Teks di atasnya: tambahkan pasangan ke uji kontras. Di JavaScript tulis `WARNA.nama`, di CSS dan HTML `var(--nama)`; kode warna langsung akan menggagalkan uji. Bayangan atau warna tembus pandang: `TEMBUS`.
 2. Istilah baru yang tampil di lebih dari satu tempat: tambahkan ke `ISTILAH`. Bila teks itu juga tertulis di `index.html`, tulis sama persis.
 3. Keputusan "tampil atau tidak / angka mana / warna apa": tulis sebagai fungsi murni di `lib/tampilan.mjs` dengan uji.
-4. Setiap perubahan pada berkas kerangka (`index.html`, `operasi/`, `lib/` yang dimuat halaman): naikkan `VERSI` di `sw.js`, daftarkan berkas baru di `DAFTAR_KERANGKA`, dan tulis entri di **Catatan perubahan** di bawah. CI menolak PR yang lupa.
+4. Berkas baru yang dimuat halaman: daftarkan di `DAFTAR_KERANGKA` di `sw.js` dan tulis entri di **Catatan perubahan** di bawah. `VERSI` tidak perlu disentuh: `pages.yml` mengisinya dengan sidik isi kerangka saat terbit, jadi ponsel petugas otomatis mendapat versi baru.
 
 ## Menjaga sistem tetap terbarui
 
@@ -101,8 +101,8 @@ Sistem desain ini hanya berguna selama kode benar-benar mengikutinya. Karena itu
 | Tidak ada warna liar | `test/sistem-desain.test.mjs` | hex, `rgb()`, `hsl()` di luar token, termasuk di `app.js`, `tanda.mjs`, `lib/kawasan.mjs`, `index.html`; warna tema manifest ≠ token |
 | Tidak ada token/istilah mati | `test/sistem-desain.test.mjs` | token atau istilah yang tidak dipakai di mana pun; teks `index.html` yang menyimpang dari `ISTILAH` |
 | Simpanan luring lengkap | `test/sistem-desain.test.mjs` | berkas yang dimuat halaman (impor berantai dari `app.js`, skrip/gaya di HTML) tetapi tidak ada di `DAFTAR_KERANGKA` |
-| Dokumen ikut | `test/sistem-desain.test.mjs` | fungsi baru di `lib/tampilan.mjs` yang belum disebut di sini; entri teratas Catatan perubahan ≠ `VERSI` |
-| Versi naik | `scripts/cek-versi-kerangka.mjs` (CI, setiap PR) | berkas kerangka berubah tetapi `VERSI` di `sw.js` tetap, sehingga ponsel petugas tetap memakai tampilan lama |
+| Dokumen ikut | `test/sistem-desain.test.mjs` | fungsi baru di `lib/tampilan.mjs` yang belum disebut di sini |
+| Versi naik | `.github/workflows/pages.yml` (saat terbit) | tidak ada yang ditolak: `VERSI` diisi sidik isi kerangka, terbit gagal bila penggantian tidak terjadi |
 
 Kebiasaan tim:
 
@@ -118,15 +118,20 @@ Kebiasaan tim:
 
 ## Catatan perubahan
 
-Entri teratas selalu sama dengan `VERSI` di `sw.js` (diuji).
+Mulai 13 Des 2026 malam `VERSI` diisi otomatis saat terbit; entri baru ditulis dengan judul tanggal dan nomor PR. Entri `operasi-vNN` di bawah adalah nomor versi lama yang dinaikkan tangan.
 
-### operasi-v28
+### 14 Des 2026, desain warga v3 (PR 45)
 
-14 Des 2026. Bagian desain warga v3 (`.stitch/designs/pemetaan-v3-awam.html`) dibawa ke peta operasi, tanpa mengubah tata letak, warna, atau kecepatan muat.
+Bagian desain warga v3 (`.stitch/designs/pemetaan-v3-awam.html`) dibawa ke peta operasi, tanpa mengubah tata letak, warna, atau kecepatan muat.
 
 - Tab Prioritas: pilihan "Semua keadaan jalan" diganti **batang sebanding** dan **empat kartu keadaan jalan** untuk semua tempat di daftar, desa dan jalan/jembatan (jumlah, tanda, label, arti dari `AKSES`). Kartu adalah saringan daftar; ketuk lagi untuk kembali ke semua. Hitungan 0 tetap ditulis karena itu hitungan nyata.
 - Rincian: **kartu ringkas** di atas: pita keadaan jalan (warna `AKSES`, "sejak" tanggal kejadian bila terputus), nama, dua kotak angka (warga dari `pilihJiwa`; pengungsi per desa belum ada di data, jadi ditulis "pengungsi belum didata"), **Yang paling dibutuhkan** dari kebutuhan yang belum terpenuhi, lalu waktu data, sumber pertama, dan tombol **Bagikan** (lembar bagikan ponsel, atau salin tautan `#id`). Rincian lama tetap di bawahnya.
 - Tidak dibawa: peta SVG buatan sendiri (peta tetap Leaflet), huruf Lexend (perlu CDN atau berkas baru), baris Helikopter/Perahu dan "Perkiraan jalan dibuka" (belum ada datanya; tidak ditampilkan tanpa sumber), tombol English.
+
+### 13 Des 2026, `VERSI` otomatis (ADR-002)
+
+- `VERSI` di `sw.js` kini `operasi-<sidik>` dari isi `index.html`, `sw.js`, `manifest.webmanifest`, `operasi/`, `lib/`, `vendor/`, `warganet/`, diisi `pages.yml` saat terbit. Gerbang CI `cek-versi-kerangka.mjs` dihapus.
+- `warganet/` ikut disalin ke situs. Sebelumnya tidak, padahal `DAFTAR_KERANGKA` memuat `./warganet/`; `cache.addAll` gagal bila satu berkas 404, sehingga service worker tidak terpasang di situs.
 
 ### operasi-v27
 
