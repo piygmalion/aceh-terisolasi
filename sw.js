@@ -6,10 +6,16 @@
 // - Ubin peta: simpanan dulu, dibatasi 400 ubin. Ubin diminta dengan CORS (crossOrigin di app.js)
 //   agar tidak "opaque": respons opaque dihitung jauh lebih besar untuk kuota dan cepat memenuhi
 //   simpanan ponsel murah. Bila simpanan penuh, ubin tetap ditampilkan, hanya tidak disimpan.
+// - Citra luring (tiles.maps.eox.at): halaman mengunduhnya ke simpanan "luring-citra" saat petugas
+//   menekan "Simpan citra area kerja". Lapisan di bawah peta Satelit meminta ubin itu dengan
+//   akhiran "?luring" dan hanya dijawab dari simpanan, agar tidak menambah unduhan saat daring.
+// Simpanan ubin dan citra luring tidak ikut VERSI: situs terbit ulang berkali-kali sehari, dan
+// ubin yang sudah diunduh tidak boleh hilang setiap kali.
 const VERSI = "operasi-lokal"; // diganti sidik isi kerangka oleh .github/workflows/pages.yml saat terbit
 const KERANGKA = `${VERSI}-kerangka`;
 const DATA = `${VERSI}-data`;
-const UBIN = `${VERSI}-ubin`;
+const UBIN = "ubin";
+const LURING = "luring-citra"; // sama dengan SIMPANAN_LURING di lib/luring.mjs
 const BATAS_UBIN = 400;
 
 const DAFTAR_KERANGKA = [
@@ -28,6 +34,7 @@ const DAFTAR_KERANGKA = [
   "./lib/kawasan.mjs",
   "./lib/tampilan.mjs",
   "./lib/medsos.mjs",
+  "./lib/luring.mjs",
   "./vendor/leaflet/leaflet.js",
   "./vendor/leaflet/leaflet.css",
   "./manifest.webmanifest",
@@ -48,7 +55,7 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((ks) => Promise.all(ks.filter((k) => !k.startsWith(VERSI)).map((k) => caches.delete(k))))
+      .then((ks) => Promise.all(ks.filter((k) => !k.startsWith(VERSI) && k !== UBIN && k !== LURING).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
@@ -117,6 +124,10 @@ self.addEventListener("fetch", (e) => {
   if (url.origin === location.origin) {
     if (url.pathname.includes("/data/")) e.respondWith(dataSimpananDulu(e));
     else e.respondWith(simpananDulu(req, KERANGKA));
+    return;
+  }
+  if (url.hostname === "tiles.maps.eox.at" && url.search === "?luring") {
+    e.respondWith(caches.open(LURING).then((c) => c.match(req, { ignoreSearch: true })).then((r) => r ?? new Response("", { status: 404 })));
     return;
   }
   if (url.hostname === "tile.openstreetmap.org" || url.hostname === "server.arcgisonline.com" || url.hostname.endsWith(".basemaps.cartocdn.com")) {

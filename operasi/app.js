@@ -10,6 +10,7 @@ import { KATEGORI_ANALISIS, kategoriDesa, kelompokKawasan } from "../lib/kawasan
 import { gabungkanArea, bandingkanPrioritas, URUT_TINGKAT, alasanPrioritas, ringkas, KATEGORI_LAPORAN, VERIFIKASI } from "../lib/operasi.mjs";
 import { teksJiwa, CATATAN_PERKIRAAN, kartuAngka, perluLencanaHujan, kelompokkanTanda, aksesTerparah, pilihLabel, cuacaKini, dataBasi } from "../lib/tampilan.mjs";
 import { ISTILAH } from "./istilah.mjs";
+import { CITRA_LURING, ATRIBUSI_LURING, SIMPANAN_LURING, ZOOM_ASLI, KB_PER_UBIN, ubinAreaKerja } from "../lib/luring.mjs";
 
 // ---------- konstanta tampilan ----------
 // Warna, arti, dan simbol ada di tanda.mjs agar peta, daftar, dan legenda memakai bahasa yang sama.
@@ -111,7 +112,12 @@ const DASAR = {
   // Peta jalan dari data OSM lewat CDN CARTO (Voyager): jauh lebih cepat dari server sukarelawan
   // tile.openstreetmap.org yang tidak menjanjikan kecepatan dan membatasi pemakaian berat.
   osm: () => L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png", { maxZoom: 18, subdomains: "abcd", crossOrigin: true, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>' }),
-  satelit: () => L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, crossOrigin: true, attribution: "Citra © Esri, Maxar, Earthstar Geographics" }),
+  // Di bawah citra Esri ada citra luring (hanya dari simpanan, lihat sw.js): saat sinyal putus dan
+  // ubin Esri belum pernah dilihat, latar tetap bergambar, bukan abu-abu.
+  satelit: () => L.layerGroup([
+    L.tileLayer(`${CITRA_LURING}?luring`, { maxZoom: 18, maxNativeZoom: ZOOM_ASLI, crossOrigin: true, zIndex: 0, attribution: ATRIBUSI_LURING }),
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, crossOrigin: true, zIndex: 1, attribution: "Citra © Esri, Maxar, Earthstar Geographics" }),
+  ]),
   // Peta dasar gelap untuk tema Gelap: ubin raster CARTO (gratis untuk penggunaan non-komersial).
   gelap: () => L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png", { maxZoom: 18, subdomains: "abcd", crossOrigin: true, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>' }),
   tanpa: () => null,
@@ -1645,6 +1651,53 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
     location.reload();
   });
 }
+
+// Simpan citra satelit area kerja untuk luring: diunduh halaman ke simpanan yang dibaca sw.js.
+(() => {
+  const tombol = $("simpan-citra"), status = $("simpan-citra-status");
+  if (!("caches" in window) || !("serviceWorker" in navigator) || location.protocol === "file:") return;
+  tombol.hidden = false;
+  const mb = (b) => `${Math.max(1, Math.round(b / 1e6))} MB`;
+  caches.open(SIMPANAN_LURING).then((c) => c.keys()).then((k) => { if (k.length) status.textContent = `Tersimpan ${k.length} ubin citra. Pilih peta dasar Satelit saat luring.`; }).catch(() => {});
+  let jalan = false, batal = false;
+  tombol.addEventListener("click", async () => {
+    if (jalan) { batal = true; return; }
+    const daftar = ubinAreaKerja(S.baris.map((r) => r.koordinat));
+    if (!daftar.length) { status.textContent = "Data daerah belum termuat. Coba lagi sebentar."; return; }
+    jalan = true; batal = false;
+    tombol.textContent = "Hentikan unduhan";
+    navigator.storage?.persist?.().catch(() => {}); // minta peramban tidak menghapus simpanan saat ruang sempit
+    let cache, i = 0, siap = 0, gagal = 0, penuh = false;
+    try { cache = await caches.open(SIMPANAN_LURING); } catch { status.textContent = "Peramban ini tidak mengizinkan simpanan luring."; jalan = false; tombol.textContent = "Simpan citra area kerja untuk luring"; return; }
+    const tulis = () => (status.textContent = `Menyimpan citra: ${siap} dari ${daftar.length} ubin (± ${mb(daftar.length * KB_PER_UBIN * 1e3)})${gagal ? `, ${gagal} gagal` : ""}.`);
+    const kerja = async () => {
+      while (i < daftar.length && !batal && !penuh) {
+        const u = daftar[i++];
+        try {
+          if (!(await cache.match(u))) {
+            const res = await fetch(u, { mode: "cors" });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            await cache.put(u, res);
+          }
+          siap++;
+        } catch (e) {
+          gagal++;
+          if (e?.name === "QuotaExceededError") penuh = true;
+        }
+        tulis();
+      }
+    };
+    tulis();
+    await Promise.all([kerja(), kerja(), kerja(), kerja()]); // 4 sekaligus: cukup cepat tanpa membebani penyedia
+    const pakai = (await navigator.storage?.estimate?.().catch(() => null))?.usage;
+    status.textContent = penuh ? `Ruang simpan ponsel penuh setelah ${siap} ubin. Kosongkan ruang lalu tekan lagi untuk melanjutkan.`
+      : batal ? `Dihentikan: ${siap} dari ${daftar.length} ubin tersimpan. Tekan lagi untuk melanjutkan.`
+      : gagal ? `${siap} dari ${daftar.length} ubin tersimpan, ${gagal} gagal (sinyal?). Tekan lagi untuk mencoba yang gagal.`
+      : `Selesai: ${siap} ubin citra tersimpan${pakai ? ` (simpanan situs ± ${mb(pakai)})` : ""}. Pilih peta dasar Satelit saat luring.`;
+    jalan = false;
+    tombol.textContent = "Simpan citra area kerja untuk luring";
+  });
+})();
 
 window.addEventListener("hashchange", () => { const h = decodeURIComponent(location.hash.slice(1)); if (h && h !== S.dipilih && !bukaMedsos(h)) pilih(h, true); });
 
