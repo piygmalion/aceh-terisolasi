@@ -120,6 +120,10 @@ Kebiasaan tim:
 
 Mulai 13 Des 2026 malam `VERSI` diisi otomatis saat terbit; entri baru ditulis dengan judul tanggal dan nomor PR. Entri `operasi-vNN` di bawah adalah nomor versi lama yang dinaikkan tangan.
 
+### 15 Des 2026, citra satelit luring (PR #47)
+
+Tombol "Simpan citra area kerja untuk luring" di panel Tampilan peta (gaya tombol netral seperti `.tombol-citra`, lebar penuh, 44 px). Berkas baru `lib/luring.mjs`. Peta dasar Satelit kini dua lapis: citra EOxCloudless dari simpanan di bawah citra Esri.
+
 ### 15 Des 2026, tanda data basi (ADR-002 poin 4)
 
 - Baris status menulis "lewat 12 jam" di samping jam BMKG bila prakiraan lebih tua dari 12 jam (`dataBasi`). Laporan warga hanya disebut di baris status bila pemeriksaan terakhirnya lebih dari 12 jam lalu.
