@@ -19,7 +19,7 @@ export const ISTILAH = {
   /** Judul lembar bawah ponsel: menyebut isinya, bukan hanya "desa". */
   bukaDaftar: (nDesa, nRuas) => `Daftar lengkap: ${nDesa} desa${nRuas ? `, ${nRuas} jalan/jembatan` : ""}`,
   tutupDaftar: "Tutup daftar",
-  detailKosong: "Pilih desa, jalan, atau jembatan di peta atau di tab Prioritas untuk melihat rinciannya di sini.",
+  detailKosong: "Rincian tempat tampil di sini. Ketuk desa, jalan, atau jembatan di peta atau di tab Prioritas.",
   teratas: "Paling perlu didatangi",
   /** Kabar dari unggahan media sosial: selalu disebut belum dicek, terpisah dari data BPBD. */
   kabarMedsos: "Kabar media sosial",
@@ -32,6 +32,6 @@ export const ISTILAH = {
   palingDibutuhkan: "Yang paling dibutuhkan",
   bagikan: "Bagikan",
   disalin: "Tautan sudah disalin",
-  gagalSalin: "Tautan belum bisa disalin. Salin alamat halaman ini.",
+  gagalSalin: "Tautan belum bisa disalin otomatis. Salin alamat ini:",
   urutan: "Urutan: tingkat hujan, lalu keadaan jalan, kebutuhan mendesak, jumlah jiwa, bangunan publik.",
 };
