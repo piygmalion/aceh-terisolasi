@@ -35,6 +35,18 @@
 <link rel="preload" as="fetch" crossorigin href="./data/citra/sentinel2-titik-rawan.json">
 </head>
 <body>
+<!-- Pop-up pembuka di awal DOM: sesudah ditutup, tombol Tab berikutnya jatuh ke tautan lompat, bukan ke akhir halaman. -->
+<dialog id="pengantar" aria-labelledby="pengantar-judul" aria-describedby="pengantar-isi">
+  <h2 id="pengantar-judul" class="pengantar-judul">
+    <span class="pengantar-serif">Setahun berlalu, Aceh belum pulih.</span>
+    <span class="pengantar-tebal">Ada bagian yang terisolasi,</span>
+    <span class="pengantar-tebal">Akses kembali rusak sebelum sempat diperbaiki.</span>
+  </h2>
+  <p id="pengantar-isi" class="pengantar-isi">Peta analisis jaringan jalan untuk menggambarkan bobot prioritas. Keluhan warga di sosial media diinventarisasi, rekaman situasi oleh warga adalah arsip agar mereka tidak hanyut dibawa lupa.</p>
+  <form method="dialog"><button class="tombol tombol-utama tombol-panah" value="tutup" autofocus>Merawat Ingatan<span class="panah" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></form>
+  <p class="pengantar-kredit">Latar: citra Sentinel-2, 9 Des 2026, jalan dan jembatan di Aceh Tengah dan Bener Meriah. Contains modified Copernicus Sentinel data 2026.</p>
+</dialog>
+<a class="lompat" href="#panel">Lompat ke daftar tempat</a>
 <div id="peta" role="region" aria-label="Peta operasi"></div>
 <!-- Pola isian untuk kawasan di mode Analisis (dirujuk lewat fill="url(#…)"). -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -55,7 +67,7 @@
   <p id="status-data" role="status">Memuat data…</p>
 </header>
 
-<aside id="panel" class="ciut" aria-label="Panel operasi">
+<aside id="panel" class="ciut" aria-label="Panel operasi" tabindex="-1">
   <button id="pegangan" type="button" aria-expanded="false" aria-controls="panel-isi">
     <span class="garis" aria-hidden="true"></span><span id="pegangan-teks">Daftar lengkap</span>
   </button>
@@ -66,12 +78,12 @@
     <ol id="teratas-daftar"></ol>
   </section>
   <nav class="tab" role="tablist" aria-labelledby="pantauan-judul">
-    <button role="tab" type="button" data-tab="prioritas" aria-controls="tab-prioritas" aria-selected="true">Prioritas</button>
-    <button role="tab" type="button" data-tab="jalan" aria-controls="tab-jalan" aria-selected="false">Jalan</button>
-    <button role="tab" type="button" data-tab="detail" aria-controls="tab-detail" aria-selected="false">Detail</button>
+    <button role="tab" type="button" id="tab-tombol-prioritas" data-tab="prioritas" aria-controls="tab-prioritas" aria-selected="true">Prioritas</button>
+    <button role="tab" type="button" id="tab-tombol-jalan" data-tab="jalan" aria-controls="tab-jalan" aria-selected="false">Jalan</button>
+    <button role="tab" type="button" id="tab-tombol-detail" data-tab="detail" aria-controls="tab-detail" aria-selected="false">Detail</button>
   </nav>
   <div id="panel-isi">
-    <section id="tab-prioritas" role="tabpanel">
+    <section id="tab-prioritas" role="tabpanel" aria-labelledby="tab-tombol-prioritas" tabindex="-1">
       <div id="batang" class="batang" role="img"></div>
       <p id="status-petunjuk" class="catatan"></p>
       <ul id="status-daftar" class="status-daftar" aria-describedby="status-petunjuk"></ul>
@@ -83,8 +95,8 @@
       <p class="catatan">Urutan: tingkat hujan, lalu keadaan jalan, kebutuhan mendesak, jumlah jiwa, bangunan publik. <a href="https://github.com/piygmalion/aceh-terisolasi/blob/main/docs/peta-operasi.md" target="_blank" rel="noopener">Cara membaca</a></p>
       <p id="catatan-jiwa" class="catatan" hidden></p>
     </section>
-    <section id="tab-jalan" role="tabpanel" hidden aria-live="polite"></section>
-    <section id="tab-detail" role="tabpanel" hidden aria-live="polite"></section>
+    <section id="tab-jalan" role="tabpanel" aria-labelledby="tab-tombol-jalan" tabindex="-1" hidden aria-live="polite"></section>
+    <section id="tab-detail" role="tabpanel" aria-labelledby="tab-tombol-detail" tabindex="-1" hidden aria-live="polite"></section>
   </div>
   <footer>
     Bukan situs resmi pemerintah. Tingkat hujan adalah turunan internal dari prakiraan BMKG; untuk evakuasi ikuti BMKG dan BPBD setempat. Titik desa adalah perkiraan pusat desa.
@@ -135,10 +147,10 @@
   </a>
 </nav>
 
-<div id="mode" role="group" aria-label="Lapangan atau Analisis">
+<section id="mode" aria-label="Lapangan atau Analisis">
   <button type="button" data-mode="lapangan" aria-pressed="true"><strong>Lapangan</strong><span>desa, sekolah, masjid</span></button>
   <button type="button" data-mode="analisis" aria-pressed="false"><strong>Analisis</strong><span>rute jalan dan kawasan</span></button>
-</div>
+</section>
 
 <section id="arti" aria-labelledby="arti-tombol">
   <button id="arti-tombol" type="button" aria-expanded="true" aria-controls="arti-isi">
@@ -147,16 +159,6 @@
   <div id="arti-isi"></div>
 </section>
 
-<dialog id="pengantar" aria-labelledby="pengantar-judul" aria-describedby="pengantar-isi">
-  <h2 id="pengantar-judul" class="pengantar-judul">
-    <span class="pengantar-serif">Setahun berlalu, Aceh belum pulih.</span>
-    <span class="pengantar-tebal">Ada bagian yang terisolasi,</span>
-    <span class="pengantar-tebal">Akses kembali rusak sebelum sempat diperbaiki.</span>
-  </h2>
-  <p id="pengantar-isi" class="pengantar-isi">Peta analisis jaringan jalan untuk menggambarkan bobot prioritas. Keluhan warga di sosial media diinventarisasi, rekaman situasi oleh warga adalah arsip agar mereka tidak hanyut dibawa lupa.</p>
-  <form method="dialog"><button class="tombol tombol-utama tombol-panah" value="tutup" autofocus>Merawat Ingatan<span class="panah" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></form>
-  <p class="pengantar-kredit">Latar: citra Sentinel-2, 9 Des 2026, jalan dan jembatan di Aceh Tengah dan Bener Meriah. Contains modified Copernicus Sentinel data 2026.</p>
-</dialog>
 
 <script src="./vendor/leaflet/leaflet.js"></script>
 <script type="module" src="./operasi/app.js"></script>

@@ -95,7 +95,7 @@ const S = {
 
 // ---------- peta ----------
 const peta = L.map("peta", { preferCanvas: true, zoomControl: false, attributionControl: true }).setView([4.2, 97.2], 8);
-L.control.zoom({ position: "topright" }).addTo(peta);
+L.control.zoom({ position: "topright", zoomInTitle: "Perbesar peta", zoomOutTitle: "Perkecil peta" }).addTo(peta);
 L.control.scale({ imperial: false, position: "bottomright" }).addTo(peta);
 const renderer = L.canvas({ padding: 0.3 });
 // Fasilitas umum di bawah tanda desa/jalan agar tidak menutupi nama tempat.
@@ -999,6 +999,16 @@ function bukaTab(nama) {
   for (const t of ["prioritas", "jalan", "detail"]) $(`tab-${t}`).hidden = t !== nama;
 }
 
+/** Tombol yang baru ditekan bisa ikut tersembunyi (daftar → Detail, Kembali, kartu peringatan di ponsel); fokus papan ketik jangan jatuh ke <body>. */
+function jagaFokus(tujuan) {
+  const a = document.activeElement;
+  if (!a || a === document.body || !a.getClientRects().length) tujuan?.focus({ preventScroll: true });
+}
+function kembaliKeDaftar() {
+  bukaTab("prioritas");
+  jagaFokus((S.dipilih && $("daftar").querySelector(`[data-id="${CSS.escape(S.dipilih)}"]`)) || $("tab-prioritas"));
+}
+
 function setPanel(buka, setengah = false) {
   const p = $("panel");
   p.classList.toggle("ciut", !buka);
@@ -1382,7 +1392,7 @@ function pilih(id, terbang) {
   S.dipilih = id;
   const el = $("tab-detail");
   el.innerHTML = detailArea(r);
-  el.querySelector("[data-kembali]")?.addEventListener("click", () => bukaTab("prioritas"));
+  el.querySelector("[data-kembali]")?.addEventListener("click", kembaliKeDaftar);
   el.querySelector("[data-bagikan]")?.addEventListener("click", (e) => bagikan(r, e.currentTarget));
   el.querySelectorAll("[data-ke]").forEach((b) => b.addEventListener("click", () => pilih(b.dataset.ke, true)));
   grup.citraDipilih.clearLayers();
@@ -1399,6 +1409,7 @@ function pilih(id, terbang) {
     fokus(m.getLatLng(), terbang ? Math.max(peta.getZoom(), 11) : peta.getZoom());
   }
   renderDaftar();
+  jagaFokus(el);
   try { history.replaceState(null, "", `#${encodeURIComponent(id)}`); } catch {}
 }
 
@@ -1422,11 +1433,12 @@ function pilihKabupaten(slug) {
       ? `<ul class="kebutuhan">${kb.map((x) => `<li><span class="kat">${esc(KATEGORI[x.kategori] ?? x.kategori)}</span> · <span class="st-${esc(x.status)}">${esc(STATUS_KEBUTUHAN[x.status] ?? x.status)}</span><br>${esc(x.uraian)}${x.jumlah ? `<br>Menurut sumber: <strong>${angka.format(x.jumlah.nilai)} ${esc(x.jumlah.satuan)}</strong>` : ""}${sumberHtml(x.sumber)}</li>`).join("")}</ul>`
       : `<p class="kosong">Belum ada kebutuhan tingkat kabupaten dari sumber.</p>`}
     ${risiko ? `<h3>Risiko wilayah (InaRISK, potensi model)</h3><ul>${["banjir", "banjir_bandang", "tanah_longsor"].filter((j) => risiko[j]).map((j) => `<li>${esc(j.replace("_", " "))}: ${angka.format(risiko[j].luas_risiko_ha)} ha kelas sedang–tinggi (peringkat ${risiko[j].peringkat} dari ${risiko[j].dari})</li>`).join("")}</ul>` : ""}`;
-  el.querySelector("[data-kembali]")?.addEventListener("click", () => bukaTab("prioritas"));
+  el.querySelector("[data-kembali]")?.addEventListener("click", kembaliKeDaftar);
   bukaTab("detail");
   setPanel(true, true);
   $("panel-isi").scrollTop = 0;
   if (k.lat != null) fokus(L.latLng(k.lat, k.lng), Math.max(peta.getZoom(), 9));
+  jagaFokus(el);
 }
 
 function renderSemua() {

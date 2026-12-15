@@ -228,6 +228,9 @@ footer { font-size: 11px; color: var(--teks-lemah); padding: 8px 12px; border-to
 
 #tab-detail h2 { font-size: 18px; margin: 8px 0 2px; }
 #tab-detail ul { padding-left: 18px; margin: 4px 0; }
+/* Tautan lompat: tersembunyi sampai difokus papan ketik (WCAG 2.4.1), melewati puluhan tanda peta. */
+.lompat { position: fixed; z-index: 1100; top: 8px; left: 8px; padding: 10px 14px; border-radius: 10px; background: var(--kertas); color: var(--tinta); font-weight: 700; box-shadow: var(--bayang); transform: translateY(-200%); }
+.lompat:focus { transform: none; outline: 3px solid var(--fokus); outline-offset: 2px; }
 .kembali, .tautan { border: 0; background: none; font: inherit; color: var(--tautan-ui); padding: 8px 0; cursor: pointer; text-decoration: underline; }
 .tautan { padding: 0; }
 .kebutuhan li { margin-bottom: 8px; }
@@ -342,6 +345,7 @@ ul.sumber { font-size: 12px; color: var(--teks-lemah); padding-left: 18px; margi
 .arti-bentuk li > svg + svg { margin-left: -5px; }
 .arti-warna .kecil { display: block; }
 #arti p.kecil { margin: 4px 0 0; }
+#arti [data-ganti-warna] { min-height: 24px; text-align: left; } /* sasaran sentuh minimum WCAG 2.5.8 */
 .leaflet-tooltip { font-size: 12.5px; }
 
 /* Tab Prioritas/Jalan/Detail ditulis sebelum isinya (urutan baca pembaca layar dan tombol Tab),
@@ -565,6 +569,14 @@ ul.penyebab { margin: 4px 0 8px; padding-left: 18px; }
   .dini-kartu { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; pointer-events: auto; }
   .dini-kartu li { flex: 0 0 148px; }
   .kartu-dini { background: var(--permukaan); box-shadow: var(--bayang); padding: 5px 8px; }
+}
+
+/* Layar pendek (ponsel kecil, ponsel mendatar, zoom 200% di laptop): tombol mengambang saling menutupi (WCAG 1.4.10).
+   Lembar bawah yang tertutup cukup satu tempat teratas (daftar lengkap tetap di "Daftar lengkap"), tombol mode tanpa keterangan. */
+@media (max-width: 799px) and (max-height: 600px) {
+  .teratas li:nth-child(n+2) { display: none; }
+  #mode button span { display: none; }
+  #mode button { min-height: 36px; justify-content: center; }
 }
 
 @media (min-width: 800px) {
