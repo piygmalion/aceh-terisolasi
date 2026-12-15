@@ -70,43 +70,27 @@ function render(state) {
 }
 
 function pasangPeta(state, areas) {
-  const peta = new maplibregl.Map({
-    container: "peta",
-    style: {
-      version: 8,
-      glyphs: "https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",
-      sources: { osm: { type: "raster", tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], tileSize: 256, attribution: "© OpenStreetMap" } },
-      layers: [{ id: "osm", type: "raster", source: "osm" }],
-    },
-    center: [97.0, 4.2],
-    zoom: 7.4,
-  });
-  peta.addControl(new maplibregl.NavigationControl(), "top-left");
+  // Leaflet dari ../vendor (tanpa CDN), ubin sama dengan peta operasi agar ikut simpanan sw.js.
+  const peta = L.map("peta", { preferCanvas: true }).setView([4.2, 97.0], 8);
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png", { maxZoom: 18, subdomains: "abcd", crossOrigin: true, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>' }).addTo(peta);
+  const ke = (id) => document.getElementById(`k-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const warna = (t) => WARNA[t] ?? WARNA.tidak_tersedia;
+  for (const k of state.peringatan.per_kabupaten) {
+    if (typeof k.lat !== "number" || typeof k.lng !== "number") continue;
+    L.circleMarker([k.lat, k.lng], { radius: 14, color: warna(k.tingkat), weight: 2, fillOpacity: 0.35 })
+      .bindTooltip(esc(k.nama), { permanent: true, direction: "bottom", offset: [0, 12] })
+      .on("click", () => ke(k.id))
+      .addTo(peta);
+  }
   const tingkatArea = new Map(state.peringatan.per_area.map((a) => [a.id, a.tingkat]));
-  const kabFc = {
-    type: "FeatureCollection",
-    features: state.peringatan.per_kabupaten.map((k) => ({ type: "Feature", geometry: { type: "Point", coordinates: [k.lng, k.lat] }, properties: { id: k.id, nama: k.nama, tingkat: k.tingkat } })),
-  };
-  const areaFc = {
-    type: "FeatureCollection",
-    features: (areas.features ?? []).filter((f) => f.geometry).map((f) => ({ ...f, properties: { ...f.properties, tingkat: tingkatArea.get(f.properties.id) ?? "tidak_tersedia" } })),
-  };
-  const warna = ["match", ["get", "tingkat"], ...Object.entries(WARNA).flat(), "#9ca3af"];
-  peta.on("load", () => {
-    peta.addSource("kab", { type: "geojson", data: kabFc });
-    peta.addSource("area", { type: "geojson", data: areaFc });
-    peta.addLayer({ id: "kab", type: "circle", source: "kab", paint: { "circle-radius": 14, "circle-color": warna, "circle-opacity": 0.35, "circle-stroke-color": warna, "circle-stroke-width": 2 } });
-    peta.addLayer({ id: "kab-label", type: "symbol", source: "kab", layout: { "text-field": ["get", "nama"], "text-font": ["Open Sans Semibold"], "text-size": 12, "text-offset": [0, 1.6] }, paint: { "text-halo-color": "#fff", "text-halo-width": 1.5 } });
-    peta.addLayer({ id: "area", type: "circle", source: "area", paint: { "circle-radius": 6, "circle-color": warna, "circle-stroke-color": "#111", "circle-stroke-width": 1 } });
-    for (const lapis of ["kab", "area"]) {
-      peta.on("click", lapis, (e) => {
-        const id = e.features[0].properties.id;
-        document.getElementById(`k-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-      peta.on("mouseenter", lapis, () => (peta.getCanvas().style.cursor = "pointer"));
-      peta.on("mouseleave", lapis, () => (peta.getCanvas().style.cursor = ""));
-    }
-  });
+  for (const f of areas.features ?? []) {
+    if (f.geometry?.type !== "Point") continue;
+    const [lng, lat] = f.geometry.coordinates;
+    L.circleMarker([lat, lng], { radius: 6, color: "#111", weight: 1, fillColor: warna(tingkatArea.get(f.properties.id)), fillOpacity: 1 })
+      .bindTooltip(esc(f.properties.nama))
+      .on("click", () => ke(f.properties.id))
+      .addTo(peta);
+  }
 }
 
 async function mulai() {
@@ -132,8 +116,8 @@ async function mulai() {
     for (const k of peringatan.per_kabupaten) sel.add(new Option(k.nama, k.id));
     sel.addEventListener("change", () => { state.filterKab = sel.value; render(state); });
     render(state);
-    if (window.maplibregl) pasangPeta(state, areas);
-    else document.getElementById("peta").innerHTML = `<p class="kosong" style="padding:1rem">Peta tidak dapat dimuat (MapLibre gagal diunduh). Daftar di samping tetap berlaku.</p>`;
+    if (window.L) pasangPeta(state, areas);
+    else document.getElementById("peta").innerHTML = `<p class="kosong" style="padding:1rem">Peta tidak dapat dimuat. Daftar di samping tetap berlaku.</p>`;
   } catch (e) {
     status.textContent = `Data gagal dimuat: ${e.message}`;
     status.classList.add("galat");

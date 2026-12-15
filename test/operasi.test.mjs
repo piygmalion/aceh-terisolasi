@@ -170,3 +170,27 @@ test("laporan warga: nomor telepon di sumber.nama ditolak", () => {
   const g = validasiLaporanWarga(fc([lapor({ sumber: { nama: "Budi 0812 3456 7890" } })]));
   assert.ok(g.some((x) => x.includes("sumber.nama memuat")), g.join("; "));
 });
+
+test("umur data: jalan > 72 jam perlu cek ulang; mendesak > 48 jam tampil tapi tidak menaikkan urutan", () => {
+  const kini = Date.parse("2026-12-15T12:00:00+07:00");
+  const mendesak = (id, area, diperbarui) => ({ id, target: { tingkat: "area", id: area }, status: "mendesak", diperbarui });
+  const baris = gabungkanArea({
+    areas: fc([titik("lama", { diperbarui: "2026-12-09T10:00:00+07:00" }), titik("baru", { diperbarui: "2026-12-14T10:00:00+07:00" }), titik("polos")]),
+    kebutuhan: { kebutuhan: [mendesak("k1", "lama", "2026-12-09T10:00:00+07:00"), mendesak("k2", "baru", "2026-12-15T08:00:00+07:00")] },
+    nowMs: kini,
+  });
+  const r = Object.fromEntries(baris.map((x) => [x.id, x]));
+  assert.equal(r.lama.cek_ulang, true);
+  assert.equal(r.baru.cek_ulang, false);
+  assert.equal(r.polos.cek_ulang, false, "tanpa tanggal tidak ditebak basi");
+  assert.equal(r.lama.jumlah_mendesak, 1, "kebutuhan lama tetap terhitung tampil");
+  assert.equal(r.lama.jumlah_mendesak_lama, 1);
+  assert.ok(alasanPrioritas(r.lama).includes("1 kebutuhan mendesak perlu cek ulang"));
+  assert.deepEqual([r.polos, r.lama, r.baru].sort(bandingkanPrioritas).map((x) => x.id)[0], "baru");
+  const s = ringkas(baris);
+  assert.equal(s.mendesak, 2);
+  assert.equal(s.mendesak_lama, 1);
+  assert.equal(s.cek_ulang, 1);
+  // Tanpa nowMs (uji lama, skrip) tidak ada penuaan.
+  assert.equal(gabungkanArea({ areas: fc([titik("lama", { diperbarui: "2020-01-01T00:00:00Z" })]) })[0].cek_ulang, false);
+});
