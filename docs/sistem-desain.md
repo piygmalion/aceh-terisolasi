@@ -120,6 +120,13 @@ Kebiasaan tim:
 
 Mulai 13 Des 2026 malam `VERSI` diisi otomatis saat terbit; entri baru ditulis dengan judul tanggal dan nomor PR. Entri `operasi-vNN` di bawah adalah nomor versi lama yang dinaikkan tangan.
 
+### 15 Des 2026, audit aksesibilitas WCAG 2.2 AA
+
+- Tautan "Lompat ke daftar tempat" (muncul saat ditekan Tab) melewati puluhan tanda peta; pop-up pembuka dipindah ke awal DOM agar Tab sesudah menutupnya jatuh ke tautan itu.
+- Fokus papan ketik tidak lagi hilang ke `<body>` saat memilih tempat dari daftar, menekan "Kembali ke daftar", atau kartu peringatan di ponsel (`jagaFokus`).
+- Panel tab berlabel (`aria-labelledby`); pilihan Lapangan/Analisis kini wilayah berlabel; tombol zoom berbahasa Indonesia; tombol ganti warna di legenda setinggi 24 px.
+- Layar pendek (tinggi ≤ 600 px, termasuk zoom 200% di laptop): lembar bawah tertutup hanya menampilkan satu tempat teratas dan tombol mode tanpa keterangan, agar tombol mengambang tidak saling menutupi.
+
 ### 15 Des 2026, tanda data basi (ADR-002 poin 4)
 
 - Baris status menulis "lewat 12 jam" di samping jam BMKG bila prakiraan lebih tua dari 12 jam (`dataBasi`). Laporan warga hanya disebut di baris status bila pemeriksaan terakhirnya lebih dari 12 jam lalu.
