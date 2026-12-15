@@ -120,6 +120,15 @@ Kebiasaan tim:
 
 Mulai 13 Des 2026 malam `VERSI` diisi otomatis saat terbit; entri baru ditulis dengan judul tanggal dan nomor PR. Entri `operasi-vNN` di bawah adalah nomor versi lama yang dinaikkan tangan.
 
+### 15 Des 2026, audit teks antarmuka (UX writing)
+
+- Pesan galat memuat data kini menyebut apa yang gagal, kemungkinan sebabnya, dan tombol "Muat ulang halaman"; kode teknis tinggal kecil di belakang.
+- "Luring" diganti "Tanpa internet"; "lewat 12 jam" jadi "lebih dari 12 jam lalu"; tombol data baru berlabel kata kerja "Muat data baru".
+- Daftar kosong karena saringan punya tombol "Tampilkan semua tempat" (menghapus kabupaten, kata cari, dan saringan keadaan jalan); "daerah" diseragamkan jadi "tempat".
+- Rincian desa tanpa kebutuhan menautkan langsung ke kebutuhan kabupatennya, bukan sekadar "Lihat juga".
+- Catatan kaki: "turunan internal" jadi "kami hitung sendiri dari prakiraan BMKG"; titik desa "bukan lokasi pasti".
+- Kotak cari: "ruas" jadi "jalan", label pembaca layar lengkap; tautan "Cara membaca urutan ini"; lapisan citra tidak lagi menyebut "zoom 12".
+
 ### 15 Des 2026, audit aksesibilitas WCAG 2.2 AA
 
 - Tautan "Lompat ke daftar tempat" (muncul saat ditekan Tab) melewati puluhan tanda peta; pop-up pembuka dipindah ke awal DOM agar Tab sesudah menutupnya jatuh ke tautan itu.
