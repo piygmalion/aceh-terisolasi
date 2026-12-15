@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { pilihJiwa, jiwaBaris, teksJiwa, cuacaKini } from "../lib/tampilan.mjs";
+import { pilihJiwa, jiwaBaris, teksJiwa, cuacaKini, dataBasi } from "../lib/tampilan.mjs";
 import { gabungkanArea, alasanPrioritas, ringkas, bandingkanPrioritas } from "../lib/operasi.mjs";
 import { bacaJson } from "../lib/berkas.mjs";
 
@@ -128,4 +128,12 @@ test("cuacaKini: slot terdekat per kabupaten, teks terbanyak, suhu rata-rata, nu
   assert.equal(cuacaKini(hasil, "Gayo Lues", t0).suhu, null);
   assert.equal(cuacaKini(hasil, "Aceh Tenggara", t0), null);
   assert.equal(cuacaKini(hasil, "Aceh Tengah", t0 + 10 * 3600_000), null);
+});
+
+test("dataBasi: lebih dari 12 jam basi; tanpa waktu atau waktu rusak tidak", () => {
+  const kini = Date.parse("2026-12-15T12:00:00+07:00");
+  assert.equal(dataBasi("2026-12-15T00:30:00+07:00", kini), false);
+  assert.equal(dataBasi("2026-12-14T23:59:00+07:00", kini), true);
+  assert.equal(dataBasi(null, kini), false);
+  assert.equal(dataBasi("bukan tanggal", kini), false);
 });
