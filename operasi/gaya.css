@@ -498,6 +498,12 @@ ul.penyebab { margin: 4px 0 8px; padding-left: 18px; }
 .dasar-gelap { background: linear-gradient(155deg, transparent 44%, var(--malam-garis) 44% 52%, transparent 52%), var(--malam-latar); }
 .dasar-satelit { background: linear-gradient(120deg, transparent 40%, var(--dugaan) 40% 47%, transparent 47%), linear-gradient(200deg, var(--citra), var(--akses-pulih) 60%, var(--tinta-tanda)); }
 .dasar-tanpa { background: var(--sorot); border-style: dashed; border-color: var(--tepi-abu); }
+.simpan-luring { margin-bottom: 8px; }
+.simpan-luring button { width: 100%; min-height: var(--sentuh); font: inherit; font-size: 13px; font-weight: 600; padding: 6px 10px; border: 1px solid var(--garis-ui); border-radius: 9px; background: var(--permukaan); color: var(--teks); cursor: pointer; }
+.simpan-luring button:hover { background: var(--permukaan-2); }
+.simpan-luring button:focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; }
+.simpan-luring p { margin: 4px 0 0; }
+.simpan-luring p:empty { display: none; }
 #pengaturan-tombol {
   display: none; align-items: center; gap: 6px; min-height: 40px; border: 0; background: var(--permukaan); color: var(--teks);
   font: inherit; font-weight: 700; padding: 6px 12px; border-radius: 12px; box-shadow: var(--bayang); cursor: pointer;

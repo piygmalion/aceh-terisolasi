@@ -120,6 +120,9 @@ Kebiasaan tim:
 
 Mulai 13 Des 2026 malam `VERSI` diisi otomatis saat terbit; entri baru ditulis dengan judul tanggal dan nomor PR. Entri `operasi-vNN` di bawah adalah nomor versi lama yang dinaikkan tangan.
 
+### 15 Des 2026, citra satelit luring (PR #47)
+
+Tombol "Simpan citra untuk dipakai tanpa internet" di panel Tampilan peta (gaya tombol netral seperti `.tombol-citra`, lebar penuh, 44 px). Berkas baru `lib/luring.mjs`. Peta dasar Satelit kini dua lapis: citra EOxCloudless dari simpanan di bawah citra Esri.
 ### 15 Des 2026, audit teks antarmuka (UX writing)
 
 - Pesan galat memuat data kini menyebut apa yang gagal, kemungkinan sebabnya, dan tombol "Muat ulang halaman"; kode teknis tinggal kecil di belakang.

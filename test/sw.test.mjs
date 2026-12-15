@@ -55,3 +55,23 @@ test("belum ada simpanan: ambil dari jaringan dan simpan", async () => {
   assert.equal(await sw.minta("/data/a.json"), "baru");
   assert.equal(await sw.isi.get("/data/a.json").text(), "baru");
 });
+
+test("citra luring: dijawab hanya dari simpanan, tanpa jaringan", async () => {
+  let keJaringan = 0;
+  const handler = {};
+  const simpan = new Map([["https://tiles.maps.eox.at/a/14/1/2.jpg", "citra"]]);
+  const konteks = {
+    self: { addEventListener: (j, f) => (handler[j] = f), clients: { matchAll: async () => [] } },
+    caches: { open: async (nama) => ({ match: async (req, o) => (nama === "luring-citra" && o?.ignoreSearch ? (t => t && new Response(t))(simpan.get(req.url.split("?")[0])) : undefined) }) },
+    fetch: async () => { keJaringan++; return new Response("jaringan"); },
+    location: { origin: "https://situs.test" },
+    URL, Request, Response, Headers, Promise, setTimeout,
+  };
+  vm.runInNewContext(await readFile(new URL("../sw.js", import.meta.url), "utf8"), konteks);
+  const minta = async (u) => { let j; handler.fetch({ request: new Request(u), respondWith: (p) => (j = p) }); return j && (await j); };
+  const ada = await minta("https://tiles.maps.eox.at/a/14/1/2.jpg?luring");
+  assert.equal(await ada.text(), "citra");
+  assert.equal((await minta("https://tiles.maps.eox.at/a/14/9/9.jpg?luring")).status, 404);
+  assert.equal(await minta("https://tiles.maps.eox.at/a/14/9/9.jpg"), undefined, "unduhan tombol simpan lewat jaringan biasa");
+  assert.equal(keJaringan, 0);
+});
