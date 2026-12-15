@@ -8,7 +8,7 @@ import { titikMedsos, kabarMedsosPerArea, namaPlatform } from "../lib/medsos.mjs
 import { UKURAN, WARNA } from "./token.mjs";
 import { KATEGORI_ANALISIS, kategoriDesa, kelompokKawasan } from "../lib/kawasan.mjs";
 import { gabungkanArea, bandingkanPrioritas, URUT_TINGKAT, alasanPrioritas, ringkas, KATEGORI_LAPORAN, VERIFIKASI } from "../lib/operasi.mjs";
-import { teksJiwa, CATATAN_PERKIRAAN, kartuAngka, perluLencanaHujan, kelompokkanTanda, aksesTerparah, pilihLabel, cuacaKini } from "../lib/tampilan.mjs";
+import { teksJiwa, CATATAN_PERKIRAAN, kartuAngka, perluLencanaHujan, kelompokkanTanda, aksesTerparah, pilihLabel, cuacaKini, dataBasi } from "../lib/tampilan.mjs";
 import { ISTILAH } from "./istilah.mjs";
 
 // ---------- konstanta tampilan ----------
@@ -1437,7 +1437,9 @@ function tulisStatus() {
   const luring = Object.values(S.statusBerkas).includes("simpanan");
   const diperbarui = S.data.areas?.metadata?.diperbarui;
   const bmkg = S.data.prakiraan?.metadata?.diambil_pada;
-  $("status-data").innerHTML = `${luring ? '<strong class="luring">Luring: menampilkan data tersimpan.</strong> ' : ""}<span class="utuh">Data daerah <b>${esc(tglJam(diperbarui))}</b></span> · <span class="utuh">BMKG <b>${esc(bmkg ? tglJam(bmkg) : "belum diambil")}</b></span>${S.dataBaru ? ' · <button type="button" class="tautan" data-muat-ulang>Data baru tersedia, ketuk untuk memuat</button>' : ""}`;
+  const lapor = S.data.laporan?.metadata?.diperiksa_pada;
+  const basi = (iso) => (dataBasi(iso) ? ' <strong class="luring">lewat 12 jam</strong>' : "");
+  $("status-data").innerHTML = `${luring ? '<strong class="luring">Luring: menampilkan data tersimpan.</strong> ' : ""}<span class="utuh">Data daerah <b>${esc(tglJam(diperbarui))}</b></span> · <span class="utuh">BMKG <b>${esc(bmkg ? tglJam(bmkg) : "belum diambil")}</b>${basi(bmkg)}</span>${dataBasi(lapor) ? ` · <span class="utuh">Laporan warga <b>${esc(tglJam(lapor))}</b>${basi(lapor)}</span>` : ""}${S.dataBaru ? ' · <button type="button" class="tautan" data-muat-ulang>Data baru tersedia, ketuk untuk memuat</button>' : ""}`;
 }
 $("status-data").addEventListener("click", (e) => { if (e.target.closest("[data-muat-ulang]")) location.reload(); });
 

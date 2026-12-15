@@ -42,7 +42,9 @@ jobs:
       - name: Susun berkas situs
         run: |
           mkdir _site
-          cp -r index.html sw.js manifest.webmanifest operasi lib vendor warganet data peta peringatan docs _site/
+          cp -r index.html sw.js manifest.webmanifest operasi lib vendor warganet data peta peringatan _site/
+          # Hanya yang dibaca halaman: data mentah OSM (5 MB) dan PDF rujukan tetap di repo; tautan sumber menunjuk ke GitHub.
+          rm -f _site/data/jaringan/jalan-osm.json _site/data/rujukan/*.pdf
           # VERSI service worker = sidik isi kerangka halaman: berubah sendiri bila kerangka berubah,
           # tetap bila hanya data yang berubah (simpanan ubin dan data ponsel tidak terhapus sia-sia).
           SIDIK=$(find index.html sw.js manifest.webmanifest operasi lib vendor warganet -type f | sort | xargs sha256sum | sha256sum | cut -c1-10)

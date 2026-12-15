@@ -10,7 +10,7 @@ Asal-usul: kritik desain 9 Des 2026 (12 temuan) dan rancangan sistem desain 10 D
 | --- | --- | --- | --- |
 | 1. Token | `operasi/token.mjs` | `WARNA` (termasuk garis rute/koridor/citra dan kategori mode Analisis), `ISI` (warna teks di atas warna status), `TEMBUS` (bayangan dan lapisan tembus pandang), `UKURAN` (target sentuh 44 px, zoom rinci 11, radius kelompok) | `test/token.test.mjs`: `gaya.css :root` sama persis dengan token, kontras teks ≥ 4,5:1. `test/sistem-desain.test.mjs`: tidak ada kode warna (hex, rgb, hsl) di luar token di HTML, CSS, `operasi/`, dan `lib/`; setiap token dipakai |
 | 2. Kosakata | `operasi/istilah.mjs` | `ISTILAH`: satu kata per konsep ("Hujan", "Jalan …"), judul lembar bawah, teks kosong | `test/sistem-desain.test.mjs`: setiap istilah dipakai lewat kode, atau tertulis sama persis di `index.html` |
-| 3. Aturan tampilan | `lib/tampilan.mjs` | `pilihJiwa`, `jiwaBaris` (angka jiwa satu baris daftar), `teksJiwa`, `kartuAngka`, `nadaAngka`, `perluLencanaHujan`, `kelompokkanTanda`, `aksesTerparah`, `pilihLabel` | `test/tampilan.test.mjs`; setiap fungsi yang diekspor wajib disebut di dokumen ini |
+| 3. Aturan tampilan | `lib/tampilan.mjs` | `pilihJiwa`, `jiwaBaris` (angka jiwa satu baris daftar), `teksJiwa`, `kartuAngka`, `nadaAngka`, `perluLencanaHujan`, `kelompokkanTanda`, `aksesTerparah`, `pilihLabel`, `dataBasi` (BMKG atau laporan warga lebih dari 12 jam: baris status menulis "lewat 12 jam") | `test/tampilan.test.mjs`; setiap fungsi yang diekspor wajib disebut di dokumen ini |
 | 4. Tanda dan komponen | `operasi/tanda.mjs`, `operasi/app.js` | penanda SVG (desa, jalan, fasilitas, laporan, kabar media sosial, gelembung kelompok), kartu, lencana, legenda | tangkapan layar |
 | 5. Tata letak | `index.html`, `operasi/gaya.css` | lihat **Tata letak** di bawah | tangkapan layar 390 px dan 1440 px |
 
@@ -119,6 +119,10 @@ Kebiasaan tim:
 ## Catatan perubahan
 
 Mulai 13 Des 2026 malam `VERSI` diisi otomatis saat terbit; entri baru ditulis dengan judul tanggal dan nomor PR. Entri `operasi-vNN` di bawah adalah nomor versi lama yang dinaikkan tangan.
+
+### 15 Des 2026, tanda data basi (ADR-002 poin 4)
+
+- Baris status menulis "lewat 12 jam" di samping jam BMKG bila prakiraan lebih tua dari 12 jam (`dataBasi`). Laporan warga hanya disebut di baris status bila pemeriksaan terakhirnya lebih dari 12 jam lalu.
 
 ### 14 Des 2026, desain warga v3 (PR 45)
 
