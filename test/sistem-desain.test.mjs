@@ -112,3 +112,14 @@ test("docs/sistem-desain.md menyebut setiap aturan tampilan dan setiap token bar
   for (const k of ["WARNA", "ISI", "TEMBUS", "UKURAN"]) assert.ok(doc.includes(`\`${k}\``), `${k} belum dijelaskan di dokumen`);
 });
 
+
+test("aksesibilitas index.html: tautan lompat sebelum peta, panel tab berlabel dan bisa difokus", () => {
+  const html = isi["index.html"];
+  const lompat = html.indexOf('<a class="lompat" href="#panel">');
+  assert.ok(lompat > html.indexOf("</dialog>") && lompat < html.indexOf('<div id="peta"'), "tautan lompat harus tepat sesudah pop-up pembuka dan sebelum peta (WCAG 2.4.1)");
+  assert.match(html, /<aside id="panel"[^>]*tabindex="-1"/, "#panel perlu tabindex=-1 agar tautan lompat memindahkan fokus");
+  for (const t of ["prioritas", "jalan", "detail"]) {
+    assert.match(html, new RegExp(`role="tab"[^>]*id="tab-tombol-${t}"`), `tab ${t} tanpa id`);
+    assert.match(html, new RegExp(`id="tab-${t}" role="tabpanel" aria-labelledby="tab-tombol-${t}" tabindex="-1"`), `panel ${t} tanpa label/tabindex`);
+  }
+});
