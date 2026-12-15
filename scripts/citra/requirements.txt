@@ -1,0 +1,9 @@
+# Paket untuk scripts/citra/*.py (lihat docs/citra-sentinel2.md)
+numpy
+scipy
+rasterio
+pyproj
+shapely
+geopandas
+networkx
+Pillow
