@@ -47,7 +47,7 @@ jobs:
           rm -f _site/data/jaringan/jalan-osm.json _site/data/rujukan/*.pdf
           # VERSI service worker = sidik isi kerangka halaman: berubah sendiri bila kerangka berubah,
           # tetap bila hanya data yang berubah (simpanan ubin dan data ponsel tidak terhapus sia-sia).
-          SIDIK=$(find index.html sw.js manifest.webmanifest operasi lib vendor warganet peringatan -type f | sort | xargs sha256sum | sha256sum | cut -c1-10)
+          SIDIK=$(find index.html sw.js manifest.webmanifest operasi lib vendor warganet -type f | sort | xargs sha256sum | sha256sum | cut -c1-10)
           sed -i "s/^const VERSI = \"[^\"]*\"/const VERSI = \"operasi-$SIDIK\"/" _site/sw.js
           grep -q "^const VERSI = \"operasi-$SIDIK\"" _site/sw.js
           touch _site/.nojekyll

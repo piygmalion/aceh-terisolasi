@@ -24,7 +24,7 @@ Alur data dari sumber sampai peta, semua model (jaringan jalan, kategori analisi
 - `data/daerah-terisolasi.geojson`: titik daerah terisolasi dan ruas akses yang terputus, dengan status akses, sumber, dan tanggal.
 - `peta/`: alamat lama, dialihkan ke peta operasi.
 - `lib/kawasan.mjs`: mode Analisis peta operasi (kategori desa dan kawasan terisolasi per kecamatan).
-- `peringatan/`: peringatan dini dan kebutuhan bantuan.
+- `peringatan/`: alamat lama, dialihkan ke peta operasi (kartu Peringatan dini).
 - `data/bangunan-publik.geojson`: bangunan publik (sekolah, puskesmas, masjid/meunasah, kantor) di desa terisolasi, per bangunan bersumber.
 - `data/penduduk-terisolasi.json`: estimasi warga per desa terisolasi (jiwa, KK, kelompok rentan, rentang antarsumber). Ini penduduk terdaftar, bukan hitungan warga yang terjebak.
 - `data/jaringan/`: analisis jaringan jalan OSM. Desa yang terputus menurut model, rute memutar, dan ruas yang paling penting dibuka. Baca `data/jaringan/RINGKASAN.md`; metode di `docs/metodologi-jaringan.md`.

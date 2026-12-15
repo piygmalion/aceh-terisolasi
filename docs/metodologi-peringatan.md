@@ -1,6 +1,6 @@
 # Metodologi peringatan dini dan kebutuhan bantuan
 
-Halaman `peringatan/` menggabungkan tiga hal untuk setiap daerah di `data/daerah-terisolasi.geojson` dan untuk empat kabupaten fokus (Aceh Tengah, Bener Meriah, Gayo Lues, Aceh Tenggara).
+Kartu **Peringatan dini** di peta operasi (dulu halaman `peringatan/`, kini dialihkan ke sana) menggabungkan tiga hal untuk setiap daerah di `data/daerah-terisolasi.geojson` dan untuk empat kabupaten fokus (Aceh Tengah, Bener Meriah, Gayo Lues, Aceh Tenggara).
 
 Tingkat di halaman ini adalah **turunan internal**, bukan status resmi BMKG atau BPBD. Untuk keputusan evakuasi, ikuti peringatan resmi BMKG dan BPBD setempat.
 

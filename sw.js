@@ -42,10 +42,6 @@ const DAFTAR_KERANGKA = [
   "./warganet/index.html",
   "./warganet/warganet.js",
   "./warganet/gaya.css",
-  "./peringatan/",
-  "./peringatan/index.html",
-  "./peringatan/app.js",
-  "./peringatan/gaya.css",
 ];
 
 self.addEventListener("install", (e) => {

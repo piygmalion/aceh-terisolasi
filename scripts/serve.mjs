@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Server statis kecil untuk membuka peta operasi (/), peringatan/, dan peta/ secara lokal.
+// Server statis kecil untuk membuka peta operasi (/) secara lokal; peringatan/ dan peta/ hanya pengalihan.
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";

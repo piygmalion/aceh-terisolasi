@@ -122,7 +122,7 @@ Mulai 13 Des 2026 malam `VERSI` diisi otomatis saat terbit; entri baru ditulis d
 
 ### 15 Des 2026, umur data dan peta dasar darurat
 
-Lencana baru `.lencana.cek-ulang` dan istilah `cekUlang`, `tempatCekUlang`. Catatan kecil di bawah pilihan peta dasar: citra Satelit diambil sebelum bencana. Lapisan baru **peta dasar darurat** (`data/jaringan/peta-darurat.geojson`, pane `darurat` di bawah ubin, garis `--abu`/`--tepi-abu`, jalan setapak putus-putus) yang terlihat saat ubin tidak ada; disembunyikan di Analisis selama ubin tampil. Halaman `peringatan/` kini memakai Leaflet dari `vendor/` dan masuk `DAFTAR_KERANGKA`.
+Lencana baru `.lencana.cek-ulang` dan istilah `cekUlang`, `tempatCekUlang`. Catatan kecil di bawah pilihan peta dasar: citra Satelit diambil sebelum bencana. Lapisan baru **peta dasar darurat** (`data/jaringan/peta-darurat.geojson`, pane `darurat` di bawah ubin, garis `--abu`/`--tepi-abu`, jalan setapak putus-putus) yang terlihat saat ubin tidak ada; disembunyikan di Analisis selama ubin tampil. Halaman `peringatan/` dialihkan ke peta operasi (keputusan pemilik): `#k-<id>` lama membuka daerah atau kabupaten yang sama; alamat `#<slug kabupaten>` kini membuka rincian kabupaten.
 
 ### 15 Des 2026, citra satelit luring (PR #47)
 

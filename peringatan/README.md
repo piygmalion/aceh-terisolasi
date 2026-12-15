@@ -1,10 +1,11 @@
-# Halaman peringatan dini dan kebutuhan bantuan
+# Alamat lama peringatan dini
 
-Halaman statis tanpa build. Data dibaca dari `../data/` dan dihitung di peramban dengan `../lib/peringatan.mjs`, jadi selalu sesuai berkas data terbaru.
+`peringatan/` kini hanya mengalihkan ke peta operasi (`../`), tempat kartu **Peringatan dini** per kabupaten tampil. Tautan lama `peringatan/#k-<id>` membuka daerah atau kabupaten yang sama.
+
+Mengambil prakiraan BMKG:
 
 ```bash
 npm run peringatan   # ambil prakiraan BMKG ke data/peringatan/prakiraan-bmkg.json
-npm run serve        # buka http://localhost:8080/peringatan/
 ```
 
 BMKG sering menolak IP server cloud. Bila workflow terjadwal gagal, jalankan `npm run peringatan` dari komputer di Indonesia lalu commit `data/peringatan/prakiraan-bmkg.json`.

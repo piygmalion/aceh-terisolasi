@@ -1184,7 +1184,7 @@ function htmlLapisan() {
     <h2>Sumber dan tanggal data</h2>
     <ul id="sumber-data" class="sumber-data"></ul>
     <p class="kecil">Bukan situs resmi pemerintah. Tingkat hujan adalah turunan internal dari prakiraan BMKG; untuk evakuasi ikuti BMKG dan BPBD setempat.</p>
-    <p class="kecil">Halaman lain: <a href="./peringatan/">peringatan dan kebutuhan</a></p>
+    <p class="kecil"><a href="https://github.com/piygmalion/aceh-terisolasi/blob/main/docs/metodologi-peringatan.md" target="_blank" rel="noopener">Cara menghitung tingkat hujan</a></p>
   </details>`;
 }
 function pasangLapisan() {
@@ -1549,7 +1549,8 @@ async function mulai() {
   }
 
   const hash = decodeURIComponent(location.hash.slice(1));
-  if (hash && !bukaMedsos(hash)) pilih(hash, true);
+  // #<id daerah> atau #<slug kabupaten> (tautan lama peringatan/ dialihkan ke sini).
+  if (hash && !bukaMedsos(hash)) S.baris.some((r) => r.id === hash) ? pilih(hash, true) : pilihKabupaten(hash);
 
   // Berkas Analisis menyusul: segera bila mode Analisis, selain itu sesudah ubin peta dasar
   // pertama selesai (atau 3 detik) agar tidak berebut sinyal dengan peta.
