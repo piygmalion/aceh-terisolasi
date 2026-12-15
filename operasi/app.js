@@ -765,7 +765,7 @@ function renderJalan() {
   const h = S.data.jaringan;
   const el = $("tab-jalan");
   if (!h) {
-    el.innerHTML = `<p class="kosong">${S.statusBerkas.jaringan === "belum_ada" ? "Analisis jaringan jalan belum tersedia." : "Analisis jaringan jalan gagal dimuat."}</p>`;
+    el.innerHTML = `<p class="kosong">${S.statusBerkas.jaringan === "belum_ada" ? "Analisis jaringan jalan belum tersedia." : "Analisis jaringan jalan gagal dimuat. Muat ulang halaman saat sinyal membaik."}</p>`;
     return;
   }
   const r = h.ringkasan, namaDesa = new Map(h.desa.map((d) => [d.id, d]));
@@ -938,7 +938,7 @@ function putarVideo(tombol) {
   vid.setAttribute("aria-label", tombol.dataset.judul || "Video warga");
   const cadangan = document.createElement("p");
   cadangan.className = "video-cadangan";
-  cadangan.innerHTML = `Video memuat. Bila tidak muncul, <a href="${esc(url)}" target="_blank" rel="noopener">buka video di halaman baru</a>.`;
+  cadangan.innerHTML = `Memuat video… Bila tidak muncul, <a href="${esc(url)}" target="_blank" rel="noopener">buka video di halaman baru</a>.`;
   vid.addEventListener("playing", () => { cadangan.innerHTML = `<a href="${esc(url)}" target="_blank" rel="noopener">Buka di halaman baru</a>`; }, { once: true });
   vid.addEventListener("error", () => {
     cadangan.classList.add("galat");
@@ -1100,8 +1100,16 @@ function renderDaftar() {
           ${why.length ? `<span class="kecil alasan">${esc(why.join(" · "))}</span>` : ""}</span>
         </button></li>`;
       }).join("")
-    : `<li class="kosong">Tidak ada daerah yang cocok dengan saringan.</li>`;
+    : `<li class="kosong">Tidak ada tempat yang cocok dengan saringan. <button type="button" class="tautan" data-hapus-saringan>Tampilkan semua tempat</button></li>`;
   $("daftar").querySelectorAll("[data-id]").forEach((b) => b.addEventListener("click", () => pilih(b.dataset.id, true)));
+  $("daftar").querySelector("[data-hapus-saringan]")?.addEventListener("click", () => {
+    $("f-kab").value = "";
+    $("f-cari").value = "";
+    S.saringAkses = "";
+    renderStatus();
+    renderDaftar();
+    $("f-cari").focus();
+  });
 }
 
 /** Legenda selalu tampil di atas peta: bentuk = jenis tempat, warna = keadaan. */
@@ -1221,7 +1229,7 @@ function renderLapisan() {
     ["putusModel", "Model jalan: ruas putus dicocokkan", ket("lapisJaringan", garisPutus.size)],
     ["kawasan", "Analisis: kawasan terisolasi per kecamatan", ket("areas", S.kawasan.length)],
     ["batas", "Analisis: batas desa menurut kategori", ket("batasDesa", S.data.batasDesa?.features?.length ?? 0)],
-    ["citra", "Citra Sentinel-2 sesudah hujan (gambar dimuat dari zoom 12)", ket("citra", citraAda().length)],
+    ["citra", "Citra Sentinel-2 sesudah hujan (gambar muncul saat peta diperbesar)", ket("citra", citraAda().length)],
     ["citraUbah", "Tanda perubahan dari citra (dugaan)", ket("citra", citraAda().filter((t) => t.perubahan).length)],
     ["pusat", "Ibu kota kabupaten", ket("lapisJaringan", (S.data.lapisJaringan?.features ?? []).filter((f) => f.properties?.lapis === "pusat").length)],
   ];
@@ -1248,7 +1256,7 @@ function renderSumberData() {
     ["Risiko InaRISK", d.risiko?.metadata?.snapshot, "potensi model BNPB, bukan dampak kejadian", "risiko"],
   ];
   $("sumber-data").innerHTML = baris.map(([n, t, k, f]) => {
-    const st = sb[f] === "belum_ada" ? "belum tersedia" : sb[f] === "gagal" ? "gagal dimuat" : sb[f] === "simpanan" ? `${tglJam(t)} (tersimpan, luring)` : tglJam(t);
+    const st = sb[f] === "belum_ada" ? "belum tersedia" : sb[f] === "gagal" ? "gagal dimuat" : sb[f] === "simpanan" ? `${tglJam(t)} (tersimpan, tanpa internet)` : tglJam(t);
     return `<li><strong>${esc(n)}</strong>: ${esc(st)}${k ? `<br><span class="kecil">${esc(k)}</span>` : ""}</li>`;
   }).join("");
 }
@@ -1356,7 +1364,7 @@ function detailArea(r) {
   <h3>Kebutuhan bantuan</h3>
   ${kb.length
     ? `<ul class="kebutuhan">${kb.map((k) => `<li><span class="kat">${esc(KATEGORI[k.kategori] ?? k.kategori)}</span> · <span class="st-${esc(k.status)}">${esc(STATUS_KEBUTUHAN[k.status] ?? k.status)}</span><br>${esc(k.uraian)}${k.jumlah ? `<br>Menurut sumber: <strong>${angka.format(k.jumlah.nilai)} ${esc(k.jumlah.satuan)}</strong>` : ""}${sumberHtml(k.sumber)}</li>`).join("")}</ul>`
-    : `<p class="kosong">Belum ada kebutuhan yang dilaporkan sumber untuk daerah ini. Lihat juga kebutuhan tingkat kabupaten.</p>`}
+    : `<p class="kosong">Belum ada kebutuhan yang dilaporkan sumber untuk daerah ini.${r.kabupaten_slug ? ` <button type="button" class="tautan" data-kab="${esc(r.kabupaten_slug)}">Lihat kebutuhan ${esc(r.kabupaten ?? "kabupaten")}</button>` : ""}</p>`}
 
   ${penyebabHtml(r)}
 
@@ -1395,6 +1403,7 @@ function pilih(id, terbang) {
   el.querySelector("[data-kembali]")?.addEventListener("click", kembaliKeDaftar);
   el.querySelector("[data-bagikan]")?.addEventListener("click", (e) => bagikan(r, e.currentTarget));
   el.querySelectorAll("[data-ke]").forEach((b) => b.addEventListener("click", () => pilih(b.dataset.ke, true)));
+  el.querySelectorAll("[data-kab]").forEach((b) => b.addEventListener("click", () => pilihKabupaten(b.dataset.kab)));
   grup.citraDipilih.clearLayers();
   el.querySelectorAll("[data-citra]").forEach((b) => b.addEventListener("click", () => tampilkanCitra(id, b.dataset.citra)));
   bukaTab("detail");
@@ -1456,8 +1465,8 @@ function tulisStatus() {
   const diperbarui = S.data.areas?.metadata?.diperbarui;
   const bmkg = S.data.prakiraan?.metadata?.diambil_pada;
   const lapor = S.data.laporan?.metadata?.diperiksa_pada;
-  const basi = (iso) => (dataBasi(iso) ? ' <strong class="luring">lewat 12 jam</strong>' : "");
-  $("status-data").innerHTML = `${luring ? '<strong class="luring">Luring: menampilkan data tersimpan.</strong> ' : ""}<span class="utuh">Data daerah <b>${esc(tglJam(diperbarui))}</b></span> · <span class="utuh">BMKG <b>${esc(bmkg ? tglJam(bmkg) : "belum diambil")}</b>${basi(bmkg)}</span>${dataBasi(lapor) ? ` · <span class="utuh">Laporan warga <b>${esc(tglJam(lapor))}</b>${basi(lapor)}</span>` : ""}${S.dataBaru ? ' · <button type="button" class="tautan" data-muat-ulang>Data baru tersedia, ketuk untuk memuat</button>' : ""}`;
+  const basi = (iso) => (dataBasi(iso) ? ' <strong class="luring">lebih dari 12 jam lalu</strong>' : "");
+  $("status-data").innerHTML = `${luring ? '<strong class="luring">Tanpa internet: menampilkan data terakhir yang tersimpan.</strong> ' : ""}<span class="utuh">Data daerah <b>${esc(tglJam(diperbarui))}</b></span> · <span class="utuh">BMKG <b>${esc(bmkg ? tglJam(bmkg) : "belum diambil")}</b>${basi(bmkg)}</span>${dataBasi(lapor) ? ` · <span class="utuh">Laporan warga <b>${esc(tglJam(lapor))}</b>${basi(lapor)}</span>` : ""}${S.dataBaru ? ' · Data baru tersedia. <button type="button" class="tautan" data-muat-ulang>Muat data baru</button>' : ""}`;
 }
 $("status-data").addEventListener("click", (e) => { if (e.target.closest("[data-muat-ulang]")) location.reload(); });
 
@@ -1473,7 +1482,7 @@ async function mulai() {
   try {
     hasil = await Promise.all(nama.map(ambil));
   } catch (e) {
-    $("status-data").textContent = `Data gagal dimuat (${e.message}). Periksa sinyal lalu muat ulang halaman.`;
+    $("status-data").innerHTML = `Peta belum bisa memuat data. Sinyal mungkin lemah atau putus. <button type="button" class="tautan" data-muat-ulang>Muat ulang halaman</button> <span class="kecil">(${esc(e.message)})</span>`;
     $("status-data").classList.add("galat");
     return;
   }
@@ -1670,7 +1679,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
   if (!("caches" in window) || !("serviceWorker" in navigator) || location.protocol === "file:") return;
   tombol.hidden = false;
   const mb = (b) => `${Math.max(1, Math.round(b / 1e6))} MB`;
-  caches.open(SIMPANAN_LURING).then((c) => c.keys()).then((k) => { if (k.length) status.textContent = `Tersimpan ${k.length} ubin citra. Pilih peta dasar Satelit saat luring.`; }).catch(() => {});
+  caches.open(SIMPANAN_LURING).then((c) => c.keys()).then((k) => { if (k.length) status.textContent = `Tersimpan ${k.length} ubin citra. Saat tanpa internet, pilih peta dasar Satelit.`; }).catch(() => {});
   let jalan = false, batal = false;
   tombol.addEventListener("click", async () => {
     if (jalan) { batal = true; return; }
@@ -1680,7 +1689,7 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
     tombol.textContent = "Hentikan unduhan";
     navigator.storage?.persist?.().catch(() => {}); // minta peramban tidak menghapus simpanan saat ruang sempit
     let cache, i = 0, siap = 0, gagal = 0, penuh = false;
-    try { cache = await caches.open(SIMPANAN_LURING); } catch { status.textContent = "Peramban ini tidak mengizinkan simpanan luring."; jalan = false; tombol.textContent = "Simpan citra area kerja untuk luring"; return; }
+    try { cache = await caches.open(SIMPANAN_LURING); } catch { status.textContent = "Peramban ini tidak mengizinkan menyimpan citra."; jalan = false; tombol.textContent = "Simpan citra untuk dipakai tanpa internet"; return; }
     const tulis = () => (status.textContent = `Menyimpan citra: ${siap} dari ${daftar.length} ubin (± ${mb(daftar.length * KB_PER_UBIN * 1e3)})${gagal ? `, ${gagal} gagal` : ""}.`);
     const kerja = async () => {
       while (i < daftar.length && !batal && !penuh) {
@@ -1705,9 +1714,9 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
     status.textContent = penuh ? `Ruang simpan ponsel penuh setelah ${siap} ubin. Kosongkan ruang lalu tekan lagi untuk melanjutkan.`
       : batal ? `Dihentikan: ${siap} dari ${daftar.length} ubin tersimpan. Tekan lagi untuk melanjutkan.`
       : gagal ? `${siap} dari ${daftar.length} ubin tersimpan, ${gagal} gagal (sinyal?). Tekan lagi untuk mencoba yang gagal.`
-      : `Selesai: ${siap} ubin citra tersimpan${pakai ? ` (simpanan situs ± ${mb(pakai)})` : ""}. Pilih peta dasar Satelit saat luring.`;
+      : `Selesai: ${siap} ubin citra tersimpan${pakai ? ` (simpanan situs ± ${mb(pakai)})` : ""}. Saat tanpa internet, pilih peta dasar Satelit.`;
     jalan = false;
-    tombol.textContent = "Simpan citra area kerja untuk luring";
+    tombol.textContent = "Simpan citra untuk dipakai tanpa internet";
   });
 })();
 

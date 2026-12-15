@@ -26,7 +26,7 @@ Mengikuti sketsa pemilik 13 Des 2026.
 | Kiri atas | judul + waktu data, lalu kartu angka dan **Pantauan prioritas** (tab Prioritas/Jalan/Detail di bawah daftar) | lembar bawah: angka + 3 tempat teratas; ditarik = daftar lengkap |
 | Kiri tengah | **Peringatan dini**: satu kartu per kabupaten fokus (tingkat hujan, cuaca, suhu); ketuk = rincian kabupaten | kartu digeser ke samping, menempel di atas lembar bawah |
 | Kiri bawah | **Tampilan peta**: tema Terang/Gelap dan peta dasar | tombol "Tampilan peta" di kiri atas membuka panel yang sama |
-| Kanan atas | tombol **Unggah video** (utama, jingga Sunset → thedryingmemories.id/lapor) dan **Sosial media** (kedua → `warganet/`) | bertumpuk di bawah tombol zoom |
+| Kanan atas | tombol **Unggah video** (utama, jingga Sunset → thedryingmemories.id/lapor) dan **Pemantauan Medsos** (kedua → `warganet/`) | bertumpuk di bawah tombol zoom |
 | Kanan bawah | legenda (**Cara membaca analisis** / Arti tanda di peta); **Lapisan** dan sumber data terlipat di bawah "Kawasan terisolasi" | legenda terlipat di kiri atas |
 | Tengah bawah | Lapangan/Analisis, di tengah antara kolom kiri dan legenda | di atas kartu Peringatan dini |
 
@@ -57,7 +57,7 @@ Di luar peta, perbandingannya kira-kira 60 netral : 30 navy : 10 jingga.
 | Netral | abu kebiruan turunan Adventure (`#14242E` → `#F4F7F8`) | `malam*` (`#0E1B23`, `#172A35`, `#345262`) |
 | Tautan dan angka info (`tautan`, `nadaInfo`) | navy `#233D4D`, bergaris bawah | `#DBE5EC` |
 | Judul bagian (`--judul`) | navy | `malamTeks` |
-| Tombol kedua (Sosial media) | navy, teks putih | navy, garis malam |
+| Tombol kedua (Pemantauan Medsos) | navy, teks putih | navy, garis malam |
 
 Warna dari papan kiriman pemilik yang bukan warna dominan: Signal Orange `#FF7F11` digabung ke Sunset (bedanya tak terlihat); Noir Slate `#262626` jadi teks di atas jingga; `#E6771E` jadi warna saat disentuh; amber `#FABA00` jadi warna status **Waspada** dan **Terbatas** (menggantikan `#F2A900`), karena amber sudah berarti peringatan. Krem `#FEDF9F` dan cokelat `#593C2A` tidak dipakai di peta agar tidak ada warna ketiga yang mencolok.
 
@@ -122,7 +122,17 @@ Mulai 13 Des 2026 malam `VERSI` diisi otomatis saat terbit; entri baru ditulis d
 
 ### 15 Des 2026, citra satelit luring (PR #47)
 
-Tombol "Simpan citra area kerja untuk luring" di panel Tampilan peta (gaya tombol netral seperti `.tombol-citra`, lebar penuh, 44 px). Berkas baru `lib/luring.mjs`. Peta dasar Satelit kini dua lapis: citra EOxCloudless dari simpanan di bawah citra Esri.
+Tombol "Simpan citra untuk dipakai tanpa internet" di panel Tampilan peta (gaya tombol netral seperti `.tombol-citra`, lebar penuh, 44 px). Berkas baru `lib/luring.mjs`. Peta dasar Satelit kini dua lapis: citra EOxCloudless dari simpanan di bawah citra Esri.
+### 15 Des 2026, audit teks antarmuka (UX writing)
+
+- Pesan galat memuat data kini menyebut apa yang gagal, kemungkinan sebabnya, dan tombol "Muat ulang halaman"; kode teknis tinggal kecil di belakang.
+- "Luring" diganti "Tanpa internet"; "lewat 12 jam" jadi "lebih dari 12 jam lalu"; tombol data baru berlabel kata kerja "Muat data baru".
+- Daftar kosong karena saringan punya tombol "Tampilkan semua tempat" (menghapus kabupaten, kata cari, dan saringan keadaan jalan); "daerah" diseragamkan jadi "tempat".
+- Rincian desa tanpa kebutuhan menautkan langsung ke kebutuhan kabupatennya, bukan sekadar "Lihat juga".
+- Catatan kaki: "turunan internal" jadi "kami hitung sendiri dari prakiraan BMKG"; titik desa "bukan lokasi pasti".
+- Tombol "Sosial media" jadi "Pemantauan Medsos" (pilihan pemilik).
+- Kotak cari: "ruas" jadi "jalan", label pembaca layar lengkap; tautan "Cara membaca urutan ini"; lapisan citra tidak lagi menyebut "zoom 12".
+
 ### 15 Des 2026, audit aksesibilitas WCAG 2.2 AA
 
 - Tautan "Lompat ke daftar tempat" (muncul saat ditekan Tab) melewati puluhan tanda peta; pop-up pembuka dipindah ke awal DOM agar Tab sesudah menutupnya jatuh ke tautan itu.
