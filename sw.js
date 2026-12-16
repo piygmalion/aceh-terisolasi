@@ -3,7 +3,7 @@
 // - Data (./data/): simpanan dulu agar peta langsung tampil walau sinyal lemah, lalu segarkan di
 //   belakang. Halaman dikabari lewat pesan: "data-baru" bila isinya berubah (halaman menawarkan muat
 //   ulang), "luring" bila jaringan gagal (halaman menulis "Luring"). Tanpa simpanan: jaringan.
-// - Ubin peta: simpanan dulu, dibatasi 400 ubin. Ubin diminta dengan CORS (crossOrigin di app.js)
+// - Ubin peta: simpanan dulu, dibatasi 400 ubin (yang paling lama tidak dilihat dibuang dulu). Ubin diminta dengan CORS (crossOrigin di app.js)
 //   agar tidak "opaque": respons opaque dihitung jauh lebih besar untuk kuota dan cepat memenuhi
 //   simpanan ponsel murah. Bila simpanan penuh, ubin tetap ditampilkan, hanya tidak disimpan.
 // - Citra luring (tiles.maps.eox.at): halaman mengunduhnya ke simpanan "luring-citra" saat petugas
@@ -103,7 +103,11 @@ async function simpananDulu(req, namaCache) {
 async function ubin(req) {
   const cache = await caches.open(UBIN);
   const ada = await cache.match(req);
-  if (ada) return ada;
+  if (ada) {
+    // Simpan ulang agar pindah ke ujung daftar: yang dibuang saat penuh = yang paling lama tidak dilihat.
+    cache.put(req, ada.clone()).catch(() => {});
+    return ada;
+  }
   const res = await fetch(req);
   if (res.ok) {
     try {

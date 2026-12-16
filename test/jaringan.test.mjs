@@ -265,3 +265,19 @@ test("antara menghormati keyakinan 'sedang'", () => {
   assert.equal(p.keyakinan, "sedang");
   assert.match(p.cara, /lokasi dugaan/);
 });
+
+test("petaDarurat: potongan satu way disambung, yang tidak bersambung dipisah, jalan permukiman dilewati", async () => {
+  const { petaDarurat } = await import("../lib/jaringan.mjs");
+  const ruas = (id, way, kelas, g) => ({ id, way, kelas, g });
+  const fc = petaDarurat({ ruas: [
+    ruas("w1:1", 1, "secondary", [[97.001, 4.0], [97.002, 4.0]]),
+    ruas("w1:0", 1, "secondary", [[97.0, 4.0], [97.001, 4.0]]),
+    ruas("w2:0", 2, "track", [[97.0, 4.1], [97.0, 4.11]]),
+    ruas("w2:1", 2, "track", [[97.5, 4.1], [97.5, 4.11]]),
+    ruas("w3:0", 3, "residential", [[97.0, 4.2], [97.0, 4.21]]),
+  ] });
+  const kelas = Object.fromEntries(fc.features.map((f) => [f.properties.kelas, f.geometry.coordinates]));
+  assert.deepEqual(Object.keys(kelas), ["secondary", "track"]);
+  assert.deepEqual(kelas.secondary, [[[97, 4], [97.002, 4]]], "satu garis lurus, titik tengah disederhanakan");
+  assert.equal(kelas.track.length, 2, "dua potongan berjauhan tidak disambung");
+});

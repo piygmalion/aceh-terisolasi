@@ -8,7 +8,7 @@ import { titikMedsos, kabarMedsosPerArea, namaPlatform } from "../lib/medsos.mjs
 import { UKURAN, WARNA } from "./token.mjs";
 import { KATEGORI_ANALISIS, kategoriDesa, kelompokKawasan } from "../lib/kawasan.mjs";
 import { gabungkanArea, bandingkanPrioritas, URUT_TINGKAT, alasanPrioritas, ringkas, KATEGORI_LAPORAN, VERIFIKASI } from "../lib/operasi.mjs";
-import { teksJiwa, CATATAN_PERKIRAAN, kartuAngka, perluLencanaHujan, kelompokkanTanda, aksesTerparah, pilihLabel, cuacaKini, dataBasi } from "../lib/tampilan.mjs";
+import { teksJiwa, CATATAN_PERKIRAAN, kartuAngka, perluLencanaHujan, kelompokkanTanda, aksesTerparah, pilihLabel, cuacaKini, dataBasi, UMUR_CEK_ULANG } from "../lib/tampilan.mjs";
 import { ISTILAH } from "./istilah.mjs";
 import { CITRA_LURING, ATRIBUSI_LURING, SIMPANAN_LURING, ZOOM_ASLI, KB_PER_UBIN, ubinAreaKerja } from "../lib/luring.mjs";
 
@@ -39,6 +39,7 @@ const BERKAS = {
   laporan: { url: "./data/laporan-warga.geojson" },
   medsos: { url: "./data/percakapan-warganet.json" },
   batasDesa: { url: "./data/rujukan/batas-desa-terisolasi.geojson", analisis: true },
+  petaDarurat: { url: "./data/jaringan/peta-darurat.geojson", analisis: true },
   citra: { url: "./data/citra/sentinel2-titik-rawan.json" },
 };
 
@@ -108,6 +109,11 @@ const rendererKawasan = L.canvas({ padding: 0.3, pane: "kawasan" });
 // Batas desa memakai SVG (bukan kanvas) agar kategori berpola bisa diisi arsir: fill="url(#arsir-…)"
 // merujuk <pattern> di index.html. Jumlah desa puluhan, jadi SVG tetap ringan.
 const rendererBatas = L.svg({ padding: 0.3, pane: "kawasan" });
+// Peta dasar darurat (jalan OSM milik sendiri) di bawah ubin (tilePane = 200): ubin menutupinya bila
+// ada; saat sinyal putus, ubin belum tersimpan, atau Hemat data, jalan tetap terlihat.
+peta.createPane("darurat").style.zIndex = 150;
+const rendererDarurat = L.canvas({ padding: 0.3, pane: "darurat" });
+const lapisDarurat = L.layerGroup().addTo(peta);
 const DASAR = {
   // Peta jalan dari data OSM lewat CDN CARTO (Voyager): jauh lebih cepat dari server sukarelawan
   // tile.openstreetmap.org yang tidak menjanjikan kecepatan dan membatasi pemakaian berat.
@@ -116,7 +122,7 @@ const DASAR = {
   // ubin Esri belum pernah dilihat, latar tetap bergambar, bukan abu-abu.
   satelit: () => L.layerGroup([
     L.tileLayer(`${CITRA_LURING}?luring`, { maxZoom: 18, maxNativeZoom: ZOOM_ASLI, crossOrigin: true, zIndex: 0, attribution: ATRIBUSI_LURING }),
-    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, crossOrigin: true, zIndex: 1, attribution: "Citra © Esri, Maxar, Earthstar Geographics" }),
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, crossOrigin: true, zIndex: 1, attribution: "Citra sebelum bencana © Esri, Vantor, Earthstar Geographics" }),
   ]),
   // Peta dasar gelap untuk tema Gelap: ubin raster CARTO (gratis untuk penggunaan non-komersial).
   gelap: () => L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png", { maxZoom: 18, subdomains: "abcd", crossOrigin: true, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>' }),
@@ -1096,7 +1102,7 @@ function renderDaftar() {
           <span class="ikon">${htmlTandaDaerah(r, 0.72)}</span>
           <span class="isi"><span class="nama"><span class="no">${i + 1}.</span> ${esc(r.nama)}</span>
           <span class="kecil">${esc(JENIS[r.jenis] ?? r.jenis)} · ${esc(r.kecamatan ?? "")}, ${esc(r.kabupaten ?? "")}</span>
-          <span class="lencana-baris">${lencanaAkses(r.status_akses)} ${lencanaTingkat(r.peringatan.tingkat)}</span>
+          <span class="lencana-baris">${lencanaAkses(r.status_akses)} ${lencanaTingkat(r.peringatan.tingkat)}${r.cek_ulang ? ` <span class="lencana cek-ulang">${esc(ISTILAH.cekUlang)}</span>` : ""}</span>
           ${why.length ? `<span class="kecil alasan">${esc(why.join(" · "))}</span>` : ""}</span>
         </button></li>`;
       }).join("")
@@ -1178,7 +1184,7 @@ function htmlLapisan() {
     <h2>Sumber dan tanggal data</h2>
     <ul id="sumber-data" class="sumber-data"></ul>
     <p class="kecil">Bukan situs resmi pemerintah. Tingkat hujan adalah turunan internal dari prakiraan BMKG; untuk evakuasi ikuti BMKG dan BPBD setempat.</p>
-    <p class="kecil">Halaman lain: <a href="./peringatan/">peringatan dan kebutuhan</a></p>
+    <p class="kecil"><a href="https://github.com/piygmalion/aceh-terisolasi/blob/main/docs/metodologi-peringatan.md" target="_blank" rel="noopener">Cara menghitung tingkat hujan</a></p>
   </details>`;
 }
 function pasangLapisan() {
@@ -1253,6 +1259,7 @@ function renderSumberData() {
     ["Laporan warga", d.laporan?.metadata?.diperbarui, "laporan belum diverifikasi ditandai garis putus-putus", "laporan"],
     [ISTILAH.kabarMedsos, d.medsos?.metadata?.diperbarui, "unggahan warganet, belum dicek; tidak dihitung di angka BPBD", "medsos"],
     ["Citra Sentinel-2 titik rawan", d.citra?.metadata?.dibuat, "Contains modified Copernicus Sentinel data 2026; perubahan = dugaan, bukan konfirmasi", "citra"],
+    ["Peta dasar darurat", d.petaDarurat?.metadata?.osm_diambil, "jalan OpenStreetMap milik situs, tampil bila ubin peta tidak ada", "petaDarurat"],
     ["Risiko InaRISK", d.risiko?.metadata?.snapshot, "potensi model BNPB, bukan dampak kejadian", "risiko"],
   ];
   $("sumber-data").innerHTML = baris.map(([n, t, k, f]) => {
@@ -1310,7 +1317,7 @@ function ringkasTempat(r) {
   <p class="pita" style="background:${a.warna};color:${a.isi}">${esc(ISTILAH.lencanaJalan(a.label))}${r.status_akses === "terputus" && r.tanggal_kejadian ? ` ${esc(ISTILAH.sejak(tglPendek(r.tanggal_kejadian)))}` : ""}</p>
   <div class="badan">
   <h2>${esc(r.nama)}</h2>
-  <p class="kecil">${esc(JENIS[r.jenis] ?? r.jenis)} · Kec. ${esc(r.kecamatan ?? "—")}, ${esc(r.kabupaten ?? "—")}${r.presisi_lokasi === "perkiraan" ? " · lokasi perkiraan" : ""}</p>
+  <p class="kecil">${esc(JENIS[r.jenis] ?? r.jenis)} · Kec. ${esc(r.kecamatan ?? "—")}, ${esc(r.kabupaten ?? "—")}${r.presisi_lokasi === "perkiraan" ? " · lokasi perkiraan" : r.presisi_lokasi === "desa" && r.jenis !== "desa" ? " · titik di tengah desa, bukan lokasi pasti" : ""}</p>
   ${lencanaTingkat(r.peringatan.tingkat, { selalu: true })}
   <div class="angka-tempat">
     <div>${w ? `<b>${w.perkiraan ? "±" : ""}${angka.format(w.jiwa)}</b><span>${w.asal === "terisolasi" ? "jiwa terisolasi (BPBD)" : `warga${w.perkiraan ? " (perkiraan)" : ""}`}</span>` : `<b>–</b><span>${esc(ISTILAH.wargaBelum)}</span>`}</div>
@@ -1318,7 +1325,7 @@ function ringkasTempat(r) {
   </div>
   ${butuh.length ? `<h3>${esc(ISTILAH.palingDibutuhkan)}</h3><p class="butuh">${butuh.map((b) => `<span>${esc(b)}</span>`).join("")}</p>` : ""}
   </div>
-  <div class="kaki"><span class="kecil">Diperbarui ${esc(tglJam(r.diperbarui))}${sumber ? `<br>Sumber: ${esc(sumber)}${r.sumber.length > 1 ? ` dan ${r.sumber.length - 1} lainnya` : ""}` : ""}</span>
+  <div class="kaki"><span class="kecil">Diperbarui ${esc(tglJam(r.diperbarui))}${r.cek_ulang ? ` <strong class="luring">${esc(ISTILAH.cekUlang)}</strong>` : ""}${sumber ? `<br>Sumber: ${esc(sumber)}${r.sumber.length > 1 ? ` dan ${r.sumber.length - 1} lainnya` : ""}` : ""}</span>
     <button type="button" class="bagikan" data-bagikan><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.4 13.3 7.2 4.4M15.6 6.3l-7.2 4.4"/></g></svg><span>${esc(ISTILAH.bagikan)}</span></button></div>
   <p class="kecil kabar-bagikan" data-kabar aria-live="polite"></p>
 </div>`;
@@ -1466,7 +1473,8 @@ function tulisStatus() {
   const bmkg = S.data.prakiraan?.metadata?.diambil_pada;
   const lapor = S.data.laporan?.metadata?.diperiksa_pada;
   const basi = (iso) => (dataBasi(iso) ? ' <strong class="luring">lebih dari 12 jam lalu</strong>' : "");
-  $("status-data").innerHTML = `${luring ? '<strong class="luring">Tanpa internet: menampilkan data terakhir yang tersimpan.</strong> ' : ""}<span class="utuh">Data daerah <b>${esc(tglJam(diperbarui))}</b></span> · <span class="utuh">BMKG <b>${esc(bmkg ? tglJam(bmkg) : "belum diambil")}</b>${basi(bmkg)}</span>${dataBasi(lapor) ? ` · <span class="utuh">Laporan warga <b>${esc(tglJam(lapor))}</b>${basi(lapor)}</span>` : ""}${S.dataBaru ? ' · Data baru tersedia. <button type="button" class="tautan" data-muat-ulang>Muat data baru</button>' : ""}`;
+  const lama = S.baris.filter((r) => r.cek_ulang).length;
+  $("status-data").innerHTML = `${luring ? '<strong class="luring">Tanpa internet: menampilkan data terakhir yang tersimpan.</strong> ' : ""}<span class="utuh">Data daerah <b>${esc(tglJam(diperbarui))}</b></span>${lama ? ` <strong class="luring">(${esc(ISTILAH.tempatCekUlang(lama, UMUR_CEK_ULANG.jalan / 24))})</strong>` : ""} · <span class="utuh">BMKG <b>${esc(bmkg ? tglJam(bmkg) : "belum diambil")}</b>${basi(bmkg)}</span>${dataBasi(lapor) ? ` · <span class="utuh">Laporan warga <b>${esc(tglJam(lapor))}</b>${basi(lapor)}</span>` : ""}${S.dataBaru ? ' · Data baru tersedia. <button type="button" class="tautan" data-muat-ulang>Muat data baru</button>' : ""}`;
 }
 $("status-data").addEventListener("click", (e) => { if (e.target.closest("[data-muat-ulang]")) location.reload(); });
 
@@ -1507,6 +1515,7 @@ async function mulai() {
     bangunan: S.data.bangunan,
     penduduk: S.data.penduduk,
     laporan: S.data.laporan,
+    nowMs: Date.now(),
   }).sort(bandingkanPrioritas);
   S.kebutuhanKab = new Map();
   for (const k of S.data.kebutuhan?.kebutuhan ?? []) {
@@ -1540,12 +1549,22 @@ async function mulai() {
   }
 
   const hash = decodeURIComponent(location.hash.slice(1));
-  if (hash && !bukaMedsos(hash)) pilih(hash, true);
+  // #<id daerah> atau #<slug kabupaten> (tautan lama peringatan/ dialihkan ke sini).
+  if (hash && !bukaMedsos(hash)) S.baris.some((r) => r.id === hash) ? pilih(hash, true) : pilihKabupaten(hash);
 
   // Berkas Analisis menyusul: segera bila mode Analisis, selain itu sesudah ubin peta dasar
   // pertama selesai (atau 3 detik) agar tidak berebut sinyal dengan peta.
   lapisDasar?.once("load", muatAnalisis);
   setTimeout(muatAnalisis, 3000);
+}
+
+function gambarDarurat() {
+  lapisDarurat.clearLayers();
+  for (const f of S.data.petaDarurat?.features ?? []) {
+    const k = f.properties?.kelas;
+    const utama = k === "trunk" || k === "primary" || k === "secondary";
+    L.geoJSON(f, { renderer: rendererDarurat, interactive: false, style: { color: utama ? WARNA.abu : WARNA.tepiAbu, weight: utama ? 2.2 : 1.2, opacity: 0.9, dashArray: k === "track" ? "4 3" : null } }).addTo(lapisDarurat);
+  }
 }
 
 let janjiAnalisis = null;
@@ -1558,6 +1577,7 @@ function muatAnalisis() {
     });
     gambarJaringan();
     gambarKawasan();
+    gambarDarurat();
     renderSemua();
     if (S.dipilih) sorotRute(S.dipilih);
     requestAnimationFrame(aturSemuaLabel);

@@ -45,7 +45,7 @@ Bukan skor. Daerah dibandingkan berurutan, dan setiap baris menulis alasannya:
 
 1. Tingkat peringatan dini: awas, siaga, waspada, normal, lalu "prakiraan belum tersedia".
 2. Status akses: terputus, terbatas, belum diketahui, pulih.
-3. Ada kebutuhan berstatus `mendesak` untuk daerah itu.
+3. Ada kebutuhan berstatus `mendesak` untuk daerah itu yang diperbarui dalam 48 jam terakhir.
 4. Jumlah jiwa menurut data penduduk (yang belum punya data diletakkan di belakang).
 5. Jumlah bangunan publik tercatat.
 
@@ -56,7 +56,9 @@ Kode: `bandingkanPrioritas` di `lib/operasi.mjs`, diuji di `test/operasi.test.mj
 - Peta memakai Leaflet yang disimpan di `vendor/leaflet/` (tanpa CDN, tanpa WebGL) dan menggambar titik di canvas.
 - Unduhan pertama tanpa ubin peta sekitar 80 KB (gzip).
 - *Tanpa peta dasar (hemat data)* mematikan ubin. Pilihan ini otomatis bila ponsel dalam mode hemat data atau koneksi 2G, dan diingat di perangkat.
-- `sw.js` menyimpan halaman, data terakhir, dan sampai 400 ubin peta. Pada kunjungan berikutnya peta langsung tampil dari data tersimpan, lalu data disegarkan di belakang. Bila isinya berubah, baris status menawarkan **"Data baru tersedia, ketuk untuk memuat"**; bila sinyal putus, halaman menulis **"Luring: menampilkan data tersimpan"**.
+- **Peta dasar darurat.** Di bawah ubin selalu ada jalan OSM milik situs sendiri (`data/jaringan/peta-darurat.geojson`, ± 90 KB gzip, dimuat sesudah peta tampil): jalan nasional sampai jalan setapak, tanpa jalan permukiman. Ubin menutupinya bila ada; saat sinyal putus, ubin belum tersimpan, atau *Hemat data*, jalan tetap terlihat. Dibuat ulang oleh workflow "Jaringan jalan" (`petaDarurat` di `lib/jaringan.mjs`).
+- **Umur data.** Keadaan jalan yang lebih tua dari 72 jam dan kebutuhan mendesak yang lebih tua dari 48 jam ditandai **Perlu cek ulang**; baris status menyebut jumlah tempatnya. Kebutuhan mendesak yang lama tidak menaikkan urutan prioritas.
+- `sw.js` menyimpan halaman, data terakhir, dan sampai 400 ubin peta (yang paling lama tidak dilihat dibuang dulu). Pada kunjungan berikutnya peta langsung tampil dari data tersimpan, lalu data disegarkan di belakang. Bila isinya berubah, baris status menawarkan **"Data baru tersedia, ketuk untuk memuat"**; bila sinyal putus, halaman menulis **"Luring: menampilkan data tersimpan"**.
 - **Citra satelit untuk luring.** Di panel *Tampilan peta*, tombol **"Simpan citra untuk dipakai tanpa internet"** mengunduh sekitar 1.200 ubin citra (± 20–30 MB): seluruh area kerja sampai zoom 12 dan radius 5 km tiap desa/ruas di zoom 13–14 (`lib/luring.mjs`). Sumbernya EOxCloudless (mosaik Sentinel-2 2024 tanpa awan, 10 m, CC BY-NC-SA 4.0, boleh disimpan dan disebarkan untuk pemetaan kemanusiaan asal atribusi tampil). Citra Esri tidak diunduh massal karena layanannya tidak dimaksudkan untuk ekspor luring. Saat peta dasar *Satelit* dipilih, citra tersimpan tampil di bawah citra Esri; bila sinyal putus dan ubin Esri belum pernah dilihat, latar tetap bergambar (lebih dekat dari zoom 14 ubin diperbesar, jadi agak buram). Simpanan ubin dan citra luring tidak dihapus saat situs terbit ulang.
 - Urutan muat: modul dan berkas data diminta sejak `index.html` (`modulepreload`/`preload`). Garis jalan (`data/jaringan/lapisan-peta.geojson`) dan batas desa menyusul sesudah peta tampil, segera bila mode Analisis.
 - Kecepatan diukur dengan `npm run ukur` (perlu Playwright; jaringan 3G/4G dan CPU ponsel murah disimulasikan). Patokan dan hasilnya ada di ADR-001.
@@ -75,6 +77,7 @@ Kode: `bandingkanPrioritas` di `lib/operasi.mjs`, diuji di `test/operasi.test.mj
 | `data/penduduk-terisolasi.json` | tidak | jumlah warga per daerah | lihat bentuk di bawah |
 | `data/laporan-warga.geojson` | tidak | laporan kondisi dari warga | fase berikutnya, lihat [skema-laporan-warga.md](skema-laporan-warga.md) |
 | `data/percakapan-warganet.json` | tidak | kabar media sosial: `lokasi[]` (nama, kabupaten, kecamatan, `id_peta` atau null, `di_peta`, `kabar_warganet`, `tanggal_terakhir`, `sumber[]` tautan unggahan publik, `tema[]` id tema), `tema[]` (`id`, `jenis` keluhan/percakapan, `judul`, `ringkasan`), `angka_beredar[]`; tanpa nama akun pribadi, nomor telepon, atau alamat. Lokasi dengan `lat`/`lng` dan `id_medsos` tampil di peta sebagai lapisan "Kabar media sosial" (belum dicek, tidak dihitung di angka BPBD); semuanya tampil di halaman `warganet/` | riset media sosial manual (thread laporan warganet) |
+| `data/jaringan/peta-darurat.geojson` | tidak | jalan OSM disederhanakan per kelas, latar saat ubin tidak ada | workflow "Jaringan jalan" |
 | `data/citra/sentinel2-titik-rawan.json` | tidak | citra Sentinel-2 sebelum/sesudah dan tanda perubahan (dugaan) per ruas/jembatan putus | `scripts/citra/`, lihat [citra-sentinel2.md](citra-sentinel2.md) |
 
 Berkas yang tidak wajib boleh belum ada. Lapisannya ditampilkan "belum tersedia" dan halaman tetap jalan. Semua berkas digabung lewat `id` daerah dari `daerah-terisolasi.geojson` (format `kabupaten/kecamatan/desa`).

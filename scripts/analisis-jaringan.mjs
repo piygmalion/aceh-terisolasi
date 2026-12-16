@@ -4,7 +4,7 @@
 // Keluaran: data/jaringan/hasil-analisis.json dan data/jaringan/RINGKASAN.md
 import { writeFile } from "node:fs/promises";
 import { bacaJson, tulisJson, jalur } from "../lib/berkas.mjs";
-import { analisisJaringan, ringkasanMarkdown } from "../lib/jaringan.mjs";
+import { analisisJaringan, ringkasanMarkdown, petaDarurat } from "../lib/jaringan.mjs";
 
 export async function jalankan() {
   const jaringan = await bacaJson("data/jaringan/jalan-osm.json", null);
@@ -30,6 +30,11 @@ export async function jalankan() {
   await writeFile(
     jalur("data/jaringan/lapisan-peta.geojson"),
     JSON.stringify({ ...lapisan, metadata: { ...meta, lisensi: "Geometri jalan © kontributor OpenStreetMap, ODbL" } }) + "\n",
+  );
+  // Peta dasar darurat: latar jalan milik situs saat ubin peta tidak ada (luring, Hemat data).
+  await writeFile(
+    jalur("data/jaringan/peta-darurat.geojson"),
+    JSON.stringify({ ...petaDarurat(jaringan), metadata: { osm_diambil: meta.osm_diambil, lisensi: "Geometri jalan © kontributor OpenStreetMap, ODbL" } }) + "\n",
   );
   return hasil;
 }
