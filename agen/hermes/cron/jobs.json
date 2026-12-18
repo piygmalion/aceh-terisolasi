@@ -1,0 +1,13 @@
+{
+  "jobs": [
+    {
+      "id": "cekharian01",
+      "name": "cek-kesehatan-pagi",
+      "prompt": "Jalankan skill cek-kesehatan untuk proyek ini dan kirim ringkasannya. Jangan memperbaiki apa pun; tawarkan PR bila ada yang rusak.",
+      "skills": ["cek-kesehatan"],
+      "schedule": "0 7 * * *",
+      "timezone": "Asia/Jakarta",
+      "deliver": "telegram"
+    }
+  ]
+}
