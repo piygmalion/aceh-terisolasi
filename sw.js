@@ -134,7 +134,7 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(caches.open(LURING).then((c) => c.match(req, { ignoreSearch: true })).then((r) => r ?? new Response("", { status: 404 })));
     return;
   }
-  if (url.hostname === "tile.openstreetmap.org" || url.hostname === "server.arcgisonline.com" || url.hostname.endsWith(".basemaps.cartocdn.com")) {
+  if (url.hostname === "tile.openstreetmap.org" || url.hostname === "server.arcgisonline.com") {
     e.respondWith(ubin(req));
   }
 });

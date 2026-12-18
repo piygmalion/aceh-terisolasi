@@ -114,18 +114,20 @@ const rendererBatas = L.svg({ padding: 0.3, pane: "kawasan" });
 peta.createPane("darurat").style.zIndex = 150;
 const rendererDarurat = L.canvas({ padding: 0.3, pane: "darurat" });
 const lapisDarurat = L.layerGroup().addTo(peta);
+const UBIN_OSM = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+const ATRIBUSI_OSM = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 const DASAR = {
-  // Peta jalan dari data OSM lewat CDN CARTO (Voyager): jauh lebih cepat dari server sukarelawan
-  // tile.openstreetmap.org yang tidak menjanjikan kecepatan dan membatasi pemakaian berat.
-  osm: () => L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png", { maxZoom: 18, subdomains: "abcd", crossOrigin: true, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>' }),
+  // Ubin standar OpenStreetMap. CARTO sejak Des 2026 hanya memberi ubin bertulisan "API KEY REQUIRED"
+  // tanpa kunci; ubin OSM boleh dipakai situs bertrafik kecil asal beratribusi (osm.wiki/Tile_usage_policy).
+  osm: () => L.tileLayer(UBIN_OSM, { maxZoom: 18, crossOrigin: true, attribution: ATRIBUSI_OSM }),
   // Di bawah citra Esri ada citra luring (hanya dari simpanan, lihat sw.js): saat sinyal putus dan
   // ubin Esri belum pernah dilihat, latar tetap bergambar, bukan abu-abu.
   satelit: () => L.layerGroup([
     L.tileLayer(`${CITRA_LURING}?luring`, { maxZoom: 18, maxNativeZoom: ZOOM_ASLI, crossOrigin: true, zIndex: 0, attribution: ATRIBUSI_LURING }),
     L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, crossOrigin: true, zIndex: 1, attribution: "Citra sebelum bencana © Esri, Vantor, Earthstar Geographics" }),
   ]),
-  // Peta dasar gelap untuk tema Gelap: ubin raster CARTO (gratis untuk penggunaan non-komersial).
-  gelap: () => L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png", { maxZoom: 18, subdomains: "abcd", crossOrigin: true, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>' }),
+  // Peta dasar gelap: ubin OSM yang sama, dibalik warnanya lewat CSS (.ubin-gelap di gaya.css).
+  gelap: () => L.tileLayer(UBIN_OSM, { maxZoom: 18, crossOrigin: true, className: "ubin-gelap", attribution: ATRIBUSI_OSM }),
   tanpa: () => null,
 };
 let lapisDasar = null;
@@ -1211,6 +1213,12 @@ function renderDini() {
     </button></li>`;
   }).join("");
   $("dini-kartu").querySelectorAll("[data-kab]").forEach((b) => b.addEventListener("click", () => pilihKabupaten(b.dataset.kab)));
+  // Prakiraan lama tetap ditampilkan (masih berlaku untuk jam-jam ke depan), tetapi diberi tanda dan tanggal.
+  const diambil = S.data.prakiraan?.metadata?.diambil_pada;
+  const lama = dataBasi(diambil);
+  $("dini-kartu").classList.toggle("basi", lama);
+  $("dini-basi").hidden = !lama;
+  $("dini-basi").textContent = lama ? `Prakiraan BMKG ${tglJam(diambil)}, lebih dari 12 jam lalu.` : "";
 }
 
 function setPengaturan(buka, { fokus = false } = {}) {
