@@ -69,7 +69,7 @@ Aturan jingga, agar tidak tertukar dengan **Hujan siaga** (`#C2410C`) atau Waspa
 
 ## Tema Gelap
 
-Token `malam*` di `WARNA`. `body.tema-gelap` hanya menukar **peran permukaan** (`--permukaan`, `--permukaan-2`, `--teks`, `--teks-2`, `--teks-lemah`, `--garis-ui`, `--tepi-ui`, `--sorot-ui`, `--tautan-ui`, `--pilih-*`) dan nada angka; warna keadaan jalan, hujan, dan tanda di peta tidak berubah. Komponen baru memakai peran permukaan, bukan `--kertas`/`--tinta` langsung, kecuali teks di atas warna status (tetap `--kertas`). Memilih tema Gelap mengganti peta dasar Jalan ke ubin gelap CARTO. Kontras pasangan malam diuji di `test/token.test.mjs`.
+Token `malam*` di `WARNA`. `body.tema-gelap` hanya menukar **peran permukaan** (`--permukaan`, `--permukaan-2`, `--teks`, `--teks-2`, `--teks-lemah`, `--garis-ui`, `--tepi-ui`, `--sorot-ui`, `--tautan-ui`, `--pilih-*`) dan nada angka; warna keadaan jalan, hujan, dan tanda di peta tidak berubah. Komponen baru memakai peran permukaan, bukan `--kertas`/`--tinta` langsung, kecuali teks di atas warna status (tetap `--kertas`). Memilih tema Gelap mengganti peta dasar Jalan ke ubin OSM yang dibalik warnanya (`.ubin-gelap`). Kontras pasangan malam diuji di `test/token.test.mjs`.
 
 ## Aturan yang paling sering dipakai
 
@@ -119,6 +119,10 @@ Kebiasaan tim:
 ## Catatan perubahan
 
 Mulai 13 Des 2026 malam `VERSI` diisi otomatis saat terbit; entri baru ditulis dengan judul tanggal dan nomor PR. Entri `operasi-vNN` di bawah adalah nomor versi lama yang dinaikkan tangan.
+
+### 18 Des 2026, peta dasar tanpa kunci dan prakiraan BMKG lama
+
+Ubin CARTO kini hanya bertulisan "API KEY REQUIRED" tanpa kunci, jadi peta dasar Jalan memakai ubin standar OpenStreetMap dan peta dasar Gelap memakai ubin yang sama dibalik warnanya lewat `.ubin-gelap` (filter CSS di wadah lapisan ubin). Kartu Peringatan dini mendapat catatan `.dini-basi` (warna `--luring` di atas `--permukaan`, pasangan yang sama dengan `.lencana.cek-ulang`) dan tepi putus-putus bila prakiraan BMKG lebih dari 12 jam (`dataBasi`); kartu tidak diredupkan agar kontras teks tetap AA.
 
 ### 15 Des 2026, umur data dan peta dasar darurat
 

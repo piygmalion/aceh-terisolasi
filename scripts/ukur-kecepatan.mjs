@@ -54,7 +54,7 @@ const browser = await chromium.launch();
 async function halaman({ sw = false } = {}) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 800 }, deviceScaleFactor: 1, serviceWorkers: sw ? "allow" : "block" });
   await ctx.addInitScript(() => localStorage.setItem("operasi.pengantar", "1"));
-  await ctx.route(/tile\.openstreetmap\.org|arcgisonline\.com|basemaps\.cartocdn\.com/, (r) => r.fulfill({ status: 200, contentType: "image/png", headers: { "access-control-allow-origin": "*" }, body: UBIN }));
+  await ctx.route(/tile\.openstreetmap\.org|arcgisonline\.com/, (r) => r.fulfill({ status: 200, contentType: "image/png", headers: { "access-control-allow-origin": "*" }, body: UBIN }));
   const p = await ctx.newPage();
   const cdp = await ctx.newCDPSession(p);
   await cdp.send("Network.enable");
