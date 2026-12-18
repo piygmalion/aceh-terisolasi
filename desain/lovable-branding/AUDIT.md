@@ -7,6 +7,10 @@ Dibuat dengan skill `frontend-design-audit` (`.claude/skills/frontend-design-aud
 **Jenis antarmuka:** peta operasi bencana (dasbor lapangan) + panduan merek.
 **Batasan:** audit dari kode sumber. Pratinjau Lovable tidak bisa dibuka dari lingkungan kerja, jadi tata letak dihitung dari CSS, bukan dari tangkapan layar. Kontras dihitung dari nilai hex. Ini mockup statis, jadi perilaku nyata (data, Leaflet, service worker) dinilai dari situs yang ada, bukan dari sini.
 
+## Status (18 Des 2026)
+
+Ke-17 butir perbaikan (semua temuan kecuali pilihan logo) sudah dikirim ke Lovable dan diterapkan di commit Lovable `918a1df` (13,8 kredit). Sudah diperiksa langsung di kode Lovable: tidak ada lagi muatan Google Fonts, peta dasar tinggal Jalan/Satelit/Hemat data, dan pop-up punya `max-height`. Klaim lain (kontras, 320×568, 360 px) berasal dari laporan Lovable. Salinan di folder ini masih versi yang diaudit (`8e296b4`); tarik ulang saat desain disetujui untuk dipindahkan ke situs.
+
 ## Cara membaca
 
 Keparahan 0–4: 4 = pengguna tidak bisa menyelesaikan tugas, 3 = sangat kesulitan, 2 = terganggu tapi bisa mengakali, 1 = kosmetik. Tiap temuan merujuk satu prinsip kegunaan (H1–H15).
