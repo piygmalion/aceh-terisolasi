@@ -8,7 +8,7 @@ import { titikMedsos, kabarMedsosPerArea, namaPlatform } from "../lib/medsos.mjs
 import { UKURAN, WARNA } from "./token.mjs";
 import { KATEGORI_ANALISIS, kategoriDesa, kelompokKawasan } from "../lib/kawasan.mjs";
 import { gabungkanArea, bandingkanPrioritas, URUT_TINGKAT, alasanPrioritas, ringkas, KATEGORI_LAPORAN, VERIFIKASI } from "../lib/operasi.mjs";
-import { teksJiwa, CATATAN_PERKIRAAN, kartuAngka, perluLencanaHujan, kelompokkanTanda, aksesTerparah, pilihLabel, cuacaKini, dataBasi, UMUR_CEK_ULANG } from "../lib/tampilan.mjs";
+import { teksJiwa, CATATAN_PERKIRAAN, kartuAngka, perluLencanaHujan, kelompokkanTanda, aksesTerparah, pilihLabel, cuacaKini, dataBasi, UMUR_CEK_ULANG, lokasiTempat } from "../lib/tampilan.mjs";
 import { ISTILAH } from "./istilah.mjs";
 import { CITRA_LURING, ATRIBUSI_LURING, SIMPANAN_LURING, ZOOM_ASLI, KB_PER_UBIN, ubinAreaKerja } from "../lib/luring.mjs";
 
@@ -1325,10 +1325,40 @@ function ringkasTempat(r) {
   </div>
   ${butuh.length ? `<h3>${esc(ISTILAH.palingDibutuhkan)}</h3><p class="butuh">${butuh.map((b) => `<span>${esc(b)}</span>`).join("")}</p>` : ""}
   </div>
-  <div class="kaki"><span class="kecil">Diperbarui ${esc(tglJam(r.diperbarui))}${r.cek_ulang ? ` <strong class="luring">${esc(ISTILAH.cekUlang)}</strong>` : ""}${sumber ? `<br>Sumber: ${esc(sumber)}${r.sumber.length > 1 ? ` dan ${r.sumber.length - 1} lainnya` : ""}` : ""}</span>
-    <button type="button" class="bagikan" data-bagikan><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.4 13.3 7.2 4.4M15.6 6.3l-7.2 4.4"/></g></svg><span>${esc(ISTILAH.bagikan)}</span></button></div>
+  <div class="kaki"><span class="kecil">Diperbarui ${esc(tglJam(r.diperbarui))}${r.cek_ulang ? ` <strong class="luring">${esc(ISTILAH.cekUlang)}</strong>` : ""}${sumber ? `<br>Sumber: ${esc(sumber)}${r.sumber.length > 1 ? ` dan ${r.sumber.length - 1} lainnya` : ""}` : ""}</span></div>
+  ${bilahAksi(r)}
+</div>`;
+}
+
+/**
+ * Bilah aksi tempat (relawan di lapangan): Bagikan, Google Maps, Salin koordinat, Kirim kabar.
+ * Semua tombol kedua: aksi utama jingga di layar tetap satu (Unggah video). Lokasi perkiraan ditulis jelas.
+ */
+function bilahAksi(r) {
+  const l = lokasiTempat(r.koordinat, r.presisi_lokasi, r.jenis);
+  const luar = `<span class="tersembunyi"> ${esc(ISTILAH.aplikasiLain)}</span>`;
+  return `<div class="aksi-tempat">
+  ${l ? `<p class="kecil koordinat-tempat">${esc(ISTILAH.koordinat(l.teks, l.perkiraan))}</p>` : ""}
+  <div class="aksi-tombol">
+    <button type="button" class="aksi" data-bagikan><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.4 13.3 7.2 4.4M15.6 6.3l-7.2 4.4"/></g></svg><span>${esc(ISTILAH.bagikan)}</span></button>
+    ${l ? `<a class="aksi" href="${esc(l.peta)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></g></svg><span>${esc(ISTILAH.bukaGoogleMaps)}</span>${luar}</a>
+    <button type="button" class="aksi" data-salin-koordinat="${esc(l.teks)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></g></svg><span>${esc(ISTILAH.salinKoordinat)}</span></button>` : ""}
+    <a class="aksi" href="https://thedryingmemories.id/lapor" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 5h14v10H10l-4 4v-4H5z"/></g></svg><span>${esc(ISTILAH.kirimKabar)}</span>${luar}</a>
+  </div>
   <p class="kecil kabar-bagikan" data-kabar aria-live="polite"></p>
 </div>`;
+}
+
+/** Salin koordinat ke papan klip; bila ditolak peramban, tampilkan angkanya untuk disalin manual. */
+async function salinKoordinat(tombol) {
+  const teks = tombol.dataset.salinKoordinat;
+  const kabar = tombol.closest(".ringkas-tempat")?.querySelector("[data-kabar]");
+  try {
+    await navigator.clipboard.writeText(teks);
+    if (kabar) kabar.textContent = ISTILAH.koordinatDisalin;
+  } catch {
+    if (kabar) kabar.textContent = `${ISTILAH.gagalSalinKoordinat} ${teks}`;
+  }
 }
 
 /** Bagikan satu tempat: lembar bagikan ponsel bila ada, kalau tidak salin tautan. */
@@ -1409,6 +1439,7 @@ function pilih(id, terbang) {
   el.innerHTML = detailArea(r);
   el.querySelector("[data-kembali]")?.addEventListener("click", kembaliKeDaftar);
   el.querySelector("[data-bagikan]")?.addEventListener("click", (e) => bagikan(r, e.currentTarget));
+  el.querySelector("[data-salin-koordinat]")?.addEventListener("click", (e) => salinKoordinat(e.currentTarget));
   el.querySelectorAll("[data-ke]").forEach((b) => b.addEventListener("click", () => pilih(b.dataset.ke, true)));
   el.querySelectorAll("[data-kab]").forEach((b) => b.addEventListener("click", () => pilihKabupaten(b.dataset.kab)));
   grup.citraDipilih.clearLayers();
