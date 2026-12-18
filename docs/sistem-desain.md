@@ -10,7 +10,7 @@ Asal-usul: kritik desain 9 Des 2026 (12 temuan) dan rancangan sistem desain 10 D
 | --- | --- | --- | --- |
 | 1. Token | `operasi/token.mjs` | `WARNA` (termasuk garis rute/koridor/citra dan kategori mode Analisis), `ISI` (warna teks di atas warna status), `TEMBUS` (bayangan dan lapisan tembus pandang), `UKURAN` (target sentuh 44 px, zoom rinci 11, radius kelompok) | `test/token.test.mjs`: `gaya.css :root` sama persis dengan token, kontras teks ≥ 4,5:1. `test/sistem-desain.test.mjs`: tidak ada kode warna (hex, rgb, hsl) di luar token di HTML, CSS, `operasi/`, dan `lib/`; setiap token dipakai |
 | 2. Kosakata | `operasi/istilah.mjs` | `ISTILAH`: satu kata per konsep ("Hujan", "Jalan …"), judul lembar bawah, teks kosong | `test/sistem-desain.test.mjs`: setiap istilah dipakai lewat kode, atau tertulis sama persis di `index.html` |
-| 3. Aturan tampilan | `lib/tampilan.mjs` | `pilihJiwa`, `jiwaBaris` (angka jiwa satu baris daftar), `teksJiwa`, `kartuAngka`, `nadaAngka`, `perluLencanaHujan`, `kelompokkanTanda`, `aksesTerparah`, `pilihLabel`, `dataBasi` (BMKG atau laporan warga lebih dari 12 jam: baris status menulis "lewat 12 jam"), `perluCekUlang` dan `UMUR_CEK_ULANG` (keadaan jalan > 72 jam, kebutuhan > 48 jam: lencana "Perlu cek ulang") | `test/tampilan.test.mjs`; setiap fungsi yang diekspor wajib disebut di dokumen ini |
+| 3. Aturan tampilan | `lib/tampilan.mjs` | `pilihJiwa`, `jiwaBaris` (angka jiwa satu baris daftar), `teksJiwa`, `kartuAngka`, `nadaAngka`, `perluLencanaHujan`, `kelompokkanTanda`, `aksesTerparah`, `pilihLabel`, `dataBasi` (BMKG atau laporan warga lebih dari 12 jam: baris status menulis "lewat 12 jam"), `perluCekUlang` dan `UMUR_CEK_ULANG` (keadaan jalan > 72 jam, kebutuhan > 48 jam: lencana "Perlu cek ulang"), `lokasiTempat` (teks koordinat, tautan Google Maps, tanda perkiraan untuk Bilah aksi tempat) | `test/tampilan.test.mjs`; setiap fungsi yang diekspor wajib disebut di dokumen ini |
 | 4. Tanda dan komponen | `operasi/tanda.mjs`, `operasi/app.js` | penanda SVG (desa, jalan, fasilitas, laporan, kabar media sosial, gelembung kelompok), kartu, lencana, legenda | tangkapan layar |
 | 5. Tata letak | `index.html`, `operasi/gaya.css` | lihat **Tata letak** di bawah | tangkapan layar 390 px dan 1440 px |
 
@@ -117,6 +117,13 @@ Kebiasaan tim:
 - The Drying Memories memakai komponen yang sama: pindahkan `token.mjs` dan `istilah.mjs` ke paket bersama.
 
 ## Catatan perubahan
+
+### 18 Des 2026, Bilah aksi tempat (alur relawan)
+
+- Kartu ringkas tempat mendapat **Bilah aksi tempat** di bawah waktu data: Bagikan, Google Maps, Salin koordinat, Kirim kabar (ke `thedryingmemories.id/lapor`). Semua tombol kedua bergaris (`.aksi`, pengganti `.bagikan`); aksi utama jingga di layar tetap satu.
+- Koordinat ditulis terlihat (lintang, bujur, 5 desimal) supaya bisa dicatat tanpa sinyal. Titik yang bukan lokasi pasti ditulis "(perkiraan, bukan titik pasti)", aturan sama dengan teks lokasi di kartu (`lokasiTempat` di `lib/tampilan.mjs`).
+- Tautan ke aplikasi lain membawa teks tersembunyi "(membuka aplikasi lain)" untuk pembaca layar (`.tersembunyi`).
+- Asal: rancangan sistem desain 18 Des (PR 1 dari 7) dan peta perjalanan relawan 13 Des.
 
 Mulai 13 Des 2026 malam `VERSI` diisi otomatis saat terbit; entri baru ditulis dengan judul tanggal dan nomor PR. Entri `operasi-vNN` di bawah adalah nomor versi lama yang dinaikkan tangan.
 

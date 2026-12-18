@@ -137,3 +137,17 @@ test("dataBasi: lebih dari 12 jam basi; tanpa waktu atau waktu rusak tidak", () 
   assert.equal(dataBasi(null, kini), false);
   assert.equal(dataBasi("bukan tanggal", kini), false);
 });
+
+test("lokasiTempat: koordinat [bujur, lintang] jadi teks lintang, bujur dan tautan Google Maps", async () => {
+  const { lokasiTempat } = await import("../lib/tampilan.mjs");
+  const l = lokasiTempat([96.845678, -4.612345], "titik_sumber", "jembatan");
+  assert.equal(l.teks, "-4.61235, 96.84568");
+  assert.equal(l.peta, "https://www.google.com/maps/search/?api=1&query=-4.61235,96.84568");
+  assert.equal(l.perkiraan, false);
+  assert.equal(lokasiTempat([96.8, 4.6], "perkiraan", "desa").perkiraan, true);
+  assert.equal(lokasiTempat([96.8, 4.6], "desa", "jalan").perkiraan, true, "titik tengah desa untuk jalan = perkiraan");
+  assert.equal(lokasiTempat([96.8, 4.6], "desa", "desa").perkiraan, false);
+  assert.equal(lokasiTempat(null), null);
+  assert.equal(lokasiTempat([NaN, 4]), null);
+  assert.equal(lokasiTempat([96.8, 95]), null);
+});
