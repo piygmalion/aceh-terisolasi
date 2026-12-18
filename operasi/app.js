@@ -8,7 +8,7 @@ import { titikMedsos, kabarMedsosPerArea, namaPlatform } from "../lib/medsos.mjs
 import { UKURAN, WARNA } from "./token.mjs";
 import { KATEGORI_ANALISIS, kategoriDesa, kelompokKawasan } from "../lib/kawasan.mjs";
 import { gabungkanArea, bandingkanPrioritas, URUT_TINGKAT, alasanPrioritas, ringkas, KATEGORI_LAPORAN, VERIFIKASI } from "../lib/operasi.mjs";
-import { teksJiwa, CATATAN_PERKIRAAN, kartuAngka, perluLencanaHujan, kelompokkanTanda, aksesTerparah, pilihLabel, cuacaKini, dataBasi, UMUR_CEK_ULANG } from "../lib/tampilan.mjs";
+import { teksJiwa, CATATAN_PERKIRAAN, kartuAngka, perluLencanaHujan, kelompokkanTanda, aksesTerparah, pilihLabel, cuacaKini, dataBasi, JAM_BASI, UMUR_CEK_ULANG } from "../lib/tampilan.mjs";
 import { ISTILAH } from "./istilah.mjs";
 import { CITRA_LURING, ATRIBUSI_LURING, SIMPANAN_LURING, ZOOM_ASLI, KB_PER_UBIN, ubinAreaKerja } from "../lib/luring.mjs";
 
@@ -1218,7 +1218,10 @@ function renderDini() {
   const lama = dataBasi(diambil);
   $("dini-kartu").classList.toggle("basi", lama);
   $("dini-basi").hidden = !lama;
-  $("dini-basi").textContent = lama ? `Prakiraan BMKG ${tglJam(diambil)}, lebih dari 12 jam lalu.` : "";
+  const tanpaMm = Object.values(hasil).some((h) => h?.status === "ok" && h.slot?.some((s) => s.tp_mm == null));
+  $("dini-kode").hidden = !tanpaMm;
+  $("dini-kode").textContent = tanpaMm ? ISTILAH.hujanDariKodeCuaca : "";
+  $("dini-basi").textContent = lama ? `Prakiraan BMKG ${tglJam(diambil)}, ${ISTILAH.lebihDariJam(JAM_BASI)}.` : "";
 }
 
 function setPengaturan(buka, { fokus = false } = {}) {
@@ -1480,7 +1483,7 @@ function tulisStatus() {
   const diperbarui = S.data.areas?.metadata?.diperbarui;
   const bmkg = S.data.prakiraan?.metadata?.diambil_pada;
   const lapor = S.data.laporan?.metadata?.diperiksa_pada;
-  const basi = (iso) => (dataBasi(iso) ? ' <strong class="luring">lebih dari 12 jam lalu</strong>' : "");
+  const basi = (iso) => (dataBasi(iso) ? ` <strong class="luring">${esc(ISTILAH.lebihDariJam(JAM_BASI))}</strong>` : "");
   const lama = S.baris.filter((r) => r.cek_ulang).length;
   $("status-data").innerHTML = `${luring ? '<strong class="luring">Tanpa internet: menampilkan data terakhir yang tersimpan.</strong> ' : ""}<span class="utuh">Data daerah <b>${esc(tglJam(diperbarui))}</b></span>${lama ? ` <strong class="luring">(${esc(ISTILAH.tempatCekUlang(lama, UMUR_CEK_ULANG.jalan / 24))})</strong>` : ""} · <span class="utuh">BMKG <b>${esc(bmkg ? tglJam(bmkg) : "belum diambil")}</b>${basi(bmkg)}</span>${dataBasi(lapor) ? ` · <span class="utuh">Laporan warga <b>${esc(tglJam(lapor))}</b>${basi(lapor)}</span>` : ""}${S.dataBaru ? ' · Data baru tersedia. <button type="button" class="tautan" data-muat-ulang>Muat data baru</button>' : ""}`;
 }

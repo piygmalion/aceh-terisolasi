@@ -6,7 +6,7 @@ Tingkat di halaman ini adalah **turunan internal**, bukan status resmi BMKG atau
 
 ## 1. Prakiraan cuaca BMKG
 
-- Sumber: API publik BMKG `api.bmkg.go.id/publik/prakiraan-cuaca?adm4=<kode desa>`, slot 3 jam selama ±3 hari.
+- Sumber: API publik BMKG `www.bmkg.go.id/publik/cuaca/<kode desa>` (dulu `api.bmkg.go.id/publik/prakiraan-cuaca?adm4=`, kini dialihkan), slot 3 jam selama ±3 hari.
 - Kode desa: `kode_wilayah` daerah itu sendiri (10 digit Kemendagri, dengan atau tanpa titik). Bila kosong, dipakai desa perwakilan kabupaten dari `data/rujukan/kabupaten.json`.
 - Jendela: 3 jam ke belakang sampai 72 jam ke depan dari saat halaman dibuka.
 - Tingkat dari jenis cuaca terberat dalam jendela:
