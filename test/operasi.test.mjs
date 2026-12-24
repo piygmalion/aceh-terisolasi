@@ -171,6 +171,14 @@ test("laporan warga: nomor telepon di sumber.nama ditolak", () => {
   assert.ok(g.some((x) => x.includes("sumber.nama memuat")), g.join("; "));
 });
 
+test("laporan warga: data pribadi di diverifikasi_oleh ditolak, nama lembaga lolos", () => {
+  for (const isi of ["Budi 0812-3456-7890", "budi@contoh.id", "3201 2345 6789 0123", 81234567890]) {
+    const g = validasiLaporanWarga(fc([lapor({ diverifikasi_oleh: isi })]));
+    assert.ok(g.some((x) => x.includes("diverifikasi_oleh")), `${isi} lolos`);
+  }
+  assert.deepEqual(validasiLaporanWarga(fc([lapor({ diverifikasi_oleh: "BPBD Aceh Tengah" })])), []);
+});
+
 test("umur data: jalan > 72 jam perlu cek ulang; mendesak > 48 jam tampil tapi tidak menaikkan urutan", () => {
   const kini = Date.parse("2026-12-15T12:00:00+07:00");
   const mendesak = (id, area, diperbarui) => ({ id, target: { tingkat: "area", id: area }, status: "mendesak", diperbarui });
