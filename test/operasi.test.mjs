@@ -114,6 +114,15 @@ test("saringLaporanWarga: yang sah disimpan, yang melanggar dan id ganda dibuang
   assert.equal(saringLaporanWarga({}).sah.length, 0);
 });
 
+test("saringLaporanWarga: kolom di luar skema tidak ikut terbit", () => {
+  const f = lapor({ id: "a", kontak: "Pak Amir", sumber: { nama: "The Drying Memories", url: "https://thedryingmemories.id", pengirim: "Amir" } });
+  const { sah: [hasil] } = saringLaporanWarga(fc([{ ...f, id: 7, pelapor: "Amir" }]));
+  assert.deepEqual(Object.keys(hasil).sort(), ["geometry", "properties", "type"]);
+  assert.equal(hasil.properties.kontak, undefined);
+  assert.deepEqual(hasil.properties.sumber, { nama: "The Drying Memories", url: "https://thedryingmemories.id" });
+  assert.equal(hasil.properties.uraian, f.properties.uraian);
+});
+
 test("validasiLaporanWarga: video_durasi harus sepanjang daftar video", () => {
   const dasar = {
     id: "tdm-video-1", kategori: "akses", uraian: "Jembatan hanyut lagi.", waktu_kejadian: "2026-12-08T00:00:00Z",
