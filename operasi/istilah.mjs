@@ -30,6 +30,10 @@ export const ISTILAH = {
   /** Data tangan yang melewati ambang umur (lib/tampilan.mjs UMUR_CEK_ULANG): jangan dianggap keadaan sekarang. */
   cekUlang: "Perlu cek ulang",
   tempatCekUlang: (n, hari) => `${n} tempat datanya lebih dari ${hari} hari`,
+  /** Data otomatis (BMKG, laporan warga) yang lebih tua dari JAM_BASI di lib/tampilan.mjs. */
+  /** Tampil di Peringatan dini selama BMKG tidak menerbitkan curah hujan (lib/bmkg.mjs). */
+  hujanDariKodeCuaca: "Tingkat hujan dari jenis cuaca BMKG, bukan curah hujan (mm).",
+  lebihDariJam: (jam) => `lebih dari ${jam} jam lalu`,
   wargaBelum: "warga belum didata",
   pengungsiBelum: "pengungsi belum didata",
   palingDibutuhkan: "Yang paling dibutuhkan",

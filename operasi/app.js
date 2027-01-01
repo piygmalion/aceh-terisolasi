@@ -8,7 +8,7 @@ import { titikMedsos, kabarMedsosPerArea, namaPlatform } from "../lib/medsos.mjs
 import { UKURAN, WARNA } from "./token.mjs";
 import { KATEGORI_ANALISIS, kategoriDesa, kelompokKawasan } from "../lib/kawasan.mjs";
 import { gabungkanArea, bandingkanPrioritas, URUT_TINGKAT, alasanPrioritas, ringkas, KATEGORI_LAPORAN, VERIFIKASI } from "../lib/operasi.mjs";
-import { teksJiwa, CATATAN_PERKIRAAN, kartuAngka, perluLencanaHujan, kelompokkanTanda, aksesTerparah, pilihLabel, cuacaKini, dataBasi, UMUR_CEK_ULANG } from "../lib/tampilan.mjs";
+import { teksJiwa, CATATAN_PERKIRAAN, kartuAngka, perluLencanaHujan, kelompokkanTanda, aksesTerparah, pilihLabel, cuacaKini, dataBasi, JAM_BASI, UMUR_CEK_ULANG } from "../lib/tampilan.mjs";
 import { ISTILAH } from "./istilah.mjs";
 import { CITRA_LURING, ATRIBUSI_LURING, SIMPANAN_LURING, ZOOM_ASLI, KB_PER_UBIN, ubinAreaKerja } from "../lib/luring.mjs";
 
@@ -114,18 +114,20 @@ const rendererBatas = L.svg({ padding: 0.3, pane: "kawasan" });
 peta.createPane("darurat").style.zIndex = 150;
 const rendererDarurat = L.canvas({ padding: 0.3, pane: "darurat" });
 const lapisDarurat = L.layerGroup().addTo(peta);
+const UBIN_OSM = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+const ATRIBUSI_OSM = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 const DASAR = {
-  // Peta jalan dari data OSM lewat CDN CARTO (Voyager): jauh lebih cepat dari server sukarelawan
-  // tile.openstreetmap.org yang tidak menjanjikan kecepatan dan membatasi pemakaian berat.
-  osm: () => L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png", { maxZoom: 18, subdomains: "abcd", crossOrigin: true, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>' }),
+  // Ubin standar OpenStreetMap. CARTO sejak Des 2026 hanya memberi ubin bertulisan "API KEY REQUIRED"
+  // tanpa kunci; ubin OSM boleh dipakai situs bertrafik kecil asal beratribusi (osm.wiki/Tile_usage_policy).
+  osm: () => L.tileLayer(UBIN_OSM, { maxZoom: 18, crossOrigin: true, attribution: ATRIBUSI_OSM }),
   // Di bawah citra Esri ada citra luring (hanya dari simpanan, lihat sw.js): saat sinyal putus dan
   // ubin Esri belum pernah dilihat, latar tetap bergambar, bukan abu-abu.
   satelit: () => L.layerGroup([
     L.tileLayer(`${CITRA_LURING}?luring`, { maxZoom: 18, maxNativeZoom: ZOOM_ASLI, crossOrigin: true, zIndex: 0, attribution: ATRIBUSI_LURING }),
     L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, crossOrigin: true, zIndex: 1, attribution: "Citra sebelum bencana © Esri, Vantor, Earthstar Geographics" }),
   ]),
-  // Peta dasar gelap untuk tema Gelap: ubin raster CARTO (gratis untuk penggunaan non-komersial).
-  gelap: () => L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png", { maxZoom: 18, subdomains: "abcd", crossOrigin: true, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>' }),
+  // Peta dasar gelap: ubin OSM yang sama, dibalik warnanya lewat CSS (.ubin-gelap di gaya.css).
+  gelap: () => L.tileLayer(UBIN_OSM, { maxZoom: 18, crossOrigin: true, className: "ubin-gelap", attribution: ATRIBUSI_OSM }),
   tanpa: () => null,
 };
 let lapisDasar = null;
@@ -1211,6 +1213,15 @@ function renderDini() {
     </button></li>`;
   }).join("");
   $("dini-kartu").querySelectorAll("[data-kab]").forEach((b) => b.addEventListener("click", () => pilihKabupaten(b.dataset.kab)));
+  // Prakiraan lama tetap ditampilkan (masih berlaku untuk jam-jam ke depan), tetapi diberi tanda dan tanggal.
+  const diambil = S.data.prakiraan?.metadata?.diambil_pada;
+  const lama = dataBasi(diambil);
+  $("dini-kartu").classList.toggle("basi", lama);
+  $("dini-basi").hidden = !lama;
+  const tanpaMm = Object.values(hasil).some((h) => h?.status === "ok" && h.slot?.some((s) => s.tp_mm == null));
+  $("dini-kode").hidden = !tanpaMm;
+  $("dini-kode").textContent = tanpaMm ? ISTILAH.hujanDariKodeCuaca : "";
+  $("dini-basi").textContent = lama ? `Prakiraan BMKG ${tglJam(diambil)}, ${ISTILAH.lebihDariJam(JAM_BASI)}.` : "";
 }
 
 function setPengaturan(buka, { fokus = false } = {}) {
@@ -1472,7 +1483,7 @@ function tulisStatus() {
   const diperbarui = S.data.areas?.metadata?.diperbarui;
   const bmkg = S.data.prakiraan?.metadata?.diambil_pada;
   const lapor = S.data.laporan?.metadata?.diperiksa_pada;
-  const basi = (iso) => (dataBasi(iso) ? ' <strong class="luring">lebih dari 12 jam lalu</strong>' : "");
+  const basi = (iso) => (dataBasi(iso) ? ` <strong class="luring">${esc(ISTILAH.lebihDariJam(JAM_BASI))}</strong>` : "");
   const lama = S.baris.filter((r) => r.cek_ulang).length;
   $("status-data").innerHTML = `${luring ? '<strong class="luring">Tanpa internet: menampilkan data terakhir yang tersimpan.</strong> ' : ""}<span class="utuh">Data daerah <b>${esc(tglJam(diperbarui))}</b></span>${lama ? ` <strong class="luring">(${esc(ISTILAH.tempatCekUlang(lama, UMUR_CEK_ULANG.jalan / 24))})</strong>` : ""} · <span class="utuh">BMKG <b>${esc(bmkg ? tglJam(bmkg) : "belum diambil")}</b>${basi(bmkg)}</span>${dataBasi(lapor) ? ` · <span class="utuh">Laporan warga <b>${esc(tglJam(lapor))}</b>${basi(lapor)}</span>` : ""}${S.dataBaru ? ' · Data baru tersedia. <button type="button" class="tautan" data-muat-ulang>Muat data baru</button>' : ""}`;
 }

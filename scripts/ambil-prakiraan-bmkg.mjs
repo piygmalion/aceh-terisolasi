@@ -10,7 +10,7 @@ import { slugKabupaten } from "../lib/wilayah.mjs";
 const jeda = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export async function ambilSatu(adm4, fetchFn = fetch) {
-  const res = await fetchFn(`${URL_PRAKIRAAN}?adm4=${encodeURIComponent(adm4)}`, {
+  const res = await fetchFn(`${URL_PRAKIRAAN}/${encodeURIComponent(adm4)}`, {
     headers: { accept: "application/json", "user-agent": "aceh-terisolasi/0.1" },
     signal: AbortSignal.timeout(20_000),
   });
@@ -51,7 +51,7 @@ async function utama() {
   }
   await tulisJson("data/peringatan/prakiraan-bmkg.json", {
     metadata: {
-      sumber: "BMKG, prakiraan cuaca publik per desa (api.bmkg.go.id/publik/prakiraan-cuaca)",
+      sumber: "BMKG, prakiraan cuaca publik per desa (www.bmkg.go.id/publik/cuaca)",
       diambil_pada: new Date().toISOString(),
       berhasil,
       total: kode.length,

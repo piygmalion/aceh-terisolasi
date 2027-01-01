@@ -16,3 +16,9 @@ test("HTTP 403 dan halaman tantangan Cloudflare dilaporkan gagal", async () => {
   await assert.rejects(ambilSatu("x", palsu(403, "forbidden")), /HTTP 403/);
   await assert.rejects(ambilSatu("x", palsu(200, "<!DOCTYPE html><title>Just a moment...</title>")), /HTML/);
 });
+
+test("permintaan memakai alamat BMKG baru per desa", async () => {
+  let alamat;
+  await ambilSatu("11.17.05.2041", async (url) => { alamat = url; return new Response(fixtureTeks, { status: 200 }); });
+  assert.equal(alamat, "https://www.bmkg.go.id/publik/cuaca/11.17.05.2041");
+});

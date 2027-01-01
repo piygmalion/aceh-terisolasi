@@ -57,3 +57,17 @@ test("tingkat dari cuaca dan akumulasi", () => {
   assert.ok(!adalahAdm4("1104"));
   assert.ok(adalahAdm4("1104082021"));
 });
+
+// Respons asli BMKG 18 Des 2026 (Karang Rejo): kolom curah hujan `tp` tidak lagi diterbitkan.
+const tanpaTp = JSON.parse(await readFile(new URL("./fixtures/bmkg-tanpa-tp-2026-12-18.json", import.meta.url), "utf8"));
+
+test("respons BMKG tanpa tp tetap terurai; curah hujan null, bukan nol", () => {
+  const u = uraiPrakiraan(tanpaTp);
+  assert.equal(u.adm4, "11.17.05.2041");
+  assert.equal(u.slot.length, 19);
+  assert.ok(u.slot.every((s) => s.tp_mm === null));
+  const r = ringkasPrakiraan(u.slot, Date.parse("2026-12-18T06:00:00Z"));
+  assert.equal(r.curah_24j_maks_mm, null);
+  assert.equal(r.tingkat, "normal"); // hanya Hujan Ringan
+  assert.ok(r.alasan.some((a) => /curah hujan \(mm\)/.test(a)));
+});

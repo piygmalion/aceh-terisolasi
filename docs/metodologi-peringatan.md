@@ -6,7 +6,7 @@ Tingkat di halaman ini adalah **turunan internal**, bukan status resmi BMKG atau
 
 ## 1. Prakiraan cuaca BMKG
 
-- Sumber: API publik BMKG `api.bmkg.go.id/publik/prakiraan-cuaca?adm4=<kode desa>`, slot 3 jam selama ±3 hari.
+- Sumber: API publik BMKG `www.bmkg.go.id/publik/cuaca/<kode desa>` (dulu `api.bmkg.go.id/publik/prakiraan-cuaca?adm4=`, kini dialihkan), slot 3 jam selama ±3 hari.
 - Kode desa: `kode_wilayah` daerah itu sendiri (10 digit Kemendagri, dengan atau tanpa titik). Bila kosong, dipakai desa perwakilan kabupaten dari `data/rujukan/kabupaten.json`.
 - Jendela: 3 jam ke belakang sampai 72 jam ke depan dari saat halaman dibuka.
 - Tingkat dari jenis cuaca terberat dalam jendela:
@@ -17,6 +17,7 @@ Tingkat di halaman ini adalah **turunan internal**, bukan status resmi BMKG atau
   - lebih dari 100 mm (sangat lebat) → **awas**
   - 50–100 mm (lebat) → **siaga**
   - 20–50 mm (sedang) → **waspada**
+  - Sejak 18 Des 2026 BMKG tidak lagi menerbitkan curah hujan (`tp`) di API publiknya. Selama kolom itu tidak ada, aturan akumulasi ini tidak dipakai: `curah_24j_maks_mm` bernilai `null` (bukan 0) dan tingkat dihitung dari jenis cuaca saja, dengan catatan di daftar alasan.
 - Tingkat cuaca = yang tertinggi dari kedua aturan di atas.
 
 ## 2. Status akses
