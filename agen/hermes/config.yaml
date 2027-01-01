@@ -1,0 +1,38 @@
+# Model sengaja tidak diisi: jalankan `pengembang-aceh model` setelah pasang
+# (Nous Portal, OpenRouter, atau Anthropic). Kunci model ada di .env, bukan di sini.
+timezone: "Asia/Jakarta"
+
+terminal:
+  backend: docker                # perintah agen terkurung di kontainer, bukan di host VPS
+  cwd: /workspace
+  container_persistent: true     # klon repo di /workspace bertahan antar sesi
+  container_cpu: 2
+  container_memory: 3072
+  docker_network: true           # perlu untuk git, npm, dan API GitHub
+
+approvals:
+  mode: manual                   # setiap perintah berbahaya ditanyakan ke pemilik lewat Telegram
+  timeout: 600
+  cron_mode: deny                # tugas terjadwal tidak boleh merge atau push ke main
+  unattended_mode: deny
+  approvers: []                  # hanya pemilik yang memicu giliran itu yang bisa menyetujui
+  # Larangan mutlak: berlaku juga di mode --yolo. Produksi hanya lewat PR yang di-merge pemilik.
+  deny:
+    - 'git push --force*'
+    - 'git push -f*'
+    - 'git push*main*'
+    - 'git push*master*'
+    - 'git push*claude/project-thread-4bplml*'
+    - 'gh pr merge*'
+    - 'gh api*/merge*'
+    - 'gh repo delete*'
+    - 'gh release*'
+    - 'vercel*--prod*'
+    - 'vercel promote*'
+    - 'vercel rollback*'
+    - 'vercel domains*'
+    - 'vercel dns*'
+    - 'vercel env*'
+    - 'wrangler*'
+    - 'supabase db push*'
+    - 'supabase db reset*'

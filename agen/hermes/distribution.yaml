@@ -1,0 +1,16 @@
+name: pengembang-aceh
+version: 0.1.0
+description: "Agen pengembangan proyek Pemetaan Daerah Terisolasi Aceh: kerja lewat PR, cek kesehatan harian, rilis produksi hanya dengan izin pemilik"
+hermes_requires: ">=0.23.0"
+author: "piygmalion"
+license: "MIT"
+env_requires:
+  - name: GH_TOKEN
+    description: "Token GitHub fine-grained: hanya repo aceh-terisolasi dan thedryingmemories; Contents, Pull requests, Issues = read/write, Actions = read/write; tanpa Administration"
+    required: true
+  - name: TELEGRAM_BOT_TOKEN
+    description: "Token bot Telegram dari @BotFather"
+    required: true
+  - name: TELEGRAM_ALLOWED_USERS
+    description: "ID Telegram pemilik (angka). Hanya akun ini yang boleh memerintah agen"
+    required: true
