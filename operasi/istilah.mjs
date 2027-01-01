@@ -36,5 +36,13 @@ export const ISTILAH = {
   bagikan: "Bagikan",
   disalin: "Tautan sudah disalin",
   gagalSalin: "Tautan belum bisa disalin otomatis. Salin alamat ini:",
+  /** Bilah aksi tempat untuk relawan: navigasi, koordinat, kirim kabar dari lokasi. */
+  bukaGoogleMaps: "Google Maps",
+  salinKoordinat: "Salin koordinat",
+  koordinat: (teks, perkiraan) => `Koordinat: ${teks}${perkiraan ? " (perkiraan, bukan titik pasti)" : ""}`,
+  koordinatDisalin: "Koordinat sudah disalin",
+  gagalSalinKoordinat: "Koordinat belum bisa disalin otomatis. Salin angka ini:",
+  kirimKabar: "Kirim kabar",
+  aplikasiLain: "(membuka aplikasi lain)",
   urutan: "Urutan: tingkat hujan, lalu keadaan jalan, kebutuhan mendesak, jumlah jiwa, bangunan publik.",
 };
