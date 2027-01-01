@@ -27,7 +27,7 @@ FeatureCollection; setiap laporan satu titik `[lng, lat]` di wilayah Aceh, dibul
 
 ## Privasi
 
-Berkas ini publik. Kolom `nama_pelapor`, `telepon`, `email`, dan `nik` ditolak oleh validasi; uraian yang memuat nomor telepon juga ditolak. Identitas pelapor, bila perlu untuk verifikasi, disimpan di sistem The Drying Memories, bukan di repo ini. Pertimbangkan membulatkan koordinat rumah pribadi ke tingkat dusun.
+Berkas ini publik. Kolom `nama_pelapor`, `telepon`, `email`, dan `nik` ditolak oleh validasi; uraian yang memuat nomor telepon juga ditolak, begitu pula `sumber.nama` dan `diverifikasi_oleh` yang memuat nomor telepon, NIK, atau email. Identitas pelapor, bila perlu untuk verifikasi, disimpan di sistem The Drying Memories, bukan di repo ini. Pertimbangkan membulatkan koordinat rumah pribadi ke tingkat dusun.
 
 ## Alur (Fase 1, sudah dibangun)
 
